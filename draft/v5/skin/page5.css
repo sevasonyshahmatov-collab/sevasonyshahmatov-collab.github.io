@@ -1,0 +1,99 @@
+/* v5 · этап 4 (28.11): единый шаблон внутренних страниц — команда, игрок, матч, разбор. Образец на «Тракторе» (html.p5).
+   Цвета клубов (фоны героя, эмблемы, полосы, --hx и т. п.) не трогаем: меняем типографику, сетку, радиусы, линии, нейтральные цвета.
+   Синие и серо-синие оттенки старой темы → чёрный/белый/серый, золото — тонкие акценты. */
+html.p5{--p5g:#d9b25f;--p5g2:#f3d98f;--p5c:#121212;--p5c2:#181818;--p5l:rgba(255,255,255,.1);--p5r:20px;--p5e:cubic-bezier(.19,1,.22,1);
+  --p5f:"JV Text","Helvetica Neue",Arial,sans-serif;--p5d:"Oswald","Arial Narrow",sans-serif}
+html.p5 body{color:#f5f5f5}
+html.p5 main :is(p,li,td,span,small,b,div){--tw:#f5f5f5}
+
+/* ── нейтральные цвета вместо сине-белых ── */
+html.p5 main :is(.lay,.fc-sec,.mx-hero,.tmsec,.pp-sec,section){color:#f5f5f5}
+html.p5 main .mx-model,html.p5 main .fc-sec{color:#f5f5f5!important}
+html.p5 :is(.crumb,.crumbs,.fc-crumbs,.bc,nav[aria-label*="рошк"]) a{color:#bdbdbd!important;text-decoration:none!important;background:linear-gradient(var(--p5g),var(--p5g)) 0 100%/0 1px no-repeat;transition:background-size .4s var(--p5e),color .3s}
+html.p5 :is(.crumb,.crumbs,.fc-crumbs,.bc,nav[aria-label*="рошк"]) a:hover{color:#fff!important;background-size:100% 1px}
+html.p5 a.crumb{color:#bdbdbd!important;border:0!important}
+html.p5 main .dot{color:var(--p5g)!important}
+html.p5 main .plgo{border-color:rgba(255,255,255,.18)!important}
+html.p5 main .rs.ot{background:#3a3a3a!important}
+html.p5 main .lgp{background:#000!important;box-shadow:0 0 0 1px rgba(255,255,255,.14)!important}
+html.p5 main th{background:#111!important;color:#8d8d8d!important;font:700 11px/1.2 var(--p5f)!important;letter-spacing:.16em;text-transform:uppercase}
+html.p5 main th.cl{color:#8d8d8d!important}
+
+/* ── заголовки: H1 героя — Oswald заглавными; заголовки разделов — подпись с золотой чертой + крупный Oswald ── */
+html.p5 :is(.tmh1,.mx-h1,.pp-hero h1,main > h1,body > main h1:first-of-type){font-family:var(--p5d)!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:-.005em!important;line-height:.92!important;text-shadow:none!important}
+html.p5 .tmh1{font-size:clamp(64px,8.4vw,132px)!important}
+html.p5 .mx-h1{font-size:clamp(40px,5.2vw,80px)!important}
+html.p5 main > h1{font-size:clamp(40px,5.6vw,84px)!important;margin-top:24px!important}
+html.p5 .pp-hero h1{font-size:clamp(56px,7vw,108px)!important}
+html.p5 .lay-h .lay-e::before{background:var(--p5g)!important;width:32px!important}
+html.p5 .lay-h .lay-e{letter-spacing:.28em!important;color:#8d8d8d!important}
+html.p5 .lay-h.lay-plain .lay-e,html.p5 .lay-t{text-transform:uppercase!important;font-family:var(--p5d)!important;font-weight:700!important;font-size:clamp(36px,4.2vw,64px)!important;line-height:.95!important}
+html.p5 :is(.pp-sec,main > section,.nxs) > h2,html.p5 :is(.pp-sec,main > section) > .wrap > h2,html.p5 .pp-sec h2:first-child{position:relative;margin:0 0 28px!important;padding-top:30px!important;
+  font:700 clamp(30px,3.4vw,48px)/.95 var(--p5d)!important;text-transform:uppercase!important;letter-spacing:0!important;color:#fff!important}
+html.p5 :is(.pp-sec,main > section,.nxs) > h2::before,html.p5 :is(.pp-sec,main > section) > .wrap > h2::before,html.p5 .pp-sec h2:first-child::before{content:""!important;position:absolute;left:0;top:0;width:32px;height:1px;background:var(--p5g)}
+html.p5 .pp-sec h2:first-child{padding-left:0!important}
+html.p5 .pp-sec h2:first-child::after{display:none!important}
+
+/* ── секции: больше воздуха, тонкая линия между ними, лёгкое чередование фона ── */
+html.p5.lay-on section.lay{padding:clamp(80px,9vw,128px) 0!important;border-top:1px solid rgba(255,255,255,.08)!important}
+html.p5.lay-on section.lay:nth-of-type(even){background:#0f0f0f!important}
+html.p5 main > section:not(:first-of-type),html.p5 .pp-sec{margin-top:clamp(48px,6vw,88px)!important}
+
+/* ── карточки: один радиус, одна рамка, одна подложка, внутренний отступ из шкалы ── */
+html.p5 main :is(.tmpower,.mx-text,.mq-card,.mt-odds-wrap,.mt-tw,.mx-tg,.vs,.team,.pick,.pp-tile,.pc-g,.pp-wrap,.pp-chart,.pp-nx,.pp-cta,.dvc,details.nmh2h,table.mq-ha,table.cmpt){
+  border-radius:var(--p5r)!important;border:1px solid var(--p5l)!important;box-shadow:none!important;overflow:hidden}
+html.p5 main :is(.mx-text,.mq-card,.mt-odds-wrap,.mt-tw,.vs,.team,.pp-tile,.pc-g,.pp-chart,.pp-nx,.pp-cta,.dvc,details.nmh2h,table.mq-ha,table.cmpt,.fc-sec li > a,.fc-sec a.mq-l){background:var(--p5c)!important}
+html.p5 main :is(.mx-text,.pp-nx,.pp-cta,.pick,.vs){padding:clamp(24px,3vw,40px)!important}
+html.p5 main :is(.mq-card,.pp-tile,.pc-g,.dvc,.team){padding:20px 24px!important}
+html.p5 main .pp-tile{border-top:1px solid var(--p5l)!important}
+html.p5 main .pp-tile::before{content:"";display:block;width:24px;height:1px;margin:0 auto 12px;background:var(--p5g)}
+html.p5 main .fc-sec li{border-radius:16px!important}
+html.p5 main .mx-tg{border-color:rgba(217,178,95,.5)!important;background:linear-gradient(165deg,rgba(217,178,95,.08),transparent)!important}
+/* светлые таблицы и карточки команды — белые плашки: тот же радиус и воздух */
+html.p5 main :is(.tmtable,.formbox,.plcard,.stg){border-radius:var(--p5r)!important;overflow:hidden}
+html.p5 main :is(.formbox,.plcard,.st){padding:24px!important}
+html.p5 main .plcard{transition:transform .5s var(--p5e),box-shadow .5s var(--p5e)!important}
+html.p5 main .plcard:hover{transform:translateY(-3px);box-shadow:0 24px 48px -28px rgba(0,0,0,.7)!important}
+/* разбор: исход прогноза, блок прогноза */
+html.p5 main .res{border-radius:16px!important;padding:16px 24px!important}
+html.p5 main .pick{border:1px solid rgba(217,178,95,.45)!important;background:linear-gradient(165deg,rgba(217,178,95,.07),rgba(255,255,255,.015))!important}
+html.p5 main .pick h2{font-family:var(--p5d)!important;text-transform:uppercase}
+html.p5 main .pick :is(i,u,.bar)>*{background:linear-gradient(90deg,var(--p5g),var(--p5g2))!important}
+html.p5 main .cta{border-radius:var(--p5r)!important;border:1px solid rgba(217,178,95,.45)!important;padding:clamp(24px,3vw,40px)!important}
+
+/* ── кнопки и чипы ── */
+html.p5 main :is(.btn,.tmact a,.tmact button,.fav,.cmp){border-radius:999px!important}
+html.p5 main .btn:hover{background:var(--p5g)!important;color:#171106!important;border-color:var(--p5g)!important}
+html.p5 main :is(.pp-tile b,.mx-model b){font-family:var(--p5d)}
+
+/* ── появление (классы v5-r/v5-in уже ставит skin5.js) — мягче и дольше ── */
+html.p5 .v5-r{transition:opacity 1s var(--p5e),transform 1.2s var(--p5e)!important}
+
+@media (max-width:760px){
+  html.p5 main :is(.mx-text,.pp-nx,.pp-cta,.pick,.vs){padding:20px!important}
+  html.p5 main :is(.mq-card,.pp-tile,.pc-g,.dvc,.team){padding:16px!important}
+  html.p5 .tmh1{font-size:clamp(48px,14vw,72px)!important}
+  html.p5 .pp-hero h1{font-size:clamp(44px,12vw,64px)!important}
+}
+
+/* ── нейтральные переменные вместо сине-белых старой ночной темы (nav.css: html[data-bg="n"] …) ── */
+html.p5[data-bg] :is(main,section,article,.sec,.lgsec,.wrap):not(.n-light):not(.n-light *):not(#x),html.p5 body .n-dark.n-dark.n-dark.n-dark.n-dark.n-dark{--ink:#f5f5f5!important;--ink-2:#b8b8b8!important;--ink-3:#8d8d8d!important;--rule:rgba(255,255,255,.1)!important;--rule-2:rgba(255,255,255,.16)!important}
+html.p5 .club-g :is(#players,#picks):not(#x){--paper:#0a0a0a;--paper-2:#121212;--paper-3:#1a1a1a;--ink:#f5f5f5;--ink-2:#b8b8b8;--ink-3:#8d8d8d}
+html.p5 main :is(.mx-fc,.mt-odds-wrap,.mx-text,.mq-card,.mt-tw,table.mq-ha){background:var(--p5c)!important;background-image:none!important}
+html.p5 main :is(.bar,.pav,.nmha.a,.ha.a){background-color:#262626!important}
+html.p5 main .pc-sec{--t2:#8a8a8a}
+html.p5 main :is(.nxs-m,.nxs-f){background-image:none!important;background-color:var(--p5c)!important;border:1px solid var(--p5l)!important;border-radius:var(--p5r)!important}
+/* липкая шапка таблицы: скругление без overflow:hidden (иначе sticky ломается) */
+html.p5 main :is(.tmtable,.stg,table.mq-ha,table.cmpt,.pp-wrap){overflow:clip!important}
+html.p5 main :is(.nxs-m,.nxs-f,.lb):not(#x){background-image:none!important}
+html.p5 main :is(div.seg,span.br):not(#x){background-color:#1a1a1a!important}
+html.p5 main .seg [aria-pressed="true"],html.p5 main .seg .on{background:#fff!important;color:#0a0a0a!important}
+html.p5 main .fc-sec li{border-top-color:rgba(255,255,255,.1)!important}
+/* матч: плашки «ожидаемые голы», «тотал», полоса «Арена/Турнир» — без тёмно-синего */
+html.p5 main .fc-sec li:not(#x){background-image:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.012))!important;background-color:var(--p5c)!important;border:1px solid var(--p5l)!important;border-radius:var(--p5r)!important}
+html.p5 main .mx-facts:not(#x){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html.p5 main .mx-info>.wrap:not(#x){background:var(--p5c)!important;border:1px solid var(--p5l)!important;border-radius:var(--p5r)!important;padding:clamp(24px,3vw,40px)!important}
+html.p5 main .mx-info:not(#x){background:none!important}
+html.p5 main .mx-facts li:not(#x){background:none!important;border:0!important;border-radius:0!important}
+html.p5 main .mx-info:not(#x)::before,html.p5 main .mx-info:not(#x)::after,html.p5 main .mx-info>.wrap:not(#x)::before,html.p5 main .mx-info>.wrap:not(#x)::after{background:none!important;background-image:none!important;box-shadow:none!important;border:0!important}
+html.p5 main .mx-info>.wrap:not(#x){max-width:calc(1272px)!important;margin:0 auto!important}
