@@ -19,7 +19,8 @@
 
 
 <!--jv-pl--><link rel="preload" as="script" href="/data/today.js"><link rel="preload" as="script" href="/data/model.js"><link rel="preload" as="script" href="/data/lines.js"><link rel="preload" as="script" href="/assets/data/clubs.js?v=30"><link rel="preload" as="script" href="../assets/nav.js"><link rel="preload" as="script" href="../assets/footer.js"><link rel="preload" as="script" href="/football/data/football-lite.js"><link rel="preload" as="script" href="../assets/kupon.js?v=31"><!--/jv-pl-->
-<link rel="stylesheet" href="/draft/v5/skin/skin5.css?v=202611282021">
+<link rel="stylesheet" href="/draft/v5/skin/skin5.css?v=202611282046"><link rel="stylesheet" href="/draft/v5/skin/hdr5.css?v=202611282046"><script defer src="/draft/v5/skin/hdr5.js?v=202611282046"></script>
+<link rel="stylesheet" href="/draft/v5/skin/kupon5.css?v=202611282046">
 </head>
 <body class="fc kp" data-field="football">
 <a class="skip" href="/draft/v5/football/kupon.html#main">К содержанию</a>
@@ -37,8 +38,8 @@
 
 <main id="main">
 <section class="fc-top"><div class="wrap">
-<nav class="fc-crumbs" aria-label="Хлебные крошки"><a href="../">Главная</a> <i aria-hidden="true">›</i> <a href="./">Футбол</a> <i aria-hidden="true">›</i> <span aria-current="page">Купон</span></nav>
-<h1>Соберите <span>купон</span></h1>
+<nav class="fc-crumbs" aria-label="Хлебные крошки"><a href="../">Главная</a> <i aria-hidden="true">›</i> <a href="/draft/v5/football/?theme=bw">Футбол</a> <i aria-hidden="true">›</i> <span aria-current="page">Купон</span></nav>
+<p class="s5-k k5-k"><i></i>Футбол · конструктор купона</p><h1 class="k5-h1">Соберите купон<br>под свой кэф</h1>
 <p class="lead">Отметьте события в матчах. Модель посчитает шанс каждого и всего купона, а готовый список можно отправить себе в Telegram.</p>
 <p class="fc-upd" id="kp-upd"></p>
 </div></section>
@@ -56,7 +57,7 @@
           <button type="button" data-alg="epl" aria-pressed="false">АПЛ</button><button type="button" data-alg="laliga" aria-pressed="false">Ла Лига</button><button type="button" data-alg="seriea" aria-pressed="false">Серия А</button><button type="button" data-alg="bundesliga" aria-pressed="false">Бундеслига</button><button type="button" data-alg="ligue1" aria-pressed="false">Лига 1</button><button type="button" data-alg="rpl" aria-pressed="false">РПЛ</button>
           <small id="kp-alg-n">все лиги вместе</small>
         </div>
-        <input type="text" inputmode="decimal" id="kp-want" placeholder="2,4" maxlength="6" aria-label="Желаемый коэффициент" autocomplete="off">
+        <label class="k5-in"><span>Желаемый кэф</span><input type="text" inputmode="decimal" id="kp-want" placeholder="2,4" maxlength="6" aria-label="Желаемый коэффициент" autocomplete="off"></label>
         <button type="button" class="btn btn-tg" data-act="auto">Собрать купон</button>
       </div>
       <!-- владелец 19.11: за какие дни и сколько событий собирать экспресс -->
@@ -67,7 +68,7 @@
     </div>
     <div class="kp-filt" id="kp-filt" role="group" aria-label="Фильтр матчей"></div>
     <div id="kp-list" class="kp-list"></div>
-    <div class="kp-about">
+    <div class="kp-about k5-light">
       <h2>Как читать цифры</h2>
       <p><b>Крупная цифра</b> — коэффициент, <b>процент под ней</b> — шанс события по расчёту модели. <b>Кэф без знака</b> — из линии на момент обновления данных; жёлтым он выделен, когда по расчёту модели выше шанса. <b>Кэф со знаком ≈</b> — расчётный: такой коэффициент соответствует шансу модели, у букмекера он обычно ниже. В купоне кэф можно заменить на тот, что вы видите у себя.</p>
       <p>События одного матча связаны между собой, поэтому их общий шанс модель считает по сетке счётов, а не перемножением. Все рынки, кроме «Победа в матче», считаются по основному времени.</p>
@@ -89,10 +90,11 @@
 <script src="/data/lines.js"></script>
 <script src="/assets/data/clubs.js?v=30"></script>
 <script src="../assets/nav.js"></script>
-<script src="/draft/v5/skin/footer5.js?v=202611282021"></script>
+<script src="/draft/v5/skin/footer5.js?v=202611282046"></script>
 <script src="/football/data/football-lite.js"></script>
 <script>/* цвета клубов для фона карточек купона (как JV_CLUBS у хоккея) */(function(){var T=(window.JV_FOOT||{}).teams||{},o={};for(var k in T){var c=T[k].c||[];o[k]=c.map(function(x){return "#"+x})}window.JV_CLUBS=o})()</script>
 <script src="../assets/kupon.js?v=31"></script>
-<div class="jv-draft" role="note">Черновик v5 · тема: <a href="?theme=alt">alt</a> · <a href="?theme=bw">bw</a></div><script defer src="/draft/v5/skin/skin5.js?v=202611282021"></script>
+<div class="jv-draft" role="note">Черновик v5 · тема: <a href="?theme=alt">alt</a> · <a href="?theme=bw">bw</a></div><script defer src="/draft/v5/skin/skin5.js?v=202611282046"></script>
+<script defer src="/draft/v5/skin/kupon5.js?v=202611282046"></script>
 </body>
 </html>
