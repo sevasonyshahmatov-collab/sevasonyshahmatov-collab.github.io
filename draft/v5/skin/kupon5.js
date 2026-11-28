@@ -39,6 +39,13 @@
     }).observe(sl, { childList: true, subtree: true });
   }
 
-  function start() { reveal(); lines(); bump(); }
+  /* панель: кэф по умолчанию — как введённое значение (пример из kupon.js), событий по умолчанию 3 */
+  function defaults() {
+    var w = document.getElementById('kp-want'), n = document.getElementById('kp-an');
+    if (w && !w.value && w.placeholder) w.value = w.placeholder;
+    if (n && !n.value) { n.value = '3'; n.placeholder = '3'; }
+  }
+
+  function start() { defaults(); reveal(); lines(); bump(); }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
 })();

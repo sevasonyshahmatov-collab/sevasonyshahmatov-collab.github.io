@@ -19,8 +19,8 @@
 
 
 <!--jv-pl--><link rel="preload" as="script" href="/data/today.js"><link rel="preload" as="script" href="/data/model.js"><link rel="preload" as="script" href="/data/lines.js"><link rel="preload" as="script" href="/assets/data/clubs.js?v=30"><link rel="preload" as="script" href="../assets/nav.js"><link rel="preload" as="script" href="../assets/footer.js"><link rel="preload" as="script" href="../assets/kupon.js?v=31"><!--/jv-pl-->
-<link rel="stylesheet" href="/draft/v5/skin/skin5.css?v=202611282051"><link rel="stylesheet" href="/draft/v5/skin/hdr5.css?v=202611282051"><script defer src="/draft/v5/skin/hdr5.js?v=202611282051"></script>
-<link rel="stylesheet" href="/draft/v5/skin/kupon5.css?v=202611282051">
+<link rel="stylesheet" href="/draft/v5/skin/skin5.css?v=202611282111"><link rel="stylesheet" href="/draft/v5/skin/hdr5.css?v=202611282111"><script defer src="/draft/v5/skin/hdr5.js?v=202611282111"></script>
+<link rel="stylesheet" href="/draft/v5/skin/kupon5.css?v=202611282111">
 </head>
 <body class="fc kp" data-field="hockey">
 <a class="skip" href="/draft/v5/hockey/kupon.html#main">К содержанию</a>
@@ -52,19 +52,10 @@
         <p>Введите желаемый коэффициент — модель соберёт под него купон из самых вероятных событий. Его можно править.</p>
         <small class="kp-18">18+ · Шансы — расчёт модели, результат не гарантирован.</small>
       </div>
-      <div class="kp-want">
-        <div class="kp-alg" role="group" aria-label="Из каких лиг собирать">
+      <div class="k5-cols"><div class="k5-left"><div class="k5-row"><span class="k5-lab">Лиги</span><div class="kp-alg" role="group" aria-label="Из каких лиг собирать">
           <button type="button" data-alg="khl" aria-pressed="false">КХЛ</button><button type="button" data-alg="nhl" aria-pressed="false">НХЛ</button>
           <small id="kp-alg-n">КХЛ и НХЛ вместе</small>
-        </div>
-        <label class="k5-in"><span>Желаемый кэф</span><input type="text" inputmode="decimal" id="kp-want" placeholder="2,4" maxlength="6" aria-label="Желаемый коэффициент" autocomplete="off"></label>
-        <button type="button" class="btn btn-tg" data-act="auto">Собрать купон</button>
-      </div>
-      <!-- владелец 19.11: за какие дни и сколько событий собирать экспресс -->
-      <div class="kp-opts" id="kp-opts">
-        <div class="kp-alg kp-og" role="group" aria-label="За какие дни собирать" id="kp-ad"></div>
-        <label class="kp-alg kp-og kp-anl"><span>Событий:</span><input type="text" inputmode="numeric" id="kp-an" maxlength="2" placeholder="авто" autocomplete="off" aria-label="Сколько событий в купоне: пусто — модель решит сама"></label>
-      </div>
+        </div></div><div class="kp-opts k5-opts" id="kp-opts"><div class="k5-row"><span class="k5-lab">Дни</span><div class="kp-alg kp-og" role="group" aria-label="За какие дни собирать" id="kp-ad"></div></div><div class="k5-row"><span class="k5-lab">Событий</span><label class="k5-an"><input type="text" inputmode="numeric" id="kp-an" maxlength="2" placeholder="авто" autocomplete="off" aria-label="Сколько событий в купоне: пусто — модель решит сама"></label></div></div></div><div class="k5-right"><label class="k5-in"><span>Желаемый кэф</span><input type="text" inputmode="decimal" id="kp-want" placeholder="2,4" maxlength="6" aria-label="Желаемый коэффициент" autocomplete="off"></label><button type="button" class="btn btn-tg" data-act="auto">Собрать купон</button></div></div>
     </div>
     <div class="kp-filt" id="kp-filt" role="group" aria-label="Фильтр матчей"></div>
     <div id="kp-list" class="kp-list"></div>
@@ -90,9 +81,9 @@
 <script src="/data/lines.js"></script>
 <script src="/assets/data/clubs.js?v=30"></script>
 <script src="../assets/nav.js"></script>
-<script src="/draft/v5/skin/footer5.js?v=202611282051"></script>
+<script src="/draft/v5/skin/footer5.js?v=202611282111"></script>
 <script src="../assets/kupon.js?v=31"></script>
-<div class="jv-draft" role="note">Черновик v5 · тема: <a href="?theme=alt">alt</a> · <a href="?theme=bw">bw</a></div><script defer src="/draft/v5/skin/skin5.js?v=202611282051"></script>
-<script defer src="/draft/v5/skin/kupon5.js?v=202611282051"></script>
+<div class="jv-draft" role="note">Черновик v5 · тема: <a href="?theme=alt">alt</a> · <a href="?theme=bw">bw</a></div><script defer src="/draft/v5/skin/skin5.js?v=202611282111"></script>
+<script defer src="/draft/v5/skin/kupon5.js?v=202611282111"></script>
 </body>
 </html>
