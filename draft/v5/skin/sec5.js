@@ -101,13 +101,48 @@
     $$('[data-s5r], #matches .sec-head, #matches #ltabs').forEach(function (el) { el.setAttribute('data-s5r', ''); io.observe(el); });
   }
 
-  /* Locomotive Scroll (внутри свой Lenis): плавная прокрутка и параллакс на ПК; на телефоне и слабом железе — обычная прокрутка */
-  function loco() {
-    if (RM || !matchMedia('(hover:hover) and (pointer:fine)').matches || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4) return;
+  /* ПК: Locomotive Scroll (внутри свой Lenis) + GSAP: заголовки по строкам из-под маски (SplitText) и «колода» возможностей бота (ScrollTrigger).
+     Свой код по мотивам приёмов Codrops; GSAP 3.15 с плагинами — бесплатная лицензия GSAP, Locomotive Scroll — MIT.
+     Телефон, слабое железо, «уменьшить движение» — без этого: обычная прокрутка и простое проявление блоков. */
+  function fx() {
+    if (RM || !matchMedia('(hover:hover) and (pointer:fine)').matches || innerWidth < 1024 || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4) return;
+    var V = '/draft/anim/vendor/', load = function (src) { return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = src; s.async = false; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); };
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/draft/v5/assets/locomotive/locomotive-scroll.css'; document.head.appendChild(l);
-    var s = document.createElement('script'); s.src = '/draft/v5/assets/locomotive/locomotive-scroll.min.js'; s.async = true;
-    s.onload = function () { try { window.jvLoco = new LocomotiveScroll({ lenisOptions: { lerp: 0.09, wheelMultiplier: 0.9 } }); } catch (e) {} };
-    document.head.appendChild(s);
+    D.classList.add('s5-fx');                                    // заголовки ждут разбиения на строки (CSS прячет их до старта)
+    var fail = function () { D.classList.remove('s5-fx'); };
+    Promise.all([load(V + 'gsap-3.15.1.min.js'), load(V + 'ScrollTrigger-3.15.1.min.js'), load(V + 'SplitText-3.15.1.min.js'), load('/draft/v5/assets/locomotive/locomotive-scroll.min.js')])
+      .then(function () { return document.fonts ? document.fonts.ready : 0; })
+      .then(function () {
+        gsap.registerPlugin(ScrollTrigger, SplitText);
+        var loco = new LocomotiveScroll({ lenisOptions: { lerp: 0.09, wheelMultiplier: 0.9 } }); window.jvLoco = loco;
+        if (loco.lenisInstance) loco.lenisInstance.on('scroll', ScrollTrigger.update);
+        lines(); deck(); D.classList.add('s5-fx-on'); ScrollTrigger.refresh();
+      }).catch(fail);
+    setTimeout(function () { if (!D.classList.contains('s5-fx-on')) fail(); }, 6000);   // сеть медленная — показать как есть
+  }
+  /* эффект 1: строки заголовка медленно выезжают снизу из-под маски, по очереди */
+  function lines() {
+    $$('.s5-sec .s5-h2, #matches .sec-head h2').forEach(function (el) {
+      SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 's5-ln', autoSplit: true, onSplit: function (self) {
+        return gsap.from(self.lines, { yPercent: 115, duration: 1.6, ease: 'expo.out', stagger: 0.14, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+      } });
+      el.classList.add('s5-split');
+    });
+  }
+  /* эффект 2: «колода» — карточки липнут сверху одна на другую, предыдущая уменьшается и уходит в тень */
+  function deck() {
+    var cards = $$('.s5-bot .s5-feat li'); if (cards.length < 2) return;
+    D.classList.add('s5-deck');
+    var top = function (i) { return 140 + i * 22; };
+    cards.forEach(function (c, i) {
+      c.style.top = top(i) + 'px'; c.style.zIndex = i + 1;
+      if (i === cards.length - 1) return;
+      var back = cards.length - 1 - i;
+      gsap.to(c, { scale: 1 - 0.045 * back, ease: 'none', transformOrigin: '50% 0%',
+        scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top ' + top(i + 1) + 'px', scrub: true } });
+      gsap.to(c.querySelectorAll(':scope > *'), { opacity: 0.28, ease: 'none',
+        scrollTrigger: { trigger: cards[i + 1], start: 'top 70%', end: 'top ' + top(i + 1) + 'px', scrub: true } });
+    });
   }
 
   /* футбол: эмблемы в старой плашке купона, если она где-то осталась */
@@ -116,7 +151,7 @@
     upcoming().slice(0, 5).forEach(function (m, k) { [m.h].forEach(function (id) { var s = document.createElement('span'); s.style.setProperty('--k', k); s.innerHTML = img(id); em.append(s); }); });
   }
 
-  function start() { nav(); ticket(); leagues(); crests(); reveal(); loco(); setTimeout(nav, 1500); }
+  function start() { nav(); ticket(); leagues(); crests(); reveal(); fx(); setTimeout(nav, 1500); }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
   'requestIdleCallback' in window ? requestIdleCallback(stat, { timeout: 2500 }) : setTimeout(stat, 1200);
 })();

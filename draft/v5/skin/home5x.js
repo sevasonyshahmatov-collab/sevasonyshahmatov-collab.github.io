@@ -87,6 +87,14 @@
     if (window.IntersectionObserver) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { go(); io.disconnect(); } }); io.observe(box); } else go();
   }
 
-  function start() { hero(); rotate(); steps(); phones(); stats(); }
+  /* «Выберите спорт»: линии площадок прорисовываются, когда карточка появилась */
+  function draw() {
+    var ds = $$('.door'); if (!ds.length || RM || !window.IntersectionObserver) return;
+    document.documentElement.classList.add('h5-draw');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+    ds.forEach(function (d) { io.observe(d); });
+  }
+
+  function start() { hero(); draw(); rotate(); steps(); phones(); stats(); }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
 })();

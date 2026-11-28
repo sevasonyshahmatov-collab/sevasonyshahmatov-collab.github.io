@@ -229,8 +229,8 @@
     gsap.from('.hero .hero-act .btn', { y: 48, autoAlpha: 0, duration: 1, stagger: 0.08, ease: E, delay: 0.4, onStart: function () { $$('.hero-score b, .hnum b').forEach(function (e) { countUp(e, 2.2); }); } });
     gsap.to('.mcd', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     $$('[data-words]').forEach(function (el) {
-      var sp = SplitText.create(el, { type: 'words' }); gsap.set(el, { visibility: 'visible' });
-      gsap.from(sp.words, { autoAlpha: 0, y: 10, duration: 0.5, stagger: 0.07, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+      gsap.set(el, { visibility: 'visible' }); SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'h5-ln', autoSplit: true, onSplit: function (self) {
+      return gsap.from(self.lines, { yPercent: 115, duration: 1.6, ease: 'expo.out', stagger: 0.14, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }); } });
     });
     $$('[data-up]').forEach(function (el) { gsap.from(el, { autoAlpha: 0, y: 40, duration: 0.6, ease: E, scrollTrigger: { trigger: el, start: 'top 94%', once: true } }); });
     $$('[data-block]').forEach(function (el) { gsap.from(el, { autoAlpha: 0, y: 30, scale: 0.9, duration: 0.8, ease: E, scrollTrigger: { trigger: el, start: 'top 90%', once: true } }); });

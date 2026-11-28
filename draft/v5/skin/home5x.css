@@ -153,3 +153,82 @@ html[data-hero="a"] .hsig,html[data-hero="a"] .hero h1.mega{flex-shrink:0}
 html.lenis .hero .hero-bg[data-scroll]{top:-40%;will-change:transform}
 html.lenis .hero .hero-bg[data-scroll] :is(video,img){object-position:50% 72%}
 html.lenis .hero .hero-bg[data-scroll]{background-position:62% 78%}
+
+/* ══════════ этап 3 (28.11): остальная главная — тот же язык, что у первого экрана и разделов ══════════ */
+/* подписи над заголовками: тонкая золотая черта вместо ромба */
+html:root .tag{display:flex!important;align-items:center;gap:14px;font:700 12px/1 var(--text)!important;letter-spacing:.28em!important;text-transform:uppercase;color:#8d8d8d!important}
+html:root .tag::before{content:""!important;width:32px!important;height:1px!important;background:var(--gold)!important;border-radius:0!important;transform:none!important;flex:none}
+.h5-ln{padding-bottom:.04em}
+/* «Выберите спорт»: одна подложка, схема площадки тонкими линиями, линии прорисовываются при появлении */
+html:root .doors .door{min-height:600px;padding:32px;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(165deg,#161616,#0b0b0b)!important;transition:border-color .5s,transform .6s cubic-bezier(.19,1,.22,1)}
+html:root .doors .door::before{background:radial-gradient(70% 50% at 50% 30%,rgba(217,178,95,.08),transparent 70%)!important}
+html:root .doors .door::after{background:linear-gradient(180deg,transparent 45%,rgba(8,8,8,.94) 78%)!important}
+html:root .doors .door:hover{border-color:rgba(217,178,95,.6);transform:translateY(-4px)}
+.door .art{position:absolute;z-index:-1;left:50%;top:64px;width:min(68%,300px);height:auto;transform:translateX(-50%);overflow:visible}
+.door .art path{stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.door .art path.w{stroke:rgba(255,255,255,.24)}
+.door .art path.g{stroke:var(--gold);stroke-width:1.4}
+.door:hover .art path.w{stroke:rgba(255,255,255,.4)}
+html.h5-draw .door .art path{stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.65,0,.35,1)}
+html.h5-draw .door.drawn .art path{stroke-dashoffset:0}
+html.h5-draw .door.drawn .art path.g{transition-delay:.6s}
+html:root .doors .door h3{color:#fff!important}
+html:root .doors .door:hover h3{color:var(--gold2)!important}
+html:root .doors .door .go{background:#fff!important;color:#0a0a0a!important;border-radius:999px!important;padding:12px 20px!important}
+html:root .doors .door:hover .go{background:var(--gold)!important;color:var(--gold-ink)!important}
+html:root .doors .door.bb{opacity:.72}
+html:root .doors .door.bb .go{background:rgba(255,255,255,.08)!important;color:#bbb!important}
+/* «Ближайшие матчи»: карточки с воздухом, золотой hover */
+html:root #today .mc{border-radius:20px!important;border:1px solid #e6e3da!important;box-shadow:none!important;padding:22px 24px!important;transition:border-color .3s,transform .4s cubic-bezier(.19,1,.22,1),box-shadow .4s!important}
+html:root #today .mc:hover{border-color:var(--gold)!important;transform:translateY(-2px);box-shadow:0 24px 48px -30px rgba(0,0,0,.3)!important}
+html:root #today .mgroups .mg{font-size:34px;letter-spacing:.005em;margin:40px 0 18px}
+html:root #today .mgroups .mg::after{height:1px;background:linear-gradient(90deg,var(--gold),transparent 80%)}
+/* итоги по месяцам: золотая линия графика вместо кислотной, «за всё время» — золотая рамка */
+html:root #results .mo{border-radius:20px!important}
+html:root #results .mo:last-child{border-color:rgba(217,178,95,.55)!important;background:linear-gradient(165deg,rgba(217,178,95,.08),rgba(255,255,255,.02))!important}
+html:root #chart polyline{stroke:var(--gold2)!important}
+html:root #chart circle{fill:var(--gold)!important;stroke:none!important}
+html:root #chart text.end{fill:var(--gold2)!important}
+html:root #chart :is(path.area,polygon){fill:rgba(217,178,95,.08)!important}
+/* светлые блоки: «Последние авторские прогнозы», бот с экранами, «Вопросы» */
+html:root:root section.h5-light:not(#x){background:#f4f4f1!important;color:#0a0a0a!important}
+html:root:root section.h5-light:not(#x) :is(.h2,h2,h3){color:#0a0a0a!important}
+html:root:root section.h5-light:not(#x) :is(.sub,.small){color:#555!important}
+html:root:root section.h5-light:not(#x) .tag{color:#6b6b6b!important}
+html:root:root section.h5-light:not(#x) a.more{color:#0a0a0a!important;border-bottom:1px solid var(--gold)}
+/* прогнозы — ровная сетка белых карточек */
+html:root #fresh #feed{align-items:stretch!important}
+html:root #fresh #feed>.pc{margin-top:0!important;translate:none!important;transform:none!important;background:#fff!important;border:1px solid #e6e3da!important;border-radius:20px!important;padding:24px!important;color:#0a0a0a!important;box-shadow:none!important;transition:border-color .3s!important}
+html:root #fresh #feed>.pc:hover{border-color:var(--gold)!important}
+html:root #fresh #feed>.pc :is(h3,b){color:#0a0a0a!important}
+html:root #fresh #feed>.pc :is(p){color:#555!important}
+/* бот на светлом: телефоны тёмные, кнопки — золото и контур */
+html:root .botsec.h5-light .botpts li{border-top-color:#e2dfd6!important;color:#555!important}
+html:root .botsec.h5-light .botpts b{color:#0a0a0a!important}
+html:root .botsec.h5-light .phone{box-shadow:0 40px 80px -40px rgba(0,0,0,.55)!important;border-color:#1b1b1b!important}
+html:root .botsec.h5-light .phone :is(p,b,span,small){color:inherit}
+html:root .botsec.h5-light .btn-line{border-color:#0a0a0a!important;color:#0a0a0a!important}
+html:root .botsec.h5-light .ph-nav{color:#6b6b6b}
+html:root .botsec.h5-light .ph-nav button{border-color:#cfcbc0;color:#0a0a0a}
+/* «Вопросы» на светлом */
+html:root #faq.h5-light :is(details,.qa,li){border-color:#e2dfd6!important}
+html:root #faq.h5-light :is(summary,button){color:#0a0a0a!important}
+html:root #faq.h5-light :is(summary,button) svg{color:#0a0a0a!important}
+html:root #faq.h5-light details p{color:#555!important}
+@media (max-width:809px){html:root .doors .door{min-height:480px}.door .art{width:min(58%,220px);top:56px}}
+@media (prefers-reduced-motion:reduce){html.h5-draw .door .art path{stroke-dashoffset:0;transition:none}}
+/* этап 3 — правки по скриншотам */
+html:root #fresh #feed>.pc .st{background:#f1efe8!important;color:#555!important;border:1px solid #e2dfd6}
+html:root #fresh #feed>.pc .st.w{background:#eaf6ee!important;color:#1d7a43!important;border-color:#cfe9d8}
+html:root #fresh #feed>.pc .st.l{background:#fdeced!important;color:#b4232f!important;border-color:#f6d3d6}
+html:root #fresh #feed>.pc a.st,html:root #fresh #feed>.pc .st:not(.w):not(.l){background:#0a0a0a!important;color:#fff!important;border-color:#0a0a0a}
+html:root .botsec.h5-light .phone{color:#fff!important}
+html:root .botsec.h5-light .phone :is(b,.ph-h,.ph-top b){color:#fff!important}
+html:root .botsec.h5-light .phone .ph-msg span{color:#c9d4de!important}
+html:root .botsec.h5-light .phone :is(small,.ph-note,.ph-top span){color:#7d8e9f!important}
+html:root .botsec.h5-light .phones{background:none!important}
+html:root .botsec.h5-light .btn:not(.btn-gold){border:1px solid #0a0a0a!important;color:#0a0a0a!important;background:none!important}
+html:root .botsec.h5-light .btn:not(.btn-gold) *{color:#0a0a0a!important}
+.door .art{top:58px;width:min(52%,230px);max-height:44%}
+@media (max-width:809px){.door .art{width:min(46%,180px);top:52px}}
+@media (max-width:809px){html:root .doors .door{min-height:520px}.door .art{width:min(38%,150px);top:56px}}

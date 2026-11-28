@@ -190,7 +190,7 @@ html[data-v5t="bw"] #jvf,html[data-v5t="bw"] footer{border-top:1px solid rgba(21
 .s5-tabs button img{width:26px;height:26px;object-fit:contain}
 .s5-tabs button:hover{border-color:#0a0a0a}
 .s5-tabs button.on{background:#0a0a0a;border-color:#0a0a0a;color:#fff}
-.s5-tabs button.on img{filter:brightness(0) invert(1)}
+
 .s5-lg-b{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;align-items:start}
 .s5-tbl-w{background:#fff;border-radius:24px;padding:10px 28px 26px;border:1px solid #e6e3da;overflow-x:auto}
 .s5-tbl{width:100%;border-collapse:collapse;font:500 15px/1.2 "JV Text",Arial,sans-serif;font-variant-numeric:tabular-nums}
@@ -278,20 +278,32 @@ html body .s5-light:not(#x) :is(.s5-h2,h2,h3){color:#0a0a0a!important}
 html body .s5-lg .s5-tabs button:not(#x){background:#fff!important;color:#0a0a0a!important;border:1px solid #d9d6cc!important;border-radius:999px!important;box-shadow:none!important}
 html body .s5-lg .s5-tabs button:not(#x):hover{border-color:#0a0a0a!important}
 html body .s5-lg .s5-tabs button.on:not(#x){background:#0a0a0a!important;color:#fff!important;border-color:#0a0a0a!important}
-html body .s5-lg .s5-tabs button:not(.on) img{filter:none!important}
 html body .s5-tbl:not(#x) :is(th,td){background:none!important;position:static!important;box-shadow:none!important}
 html body .s5-tbl:not(#x) th{color:#8d8d8d!important;border:0!important}
 html body .s5-tbl:not(#x) td{color:#333!important;border:0!important;border-top:1px solid #efece4!important}
 html body .s5-tbl:not(#x) thead tr{background:none!important}
 html body .s5-next:not(#x){background:var(--s5ink)!important;color:#fff!important}
-html body .s5-lg-hockey .s5-tabs button:not(.on) img{filter:brightness(0)!important}
-html body .s5-lg-hockey .s5-tabs button.on img{filter:brightness(0) invert(1)!important}
-html body .s5-lg-football .s5-tabs button img{filter:none!important;border-radius:6px}
 .s5-form i.d{background:#b9b4a6}.s5-t0{padding:28px 8px!important;color:#8d8d8d!important;text-align:left!important}
-html body .s5-lg-football .s5-tabs button img{width:28px;height:28px;padding:4px;background:#0a0a0a;border-radius:50%!important;object-fit:contain}
-html body .s5-lg-football .s5-tabs button.on img{background:#0a0a0a;box-shadow:0 0 0 1px rgba(243,217,143,.6)}
 @media (max-width:640px){
   html body .s5-lg .s5-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * var(--gut,16px));margin-right:calc(-1 * var(--gut,16px));padding:2px var(--gut,16px) 6px;scroll-snap-type:x proximity}
   html body .s5-lg .s5-tabs::-webkit-scrollbar{display:none}
   html body .s5-lg .s5-tabs button{flex:none;scroll-snap-align:start}
 }
+/* значки лиг во вкладках — в тёмном кружке, без фильтров (белые знаки КХЛ/НХЛ/АПЛ/ЛЧ видны всегда) */
+html body .s5-lg .s5-tabs button img{width:30px;height:30px;padding:5px;flex:none;background:#0a0a0a;border-radius:50%!important;object-fit:contain;filter:none!important}
+html body .s5-lg .s5-tabs button.on img{box-shadow:0 0 0 1px rgba(243,217,143,.7)}
+
+/* ── эффекты на ПК (sec5.js fx): заголовки по строкам, «колода» в блоке бота ── */
+html.s5-fx:not(.s5-fx-on) :is(.s5-sec .s5-h2,#matches .sec-head h2){visibility:hidden}
+.s5-ln{padding-bottom:.04em}
+html.s5-deck .s5-bot-w{align-items:start}
+html.s5-deck .s5-bot-l{position:sticky;top:140px}
+html.s5-deck .s5-feat{border-top:0;padding-bottom:24px}
+html.s5-deck .s5-feat li{position:sticky;margin:0 0 30vh;padding:40px 44px 44px;grid-template-columns:96px minmax(0,1fr);gap:12px;min-height:240px;align-content:start;
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:26px;background:linear-gradient(160deg,#191919,#0f0f0f);box-shadow:0 -30px 60px -30px rgba(0,0,0,.85);will-change:transform}
+html.s5-deck .s5-feat li:last-child{margin-bottom:0}
+html.s5-deck .s5-feat li::before{content:"";position:absolute;left:44px;right:44px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(217,178,95,.7),transparent)}
+html.s5-deck .s5-feat b{font-size:44px;line-height:.9;letter-spacing:0;font-weight:700}
+html.s5-deck .s5-feat h3{font-size:clamp(28px,2.4vw,36px)!important;margin-bottom:12px!important}
+html.s5-deck .s5-feat p{font-size:16.5px;max-width:30em}
+html.s5-deck .s5-feat li{opacity:1!important;transform:none}
