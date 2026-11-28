@@ -147,3 +147,15 @@ main.st .st-tab thead th:not(#x){background:#f4f4f1!important;color:#5c5c5c!impo
 main.st .st-tab td.pos:not(#x){color:#13763d!important}main.st .st-tab td.neg:not(#x){color:#b3202c!important}
 @media (max-width:560px){.st-svg .ax{font-size:15px}.st-svg .lb{font-size:19px}.st-h1 em{display:block}}
 .st-svg .lb{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+
+/* этап 2 (28.11): тот же язык, что у разделов — золото тонкими акцентами */
+.st-eyebrow{display:flex;align-items:center;gap:14px;letter-spacing:.28em!important;font-size:12px!important}
+.st-eyebrow::before{content:"";width:32px;height:1px;background:#d9b25f;flex:none}
+.st-meter u{background:linear-gradient(90deg,#d9b25f,#f3d98f)!important}
+.st-btn{transition:background-color .3s,color .3s}
+.st-btn:hover{opacity:1!important;background:#d9b25f!important;color:#171106!important}
+.st-chip:hover,.st-tab:hover{border-color:#d9b25f!important}
+html main.st .st-h2,html main.st .st-h1{letter-spacing:-.005em}
+nav.gnav .s5-navst.on{background:#fff;color:#0a0a0a!important;border-radius:8px}
+.s5-navst-m{display:block;padding:14px 4px;font-weight:700;border-top:1px solid rgba(255,255,255,.12);color:#f3d98f!important}
+.st-mega{margin-bottom:.16em!important}

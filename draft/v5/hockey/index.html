@@ -59,8 +59,8 @@ document.querySelector('meta[name=theme-color]').content={arena:'#071225',a:'#0a
 <!--seo:end-->
 <link rel="stylesheet" href="../assets/hsday/hsday.css">
 <!--jv-pl--><link rel="preload" as="script" href="../assets/hero2/hero2.js"><link rel="preload" as="script" href="../assets/leaguecards/lc.js"><link rel="preload" as="script" href="../assets/nav.js"><link rel="preload" as="script" href="../assets/footer.js"><link rel="preload" as="script" href="../assets/v3a.js"><link rel="preload" as="script" href="../assets/mfind.js"><link rel="preload" as="script" href="/assets/data/teams-lite.js"><link rel="preload" as="script" href="../assets/em/plates.js"><link rel="preload" as="script" href="/data/today.js"><link rel="preload" as="script" href="/data/lines.js"><link rel="preload" as="script" href="/data/model.js"><link rel="preload" as="script" href="/data/posts.js"><link rel="preload" as="script" href="../assets/lines.js"><link rel="preload" as="script" href="../assets/live.js"><link rel="preload" as="script" href="../assets/sidetab.js"><link rel="preload" as="script" href="/data/results-lite.js"><link rel="preload" as="script" href="../assets/results-strip.js"><!--/jv-pl-->
-<link rel="stylesheet" href="/draft/v5/skin/skin5.css?v=202611281529">
-<link rel="stylesheet" href="/draft/v5/skin/hockey5.css?v=202611281529"><link rel="stylesheet" href="/draft/v5/skin/island5.css?v=202611281529"><link rel="stylesheet" href="/draft/v5/skin/sec5.css?v=202611281529">
+<link rel="stylesheet" href="/draft/v5/skin/skin5.css?v=202611281547">
+<link rel="stylesheet" href="/draft/v5/skin/hockey5.css?v=202611281547"><link rel="stylesheet" href="/draft/v5/skin/island5.css?v=202611281547"><link rel="stylesheet" href="/draft/v5/skin/sec5.css?v=202611281547">
 </head>
 <body data-field="hockey">
 <div class="arena-bg" id="arena" aria-hidden="true"><i class="bm"></i><i class="bm"></i><i class="bm"></i><i class="bm"></i><i class="sp"></i></div>
@@ -126,26 +126,21 @@ document.querySelector('meta[name=theme-color]').content={arena:'#071225',a:'#0a
   </div>
 </section>
 
-<section class="kup-promo" id="kupon"><div class="wrap">
-  <div class="kpb"><div class="kpb-t"><b>Не знаешь, на что поставить?</b><span>Назови желаемый кэф — модель соберёт купон из самых вероятных событий и покажет его шанс.</span></div>
-   <a class="kpb-go" href="kupon.html">Собрать купон</a>
-   <div class="kpb-em" id="kpb-em" aria-hidden="true"></div></div>
+<section class="s5-sec s5-dark s5-kup" id="kupon"><div class="wrap s5-kup-w">
+<div class="s5-kup-l" data-s5r><p class="s5-k"><i></i>Конструктор купона</p><h2 class="s5-h2">Собери купон<br>под свой кэф</h2><p class="s5-lead">Назови желаемый коэффициент — модель подберёт самые вероятные события дня и покажет общий шанс купона.</p><ol class="s5-steps"><li><b>01</b><span>Выбираешь кэф</span></li><li><b>02</b><span>Модель собирает события</span></li><li><b>03</b><span>Видишь шанс купона</span></li></ol><a class="s5-btn s5-btn-gold" href="/draft/v5/hockey/kupon.html"><span>Собрать купон</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<div class="s5-ticket" data-s5r aria-hidden="true" data-scroll data-scroll-speed="0.06"><div class="s5-tk-h"><b>Купон</b><span data-s5="tkdate">сегодня</span></div><ul class="s5-tk-rows" data-s5="tkrows"><li class="s5-tk-ph"></li><li class="s5-tk-ph"></li><li class="s5-tk-ph"></li></ul><div class="s5-tk-cut"></div><div class="s5-tk-f"><span>Желаемый кэф</span><p><i>2,0</i><i class="on">3,0</i><i>5,0</i></p></div></div>
 </div></section>
-
-<section class="sec" id="leagues" data-zone="p2">
-  <div class="wrap">
-    <h2 class="sr-only">Лиги и клубы</h2>  <!-- заголовок убран по просьбе владельца 14.11, оставлен для экранного диктора -->
-    <div class="lc-deck" id="lcdeck" data-rv></div>
-    <p class="lc-credit" id="lccredit">Фото КХЛ (Егор Виноградов): <a href="https://commons.wikimedia.org/wiki/File:Egor_Vinogradov_Torpedo_vs_Severstal_Gagarin_Cup_Playoffs_2026.jpg" target="_blank" rel="noopener">33korovbl, CC BY-SA 4.0</a>; фото НХЛ (Евгений Малкин): <a href="https://commons.wikimedia.org/wiki/File:Evgeni_Malkin_2018-03-03_1.jpg" target="_blank" rel="noopener">Michael Miller, CC BY-SA 4.0</a>, Wikimedia Commons; фон удалён.</p>
-  </div>
-</section>
-
+<section class="s5-sec s5-light s5-lg s5-lg-hockey" id="leagues"><div class="wrap"><div class="s5-lg-h" data-s5r><div><p class="s5-k"><i></i>Лиги и клубы</p><h2 class="s5-h2">Таблицы КХЛ и НХЛ</h2></div><p class="s5-lead">Положение команд, форма и ближайшие матчи каждой лиги.</p></div><div class="s5-tabs" role="tablist" aria-label="Выбор лиги" data-s5="lgtabs"><button type="button" role="tab" class="on" data-lg="khl" aria-selected="true"><img src="/assets/lg/khl.webp" alt="">КХЛ</button><button type="button" role="tab" class="" data-lg="nhl" aria-selected="false"><img src="/assets/lg/nhl.webp" alt="">НХЛ</button></div><div class="s5-lg-b" data-s5r><div class="s5-tbl-w"><table class="s5-tbl" data-s5="lgtbl"></table><a class="s5-more" data-s5="lgall" href="/draft/v5/hockey/league.html">Вся таблица и клубы <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><aside class="s5-next"><p class="s5-next-h">Ближайшие матчи лиги</p><ul data-s5="lgnext"></ul><div class="s5-links"><a href="/draft/v5/hockey/trends.html">Тренды <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/draft/v5/hockey/players.html">Игроки <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/draft/v5/hockey/compare.html">Сравнить команды <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></aside></div><div id="lcdeck" hidden></div></div></section>
+<section class="s5-sec s5-dark s5-bot" id="subscribe"><div class="wrap s5-bot-w">
+<div class="s5-bot-l" data-s5r><p class="s5-k"><i></i>Telegram</p><h2 class="s5-h2">Вся аналитика<br>в боте</h2><p class="s5-lead">Канал <b>@jarvibet</b> бесплатный: прогнозы до матча и итоги каждое утро. Расширенная аналитика — по подписке в боте.</p><div class="s5-acts"><a class="s5-btn s5-btn-gold" href="https://t.me/JarvisTablePayBot?start=site_hockey" target="_blank" rel="noopener"><span>Открыть бот</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="s5-btn s5-btn-line" href="https://t.me/jarvibet" target="_blank" rel="noopener"><span>Канал @jarvibet</span></a></div><p class="s5-note">Демо — бесплатно. 18+. Аналитика, не призыв делать ставки.</p></div>
+<ol class="s5-feat" data-s5r><li><b>01</b><div><h3>Прогнозы на все матчи</h3><p>Шанс исхода по модели и коэффициент — на каждый матч дня.</p></div></li><li><b>02</b><div><h3>Конструктор матча</h3><p>Исходы, форы, тоталы, комбинации — почти 60 событий на матч.</p></div></li><li><b>03</b><div><h3>Составы и травмы</h3><p>Сводка перед игрой: кто в заявке, кто пропускает.</p></div></li><li><b>04</b><div><h3>Купон под твой кэф</h3><p>Модель собирает купон из самых вероятных событий.</p></div></li></ol>
+</div></section>
 </main>
 
 <a class="tgbar" id="tgbar" href="https://t.me/jarvibet" target="_blank" rel="noopener"><span>Получать прогнозы — бесплатно</span><span aria-hidden="true">›</span></a>
 
 <script src="../assets/nav.js"></script>
-<script src="/draft/v5/skin/footer5.js?v=202611281529"></script>
+<script src="/draft/v5/skin/footer5.js?v=202611281547"></script>
 <script src="../assets/v3a.js"></script>
 <script src="../assets/mfind.js" defer></script>
 
@@ -360,11 +355,11 @@ LeagueCards.mount(document.getElementById('lcdeck'),Object.entries(LG).map(([id,
 })();
 </script>
 <script src="../assets/live.js" defer></script>
-<script src="/draft/v5/skin/hsday5.js?v=202611281529" data-x="" defer></script>
+<script src="/draft/v5/skin/hsday5.js?v=202611281547" data-x="" defer></script>
 <script src="../assets/sidetab.js" defer></script>
 <script src="/data/results-lite.js"></script>
 <script src="../assets/results-strip.js"></script>
-<div class="jv-draft" role="note">Черновик v5 · тема: <a href="?theme=alt">alt</a> · <a href="?theme=bw">bw</a></div><script defer src="/draft/v5/skin/skin5.js?v=202611281529"></script>
-<script defer src="/draft/v5/skin/clubcolors.js?v=202611281529"></script><script defer src="/draft/v5/skin/cc.js?v=202611281529" data-scope=""></script><script defer src="/draft/v5/skin/sec5.js?v=202611281529"></script>
+<div class="jv-draft" role="note">Черновик v5 · тема: <a href="?theme=alt">alt</a> · <a href="?theme=bw">bw</a></div><script defer src="/draft/v5/skin/skin5.js?v=202611281547"></script>
+<script defer src="/draft/v5/skin/clubcolors.js?v=202611281547"></script><script defer src="/draft/v5/skin/cc.js?v=202611281547" data-scope=""></script><script defer src="/draft/v5/skin/sec5.js?v=202611281547"></script>
 </body>
 </html>

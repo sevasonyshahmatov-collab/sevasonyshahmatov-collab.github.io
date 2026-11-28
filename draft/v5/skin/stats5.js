@@ -3,6 +3,17 @@
    включая проигрыши. Процент зашедших = зашло / (зашло + не зашло), возвраты не в счёт; итог — сумма u (ставка 1 ед.);
    ROI = итог / число прогнозов с кэфом. Вывод — textContent, свои SVG. */
 (function () {
+  /* «Статистика» в меню шапки — активный пункт (как в разделах, sec5.js) */
+  (function nav() {
+    var sp = /\/football\//.test(location.pathname) ? 'football' : 'hockey', href = '/draft/v5/' + sp + '/stats/';
+    var put = function () {
+      var g = document.querySelector('nav.gnav');
+      if (g && !g.querySelector('.s5-navst')) { g.querySelectorAll('.on').forEach(function (e) { e.classList.remove('on'); }); g.insertAdjacentHTML('beforeend', '<a class="s5-navst on" aria-current="page" href="' + href + '">Статистика</a>'); }
+      var m = document.querySelector('#mpanel .mseg'); if (m && !m.parentNode.querySelector('.s5-navst')) m.insertAdjacentHTML('afterend', '<a class="s5-navst s5-navst-m" href="' + href + '">Статистика прогнозов</a>');
+    };
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', put) : put(); setTimeout(put, 1500);
+  })();
+
   'use strict';
   var root = document.querySelector('main.st'); if (!root) return;
   var SPORT = root.dataset.sport === 'football' ? 'football' : 'hockey';
