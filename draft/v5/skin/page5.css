@@ -76,14 +76,15 @@ html.p5 .v5-r{transition:opacity 1s var(--p5e),transform 1.2s var(--p5e)!importa
 }
 
 /* ── нейтральные переменные вместо сине-белых старой ночной темы (nav.css: html[data-bg="n"] …) ── */
-html.p5[data-bg] :is(main,section,article,.sec,.lgsec,.wrap):not(.n-light):not(.n-light *):not(#x),html.p5 body .n-dark.n-dark.n-dark.n-dark.n-dark.n-dark{--ink:#f5f5f5!important;--ink-2:#b8b8b8!important;--ink-3:#8d8d8d!important;--rule:rgba(255,255,255,.1)!important;--rule-2:rgba(255,255,255,.16)!important}
+html.p5[data-bg] :is(main,section,article,.sec,.lgsec,.wrap):not(.n-light):not(.n-light *):not(#x),html.p5 body .n-dark.n-dark.n-dark.n-dark.n-dark.n-dark{--ink:#f5f5f5!important;--ink-2:#b8b8b8!important;--ink-3:#a3a3a3!important;--rule:rgba(255,255,255,.1)!important;--rule-2:rgba(255,255,255,.16)!important}
 html.p5 .club-g :is(#players,#picks):not(#x){--paper:#0a0a0a;--paper-2:#121212;--paper-3:#1a1a1a;--ink:#f5f5f5;--ink-2:#b8b8b8;--ink-3:#8d8d8d}
 html.p5 main :is(.mx-fc,.mt-odds-wrap,.mx-text,.mq-card,.mt-tw,table.mq-ha){background:var(--p5c)!important;background-image:none!important}
 html.p5 main :is(.bar,.pav,.nmha.a,.ha.a){background-color:#262626!important}
 html.p5 main .pc-sec{--t2:#8a8a8a}
 html.p5 main :is(.nxs-m,.nxs-f){background-image:none!important;background-color:var(--p5c)!important;border:1px solid var(--p5l)!important;border-radius:var(--p5r)!important}
 /* липкая шапка таблицы: скругление без overflow:hidden (иначе sticky ломается) */
-html.p5 main :is(.tmtable,.stg,table.mq-ha,table.cmpt,.pp-wrap){overflow:clip!important}
+html.p5 main :is(.tmtable,.stg,table.mq-ha,table.cmpt){overflow:clip!important}
+html.p5 main .pp-wrap{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;max-width:100%}
 html.p5 main :is(.nxs-m,.nxs-f,.lb):not(#x){background-image:none!important}
 html.p5 main :is(div.seg,span.br):not(#x){background-color:#1a1a1a!important}
 html.p5 main .seg [aria-pressed="true"],html.p5 main .seg .on{background:#fff!important;color:#0a0a0a!important}
@@ -96,3 +97,4 @@ html.p5 main .mx-info:not(#x){background:none!important}
 html.p5 main .mx-facts li:not(#x){background:none!important;border:0!important;border-radius:0!important}
 html.p5 main .mx-info:not(#x)::before,html.p5 main .mx-info:not(#x)::after,html.p5 main .mx-info>.wrap:not(#x)::before,html.p5 main .mx-info>.wrap:not(#x)::after{background:none!important;background-image:none!important;box-shadow:none!important;border:0!important}
 html.p5 main .mx-info>.wrap:not(#x){max-width:calc(1272px)!important;margin:0 auto!important}
+html.p5 main .pp-wrap thead :is(tr,th){position:static!important;top:auto!important}

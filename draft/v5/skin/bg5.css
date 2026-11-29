@@ -45,12 +45,12 @@ html.p5{--p5c:#1f1f1f}
 html.p5 main :is(section:nth-of-type(3n),.pp-sec:nth-of-type(3n)){--p5c:#2a2823}
 
 /* светлый ключевой блок: команда — таблица; матч — «Коротко о матче»; разбор — «Что говорит модель»; игрок — «Сезон» */
-html.p5 :is(#table.tmsec,section.fc-sec:has(.mx-text),body:not(.club) main > section:nth-of-type(4),#s-season):not(#x){
+html.p5 :is(#table.tmsec,section.fc-sec:has(.mx-text),body:not(.club):not(.fc) main > section.v5-r:not(.pp-sec):nth-of-type(4),#s-season):not(#x){
   --sbg:var(--bL);--p5c:#fff;--p5l:rgba(0,0,0,.1);--ink:#121212!important;--ink-2:#4a4a4a!important;--ink-3:#6b6b6b!important;--l-ink:#121212;--l-ink2:#555;--rule:rgba(0,0,0,.1)!important;
   color:#121212!important;border-top:0!important}
-html.p5 :is(#table.tmsec,section.fc-sec:has(.mx-text),body:not(.club) main > section:nth-of-type(4),#s-season):not(#x) :is(h2,h3,.lay-e,.lay-t,.lay-hero-l,p,li,span,small,b,strong,em,time,a:not(.btn),td,div:not([class*="bar"])){color:#121212!important;text-shadow:none!important}
-html.p5 :is(#table.tmsec,section.fc-sec:has(.mx-text),body:not(.club) main > section:nth-of-type(4),#s-season):not(#x) :is(p,small,.lay-e,td.d,.mt-note){color:#4a4a4a!important}
-html.p5 :is(#table.tmsec,section.fc-sec:has(.mx-text),body:not(.club) main > section:nth-of-type(4),#s-season):not(#x) :is(.mx-text,.pp-tile,.tmtable,.st,.formbox){background:#fff!important;border:1px solid #e3dfd4!important;box-shadow:0 20px 40px -30px rgba(0,0,0,.25)!important}
+html.p5 :is(#table.tmsec,section.fc-sec:has(.mx-text),body:not(.club):not(.fc) main > section.v5-r:not(.pp-sec):nth-of-type(4),#s-season):not(#x) :is(h2,h3,.lay-e,.lay-t,.lay-hero-l,p,li,span,small,b,strong,em,time,a:not(.btn),td,div:not([class*="bar"])){color:#121212!important;text-shadow:none!important}
+html.p5 :is(#table.tmsec,section.fc-sec:has(.mx-text),body:not(.club):not(.fc) main > section.v5-r:not(.pp-sec):nth-of-type(4),#s-season):not(#x) :is(p,small,.lay-e,td.d,.mt-note){color:#4a4a4a!important}
+html.p5 :is(#table.tmsec,section.fc-sec:has(.mx-text),body:not(.club):not(.fc) main > section.v5-r:not(.pp-sec):nth-of-type(4),#s-season):not(#x) :is(.mx-text,.pp-tile,.tmtable,.st,.formbox){background:#fff!important;border:1px solid #e3dfd4!important;box-shadow:0 20px 40px -30px rgba(0,0,0,.25)!important}
 html.p5 #table.tmsec:not(#x) .tmtable tr.me :is(td,span,b,a){color:#fff!important}
 html.p5 #s-season:not(#x) .pp-tile em{border-color:#cfcabd!important}
 html.p5 .lay-h .lay-e::before{height:1px!important;border-radius:0!important}
@@ -59,6 +59,6 @@ html.p5 :is(#table.tmsec,section.fc-sec:has(.mx-text)):not(#x) :is(.lay-t,.lay-h
 html.p5 body:not(.club):not(.fc) main section:is(.pp-sec,.nxs):not(#x),html.p5 body:not(.club):not(.fc) main > section:not(:first-of-type):not(#x){
   box-shadow:none!important;clip-path:none!important;border-radius:28px!important;border:1px solid var(--bline)!important;
   padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20px,4vw,56px)!important;margin-top:16px!important}
-html.p5 body:not(.club):not(.fc) main section:is(#s-season,:nth-of-type(4)):not(#x){border-color:#e3dfd4!important}
+html.p5 body:not(.club):not(.fc) main section:is(#s-season,.v5-r:not(.pp-sec):nth-of-type(4)):not(#x){border-color:#e3dfd4!important}
 html.p5 #table.tmsec:not(#x) .tmtable tbody tr:not(.me) td:first-child{background:#fff!important;color:#121212!important}
 html.p5 #table.tmsec:not(#x) .tmtable tbody tr.me td:first-child{background:#1d1d1d!important}

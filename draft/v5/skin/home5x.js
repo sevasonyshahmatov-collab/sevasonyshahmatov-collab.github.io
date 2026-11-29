@@ -95,6 +95,25 @@
     ds.forEach(function (d) { io.observe(d); });
   }
 
-  function start() { hero(); draw(); rotate(); steps(); phones(); stats(); }
+  /* «Честная статистика»: числа из results-lite (реальные итоги), набегают при появлении; «уменьшить движение» — сразу итог */
+  function honest() {
+    var box = $('#honest-stats'), R = window.__RESLITE, t = R && R.sum && R.sum.total && R.sum.total.all; if (!box) return;
+    if (!t) { box.remove(); return; }
+    var f = function (x, d) { return Number(x).toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+    var V = [['rate', t.rate, 1, '', ' %'], ['n', t.w + t.l, 0, '', ''], ['units', Math.abs(t.units), 1, t.units >= 0 ? '+' : '−', ''], ['roi', Math.abs(t.roi), 1, t.roi >= 0 ? '+' : '−', ' %']];
+    var put = function (k) { V.forEach(function (v) { var e = $('[data-hst="' + v[0] + '"]', box); if (e) e.textContent = v[3] + f(v[1] * k, v[2]) + v[4]; }); };
+    var m = (R.since || '').match(/^(\d{4})-(\d\d)-(\d\d)$/), MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    var sn = $('[data-hst="since"]', box); if (sn && m) sn.textContent = 'С ' + (+m[3]) + ' ' + MON[+m[2] - 1] + ' ' + m[1] + ' · зашло ' + t.w + ', не зашло ' + t.l + ', возвратов ' + (t.p || 0);
+    if (RM || !window.IntersectionObserver) { put(1); return; }
+    put(0);
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      var t0 = performance.now(), D = 1800, ease = function (x) { return 1 - Math.pow(1 - x, 3); };
+      (function tick(now) { var k = Math.min(1, (now - t0) / D); put(ease(k)); if (k < 1) requestAnimationFrame(tick); else put(1); })(t0);
+    }, { threshold: 0.3 });
+    io.observe(box);
+  }
+
+  function start() { hero(); draw(); honest(); rotate(); steps(); phones(); stats(); }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
 })();
