@@ -94,12 +94,13 @@
     pts.forEach(function (p, i) { var m = p.d.slice(0, 7); if (m !== last) { last = m; ticks += '<text x="' + (x(i) + 4) + '" y="' + (Hh - 8) + '">' + MN[+m.slice(5, 7)] + '</text>'; } });
     var e = pts[pts.length - 1];
     var c = $('#chart'); c.hidden = false;
-    c.innerHTML = '<h3>Накопленный результат</h3><p>Каждый прогноз — ставка в 1 единицу: зашёл — плюс (кэф − 1), не зашёл — минус 1. Прогнозов с кэфом: ' + pts.length + '.</p>' +
+    c.innerHTML = '<h3>Накопленный результат</h3><p>Каждый прогноз — ставка в 1 единицу: зашёл — плюс (кэф − 1), не зашёл — минус 1. Ставок по 1 ед. в итоге (4 зашедших без кэфа не в деньгах): ' + pts.length + '.</p>' +
       '<svg viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Накопленный результат: ' + sign(e.v) + ' единицы">' + grid + ticks +
       '<polyline fill="none" stroke="#e4ff3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="' + pts.map(function (p, i) { return x(i).toFixed(1) + ',' + y(p.v).toFixed(1); }).join(' ') + '"/>' +
       '<circle cx="' + x(pts.length - 1) + '" cy="' + y(e.v) + '" r="6" fill="#e4ff3a"/><text class="end" x="' + (x(pts.length - 1) + 10) + '" y="' + (y(e.v) + 5) + '" style="fill:#f4f6ef;font-weight:800;font-size:16px">' + sign(e.v) + '</text></svg>';
   }
   function results(D) {
+    if (window.jvFixSum) jvFixSum(D);
     var s = D.sum;
     $('#months').innerHTML = s.months.map(function (m) { return card(m.name, m, m.live); }).join('') + card('За всё время', s.total, false, true);
     chart(D);

@@ -285,3 +285,5 @@ html:root:root #honest-stats:not(#x) .tag{color:#5c5c5c!important}
 html:root:root #honest-stats:not(#x) .hst5-more{font:700 16px/1 var(--text);color:#0a0a0a!important;border-bottom:1px solid var(--gold);padding-bottom:4px;text-decoration:none}
 @media (max-width:1023px){.hst5-n{grid-template-columns:repeat(2,minmax(0,1fr))}#honest-stats .hst5-h{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:480px){.hst5-n li{padding:22px 18px}.hst5-n b{font-size:clamp(36px,11vw,52px)}}
+.hst5-n small{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font:500 12px/1.45 var(--text);color:#a8a8a8}
+.hst5-links{display:inline-flex;gap:24px;flex-wrap:wrap}

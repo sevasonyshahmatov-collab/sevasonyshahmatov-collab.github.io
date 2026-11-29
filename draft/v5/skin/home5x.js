@@ -97,21 +97,33 @@
 
   /* «Честная статистика»: числа из results-lite (реальные итоги), набегают при появлении; «уменьшить движение» — сразу итог */
   function honest() {
-    var box = $('#honest-stats'), R = window.__RESLITE, t = R && R.sum && R.sum.total && R.sum.total.all; if (!box) return;
-    if (!t) { box.remove(); return; }
+    var box = $('#honest-stats'); if (!box || !window.jvMoney) return;
     var f = function (x, d) { return Number(x).toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d }); };
-    var V = [['rate', t.rate, 1, '', ' %'], ['n', t.w + t.l, 0, '', ''], ['units', Math.abs(t.units), 1, t.units >= 0 ? '+' : '−', ''], ['roi', Math.abs(t.roi), 1, t.roi >= 0 ? '+' : '−', ' %']];
-    var put = function (k) { V.forEach(function (v) { var e = $('[data-hst="' + v[0] + '"]', box); if (e) e.textContent = v[3] + f(v[1] * k, v[2]) + v[4]; }); };
-    var m = (R.since || '').match(/^(\d{4})-(\d\d)-(\d\d)$/), MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-    var sn = $('[data-hst="since"]', box); if (sn && m) sn.textContent = 'С ' + (+m[3]) + ' ' + MON[+m[2] - 1] + ' ' + m[1] + ' · зашло ' + t.w + ', не зашло ' + t.l + ', возвратов ' + (t.p || 0);
-    if (RM || !window.IntersectionObserver) { put(1); return; }
-    put(0);
-    var io = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return; io.disconnect();
-      var t0 = performance.now(), D = 1800, ease = function (x) { return 1 - Math.pow(1 - x, 3); };
-      (function tick(now) { var k = Math.min(1, (now - t0) / D); put(ease(k)); if (k < 1) requestAnimationFrame(tick); else put(1); })(t0);
-    }, { threshold: 0.3 });
-    io.observe(box);
+    var pl = function (n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c; };
+    var MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    var set = function (k, v) { var e = $('[data-hst="' + k + '"]', box); if (e) e.textContent = v; };
+    fetch('/data/results.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (J) {
+      var P = (J.picks || []).filter(function (x) { return x.r; }), t = jvMoney(P);
+      var hk = jvMoney(P.filter(function (x) { return x.sport === 'hockey'; })), fb = jvMoney(P.filter(function (x) { return x.sport === 'football'; }));
+      if (!t.n) { box.remove(); return; }
+      var V = [['rate', t.rate, 1, '', ' %'], ['n', t.w + t.l, 0, '', ''], ['units', Math.abs(t.units), 1, t.units >= 0 ? '+' : '−', ''], ['roi', Math.abs(t.roi), 1, t.roi >= 0 ? '+' : '−', ' %']];
+      set('f-rate', 'зашло ' + t.w + ' / (' + t.w + ' + ' + t.l + ' не зашло); возвраты не в счёт');
+      set('f-n', 'ещё ' + t.p + ' ' + pl(t.p, 'возврат', 'возврата', 'возвратов') + ' — ставка вернулась');
+      set('f-units', 'по 1 ед.: зашёл +(кэф − 1), не зашёл −1, возврат 0');
+      set('f-roi', 'прибыль / ' + t.stakes + ' ' + pl(t.stakes, 'ставку', 'ставки', 'ставок') + ' по 1 ед.' + (t.nokef ? ' · ' + t.nokef + ' зашедш. без кэфа не в деньгах' : ''));
+      var m = String(J.since || '').match(/^(\d{4})-(\d\d)-(\d\d)/);
+      set('since', (m ? 'С ' + (+m[3]) + ' ' + MON[+m[2] - 1] + ' ' + m[1] + ' · ' : '') + 'хоккей ' + hk.w + ' из ' + (hk.w + hk.l) + ', ' + (hk.units >= 0 ? '+' : '−') + f(Math.abs(hk.units), 1) +
+        ' ед. · футбол ' + fb.w + ' из ' + (fb.w + fb.l) + ', ' + (fb.units >= 0 ? '+' : '−') + f(Math.abs(fb.units), 1) + ' ед.');
+      var put = function (k) { V.forEach(function (v) { set(v[0], v[3] + f(v[1] * k, v[2]) + v[4]); }); };
+      if (RM || !window.IntersectionObserver) { put(1); return; }
+      put(0);
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        var t0 = performance.now(), D = 1800, ease = function (x) { return 1 - Math.pow(1 - x, 3); };
+        (function tick(now) { var k = Math.min(1, (now - t0) / D); put(ease(k)); if (k < 1) requestAnimationFrame(tick); else put(1); })(t0);
+      }, { threshold: 0.3 });
+      io.observe(box);
+    }).catch(function () { box.remove(); });
   }
 
   function start() { hero(); draw(); honest(); rotate(); steps(); phones(); stats(); }

@@ -31,10 +31,8 @@
   var sv = function (t, a) { var n = document.createElementNS(NS, t); for (var k in a) n.setAttribute(k, a[k]); return n; };
 
   function agg(list) {
-    var o = {n: list.length, w: 0, l: 0, p: 0, u: 0, nk: 0, ks: 0};
-    list.forEach(function (x) { o[x.r]++; o.u += x.u || 0; if (x.kef) { o.nk++; o.ks += x.kef; } });
-    o.rate = o.w + o.l ? o.w / (o.w + o.l) * 100 : 0; o.roi = o.nk ? o.u / o.nk * 100 : 0; o.kef = o.nk ? o.ks / o.nk : 0;
-    return o;
+    var o = window.jvMoney(list);                 // одно правило для всего сайта (skin/money5.js)
+    o.u = o.units; return o;
   }
 
   fetch('/data/results.json', {cache: 'no-cache'}).then(function (r) { return r.json(); }).then(draw).catch(function () {
@@ -53,8 +51,8 @@
     $('cap').textContent = T.w + ' из ' + (T.w + T.l) + ' — с ' + dday(J.since || done[done.length - 1].d) + (T.p ? '; ' + T.p + ' ' + plural(T.p, 'возврат', 'возврата', 'возвратов') + ' не в счёт' : '');
     var kpi = $('kpi');
     [[String(T.n), plural(T.n, 'прогноз', 'прогноза', 'прогнозов') + ' с итогом'],
-     [sgn(T.u) + ' ед.', 'итог при ставке 1 ед. на каждый'],
-     [(T.roi >= 0 ? '+' : '−') + dec(Math.abs(T.roi)) + ' %', 'ROI — итог на 100 ед. поставленного'],
+     [sgn(T.u) + ' ед.', 'итог при ставке 1 ед.: зашёл +(кэф − 1), не зашёл −1, возврат 0'],
+     [(T.roi >= 0 ? '+' : '−') + dec(Math.abs(T.roi)) + ' %', 'ROI = прибыль / ' + T.stakes + ' ' + plural(T.stakes, 'ставку', 'ставки', 'ставок') + ' по 1 ед.' + (T.nokef ? ' (' + T.nokef + ' зашедших без кэфа не в денежном итоге)' : '')],
      [dec(T.kef, 2), 'средний коэффициент']].forEach(function (k) { var li = el('li'); li.append(el('b', '', k[0]), el('span', '', k[1])); kpi.append(li); });
     if (T.n < 60) kpi.append(el('li', 'st-warn', 'Пока мало прогнозов (' + T.n + ') — процент может заметно меняться.'));
     line(done.slice().reverse());
