@@ -80,7 +80,7 @@
      "gd": -1
     }
    },
-   "_z": "d7v1JwfkIK+/B9NLjTB6SuMp+OWNX1k/mvpOEeQ55GT4N9Cm4whOBoSZ4qgz9SwZsNFpFEoAuRa6ymaipXST7d72gjJnWPm7ve1py/fraTARRTn07T6r01DvI2eefMsa5ERXCQ9vTeA8xrc6SShIko2/TrEejhmEVTZnI4Wmt802HRWElLxncIkIUfk2dHEE2uSANdyOljEvQbEnq9kZQW5U0l6GypjqiMuENdhaV7CH7VlCq+Orz2gQ6vw9WsRnmD1IAD0KOIw6tNW81DOzIKehOoNsMYrx2Ayv1ieGSNr8RCeLlo67db4hbLx82gCKyY/zaFtlV2rAH+ITwoxqVsnm5mslRlnC19ao2jVWUu5zGkM3MUfrM48="
+   "_z": "dXpFUQ5pf/YG23NfFAeFAQ5BumM0Mo1BeMQ8n9nUXxVAUPXk1lF1REtD4q4TRLm+6nxJAy/yov0+T79hhSWjkUXuITFGXrcBfVKpcul2fXmmSJMzyRBQ9Vh30/fJC2xjV8qbOGFp0/zI6KBT03+5VykMFBI7tZIAKABSUHMgktCEPeS8+dUNWJMGJBBFUgGgzQUXkoYFFwK1axQpscsYwJxI+oGxP5x25XA7b6N+tEma6V4bv4ZKYoL4OVQ4iF3XcNae/6HWOEhnjGZo6qvyJWTSMbA+lSukl4TWD5+x9d7nr6v/eYpcr3i+1mnSmHH3weU8kcqViZNoJUYMfNaAFoqIrvPQ2e0CKZ+MFTkNK/wzHRzssEQFX5he/x9UX+B9qdMxG96TnlKamRZaY3fMSBqISZSzPWyo"
   },
   {
    "h": "Флорида",
@@ -613,7 +613,35 @@
      "gd": -8
     }
    },
-   "_z": "oHKOCvRb538dpT9LfYR/pcZG9ivt6lreTqPhO3ei9mdPxNEXS58Bj8fEmiD92LC/wBcQOLUP+1N73t9FnTjkSVdlzJl2QJ5SEm5z75lS60ZI8VEYevJMrIej2gSgo2vTo2UgDokr8YZzo/xM+/4wcew0pO2NzhZ3BYbaTnGH/PpwJHrK8tIkE1EZP4pJk4zJf3pKV0gu/SmP6p9z3beHHqF3TgQaOde8fAFDIUGIHo7CGHKCJCMnevokeIlLxS3ExVNYmDoHeh0aVstKkJugCaeCjsEz2c3ksOJ1Iv4YAkGWPD5aftkJOHOi8FEp8mbSJit+ywvlZnSDdLnwCQxvZlAGfxY="
+   "fact": {
+    "k": 14,
+    "n": 26,
+    "team": "Сент-Луис"
+   },
+   "odds": 1.89,
+   "p": 0.5651,
+   "pick": "Итоговая победа Сент-Луиса",
+   "sim": {
+    "hits": 5662,
+    "n": 10000,
+    "top": [
+     [
+      3,
+      3,
+      589
+     ],
+     [
+      4,
+      4,
+      481
+     ],
+     [
+      4,
+      3,
+      430
+     ]
+    ]
+   }
   },
   {
    "h": "Филадельфия",
