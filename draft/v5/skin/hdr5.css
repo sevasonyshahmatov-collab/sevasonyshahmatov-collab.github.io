@@ -156,3 +156,5 @@ html body header.hdr:not(#x) .brand,html body header.hd:not(#x) .logo .lw,html b
 html body header.hdr:not(#x) .brand::before,html body header.hd:not(#x) .logo .lw::before,html body footer .jvf-logo>span:first-child::before{margin-right:12px}
 html body footer.jvf :is(nav,div,section)>b:first-child{color:#d9b25f!important}
 html body footer.jvf .jvf-logo~*:is(i,span,u):empty,html body footer.jvf .jvf-logo::after{background:#d9b25f!important}
+/* владелец 29.11 (TASK-match-pages): знак «J» рядом с JARVIS внутри сайта НЕ ставить — только значок вкладки/приложения */
+html body header.hd:not(#x) .logo .lw::before,html body header.hdr:not(#x) .brand::before,html body footer .jvf-logo>span:first-child::before{content:none!important;display:none!important}
