@@ -224,11 +224,11 @@
     gsap.registerPlugin(ScrollTrigger, SplitText);
     var mega = $('.hero .mega');
     gsap.set(mega, { visibility: 'visible' });
-    gsap.to('.hero .wrap', { yPercent: -10, autoAlpha: 0.15, ease: 'none', scrollTrigger: { trigger: '.hero', start: '20% top', end: 'bottom top', scrub: true } });
-    gsap.from('.mcd', { y: 80, autoAlpha: 0, duration: 1.3, ease: E, delay: 0.15 });
+    // первый экран: обратимо (fromTo + scrub), в scrollY=0 всегда исходное состояние; JARVIS, BET и строка даты едут одним блоком
+    gsap.fromTo('.hero-bg', { yPercent: 0, scale: 1 }, { yPercent: 14, scale: 1.06, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
+    gsap.fromTo('.hero .wrap', { yPercent: 0, autoAlpha: 1 }, { yPercent: -10, autoAlpha: 0.15, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: '20% top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
     gsap.from('.hero [data-load]', { y: 20, autoAlpha: 0, duration: 0.8, stagger: 0.07, ease: E, delay: 0.25 });
     gsap.from('.hero .hero-act .btn', { y: 48, autoAlpha: 0, duration: 1, stagger: 0.08, ease: E, delay: 0.4, onStart: function () { $$('.hero-score b, .hnum b').forEach(function (e) { countUp(e, 2.2); }); } });
-    gsap.to('.mcd', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     $$('[data-words]').forEach(function (el) {
       gsap.set(el, { visibility: 'visible' }); SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'h5-ln', autoSplit: true, onSplit: function (self) {
       return gsap.from(self.lines, { yPercent: 115, duration: 1.6, ease: 'expo.out', stagger: 0.14, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }); } });
