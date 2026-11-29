@@ -14,9 +14,9 @@
     1.704
    ],
    "p3": [
-    0.142,
-    0.166,
-    0.692
+    0.141,
+    0.163,
+    0.696
    ],
    "form": {
     "Чикаго": {
@@ -80,7 +80,7 @@
      "gd": 35
     }
    },
-   "_z": "VCwk28GCTZ85LPcI1hPHm66z8zjrakQwxGe83jO5za23Da9TF1wQGKsBIdEzZP/WNaNpWpAoVlD+u6q6lnqCQx4tALQG2vQtBz2MeOxtVjhpb4WIO01GtIGoUIdm16rH6isXv5cQPgy+QI0GTFoo1I8rL6BoERqZQvs9ZI5xGRk5S7LfiyCl4av3n/ZFIBnzgnl2sfQvYuMsbMT/v7sH83GSuBSKhdT0XbG9is2NfvntZ/nBiZawiDLcgUePtI/Tp0evuz5GIYy065zX4ozJkEQ/DWjd9XiJR0uAL6uUjcKLq1bcC35YdT47rkyP4ZvDU/8bDmtELNxe1/5DSaDgGu387qW/8lW+Yj0vy0IQXW6Cl/y9dtjjhNYnQw=="
+   "_z": "j6YHTlVy4vI8q2/954mywquCM7uLvt9WwvaeI/Z5suirsMPWRM43GCHUuGhFkvZx1IQSWA6n0W5/EGh6abPnBb7saCwY4NHaQ7gJE4kqRfshoNdRj35VDx9pQ0uGojP2lHz7RU2uc2GMi+K2ClE6qtfls+OUs9BBThtqRQBcTO/Neg3e7YACqGBF08O6UpTPtZs+xMLMn6KxOCmoBOzj+nMKYvcI5VVsLaWQDwGv5Yw5wga1+dRXgOW6wYBPCCnjPTp2V29yLEGmp73YsAz9UQKTMdcw4GC9x8tR1ZeaZUKMKqS99JXn5MNrqluyaUdjwIgC76s9SekcQYfFedR13e1ibRtjhsEQOPyyTuZoQzEb0qjKantdbCqNeA=="
   },
   {
    "h": "Бостон",
@@ -88,14 +88,14 @@
    "d": "2026-11-30 01:00",
    "arena": "",
    "x1x2": [
-    1.599,
-    4.8,
-    4.47
+    1.578,
+    4.9,
+    4.55
    ],
    "p3": [
-    0.691,
-    0.158,
-    0.151
+    0.693,
+    0.155,
+    0.152
    ],
    "form": {
     "Бостон": {
@@ -159,7 +159,7 @@
      "gd": -47
     }
    },
-   "_z": "8cvaPYAA8/j17BtfOYzG+nb07udce+QggQyuOcxMydOA4Tq/AufxgbdQFp6IjVDd2McsbNVq04PSO/59UxPaulXqaG7gEVf9XXi7sfBpIA2c2/mexncv7gr8uTKu4/WH75gEWNCBmIRy95NcXvmYg2J6Z/JW6v14fgXCbE/4qeEG962qi3aK0oWJsMFM0H5XOy2c2Bm3PlmgqnvtLKpf+KswS++/i1p5krYsIfbVSg61JO7M2MmVer52rTxwRD/lY614O+2SVhmd6jB9Osb6AU9y+TqLTnxuvZl/WwvRb9wRfNLaUhPMEpJKY+/w3HKBWFYWcznJKUc="
+   "_z": "m+F64ACUOj7pApZfJYtWi5KQs2nZTTE0SdG6XWYA1sd+RwuOya1Vwcasl9rzUNVPUEkVjbnBDoCNsdsQnZZ/HnMmTMSklWW7lRHG4Rw/ipH8XtKcB1rgCjqCYiP1z7Bcve2lskvfmenyq/bnGB1l26wBgutC/bq7CVlXZypnrSquKmnzLP4VH/Tz33ta/bJ6PXtyfJF05+fqzi5IbpiqnJAkVKCzcppfa6nb/IWTWDoDLGqGmjDLrywxYhh/mr/E/zOisbw98z787ZPAWvZ25zVrVG6RygLXo/XXjbYxAT2Xpsu4EOoQz6v6wYc8iTyKAXVpYmkFYNE4Fc2JZQioYLww2ZHagK7v3cjA6VArI5QuVDR6Uze7pwBT7Q=="
   }
  ],
  "all": [
