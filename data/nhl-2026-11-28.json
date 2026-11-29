@@ -825,7 +825,9 @@
       509
      ]
     ]
-   }
+   },
+   "res": "loss",
+   "score": "7:4"
   },
   {
    "h": "Колорадо",
@@ -932,7 +934,9 @@
       452
      ]
     ]
-   }
+   },
+   "res": "win",
+   "score": "6:3"
   },
   {
    "h": "Лос-Анджелес",
@@ -1011,7 +1015,7 @@
      "gd": 1
     }
    },
-   "_z": "aITVBU52ZsxsHzY5JEvgqKRGeTbyYEM6PfU2xzkFSE3jLBDfnkjM8K8SUtqPvgwXFfhHjMmGVHclQCt8Z/LaAnU5rtXE6CC617FYB7KIsfGJuhCBlDwVGCRCAISnqQg3AyQGJVCUORU5jm0b80SJawNEIfkZYgwXkNvjqwMiDB3FsNK/DxgUQEsc8UExvQoCJZuDBnNP2rPmA7RdrnPDCuwJd5Ow0uO5xwNW1vjoVlDkNkM1ETUULzPXDctpj6gcG1l8kaOXdUHAEm1N5PQ4sdQ/3DeDliiHA+p3FgTgDaGGLgR4wN9y01CM+ENJuCir2YaSXIx1jjtCN93N0zCS2WmnpS5IwRh8cJPGDNJa3BvVefneZlPCxJs1xXtgdshe2Nfolg=="
+   "_z": "akmZqSAJ4I8yl/y6jpLPWaf1wiE273S/Lio+t4iKaZ1Flc6mAGm1Rog/yZOzjCXNMlmVesNrNijM8/GADuVsyHLEYMHnRG/ix+kNo9ribVq8jpileDRV5EgwpIKARGBORZmblsp0VekIiZcEi/V95Ph3iFnj47L98borN9nSfZM6O9Px994nMB4db4muFAl12a9V/G1cUd6a+zXv25+ngwYgXGz3f+TIzTNPVBCOKv40M3sulYcooMCWnj+D6vWzHC2Mr9LBQz/uiHpsSrZ6DawHwnBFdc8k6xVBtkXs8Kr/Nd2sg2hoiEZg7v79wOaAouvONS7F8zfMNsOP+Yo4/qGbd3IqSwTWb9IdN3eTyTCeczs80XS/OXJUA6jaAQGbqgx+k/K4NVKhZRnuubGEr3YpoZyuUs0WDR5clVy9hDnabg=="
   },
   {
    "h": "Сиэтл",
@@ -1086,7 +1090,7 @@
      "gd": 22
     }
    },
-   "_z": "fbv6rduDelO9pBInMLjTGzb1Q2X3NUB5YO6lhU8RZWiFiHewNvr1XP0YZQSpujRKXMmAUg+09sEfplqimCW+WtUaFaZLjTGOu2IbtQFUN9qurky48dB1vjA4ZE3WNTJQogu0ZNGnCswihFTcGRP5x9zftn3LIDbLogPAfa2EHWkJTlroxb6jFMm8qXF95b3F80DeuChuI4ohwDvoB4fkrITUYhXRQFKV6r/VJJEaX6eGVfdP+sG07nAT4R6ymhWi5FUTcIOE9Gh2N5azWeTvS9a9NWAD0COrDeNMRNGxR35hVTkwnw=="
+   "_z": "BUwvTKCwIp+NnELm7BG7GJc/+7nAS6t7BEg/JxDqE7TfLbia8sw3Uz/M6KYRXx2tO3StYthjzxj+QR+PXM4giN2/jXiZbZb9eflMDyB4AFueNUjRdkN2CNCPW3JyZ+0wnvPzlEzE+KcnJw9XXFBmT6oIg3jKCtMZwt8T73ebdpL5k83/uGdd+p2fWy2BA6riCxBmZdQ5F5l4HlNp8nqt3yh0vGtKJ49Pxw+DMq74QtGtd7SeFrN2+DkzS/+RTwqK0L9pWWc8CEnGBpPIRILzjALdb0pZnRxCxVrA3fIcas76ShSdxNB2IZRbe7Qs0ROAtbSmTnx/4O1JJ2m5Zbp5nZQVvtS7uFS9"
   }
  ],
  "all": [
