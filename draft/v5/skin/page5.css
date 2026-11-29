@@ -36,7 +36,6 @@ html.p5 .pp-sec h2:first-child::after{display:none!important}
 
 /* ── секции: больше воздуха, тонкая линия между ними, лёгкое чередование фона ── */
 html.p5.lay-on section.lay{padding:clamp(80px,9vw,128px) 0!important;border-top:1px solid rgba(255,255,255,.08)!important}
-html.p5.lay-on section.lay:nth-of-type(even){background:#0f0f0f!important}
 html.p5 main > section:not(:first-of-type),html.p5 .pp-sec{margin-top:clamp(48px,6vw,88px)!important}
 
 /* ── карточки: один радиус, одна рамка, одна подложка, внутренний отступ из шкалы ── */
