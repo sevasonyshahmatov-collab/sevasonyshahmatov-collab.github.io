@@ -261,6 +261,9 @@ const ro=new ResizeObserver(go);ro.observe(document.documentElement);if(document
 addEventListener('load',()=>{go();setTimeout(go,400);setTimeout(go,1500)});
 addEventListener('hashchange',()=>{id=decodeURIComponent(location.hash.slice(1));stop=false;t0=Date.now();go()})})();
 
+/* единые вкладки разделов production-страниц матчей: футбол и хоккей */
+(function(){if(!document.querySelector('main>.mx-hero')||!/^\/(epl|laliga|seriea|bundesliga|ligue1|rpl|ucl|uel|nhl|khl)\//.test(location.pathname))return;const b=(document.currentScript&&document.currentScript.src)||new URL('assets/nav.js',location.href).href;const s=document.createElement('script');s.src=new URL('match-tabs.js',b).href;document.head.appendChild(s)})();
+
 /* страница футбольного матча: «Сравнение команд» (assets/fmc.js, 13.11) — подгружается сам, пересборка страниц не нужна */
 (function(){if(!document.querySelector('main>.mx-hero')||!/\/(epl|laliga|seriea|bundesliga|ligue1|rpl|ucl|uel)\//.test(location.pathname))return;
 const b=(document.currentScript&&document.currentScript.src)||new URL('assets/nav.js',location.href).href;
