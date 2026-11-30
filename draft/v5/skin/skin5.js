@@ -4,10 +4,11 @@
    • «лёгкий режим» — ≤4 ядер или ≤4 ГБ памяти, телефон, «уменьшить движение»: без GSAP/Lenis/видео/закреплений, только мягкое
      появление на CSS через IntersectionObserver; полный режим — GSAP 3.15.1 + ScrollTrigger + Lenis 1.3.28 (локально);
    • анимации запускаются, только когда блок виден; картинки — ленивая загрузка.
-   Тема: ?theme=bw | ?theme=alt (запоминается до закрытия вкладки), по умолчанию — alt. */
+   Тема: legacy ?theme=bw|alt сохраняется в sessionStorage; дальше URL и ссылки очищаются общим theme5.js. */
 (function () {
   'use strict';
   var V = '/draft/anim/vendor/', D = '/draft/v5';
+  var themeUrls = document.createElement('script'); themeUrls.src = D + '/skin/theme5.js?v=2026113001'; document.head.appendChild(themeUrls);
   var mq = function (q) { return window.matchMedia && matchMedia(q).matches; };
   var RM = mq('(prefers-reduced-motion: reduce)'), MOB = mq('(max-width: 809px)');
   var WEAK = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
