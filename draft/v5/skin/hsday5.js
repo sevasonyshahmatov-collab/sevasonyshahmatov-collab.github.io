@@ -96,20 +96,24 @@ const lbl = (tag, text) => el(tag, 'hs-lbl', text);
 function pickDay(all) {
   const today = nowDay(), by = {};
   all.forEach(m => { const d = gday(m); (by[d] = by[d] || []).push(m); });
-  if (by[today]) return {day: today, list: by[today]};
-  const next = Object.keys(by).filter(d => d > today).sort()[0];
-  if (next) return {day: next, list: by[next]};
-  const last = Object.keys(by).sort().pop();
-  return last ? {day: last, list: by[last]} : {day: today, list: []};
+  const days = Object.keys(by).sort();
+  const day = by[today] ? today : (days.find(d => d > today) || days[days.length - 1] || today);
+  const order = (a, b) => tms(a.t) - tms(b.t) || (a.lg > b.lg ? 1 : -1);
+  return {day, list: (by[day] || []).slice().sort(order), upcoming: all.filter(m => gday(m) > day).slice().sort(order)};
 }
 
 /* ── строка матчей ── */
 const label = (a, s) => a.setAttribute('aria-label', s + '. Открыть разбор матча');
-function card(m) {
+function card(m, shownDay) {
   const a = el('a', 'hs-m'); a.href = linkOf(m); a.dataset.lg = m.lg; a.dataset.key = m.key; a.dataset.t = hm(m);
   a.dataset.lv = ''; a.dataset.lvLg = m.lg; a.dataset.lvT = new Date(tms(m.t)).toISOString(); a.dataset.lvH = m.h; a.dataset.lvA = m.a;
   a.dataset.lvHn = m.hn; a.dataset.lvAn = m.an;
-  const top = el('span', 'hs-mt'); top.append(el('span', 'hs-ml', LG[m.lg]), el('em', 'hs-st', night(m) ? 'ночь ' + hm(m) : hm(m) + ' МСК'));
+  const top = el('span', 'hs-mt');
+  const matchDay = gday(m), nextDay = ymd(tms(shownDay + ' 12:00') + 864e5);
+  const date = matchDay === shownDay ? (night(m) ? 'ночь ' + hm(m) : hm(m) + ' МСК')
+    : matchDay === nextDay ? 'завтра ' + hmN(m)
+    : msk(tms(matchDay + ' 12:00'), {day: 'numeric', month: 'short'}) + ' · ' + hmN(m);
+  top.append(el('span', 'hs-ml', LG[m.lg]), el('em', 'hs-st', date));
   a.append(top);
   [['h', 'hn'], ['a', 'an']].forEach(([id, n]) => {
     const row = el('span', 'hs-tm'); const im = crestImg(m[id], '', '', 26); im.loading = 'lazy';
@@ -695,22 +699,30 @@ function goalsHover(a) {
    лента непрерывно едет влево (~38 px/с) по кругу — за карточками идут их копии (aria-hidden, без фокуса), копии раз в 2 с
    повторяют счёт и статус оригиналов. Стоит, пока курсор или фокус на ленте; пальцем/мышью ленту можно протянуть.
    При «уменьшить движение» — обычная прокрутка без движения. */
-function marquee(sc, cards) {
-  const track = el('div', 'hs-track'); cards.forEach(a => track.append(a)); sc.append(track);
-  if (RM) return;
+function marquee(sc, cards, upcoming, shownDay) {
+  const track = el('div', 'hs-track'); track.append(...cards); sc.append(track);
+  const baseCards = cards.slice(); let visibleCards = baseCards.slice(), extras = [], backups = (upcoming || []).slice();
+  const fill = () => {
+    extras.forEach(a => a.remove()); extras = []; visibleCards = baseCards.slice();
+    for (let i = 0; track.scrollWidth <= sc.clientWidth + 4 && i < backups.length; i++) {
+      const a = card(backups[i], shownDay); watchLive(a); goalsHover(a); extras.push(a); visibleCards.push(a); track.append(a);
+    }
+  };
+  if (RM) { fill(); return; }
   let on = false, clones = [], x = 0, half = 0, hold = false, rt = 0, last = 0, drag = null, moved = false;
   const SPEED = 38;
   const setup = () => {
     clones.forEach(c => c.remove()); clones = []; track.style.transform = ''; sc.classList.remove('is-mq'); on = false;
+    fill();
     if (track.scrollWidth <= sc.clientWidth + 4) return;
     half = track.scrollWidth; on = true; sc.classList.add('is-mq'); sc.scrollLeft = 0; x = x % half;
-    cards.forEach(a => {
+    visibleCards.forEach(a => {
       const c = a.cloneNode(true); c.classList.add('hs-clone'); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1;
-      c.removeAttribute('data-lv'); c.querySelectorAll('.lv').forEach(n => n.remove()); goalsHover(c);   /* копии live.js не опрашивает */ clones.push(c); track.append(c);
+      c.removeAttribute('data-lv'); c.querySelectorAll('.lv').forEach(n => n.remove()); goalsHover(c); clones.push(c); track.append(c);
     });
   };
   const sync = () => clones.forEach((c, i) => {
-    const a = cards[i]; c.className = a.className + ' hs-clone';
+    const a = visibleCards[i]; c.className = a.className + ' hs-clone';
     c.replaceChildren(...[...a.childNodes].filter(n => !(n.classList && (n.classList.contains('lv') || n.classList.contains('hs-goal')))).map(n => n.cloneNode(true)));
   });
   setInterval(() => { if (on) sync(); }, 2000);
@@ -723,7 +735,6 @@ function marquee(sc, cards) {
   const stop = () => { hold = true; clearTimeout(rt); }, go = d => { clearTimeout(rt); rt = setTimeout(() => { hold = false; }, d); };
   sc.addEventListener('mouseenter', stop); sc.addEventListener('mouseleave', () => go(0));
   sc.addEventListener('focusin', stop); sc.addEventListener('focusout', () => go(0));
-  /* протянуть ленту пальцем или мышью */
   sc.addEventListener('pointerdown', e => { if (!on || e.button > 0) return; drag = {x0: e.clientX, s: x}; moved = false; });
   addEventListener('pointermove', e => {
     if (!drag) return; const dx = e.clientX - drag.x0; if (Math.abs(dx) > 6) moved = true;
@@ -739,8 +750,7 @@ function marquee(sc, cards) {
 async function render() {
   if (!window.JV_MATCHLINKS) await loadScript(U('../../data/matchlinks.js'));
   const all = ((window.JV_TODAY || {}).matches || []).filter(m => LG[m.lg]);
-  const {day, list} = pickDay(all);
-  list.sort((x, y) => tms(x.t) - tms(y.t) || (x.lg > y.lg ? 1 : -1));
+  const {day, list, upcoming} = pickDay(all);
   const dms = tms(day + ' 12:00'), today = nowDay();
 
   /* дата: плашка и строка рубрики */
@@ -753,8 +763,8 @@ async function render() {
 
   /* строка */
   const sc = root.querySelector('.hs-sc'); sc.textContent = '';
-  const cards = list.map(card);
-  if (cards.length) { cards.forEach(a => { watchLive(a); goalsHover(a); }); marquee(sc, cards); }
+  const cards = list.map(m => card(m, day));
+  if (cards.length) { cards.forEach(a => { watchLive(a); goalsHover(a); }); marquee(sc, cards, upcoming, day); }
   else sc.append(el('p', 'hs-none', 'Сегодня матчей нет. Ближайшие игры — ниже, в разделе «' + SP.below + '».'));
 
   /* первый экран: данные всех матчей дня — со страниц разборов */
