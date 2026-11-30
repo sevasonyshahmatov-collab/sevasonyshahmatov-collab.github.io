@@ -251,3 +251,10 @@ html[data-v5t] .xi .xi-shared-field .xi-ph b { font-size:clamp(13px,1.7vw,24px) 
   html[data-v5t] .xi .xi-shared .xi-shared-field .xi-n { width:clamp(43px,16vw,66px) }
 }
 
+
+/* Таблицы в коротких горизонтальных прокрутках не используют отступ шапки сайта. */
+main :is(.tabscroll,.jv-tscroll,.mt-tw,.mq-card,.pp-wrap,.pp-mkw,.cmpw,.tscroll,.s5-tbl-w,.st-table-w) table thead th{
+  position:static!important;top:auto!important;inset-block-start:auto!important;z-index:auto!important
+}
+/* В таблице игроков шапка остаётся закреплённой внутри вертикального списка. */
+main .plwrap table thead th{position:sticky!important;top:0!important;inset-block-start:0!important;z-index:3!important}
