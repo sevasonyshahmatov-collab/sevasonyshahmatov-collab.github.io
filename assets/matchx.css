@@ -462,6 +462,9 @@ html:not([data-theme="arena"]) .mq-tiles li.warn b{color:#9a6a00}
 .mq-ha{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--card);border-radius:var(--rc,12px);overflow:hidden;font:500 16px/1.2 var(--display)}
 .mq-ha :is(th,td){padding:11px 12px;border-top:1px solid var(--rule)}
 .mq-ha thead th{border-top:0;border-bottom:2px solid var(--ink);vertical-align:bottom}
+.mq-ha thead th{position:static!important;top:auto!important;z-index:auto!important}
+.mq-ha .mq-th{min-height:80px;align-content:start}
+.mq-ha .mq-th span{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
 .mq-ha th[scope=row]{text-align:left;font-weight:600;color:var(--ink-2)}
 .mq-ha thead th:not(:first-child),.mq-ha td{width:30%;text-align:center}
 .mq-ha td{font:700 20px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--ink-2)}
