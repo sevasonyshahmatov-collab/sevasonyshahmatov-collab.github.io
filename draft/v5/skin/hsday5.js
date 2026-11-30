@@ -96,24 +96,20 @@ const lbl = (tag, text) => el(tag, 'hs-lbl', text);
 function pickDay(all) {
   const today = nowDay(), by = {};
   all.forEach(m => { const d = gday(m); (by[d] = by[d] || []).push(m); });
-  const days = Object.keys(by).sort();
-  const day = by[today] ? today : (days.find(d => d > today) || days[days.length - 1] || today);
-  const order = (a, b) => tms(a.t) - tms(b.t) || (a.lg > b.lg ? 1 : -1);
-  return {day, list: (by[day] || []).slice().sort(order), upcoming: all.filter(m => gday(m) > day).slice().sort(order)};
+  if (by[today]) return {day: today, list: by[today]};
+  const next = Object.keys(by).filter(d => d > today).sort()[0];
+  if (next) return {day: next, list: by[next]};
+  const last = Object.keys(by).sort().pop();
+  return last ? {day: last, list: by[last]} : {day: today, list: []};
 }
 
 /* ── строка матчей ── */
 const label = (a, s) => a.setAttribute('aria-label', s + '. Открыть разбор матча');
-function card(m, shownDay) {
+function card(m) {
   const a = el('a', 'hs-m'); a.href = linkOf(m); a.dataset.lg = m.lg; a.dataset.key = m.key; a.dataset.t = hm(m);
   a.dataset.lv = ''; a.dataset.lvLg = m.lg; a.dataset.lvT = new Date(tms(m.t)).toISOString(); a.dataset.lvH = m.h; a.dataset.lvA = m.a;
   a.dataset.lvHn = m.hn; a.dataset.lvAn = m.an;
-  const top = el('span', 'hs-mt');
-  const matchDay = gday(m), nextDay = ymd(tms(shownDay + ' 12:00') + 864e5);
-  const date = matchDay === shownDay ? (night(m) ? 'ночь ' + hm(m) : hm(m) + ' МСК')
-    : matchDay === nextDay ? 'завтра ' + hmN(m)
-    : msk(tms(matchDay + ' 12:00'), {day: 'numeric', month: 'short'}) + ' · ' + hmN(m);
-  top.append(el('span', 'hs-ml', LG[m.lg]), el('em', 'hs-st', date));
+  const top = el('span', 'hs-mt'); top.append(el('span', 'hs-ml', LG[m.lg]), el('em', 'hs-st', night(m) ? 'ночь ' + hm(m) : hm(m) + ' МСК'));
   a.append(top);
   [['h', 'hn'], ['a', 'an']].forEach(([id, n]) => {
     const row = el('span', 'hs-tm'); const im = crestImg(m[id], '', '', 26); im.loading = 'lazy';
@@ -153,6 +149,7 @@ function setScore(a, k, hg, ag, stTxt) {
   else if (k === 'done') s.textContent = 'Завершён';
   ST[a.dataset.key] = {k, hg, ag, st: k === 'live' ? short(stTxt) : (stTxt || '')};
   clocks();
+  if (!pv || pv.k !== k) queueActivePaint();
 }
 function watchLive(a) {
   /* live.js кладёт скрытый .lv прямо в карточку. Следим только за ним (свои правки в карточке наблюдатель не видит,
@@ -341,7 +338,16 @@ function factsFor(m, F) {
 }
 
 /* ── данные вечера ── */
-let C = null;
+let C = null, ACTIVE_STATE = '', ACTIVE_PAINT_TIMER = 0;
+function stateSignature() { return C ? C.rows.map(r => r.m.key + ':' + stateOf(r.m)).join('|') : ''; }
+function queueActivePaint() {
+  if (!C) return;
+  clearTimeout(ACTIVE_PAINT_TIMER);
+  ACTIVE_PAINT_TIMER = setTimeout(() => {
+    const sig = stateSignature();
+    if (sig !== ACTIVE_STATE) paint();
+  }, 30);
+}
 function build(day, list, Fs) {
   const rows = list.map((m, i) => {
     const F = Fs[i] || {}, md = (window.JV_MODEL || {})[m.key];
@@ -535,7 +541,7 @@ function formEl(r) {
 function paintV7(Cx, main) {
   main.classList.add('hs-v7');
   const sumW = el('div', 'hs-v7-sum'), sumP = el('p', 'hs-sum'); sumP.append(frag(summary(Cx))); sumW.append(sumP, statsEl(Cx));
-  const sl = storylines(Cx), ol = el('ol', 'hs-sl');
+  const rows = Cx.rows.filter(r => stateOf(r.m) !== 'past'), ol = el('ol', 'hs-sl');
   const slW = el('div', 'hs-v7-sl'); slW.append(lbl('h2', 'Главное за вечер'), ol, moreLink());
   const board = el('section', 'hs-board'); board.setAttribute('aria-roledescription', 'карусель'); board.setAttribute('aria-label', 'Матчи вечера');
   const stripe = el('i', 'hs-bd-stripe'); stripe.setAttribute('aria-hidden', 'true');
@@ -545,46 +551,54 @@ function paintV7(Cx, main) {
   const pager = el('div', 'hs-pg'); pager.setAttribute('role', 'group'); pager.setAttribute('aria-label', 'Выбор матча');
   board.append(stripe, top, stage, pager);
   main.append(sumW, board, slW);
+  if (!rows.length) {
+    board.hidden = true;
+    ol.append(el('li', 'hs-sl-none', 'Все матчи игрового дня завершены.'));
+    return;
+  }
   const n = Cx.rows.length;
+  const feature = el('button', 'hs-sli'); feature.type = 'button'; feature.setAttribute('aria-label', 'Показать следующий матч игрового дня');
+  const featureItem = el('li'); featureItem.append(feature); ol.append(featureItem);
   const show = (i, dir) => {
-    const r = Cx.rows[i], m = r.m;
-    counter.textContent = 'Матч ' + (i + 1) + ' из ' + n;
+    const r = rows[i], m = r.m;
+    counter.textContent = 'Матч ' + (r.i + 1) + ' из ' + n;
     meta.replaceChildren(el('span', 'hs-chip', LG[m.lg]), document.createTextNode(hmN(m) + ' МСК'));
-    const s = el('div', 'hs-slide'); s.setAttribute('role', 'group'); s.setAttribute('aria-roledescription', 'слайд'); s.setAttribute('aria-label', (i + 1) + ' из ' + n + ': ' + m.hn + ' — ' + m.an);
+    const s = el('div', 'hs-slide'); s.setAttribute('role', 'group'); s.setAttribute('aria-roledescription', 'слайд'); s.setAttribute('aria-label', (r.i + 1) + ' из ' + n + ': ' + m.hn + ' — ' + m.an);
     const ct = el('div', 'hs-ctas'); ct.append(button(m, 'Читать разбор'));
     board.style.setProperty('--hc', r.hc); board.style.setProperty('--ac', r.ac);
     const fm = formEl(r);
     s.append(slideHead(r, false), modelEl(r)); if (fm) s.append(fm); s.append(factEl(r), ct);
     stage.replaceChildren(s); animateIn(s, dir);
     pager.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
-    ol.querySelectorAll('.hs-sli').forEach(b => b.classList.toggle('is-on', +b.dataset.i === i));
+    const st = stateOf(m), stateLabel = st === 'live' ? 'СЕЙЧАС ИДЁТ' : 'ПРЕДСТОЯЩИЙ МАТЧ';
+    feature.dataset.i = String(i);
+    feature.replaceChildren(pairOf(m, 'hs-mini hs-sli-p'), el('span', 'hs-sli-l', stateLabel),
+      el('b', 'hs-sli-h', m.hn + ' — ' + m.an),
+      el('span', 'hs-sli-s', LG[m.lg] + ' · ' + hmN(m) + ' МСК' + (st === 'live' ? ' · идёт' : ' · ' + until(tms(m.t)))), svg('hs-sli-go', I.arrow));
+    root.dataset.hsCurrentKey = m.key;
     markStrip(m.key); clocks();
   };
   const rot = rotator({n, host: board, show});
-  Cx.rows.forEach((r, i) => {
+  rows.forEach((r, i) => {
     const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', r.m.hn + ' — ' + r.m.an + ', ' + hm(r.m));
     const pr = el('i', 'hs-prog'); pr.dataset.prog = i; b.append(pr); b.addEventListener('click', () => rot.go(i));
     pager.append(b);
   });
   top.append(controls(rot));
-  sl.forEach(c => {
-    const li = el('li'), b = el('button', 'hs-sli'); b.type = 'button'; b.dataset.i = c.r.i;
-    b.append(pairOf(c.r.m, 'hs-mini hs-sli-p'), el('span', 'hs-sli-l', c.label), el('b', 'hs-sli-h', c.head), el('span', 'hs-sli-s', c.sub + ' · ' + hmN(c.r.m)), svg('hs-sli-go', I.arrow));
-    b.addEventListener('click', () => { rot.go(c.r.i); if (innerWidth <= 860) board.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'nearest'}); });
-    li.append(b); ol.append(li);
-  });
-  if (!sl.length) ol.append(el('li', 'hs-sl-none', 'Сюжеты вечера появятся, когда будут готовы разборы матчей.'));
-  rot.go(startIndex(Cx.rows));
+  feature.addEventListener('click', () => { rot.next(); if (innerWidth <= 860) board.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'nearest'}); });
+  const keep = rows.findIndex(r => r.m.key === root.dataset.hsCurrentKey);
+  rot.go(keep >= 0 ? keep : startIndex(rows));
 }
 
 function paint() {
   TIMERS.forEach(clearInterval); TIMERS = []; DESTROY.forEach(f => f()); DESTROY = [];
   const main = root.querySelector('.hs-main'), hx = root.querySelector('.hs-hx');
   main.textContent = ''; main.className = 'hs-main'; main.removeAttribute('style'); hx.textContent = ''; hx.className = 'hs-hx';
+  ACTIVE_STATE = stateSignature();
   if (!C || !C.rows.length) { main.hidden = true; return; }
   main.hidden = false;
   paintV7(C, main, hx);
-  TIMERS.push(setInterval(clocks, 30000));
+  TIMERS.push(setInterval(() => { clocks(); queueActivePaint(); }, 15000));
   clocks();
 }
 /* ── окно «кто забил» под карточкой строки (владелец 25.11): при наведении — авторы голов и минута.
@@ -699,30 +713,22 @@ function goalsHover(a) {
    лента непрерывно едет влево (~38 px/с) по кругу — за карточками идут их копии (aria-hidden, без фокуса), копии раз в 2 с
    повторяют счёт и статус оригиналов. Стоит, пока курсор или фокус на ленте; пальцем/мышью ленту можно протянуть.
    При «уменьшить движение» — обычная прокрутка без движения. */
-function marquee(sc, cards, upcoming, shownDay) {
-  const track = el('div', 'hs-track'); track.append(...cards); sc.append(track);
-  const baseCards = cards.slice(); let visibleCards = baseCards.slice(), extras = [], backups = (upcoming || []).slice();
-  const fill = () => {
-    extras.forEach(a => a.remove()); extras = []; visibleCards = baseCards.slice();
-    for (let i = 0; track.scrollWidth <= sc.clientWidth + 4 && i < backups.length; i++) {
-      const a = card(backups[i], shownDay); watchLive(a); goalsHover(a); extras.push(a); visibleCards.push(a); track.append(a);
-    }
-  };
-  if (RM) { fill(); return; }
+function marquee(sc, cards) {
+  const track = el('div', 'hs-track'); cards.forEach(a => track.append(a)); sc.append(track);
+  if (RM) return;
   let on = false, clones = [], x = 0, half = 0, hold = false, rt = 0, last = 0, drag = null, moved = false;
   const SPEED = 38;
   const setup = () => {
     clones.forEach(c => c.remove()); clones = []; track.style.transform = ''; sc.classList.remove('is-mq'); on = false;
-    fill();
     if (track.scrollWidth <= sc.clientWidth + 4) return;
     half = track.scrollWidth; on = true; sc.classList.add('is-mq'); sc.scrollLeft = 0; x = x % half;
-    visibleCards.forEach(a => {
+    cards.forEach(a => {
       const c = a.cloneNode(true); c.classList.add('hs-clone'); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1;
-      c.removeAttribute('data-lv'); c.querySelectorAll('.lv').forEach(n => n.remove()); goalsHover(c); clones.push(c); track.append(c);
+      c.removeAttribute('data-lv'); c.querySelectorAll('.lv').forEach(n => n.remove()); goalsHover(c);   /* копии live.js не опрашивает */ clones.push(c); track.append(c);
     });
   };
   const sync = () => clones.forEach((c, i) => {
-    const a = visibleCards[i]; c.className = a.className + ' hs-clone';
+    const a = cards[i]; c.className = a.className + ' hs-clone';
     c.replaceChildren(...[...a.childNodes].filter(n => !(n.classList && (n.classList.contains('lv') || n.classList.contains('hs-goal')))).map(n => n.cloneNode(true)));
   });
   setInterval(() => { if (on) sync(); }, 2000);
@@ -735,6 +741,7 @@ function marquee(sc, cards, upcoming, shownDay) {
   const stop = () => { hold = true; clearTimeout(rt); }, go = d => { clearTimeout(rt); rt = setTimeout(() => { hold = false; }, d); };
   sc.addEventListener('mouseenter', stop); sc.addEventListener('mouseleave', () => go(0));
   sc.addEventListener('focusin', stop); sc.addEventListener('focusout', () => go(0));
+  /* протянуть ленту пальцем или мышью */
   sc.addEventListener('pointerdown', e => { if (!on || e.button > 0) return; drag = {x0: e.clientX, s: x}; moved = false; });
   addEventListener('pointermove', e => {
     if (!drag) return; const dx = e.clientX - drag.x0; if (Math.abs(dx) > 6) moved = true;
@@ -750,7 +757,8 @@ function marquee(sc, cards, upcoming, shownDay) {
 async function render() {
   if (!window.JV_MATCHLINKS) await loadScript(U('../../data/matchlinks.js'));
   const all = ((window.JV_TODAY || {}).matches || []).filter(m => LG[m.lg]);
-  const {day, list, upcoming} = pickDay(all);
+  const {day, list} = pickDay(all);
+  list.sort((x, y) => tms(x.t) - tms(y.t) || (x.lg > y.lg ? 1 : -1));
   const dms = tms(day + ' 12:00'), today = nowDay();
 
   /* дата: плашка и строка рубрики */
@@ -763,8 +771,8 @@ async function render() {
 
   /* строка */
   const sc = root.querySelector('.hs-sc'); sc.textContent = '';
-  const cards = list.map(m => card(m, day));
-  if (cards.length) { cards.forEach(a => { watchLive(a); goalsHover(a); }); marquee(sc, cards, upcoming, day); }
+  const cards = list.map(card);
+  if (cards.length) { cards.forEach(a => { watchLive(a); goalsHover(a); }); marquee(sc, cards); }
   else sc.append(el('p', 'hs-none', 'Сегодня матчей нет. Ближайшие игры — ниже, в разделе «' + SP.below + '».'));
 
   /* первый экран: данные всех матчей дня — со страниц разборов */
