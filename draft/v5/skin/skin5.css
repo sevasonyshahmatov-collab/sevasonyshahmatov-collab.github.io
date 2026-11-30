@@ -226,12 +226,12 @@ html[data-v5t] .xi .xi-shared .xi-shared-field {
   justify-self:center;
 }
 html[data-v5t] .xi .xi-shared-field .xi-p {
-  left:calc(3% + var(--d) * .52%);
+  left:calc(3% + var(--d) * .46%);
   top:calc(-15% + var(--w) * 1.30%);
   width:calc(clamp(26px,5.3%,50px) * var(--s,1));
 }
 html[data-v5t] .xi .xi-shared-field .xi-list-away .xi-p {
-  left:calc(97% - var(--d) * .52%);
+  left:calc(97% - var(--d) * .46%);
   top:calc(115% - var(--w) * 1.30%);
 }
 html[data-v5t] .xi .xi-shared-field .xi-ph b { font-size:clamp(13px,1.7vw,24px) }
@@ -239,12 +239,12 @@ html[data-v5t] .xi .xi-shared-field .xi-ph b { font-size:clamp(13px,1.7vw,24px) 
   html[data-v5t] .xi .xi-shared .xi-shared-field { width:100% }
   html[data-v5t] .xi .xi-shared-field .xi-p {
     left:calc(-16% + var(--w) * 1.32%);
-    top:calc(96% - var(--d) * .52%);
+    top:calc(96% - var(--d) * .43%);
     width:calc(clamp(21px,7%,36px) * var(--s,1));
   }
   html[data-v5t] .xi .xi-shared-field .xi-list-away .xi-p {
     left:calc(116% - var(--w) * 1.32%);
-    top:calc(4% + var(--d) * .52%);
+    top:calc(4% + var(--d) * .43%);
   }
   html[data-v5t] .xi .xi-shared .xi-shared-field .xi-n { width:clamp(43px,16vw,66px) }
 }
