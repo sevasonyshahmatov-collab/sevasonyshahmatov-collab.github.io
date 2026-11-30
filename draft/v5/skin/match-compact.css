@@ -1,0 +1,14 @@
+/* Compact match overview: keep core analysis visible and move secondary detail below it. */
+.mc-layout{width:min(1440px,100%);margin:0 auto;padding:0 20px 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,340px);align-items:start;gap:20px}
+.mc-main{min-width:0}.mc-side{min-width:0;position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;scrollbar-width:thin}
+.mc-layout .fc-sec{margin:0 0 14px}.mc-layout .fc-sec>.wrap{width:100%;max-width:none;padding-inline:0}
+.mc-layout .mx-model{padding-top:10px}.mc-layout .mx-info{padding:14px;border:1px solid var(--xi-line,#383838);border-radius:12px;background:#171717}
+.mc-upcoming{padding:16px;border:1px solid var(--xi-line,#383838);border-radius:12px;background:#171717;color:#f5f5f5}
+.mc-upcoming h2{margin:0 0 10px;font:600 20px/1.2 var(--display)}.mc-upcoming .mc-lead{margin:0 0 12px;color:#aaa;font-size:13px}
+.mc-fixture{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;padding:11px 0;border-top:1px solid #303030;color:inherit;text-decoration:none}
+.mc-fixture:hover{color:var(--xi-gold,#d3b66a)}.mc-date{color:var(--xi-gold,#d3b66a);font-size:12px;font-weight:700;line-height:1.35}.mc-teams{display:grid;gap:6px;font-size:14px;font-weight:650}.mc-team{display:flex;align-items:center;gap:7px;min-width:0}.mc-team img{width:20px;height:20px;object-fit:contain;flex:none}.mc-team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-more{margin:16px 0;padding:0;border:1px solid #333;border-radius:12px;background:#151515;overflow:hidden}.mc-more>summary{padding:14px 16px;cursor:pointer;color:#e8d39a;font-weight:700;list-style:none}.mc-more>summary::-webkit-details-marker{display:none}.mc-more>summary:after{content:"＋";float:right}.mc-more[open]>summary:after{content:"−"}.mc-more-body{padding:0 16px 8px}.mc-more-body>.fc-sec{padding-block:10px;border-top:1px solid #303030}.mc-more-body>.fc-sec h2{margin-top:0}
+/* The two central forwards get a little extra horizontal separation on the wide shared pitch. */
+@media(min-width:701px){.xi-shared-field .xi-list:not(.xi-list-away)>.xi-p:nth-child(11){transform:translate(calc(-50% - 7px),-50%)}.xi-shared-field .xi-list-away>.xi-p:nth-child(10){transform:translate(calc(-50% + 7px),-50%)}}
+@media(max-width:900px){.mc-layout{grid-template-columns:minmax(0,1fr) 280px;gap:14px;padding-inline:14px}.mc-side{top:76px}}
+@media(max-width:700px){.mc-layout{display:flex;flex-direction:column;padding:0 12px 24px;gap:12px}.mc-main,.mc-side{width:100%}.mc-side{position:static;order:-1;max-height:none;overflow:visible}.mc-upcoming{padding:13px}.mc-upcoming h2{font-size:18px}.mc-fixture{padding:9px 0}.mc-layout .mx-info{padding:10px}.mc-more{margin:12px 0}}
