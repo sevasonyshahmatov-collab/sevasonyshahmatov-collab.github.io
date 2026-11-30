@@ -36,9 +36,9 @@
     var col = P(cs.color); if (!col) return; col = over(col, bg);
     var fs = parseFloat(cs.fontSize), large = fs >= 24 || (fs >= 18.66 && +cs.fontWeight >= 700), need = large ? 3 : 4.5;
     if (ratio(col, bg) >= need) return;
-    var dark = L(bg) < 0.2, list = dark ? DARK : LIGHT;
-    for (var i = 0; i < list.length; i++) {
-      var h = list[i], c = [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16), 1];
+    var lists = L(bg) < 0.2 ? [DARK, LIGHT] : [LIGHT, DARK];
+    for (var j = 0; j < lists.length; j++) for (var i = 0; i < lists[j].length; i++) {
+      var h = lists[j][i], c = [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16), 1];
       if (ratio(c, bg) >= need) { el.style.setProperty('color', h, 'important'); el.dataset.c5 = '1'; return; }
     }
   }
@@ -49,7 +49,7 @@
       for (; i < els.length && (!dl || dl.timeRemaining() > 2); i++) {
         var el = els[i];
         if (/^(SCRIPT|STYLE|svg|path|NOSCRIPT|IMG|VIDEO|CANVAS|IFRAME)$/.test(el.tagName) || el.closest('svg')) continue;
-        var t = false; for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim().length > 1) { t = true; break; }
+        var t = false; for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim().length > 0) { t = true; break; }
         if (t && el.getClientRects().length) fix(el);
       }
       if (i < els.length) ('requestIdleCallback' in window ? requestIdleCallback(step, { timeout: 400 }) : setTimeout(step, 30));
