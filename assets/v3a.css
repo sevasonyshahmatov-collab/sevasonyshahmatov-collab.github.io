@@ -1298,3 +1298,14 @@ html:not(.efir)::view-transition-old(root),html:not(.efir)::view-transition-new(
 /* эмблемы в круглых плашках (владелец 21.11, «Ювентус»): у картинки со скруглением в круг браузер режет саму эмблему по внутреннему
    кругу (радиус минус отступ) — высокие и широкие эмблемы срезались. Картинку больше не скругляем, белый круг рисуем фоном под ней. */
 .face .em{background:radial-gradient(circle closest-side,#eef3fa calc(100% - .6px),transparent 100%);border-radius:0;box-shadow:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+
+
+/* Таблицы в горизонтальных прокрутках не должны наследовать отступ sticky-шапки страницы.
+   Иначе заголовок получает top:64px внутри короткого контейнера и наезжает на строки. */
+html body main :is(.tabscroll,.jv-tscroll,.mt-tw,.mq-card,.pp-wrap,.pp-mkw,.cmpw,.tscroll,.s5-tbl-w,.st-table-w) table thead th{
+  position:static!important;top:auto!important;inset-block-start:auto!important;z-index:auto!important
+}
+/* У таблицы игроков вертикальная прокрутка своя: шапка остаётся у верхнего края именно её контейнера. */
+html body main .plwrap table thead th{
+  position:sticky!important;top:0!important;inset-block-start:0!important;z-index:3!important
+}
