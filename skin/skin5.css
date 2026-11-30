@@ -59,3 +59,10 @@ html:root img.v5-cc-dk{background:radial-gradient(circle,rgba(255,255,255,.22) 0
 .v5-ccph{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;font:700 11px/1 "Oswald","Arial Narrow",sans-serif;letter-spacing:.02em;vertical-align:middle;box-sizing:border-box}
 .v5-ccph-dk{box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
 .v5-ccbar .v5-cct{box-shadow:inset 3px 0 0 var(--cc1);padding-left:9px!important}
+
+/* Таблицы в коротких горизонтальных прокрутках не используют отступ шапки сайта. */
+main :is(.tabscroll,.jv-tscroll,.mt-tw,.mq-card,.pp-wrap,.pp-mkw,.cmpw,.tscroll,.s5-tbl-w,.st-table-w) table thead th{
+  position:static!important;top:auto!important;inset-block-start:auto!important;z-index:auto!important
+}
+/* В таблице игроков шапка остаётся закреплённой внутри вертикального списка. */
+main .plwrap table thead th{position:sticky!important;top:0!important;inset-block-start:0!important;z-index:3!important}
