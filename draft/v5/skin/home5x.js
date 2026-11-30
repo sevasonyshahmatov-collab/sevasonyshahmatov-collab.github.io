@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var themeUrls = document.createElement('script'); themeUrls.src = '/draft/v5/skin/theme5.js?v=2026113001'; document.head.appendChild(themeUrls);
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -40,7 +41,7 @@
     }
     var bd = $('.jv-draft') || $('body > .draft'), cur = document.documentElement.dataset.hero;
     if (bd && cur) bd.insertAdjacentHTML('beforeend', ' · экран: ' + [['a', 'А'], ['b', 'Б'], ['c', 'В']].map(function (x) {
-      return x[0] === cur ? '<b>' + x[1] + '</b>' : '<a href="?theme=bw&hero=' + x[0] + '">' + x[1] + '</a>'; }).join(' · '));
+      return x[0] === cur ? '<b>' + x[1] + '</b>' : '<a href="#" data-v5-theme="bw" data-v5-hero="' + x[0] + '">' + x[1] + '</a>'; }).join(' · '));
   }
 
   /* ── смена видео: хоккей ↔ футбол ── */

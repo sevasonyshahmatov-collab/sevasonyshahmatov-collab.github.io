@@ -12,7 +12,7 @@
   var MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
   var nowMsk = function () { return new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 16).replace('T', ' '); };
   var crest = function (id) { return (HK ? '/assets/em/s/' : '/assets/fc/') + id + '.webp'; };
-  var team = function (id) { return '/draft/v5/team/index.html?id=' + encodeURIComponent(id) + '&theme=bw'; };
+  var team = function (id) { return '/draft/v5/team/index.html?id=' + encodeURIComponent(id); };
   var FL = /^(epl|laliga|seriea|bundesliga|ligue1|rpl|ucl|uel)$/;
   var LGN = { khl: 'КХЛ', nhl: 'НХЛ', epl: 'АПЛ', laliga: 'Ла Лига', seriea: 'Серия А', bundesliga: 'Бундеслига', ligue1: 'Лига 1', rpl: 'РПЛ', ucl: 'Лига чемпионов', uel: 'Лига Европы' };
   var mine = function (m) { return HK ? /^(khl|nhl)$/.test(m.lg || '') : FL.test(m.lg || ''); };
@@ -63,7 +63,7 @@
   function leagues() {
     var tb = $('[data-s5="lgtbl"]'), tabs = $('[data-s5="lgtabs"]'); if (!tb || !tabs) return;
     var F = window.JV_FOOT || {}, T = (window.JV_TEAMS || {}).teams || {}, nx = $('[data-s5="lgnext"]');
-    var teamUrl = function (id) { return HK ? team(id) : '/draft/v5/football/team.html?id=' + encodeURIComponent(id) + '&theme=bw'; };
+    var teamUrl = function (id) { return HK ? team(id) : '/draft/v5/football/team.html?id=' + encodeURIComponent(id); };
     var name = function (id) { return HK ? (T[id] || {}).name : ((F.teams || {})[id] || {}).n; };
     var dots = function (f) { return f ? '<span class="s5-form">' + String(f).slice(-5).split('').map(function (c) { return '<i class="' + (/[ВW]/.test(c) ? 'w' : /[НD]/.test(c) ? 'd' : 'l') + '"></i>'; }).join('') + '</span>' : '<span class="s5-form s5-form-0">—</span>'; };
     var rowsOf = function (lg) {
@@ -87,7 +87,7 @@
       var L = nextOf(lg);
       nx.innerHTML = L.length ? L.map(function (m) { return '<li><span class="s5-nx-em">' + img(m.h) + img(m.a) + '</span><span><b>' + esc(m.hn) + ' — ' + esc(m.an) + '</b><small>' + esc(when(m.t)) + '</small></span></li>'; }).join('')
         : '<li class="s5-nx-0">В ближайшие дни матчей нет</li>';
-      $('[data-s5="lgall"]').href = '/draft/v5/' + sp + '/league.html?lg=' + lg + '&theme=bw';
+      $('[data-s5="lgall"]').href = '/draft/v5/' + sp + '/league.html?lg=' + lg;
     };
     tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.dataset.lg); });
     show(HK ? 'khl' : 'epl');
