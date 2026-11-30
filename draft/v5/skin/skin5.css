@@ -193,3 +193,59 @@ html[data-v5t="bw"] .xi .xi-pitch .xi-n {
   html[data-v5t="bw"] .xi .xi-box > :is(.xi-r,.xi-t) { display:none }
   html[data-v5t="bw"] .xi .xi-box > .xi-pane { display:grid;grid-column:auto }
 }
+
+/* Общее поле. На телефоне гости в верхней половине, хозяева в нижней. */
+html[data-v5t] .xi .xi-shared-team {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:center;
+  gap:4px 10px;
+  min-width:0;
+  padding:10px 12px;
+  border:1px solid var(--xi-line);
+  border-radius:10px;
+  background:#171717;
+}
+html[data-v5t] .xi .xi-shared-team img { grid-row:span 2;width:28px;height:28px;object-fit:contain }
+html[data-v5t] .xi .xi-shared-team strong { font:600 clamp(15px,2vw,22px)/1.2 var(--hd);overflow-wrap:anywhere }
+html[data-v5t] .xi .xi-shared-team small { color:var(--xi-gold);font:600 12px/1.3 var(--text) }
+html[data-v5t] .xi .xi-shared > .xi-note {
+  grid-column:1 / -1;
+  margin:0;
+  padding:8px 10px;
+  border-inline-start:2px solid var(--xi-gold);
+  border-radius:0 6px 6px 0;
+  background:#22201b;
+  color:#e7dfd0;
+  font-size:12px;
+  opacity:1;
+}
+html[data-v5t] .xi .xi-shared .xi-shared-field {
+  grid-area:auto / 1 / auto / -1;
+  width:min(100%,980px);
+  justify-self:center;
+}
+html[data-v5t] .xi .xi-shared-field .xi-p {
+  left:calc(7% + var(--d) * .40%);
+  top:calc(7% + var(--w) * .82%);
+  width:calc(clamp(26px,5.3%,50px) * var(--s,1));
+}
+html[data-v5t] .xi .xi-shared-field .xi-list-away .xi-p {
+  left:calc(93% - var(--d) * .40%);
+  top:calc(93% - var(--w) * .82%);
+}
+html[data-v5t] .xi .xi-shared-field .xi-ph b { font-size:clamp(13px,1.7vw,24px) }
+@media (max-width:700px) {
+  html[data-v5t] .xi .xi-shared .xi-shared-field { width:min(100%,460px) }
+  html[data-v5t] .xi .xi-shared-field .xi-p {
+    left:calc(5% + var(--w) * .90%);
+    top:calc(92% - var(--d) * .40%);
+    width:calc(clamp(21px,7%,36px) * var(--s,1));
+  }
+  html[data-v5t] .xi .xi-shared-field .xi-list-away .xi-p {
+    left:calc(95% - var(--w) * .90%);
+    top:calc(8% + var(--d) * .40%);
+  }
+  html[data-v5t] .xi .xi-shared .xi-shared-field .xi-n { width:clamp(43px,16vw,66px) }
+}
+
