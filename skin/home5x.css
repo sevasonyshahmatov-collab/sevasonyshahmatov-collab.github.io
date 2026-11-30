@@ -1,0 +1,294 @@
+/* правки владельца 28.11 к главной черновика v5 */
+:root{--gold:#d9b25f;--gold2:#f3d98f;--gold-ink:#171106;--mg:calc((min(100vw,1280px) - 2*var(--gut)) / 2.62)}
+/* золотой акцент при наведении */
+html:root .btn:hover,html:root .btn-tg:hover,html:root .hdr .btn-tg:hover,html:root .btn-line:hover,html:root .btn-dark:hover{background:var(--gold)!important;color:var(--gold-ink)!important;box-shadow:0 10px 30px -10px rgba(217,178,95,.8)!important}
+.btn-gold{background:var(--gold)!important;color:var(--gold-ink)!important}
+.btn-gold:hover{background:var(--gold2)!important}
+.seg a:hover{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--gold-ink)!important}
+.nav a::after{background:var(--gold)}
+html:root :is(.mc,.pc,.scard,.mo,.tile,.mstat):hover{border-color:var(--gold)!important}
+html:root .pc:hover h3{color:var(--gold)!important}
+html:root .door:hover .go{background:var(--gold)!important;color:var(--gold-ink)!important}
+html:root .tile:hover{background:var(--gold)!important;color:var(--gold-ink)!important}
+html:root .tile:hover :is(svg,small,b){color:var(--gold-ink)!important}
+/* без «дыр» между разделами: светлый блок без отступов и скруглений */
+html:root:root #today{margin:0!important;border-radius:0!important;box-shadow:none!important}
+/* карточки спорта — один фон */
+html:root .doors .door::before{background:linear-gradient(165deg,#1d1d1d,#0c0c0c)!important}
+html:root .doors .door{background:#141414!important}
+/* матчи: хоккей сверху, футбол снизу */
+.mgroups{margin-top:28px}
+.mgroups .mg{display:flex;align-items:center;gap:14px;font:600 30px/1 var(--head);margin:28px 0 14px}
+.mgroups .mg::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:1023px){.mrow{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.mrow{grid-template-columns:1fr}.mrow .mc:nth-child(n+4){display:none}}
+/* полноэкранное видео: смена хоккей / футбол */
+.full.rot video,.full.rot img{position:absolute;inset:0;transform:scale(1.04)!important;opacity:0;transition:opacity 1.1s ease}
+.full.rot video.on,.full.rot img.on{opacity:1}
+.rot-tag{position:absolute;left:var(--gut);bottom:40px;margin:0;display:flex;gap:10px}
+.rot-tag span{font:700 22px/1 var(--head);text-transform:uppercase;padding:10px 16px;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:6px;transition:background-color .5s,color .5s}
+.rot-tag span.on{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.full .over em{font-style:normal;color:var(--gold)}
+html:root:root .full .over{color:#fff!important;text-shadow:0 6px 30px rgba(0,0,0,.6);font-size:clamp(40px,7vw,108px);padding:0 var(--gut)}
+/* блок бота */
+.botsec{background:#0a0a0a!important;color:#f5f5f5}
+.botw{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.botw>*{min-width:0}
+.botpts{list-style:none;padding:0;margin:26px 0;display:grid;gap:0}
+.botpts li{padding:12px 0;border-top:1px solid rgba(255,255,255,.12);color:#b9b9b9}
+.botpts b{color:#fff}
+.botl .acts{display:flex;gap:10px;flex-wrap:wrap}
+.botl .small{font-size:13px;color:#8a8a8a;margin-top:14px}
+.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none;cursor:grab}
+.phones::-webkit-scrollbar{display:none}
+.phone{flex:0 0 270px;margin:0;scroll-snap-align:start;border-radius:34px;border:8px solid #232323;background:#0e1621;overflow:hidden;min-height:500px;display:flex;flex-direction:column;box-shadow:0 30px 60px -30px #000}
+.ph-top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px;background:#17212b;font-size:13px}
+.ph-top span{color:#7d8e9f}
+.ph-body{padding:12px;display:flex;flex-direction:column;gap:10px}
+.ph-h{margin:0;font-weight:800;font-size:15px}
+.ph-msg{background:#182533;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:5px;font-size:13px}
+.ph-msg small{color:#7d8e9f;font-size:11px}
+.ph-msg b{font-size:14px}
+.ph-msg span{color:#c9d4de}
+.ph-bar{display:block;height:6px;border-radius:9px;background:#2b3a49;overflow:hidden}
+.ph-bar u{display:block;height:100%;background:var(--gold)}
+.ph-note{margin:0;font-size:12px;color:#7d8e9f;text-align:center}
+.ph-nav{display:flex;align-items:center;gap:14px;justify-content:flex-end;color:#8a8a8a;font-size:13px}
+.ph-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;font-size:18px;cursor:pointer;transition:background-color .3s,color .3s}
+.ph-nav button:hover{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+@media (max-width:1023px){.botw{grid-template-columns:1fr}}
+/* как появляется прогноз: шаги выезжают по одному */
+.stack.steps{gap:18px}
+.stack.steps .scard{position:relative;top:auto!important;opacity:0;transform:translateX(90px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1),border-color .35s}
+.stack.steps .scard.on{opacity:1;transform:none}
+.stack.steps .scard:nth-child(even){margin-left:36px}
+.stack.steps .scard .n{-webkit-text-stroke-color:var(--gold)}
+.mstat{margin-top:36px;padding:22px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.ms-h{font:600 20px/1.2 var(--head);text-transform:uppercase;margin:0 0 14px}
+.ms-big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ms-big b{font:700 52px/1 var(--head)}
+.ms-big span{font:600 24px/1 var(--head);color:var(--gold)}
+.ms-bar{display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.12);margin:12px 0 8px;overflow:hidden}
+.ms-bar u{display:block;height:100%;width:0;background:var(--gold);transition:width 1.4s ease}
+.ms-cap{margin:0;font-size:13px;color:var(--ink-3)}
+.ms-rows{display:grid;margin:14px 0}
+.ms-rows p{display:flex;justify-content:space-between;margin:0;padding:9px 0;border-top:1px solid var(--line)}
+@media (max-width:809px){.stack.steps .scard:nth-child(even){margin-left:0}.stack.steps .scard{transform:translateY(40px)}}
+@media (prefers-reduced-motion:reduce){.stack.steps .scard{opacity:1;transform:none}}
+/* подвал: деталь под названием */
+.fgold{display:flex;align-items:center;gap:18px;margin:-14px 0 30px}
+.fgold i{flex:1;height:3px;background:linear-gradient(90deg,transparent,#c9962f)}
+.fgold i:last-child{background:linear-gradient(90deg,#c9962f,transparent)}
+.fgold span{font:600 18px/1 var(--head);letter-spacing:.42em;text-transform:uppercase;color:#9a742c;white-space:nowrap}
+@media (max-width:560px){.fgold span{letter-spacing:.2em;font-size:14px}}
+/* без фото игрока: за названием всегда виден каток (и там, где видео не запускается) */
+.hero .hero-bg{background:linear-gradient(rgba(7,9,15,.42),rgba(7,9,15,.42)),url(/media/skate.webp) 62% 50%/cover}
+@media (max-width:809px){.rot-tag{bottom:92px}html:root:root .full .over{bottom:96px}}
+
+/* ══ этап 1 (28.11): первый экран без наложенного «BET». Варианты: html[data-hero=a|b|c] ══ */
+.hero .mega{visibility:visible!important;font-kerning:none;font-feature-settings:"kern" 0}
+.hw{position:relative;display:inline-block;white-space:nowrap}
+.hw .mk{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em 0 .03em;margin:-.1em 0 -.03em}
+.hw .ch{display:inline-block;transform:translate3d(0,112%,0);animation:jvRise 1.6s cubic-bezier(.19,1,.22,1) forwards;animation-delay:calc(.25s + var(--i)*.08s)}
+@keyframes jvRise{to{transform:none}}
+/* блик: один раз проходит по слову; свет от курсора (ПК). Фон каждой буквы — кусок общего фона слова (--x, --W из home5x.js) */
+@property --g{syntax:'<percentage>';inherits:true;initial-value:-20%}
+@property --la{syntax:'<number>';inherits:true;initial-value:0}
+.hw{--mx:-999px;--my:-999px;animation:jvGlint 2.4s cubic-bezier(.65,0,.35,1) 1.5s forwards;transition:--la .7s ease}
+.hw.lit{--la:1}
+@keyframes jvGlint{to{--g:125%}}
+.hw .ch{-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;
+  background-size:var(--W,100%) 100%;background-position:calc(var(--x,0px) * -1) 0;
+  background-image:radial-gradient(circle at var(--mx) var(--my),rgba(243,217,143,var(--la)),rgba(217,178,95,calc(var(--la) * .55)) 90px,rgba(217,178,95,0) 230px),
+    linear-gradient(104deg,#fff calc(var(--g) - 9%),#fff4cf calc(var(--g) - 2%),#d9b25f var(--g),#fff4cf calc(var(--g) + 2%),#fff calc(var(--g) + 9%))}
+.hstamp,.hsig,.hnum{display:none}
+/* А · «Подпись» (выбор владельца): BET ровно под буквой I и шириной с неё, линия слева до BET, «аналитика матчей» справа.
+   Размеры считает home5x.js по самой букве (--bx, --bf, --ls, --ly, --ex, --mt), без JS — простой ряд */
+html[data-hero="a"] .hsig{display:flex;align-items:center;gap:22px;margin:18px 0 0;position:relative;z-index:4}
+.hsig .hl{flex:1;height:1px;background:linear-gradient(90deg,rgba(217,178,95,0),rgba(217,178,95,.55) 45%,var(--gold2));transform-origin:0 50%;transform:scaleX(0);animation:jvLine 1.8s cubic-bezier(.19,1,.22,1) 1.1s forwards}
+@keyframes jvLine{to{transform:none}}
+@keyframes jvFade{to{opacity:1}}
+.hsig .hb{font:600 17px/1 "Oswald","Arial Narrow",sans-serif;font-variation-settings:"wght" 600;letter-spacing:.3em;margin-right:-.3em;color:var(--gold2);white-space:nowrap;font-kerning:none;opacity:0;animation:jvFade 1.2s ease 1.9s forwards}
+.hsig .he{font:600 11.5px/1.35 var(--text);font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.62);white-space:nowrap;opacity:0;animation:jvFade 1.2s ease 2.1s forwards}
+html[data-hero="a"] .hsig.fit{display:block;margin-top:var(--mt);height:var(--bh)}
+.hsig.fit .hl{position:absolute;left:0;top:var(--ly);width:var(--lw)}
+.hsig.fit .hb{position:absolute;left:var(--bx);top:0;font-size:var(--bf);letter-spacing:var(--ls);margin:0}
+.hsig.fit .he{position:absolute;left:var(--ex);top:var(--ly);transform:translateY(-50%);max-width:calc(100% - var(--ex));white-space:normal}
+html[data-hero="a"] .hero .hero-row{margin-top:22px}
+/* Б · «Знак»: JARVIS чуть меньше, справа — маленький золотой штамп BET */
+html[data-hero="b"] main h1.mega,html[data-hero="b"] .hero h1.mega{font-size:calc(var(--mg)*.8)!important;position:relative}
+html[data-hero="b"] .hstamp{display:inline-flex;position:absolute;right:0;top:.04em}
+.hstamp{align-items:center;gap:.7em;font:600 calc(var(--mg)*.052)/1 var(--head);letter-spacing:.5em;padding:.7em .45em .7em 1.05em;border:1px solid rgba(217,178,95,.75);border-radius:999px;color:var(--gold2)!important;
+  background:rgba(10,10,10,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;animation:jvFade 1.2s ease 1.6s forwards;-webkit-text-fill-color:var(--gold2)}
+.hstamp i{width:.34em;height:.34em;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+/* В · «Цифра»: одна строка названия, главное — крупный процент */
+html[data-hero="c"] main h1.mega,html[data-hero="c"] .hero h1.mega{font-size:max(46px,calc(var(--mg)*.24))!important;display:flex;align-items:flex-start;gap:.22em}
+html[data-hero="c"] .hstamp{display:inline-flex;position:static;font-size:max(11px,calc(var(--mg)*.034));margin-top:.2em;padding:.55em .35em .55em .85em;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-hero="c"] .hnum{display:block;position:relative;z-index:4;margin-top:clamp(28px,5vh,56px)}
+.hnum-k{display:flex;align-items:center;gap:14px;margin:0 0 6px;font:600 12px/1 var(--text);letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.hnum-k i{width:44px;height:1px;background:var(--gold)}
+.hnum-v{margin:0;display:flex;align-items:flex-start;font:700 calc(var(--mg)*.78)/.8 var(--head);letter-spacing:-.025em;color:#fff;font-variant-numeric:tabular-nums}
+.hnum-v small{font-size:.3em;line-height:1;margin:.12em 0 0 .14em;color:var(--gold2);letter-spacing:0}
+.hnum-s{margin:calc(var(--mg)*.13) 0 0;font-size:15px;color:rgba(255,255,255,.66)}
+.hnum-s b{color:#fff;font-weight:600}
+html[data-hero="c"] .hero-score{display:none!important}
+html[data-hero="c"] .hero .hero-row{margin-top:0;order:-1;margin-bottom:22px}
+html[data-hero="c"] .hero-bot{max-width:none}
+@media (min-width:1024px){html[data-hero="c"] .hero-bot{position:absolute;right:var(--gut);bottom:40px;max-width:540px;text-align:left}}
+@media (max-width:809px){
+  .hsig .he{font-size:9.5px;letter-spacing:.2em}
+  html[data-hero="b"] .hstamp{top:auto;bottom:-1.9em;font-size:12px}
+  html[data-hero="b"] .hero .hero-row{margin-top:46px}
+  html[data-hero="c"] .hnum-v{font-size:calc(var(--mg)*1.02)}
+  html[data-hero="c"] .hnum-s{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){.hw .ch{animation:none;transform:none}.hw{animation:none}.hsig .hl{animation:none;transform:none}.hsig .hb,.hsig .he,.hstamp{animation:none;opacity:1}}
+/* А: чернила JARVIS ровно по ширине колонки (2,739 кегля по файлу шрифта; J начинается на 0,01172), на низких экранах — не выше 52 % высоты */
+html[data-hero="a"] .hero .wrap{container-type:inline-size}
+html[data-hero="a"] main .hero h1.mega,html[data-hero="a"] body .hero h1.mega{font-size:min(calc(100cqw / 2.739),52svh)!important;margin-left:-.01172em!important;letter-spacing:0!important}
+html[data-hero="a"] .hsig,html[data-hero="a"] .hero h1.mega{flex-shrink:0}
+.hsig.fit .he{letter-spacing:.24em}
+/* параллакс фона (Locomotive, speed -0.35): фон выше экрана на 40 %, чтобы при сдвиге вниз сверху не было пустоты */
+html.lenis .hero .hero-bg[data-scroll]{top:-40%;will-change:transform}
+html.lenis .hero .hero-bg[data-scroll] :is(video,img){object-position:50% 72%}
+html.lenis .hero .hero-bg[data-scroll]{background-position:62% 78%}
+
+/* ══════════ этап 3 (28.11): остальная главная — тот же язык, что у первого экрана и разделов ══════════ */
+/* подписи над заголовками: тонкая золотая черта вместо ромба */
+html:root .tag{display:flex!important;align-items:center;gap:14px;font:700 12px/1 var(--text)!important;letter-spacing:.28em!important;text-transform:uppercase;color:#8d8d8d!important}
+html:root .tag::before{content:""!important;width:32px!important;height:1px!important;background:var(--gold)!important;border-radius:0!important;transform:none!important;flex:none}
+.h5-ln{padding-bottom:.04em}
+/* «Выберите спорт»: одна подложка, схема площадки тонкими линиями, линии прорисовываются при появлении */
+html:root .doors .door{min-height:600px;padding:32px;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(165deg,#161616,#0b0b0b)!important;transition:border-color .5s,transform .6s cubic-bezier(.19,1,.22,1)}
+html:root .doors .door::before{background:radial-gradient(70% 50% at 50% 30%,rgba(217,178,95,.08),transparent 70%)!important}
+html:root .doors .door::after{background:linear-gradient(180deg,transparent 45%,rgba(8,8,8,.94) 78%)!important}
+html:root .doors .door:hover{border-color:rgba(217,178,95,.6);transform:translateY(-4px)}
+.door .art{position:absolute;z-index:-1;left:50%;top:64px;width:min(68%,300px);height:auto;transform:translateX(-50%);overflow:visible}
+.door .art path{stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.door .art path.w{stroke:rgba(255,255,255,.24)}
+.door .art path.g{stroke:var(--gold);stroke-width:1.4}
+.door:hover .art path.w{stroke:rgba(255,255,255,.4)}
+html.h5-draw .door .art path{stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.65,0,.35,1)}
+html.h5-draw .door.drawn .art path{stroke-dashoffset:0}
+html.h5-draw .door.drawn .art path.g{transition-delay:.6s}
+html:root .doors .door h3{color:#fff!important}
+html:root .doors .door:hover h3{color:var(--gold2)!important}
+html:root .doors .door .go{background:#fff!important;color:#0a0a0a!important;border-radius:999px!important;padding:12px 20px!important}
+html:root .doors .door:hover .go{background:var(--gold)!important;color:var(--gold-ink)!important}
+html:root .doors .door.bb{opacity:.72}
+html:root .doors .door.bb .go{background:rgba(255,255,255,.08)!important;color:#bbb!important}
+/* «Ближайшие матчи»: карточки с воздухом, золотой hover */
+html:root #today .mc{border-radius:20px!important;border:1px solid #e6e3da!important;box-shadow:none!important;padding:22px 24px!important;transition:border-color .3s,transform .4s cubic-bezier(.19,1,.22,1),box-shadow .4s!important}
+html:root #today .mc:hover{border-color:var(--gold)!important;transform:translateY(-2px);box-shadow:0 24px 48px -30px rgba(0,0,0,.3)!important}
+html:root #today .mgroups .mg{font-size:34px;letter-spacing:.005em;margin:40px 0 18px}
+html:root #today .mgroups .mg::after{height:1px;background:linear-gradient(90deg,var(--gold),transparent 80%)}
+/* итоги по месяцам: золотая линия графика вместо кислотной, «за всё время» — золотая рамка */
+html:root #results .mo{border-radius:20px!important}
+html:root #results .mo:last-child{border-color:rgba(217,178,95,.55)!important;background:linear-gradient(165deg,rgba(217,178,95,.08),rgba(255,255,255,.02))!important}
+html:root #chart polyline{stroke:var(--gold2)!important}
+html:root #chart circle{fill:var(--gold)!important;stroke:none!important}
+html:root #chart text.end{fill:var(--gold2)!important}
+html:root #chart :is(path.area,polygon){fill:rgba(217,178,95,.08)!important}
+/* светлые блоки: «Последние авторские прогнозы», бот с экранами, «Вопросы» */
+html:root:root section.h5-light:not(#x){background:#f4f4f1!important;color:#0a0a0a!important}
+html:root:root section.h5-light:not(#x) :is(.h2,h2,h3){color:#0a0a0a!important}
+html:root:root section.h5-light:not(#x) :is(.sub,.small){color:#555!important}
+html:root:root section.h5-light:not(#x) .tag{color:#6b6b6b!important}
+html:root:root section.h5-light:not(#x) a.more{color:#0a0a0a!important;border-bottom:1px solid var(--gold)}
+/* прогнозы — ровная сетка белых карточек */
+html:root #fresh #feed{align-items:stretch!important}
+html:root #fresh #feed>.pc{margin-top:0!important;translate:none!important;transform:none!important;background:#fff!important;border:1px solid #e6e3da!important;border-radius:20px!important;padding:24px!important;color:#0a0a0a!important;box-shadow:none!important;transition:border-color .3s!important}
+html:root #fresh #feed>.pc:hover{border-color:var(--gold)!important}
+html:root #fresh #feed>.pc :is(h3,b){color:#0a0a0a!important}
+html:root #fresh #feed>.pc :is(p){color:#555!important}
+/* бот на светлом: телефоны тёмные, кнопки — золото и контур */
+html:root .botsec.h5-light .botpts li{border-top-color:#e2dfd6!important;color:#555!important}
+html:root .botsec.h5-light .botpts b{color:#0a0a0a!important}
+html:root .botsec.h5-light .phone{box-shadow:0 40px 80px -40px rgba(0,0,0,.55)!important;border-color:#1b1b1b!important}
+html:root .botsec.h5-light .phone :is(p,b,span,small){color:inherit}
+html:root .botsec.h5-light .btn-line{border-color:#0a0a0a!important;color:#0a0a0a!important}
+html:root .botsec.h5-light .ph-nav{color:#6b6b6b}
+html:root .botsec.h5-light .ph-nav button{border-color:#cfcbc0;color:#0a0a0a}
+/* «Вопросы» на светлом */
+html:root #faq.h5-light :is(details,.qa,li){border-color:#e2dfd6!important}
+html:root #faq.h5-light :is(summary,button){color:#0a0a0a!important}
+html:root #faq.h5-light :is(summary,button) svg{color:#0a0a0a!important}
+html:root #faq.h5-light details p{color:#555!important}
+@media (max-width:809px){html:root .doors .door{min-height:480px}.door .art{width:min(58%,220px);top:56px}}
+@media (prefers-reduced-motion:reduce){html.h5-draw .door .art path{stroke-dashoffset:0;transition:none}}
+/* этап 3 — правки по скриншотам */
+html:root #fresh #feed>.pc .st{background:#f1efe8!important;color:#555!important;border:1px solid #e2dfd6}
+html:root #fresh #feed>.pc .st.w{background:#eaf6ee!important;color:#1d7a43!important;border-color:#cfe9d8}
+html:root #fresh #feed>.pc .st.l{background:#fdeced!important;color:#b4232f!important;border-color:#f6d3d6}
+html:root #fresh #feed>.pc a.st,html:root #fresh #feed>.pc .st:not(.w):not(.l){background:#0a0a0a!important;color:#fff!important;border-color:#0a0a0a}
+html:root .botsec.h5-light .phone{color:#fff!important}
+html:root .botsec.h5-light .phone :is(b,.ph-h,.ph-top b){color:#fff!important}
+html:root .botsec.h5-light .phone .ph-msg span{color:#c9d4de!important}
+html:root .botsec.h5-light .phone :is(small,.ph-note,.ph-top span){color:#7d8e9f!important}
+html:root .botsec.h5-light .phones{background:none!important}
+html:root .botsec.h5-light .btn:not(.btn-gold){border:1px solid #0a0a0a!important;color:#0a0a0a!important;background:none!important}
+html:root .botsec.h5-light .btn:not(.btn-gold) *{color:#0a0a0a!important}
+.door .art{top:58px;width:min(52%,230px);max-height:44%}
+@media (max-width:809px){.door .art{width:min(46%,180px);top:52px}}
+@media (max-width:809px){html:root .doors .door{min-height:520px}.door .art{width:min(38%,150px);top:56px}}
+
+/* ── «Вся аналитика в боте»: лента настоящих экранов (bs5.js) ── */
+.bs5{position:relative;overflow:hidden;padding:8px 0 4px;outline:0;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+.bs5:focus-visible{box-shadow:0 0 0 2px var(--gold);border-radius:24px}
+.bs5-track{display:flex;gap:28px;width:max-content;will-change:transform}
+.bs5-it{--d:0;flex:none;width:270px;margin:0;transform:scale(calc(1 - var(--d) * .14));opacity:calc(1 - var(--d) * .5);transform-origin:50% 55%;cursor:pointer}
+.bs5-it.on{cursor:grab}
+.bs5-it figcaption{margin:0 0 14px;text-align:center;font:700 12px/1 var(--text);letter-spacing:.22em;text-transform:uppercase;color:#6b6b6b;transition:color .4s}
+.bs5-it.on figcaption{color:#0a0a0a}
+.bs5-dev{padding:9px;border-radius:40px;background:#111;box-shadow:0 40px 80px -40px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.bs5-it.on .bs5-dev{box-shadow:0 50px 90px -40px rgba(0,0,0,.7),0 0 0 1px rgba(217,178,95,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
+.bs5-scr{position:relative;height:512px;border-radius:31px;overflow:hidden;background:#17212b}
+.bs5-scr img{display:block;width:100%;height:auto;pointer-events:none}
+.bs5-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:26px}
+.bs5-nav>button{width:46px;height:46px;border-radius:50%;border:1px solid #cfcbc0;background:none;color:#0a0a0a;font-size:18px;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
+.bs5-nav>button:hover{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.bs5-dots{display:flex;gap:10px}
+.bs5-dots button{width:8px;height:8px;padding:0;border-radius:999px;border:0;background:#cfcbc0;cursor:pointer;transition:width .5s cubic-bezier(.19,1,.22,1),background-color .3s}
+.bs5-dots button.on{width:28px;background:var(--gold)}
+/* до загрузки GSAP и без него — обычная прокрутка вбок */
+.bs5:not(.bs5-ready) .bs5-track{overflow-x:auto;scroll-snap-type:x mandatory;width:auto;padding:0 calc(50% - 135px);scrollbar-width:none}
+.bs5:not(.bs5-ready) .bs5-track::-webkit-scrollbar{display:none}
+.bs5:not(.bs5-ready) .bs5-it{scroll-snap-align:center;transform:none;opacity:1}
+.bs5.bs5-native .bs5-nav>button{display:none}
+html:root:root section.h5-light:not(#x) .bs5 figcaption{color:#6b6b6b!important}
+html:root:root section.h5-light:not(#x) .bs5 .bs5-it.on figcaption{color:#0a0a0a!important}
+@media (max-width:640px){.bs5-it{width:230px}.bs5-scr{height:436px}.bs5-dev{border-radius:34px;padding:8px}.bs5-scr{border-radius:26px}}
+@media (prefers-reduced-motion:reduce){.bs5-dots button{transition:none}}
+.bs5{padding:8px 0 64px;margin-bottom:-56px}
+.bs5-dev{box-shadow:0 26px 50px -30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08)}
+.bs5-it.on .bs5-dev{box-shadow:0 30px 56px -30px rgba(0,0,0,.5),0 0 0 1px rgba(217,178,95,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
+html:root .botsec.h5-light .botr{background:none!important;box-shadow:none!important}
+/* заголовок блока бота длиннее (29.11): ПК — 2 строки, телефон — 3–4 */
+html:root #table.botsec #tbh{font-size:clamp(34px,3.3vw,52px)!important;line-height:.98!important;max-width:none;overflow-wrap:normal;hyphens:none}
+@media (max-width:640px){html:root #table.botsec #tbh{font-size:clamp(32px,9.6vw,42px)!important}}
+@media (min-width:1024px){html:root #table.botsec .botw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}html:root #table.botsec #tbh{font-size:clamp(36px,3.1vw,44px)!important;white-space:nowrap}}
+@media (max-width:1023px){#tbh .tbh-br{display:none}}
+
+/* ══ «Честная статистика» (29.11): светлый блок между тёмными «Итогами» и «Как появляется прогноз» ══ */
+html:root:root #honest-stats:not(#x){background:#f5f3ee!important;color:#121212!important;border-top:0!important}
+#honest-stats .hst5-h{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 48px}
+html:root:root #honest-stats:not(#x) :is(.h2,h2){color:#0a0a0a!important}
+html:root:root #honest-stats:not(#x) .tag{color:#5c5c5c!important}
+#honest-stats .hst5-sub{margin:0;max-width:24em;font:500 17px/1.5 var(--text);color:#454545}
+.hst5-n{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.hst5-n li{display:flex;flex-direction:column;gap:14px;padding:32px 28px 30px;border-radius:24px;background:#0f0f0f;border:1px solid #0f0f0f}
+.hst5-n b{font:700 clamp(40px,4.2vw,68px)/.9 var(--head);letter-spacing:-.01em;color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hst5-n span{font:500 14.5px/1.45 var(--text);color:#c4c4c4}
+.hst5-f{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:32px;flex-wrap:wrap}
+.hst5-f [data-hst="since"]{font:600 13px/1.4 var(--text);color:#5c5c5c}
+html:root:root #honest-stats:not(#x) .hst5-more{font:700 16px/1 var(--text);color:#0a0a0a!important;border-bottom:1px solid var(--gold);padding-bottom:4px;text-decoration:none}
+@media (max-width:1023px){.hst5-n{grid-template-columns:repeat(2,minmax(0,1fr))}#honest-stats .hst5-h{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.hst5-n li{padding:22px 18px}.hst5-n b{font-size:clamp(36px,11vw,52px)}}
+.hst5-n small{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font:500 12px/1.45 var(--text);color:#a8a8a8}
+.hst5-links{display:inline-flex;gap:24px;flex-wrap:wrap}
+
+.hdr .sbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:1px solid var(--rule);border-radius:8px;background:var(--paper-2);color:var(--ink);cursor:pointer}
+.hdr .sbtn svg{width:20px;height:20px}
+.hdr .sbtn :is(kbd,.sb-t){display:none}
+@media(max-width:809px){.hdr .sbtn{margin-left:auto}.hdr .sbtn~.burger{margin-left:0}}

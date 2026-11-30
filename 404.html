@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="ru" data-theme="a">
-<head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><script>/*тема: «Ночная арена» по умолчанию; ?bg=0 — старая*/(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("bg");if(q!==null)sessionStorage.setItem("jv-bg",/^[abcn]$/.test(q)?q:"0");var b=sessionStorage.getItem("jv-bg");if(b===null)b="n";if(b&&b!=="0")d.dataset.bg=b}catch(e){d.dataset.bg="n"}})()</script>
+<head><meta charset="utf-8"><meta name="theme-color" content="#0a0a0a"><script>(function(){var d=document.documentElement,t;try{t=new URLSearchParams(location.search).get("theme");if(t==="bw"||t==="alt")sessionStorage.setItem("v5t",t);t=sessionStorage.getItem("v5t")}catch(e){}d.dataset.v5t=t==="alt"?"alt":"bw"})()</script><script>/* v5: декоративный motion.js (его подключает nav.js) не грузим — анимации делает «кожа» */(function(){var a=Node.prototype.appendChild;Node.prototype.appendChild=function(n){if(n&&((n.tagName==="SCRIPT"&&/\/assets\/(motion\.js|bgv\/)/.test(n.src||""))||(n.tagName==="LINK"&&/\/assets\/bgv\//.test(n.href||""))))return n;return a.call(this,n)}})()</script><link rel="preload" as="font" type="font/woff2" href="/skin/fonts/oswald-cyrillic.woff2" crossorigin>
+
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><script>/*тема: «Ночная арена» по умолчанию; ?bg=0 — старая*/(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("bg");if(q!==null)sessionStorage.setItem("jv-bg",/^[abcn]$/.test(q)?q:"0");var b=sessionStorage.getItem("jv-bg");if(b===null)b="n";if(b&&b!=="0")d.dataset.bg=b}catch(e){d.dataset.bg="n"}})()</script>
 <!-- 404.html открывается по любому адресу (/khl/нет/такого/): все пути страницы — от корня сайта. Сайт в корне (github.io пользователя или свой домен) -->
 <base href="/"><!--jv-pl--><link rel="preload" as="script" href="assets/efir/efir-loader.js"><link rel="preload" as="script" href="assets/palettes.js"><link rel="preload" as="script" href="assets/nav.js"><link rel="preload" as="script" href="data/today.js"><link rel="preload" as="script" href="data/model.js"><link rel="preload" as="script" href="data/matchlinks.js"><link rel="preload" as="script" href="assets/footer.js"><!--/jv-pl-->
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -9,7 +10,7 @@
 <title>Такой страницы нет — JARVIS</title>
 <meta name="description" content="Страница не найдена. Матчи дня, хоккей и футбол — на главных разделах JARVIS.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#060b1a">
+
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
@@ -46,6 +47,8 @@
 </style>
 <script src="assets/efir/efir-loader.js"></script>
 <script src="assets/palettes.js"></script>
+
+<link rel="stylesheet" href="/skin/skin5.css?v=202611290917"><script src="/skin/money5.js?v=202611290917"></script><script defer src="/skin/contrast5.js?v=202611290917"></script><link rel="stylesheet" href="/skin/hdr5.css?v=202611290917"><script defer src="/skin/hdr5.js?v=202611290917"></script><link rel="icon" href="/favicon.ico?v=4" sizes="48x48"><link rel="icon" href="/icon-32.png?v=4" sizes="32x32" type="image/png"><link rel="icon" href="/icon-16.png?v=4" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180"><link rel="manifest" href="/site.webmanifest?v=4">
 </head>
 <body>
 <a class="skip" href="#main" onclick="var m=document.getElementById('main');if(m){m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();return false}">К содержанию</a>
@@ -54,7 +57,7 @@
   <small>Ошибка 404</small>
   <h1>Такой страницы нет</h1>
   <p>Ссылка устарела или в адресе опечатка. Вернитесь к матчам или выберите раздел.</p>
-  <div class="nf-links"><a href="matches.html">Матчи дня</a><a href="hockey/index.html">Хоккей</a><a href="football/index.html">Футбол</a></div>
+  <div class="nf-links"><a href="/matches.html">Матчи дня</a><a href="/hockey/">Хоккей</a><a href="/football/">Футбол</a></div>
   <a class="btn btn-tg" href="https://t.me/jarvibet" target="_blank" rel="noopener">Получать прогнозы — бесплатно</a>
   <section class="nf-next" id="nf-next" aria-labelledby="nf-next-h" hidden><h2 id="nf-next-h">Ближайшие матчи</h2><ul id="nf-list"></ul></section>
 </main>
@@ -71,8 +74,10 @@ const em=(id,lg)=>`<img src="assets/${lg==='khl'||lg==='nhl'?'em':'fc'}/${esc(id
 const LG={khl:'КХЛ',nhl:'НХЛ'},when=t=>{const d=day(ms(t));return d===day(now)?'сегодня':d===day(now+864e5)?'завтра':+d.slice(8,10)+'.'+d.slice(5,7)};
 const list=T.matches.filter(m=>ms(m.t)>now).sort((a,b)=>ms(a.t)-ms(b.t)).slice(0,6);if(!list.length)return;
 document.getElementById('nf-list').innerHTML=list.map(m=>{const md=M[m.key],p=md&&md.p1!=null&&md.p2!=null&&md.p1!==md.p2?(md.p1>md.p2?[m.hn,md.p1]:[m.an,md.p2]):null;
- return `<li><a href="${esc(L[m.key]||(LG[m.lg]?'hockey/index.html':'football/index.html'))}"><time>${esc(m.t.slice(11))}<small>${when(m.t)} · ${esc(LG[m.lg]||FL[m.lg]||'')}</small></time><span class="nf-em" aria-hidden="true">${em(m.h,m.lg)}${em(m.a,m.lg)}</span><b>${esc(m.hn)} — ${esc(m.an)}</b><span>${p?'По модели: '+esc(p[0])+' · '+Math.round(p[1]*100)+' %':'Время московское'}</span></a></li>`}).join('');
+ return `<li><a href="/${esc(L[m.key]||(LG[m.lg]?'hockey/index.html':'football/index.html'))}"><time>${esc(m.t.slice(11))}<small>${when(m.t)} · ${esc(LG[m.lg]||FL[m.lg]||'')}</small></time><span class="nf-em" aria-hidden="true">${em(m.h,m.lg)}${em(m.a,m.lg)}</span><b>${esc(m.hn)} — ${esc(m.an)}</b><span>${p?'По модели: '+esc(p[0])+' · '+Math.round(p[1]*100)+' %':'Время московское'}</span></a></li>`}).join('');
 document.getElementById('nf-next').hidden=false})();</script>
-<script src="assets/footer.js"></script>
+<script src="/skin/footer5.js"></script>
+
+<script defer src="/skin/skin5.js?v=202611290917"></script>
 </body>
 </html>
