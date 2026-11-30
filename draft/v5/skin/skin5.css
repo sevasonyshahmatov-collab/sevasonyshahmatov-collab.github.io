@@ -39,6 +39,8 @@ img[src*="/em/"],img[src*="/fc/"],img[src*="crest"]{transition:transform .45s cu
 a:hover img[src*="/em/"],a:hover img[src*="/fc/"],li:hover img[src*="/em/"]{transform:scale(1.07)}
 /* таблицы: закреплённая шапка; на телефоне — прокрутка вбок с закреплённым первым столбцом */
 main table thead th{position:sticky;top:var(--jv-top);z-index:3;background:var(--v5-bg2)}
+/* Шапка таблицы матча — только статическая: sticky перекрывал верхнюю строку при якорном переходе. */
+html.lay-match main table.mq-ha thead th{position:static!important;top:auto!important;z-index:auto!important}
 .jv-tscroll{overflow-x:auto!important;-webkit-overflow-scrolling:touch;max-width:100%}
 .jv-tscroll table thead th{top:0}
 @media (max-width:809px){.jv-tscroll table th:first-child,.jv-tscroll table td:first-child{position:sticky;left:0;z-index:2;background:var(--v5-bg2)}}
