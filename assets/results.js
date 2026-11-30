@@ -73,17 +73,19 @@ if(D.sum.cal&&D.sum.cal.length){
 
 /* ── список ── */
 /* последние 20, дальше — «Показать ещё» (задание 14.11, п. 8: список занимал 11 экранов на телефоне) */
-const STEP=20;const F={sport:'all',src:'all',res:'all',m:'all'};let shown=STEP;
+const STEP=20;const F={sport:'all',kind:'all',src:'all',res:'all',m:'all'};let shown=STEP;
 const months=[...new Set(D.picks.map(p=>p.d.slice(0,7)))];
 const MN=['','Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const groups=[
- ['sport','Вид',[['all','Все'],['hockey','Хоккей'],['football','Футбол'],['express','Экспрессы']]],
+ ['kind','Тип ставки',[['all','Все'],['single','Одиночные'],['express','Экспрессы']]],
+ ['sport','Вид',[['all','Все'],['hockey','Хоккей'],['football','Футбол']]],
  ['src','Чья ставка',[['all','Все'],['model','По модели'],['author','Выбор автора']]],
  ['res','Итог',[['all','Все'],['w','Зашло'],['l','Не зашло']]],
  ['m','Месяц',[['all','Все месяцы'],...months.map(m=>[m,MN[+m.slice(5)]])]]
 ];
 $('#rs-filters').innerHTML=groups.map(g=>`<div class="rs-fg" role="group" aria-label="${g[1]}">${g[2].map(o=>`<button type="button" data-f="${g[0]}" data-v="${o[0]}" aria-pressed="${o[0]==='all'}">${o[1]}</button>`).join('')}</div>`).join('');
-const pass=p=>(F.sport==='all'||(F.sport==='express'?p.kind==='express':p.kind==='single'&&p.sport===F.sport))
+const pass=p=>(F.kind==='all'||p.kind===F.kind)
+ &&(F.sport==='all'||p.kind==='single'&&p.sport===F.sport)
  &&(F.src==='all'||(p.kind==='single'&&p.src===F.src))&&(F.res==='all'||p.r===F.res)&&(F.m==='all'||p.d.slice(0,7)===F.m);
 const row=p=>{
  const ex=p.kind==='express',fb=p.sport==='football';
