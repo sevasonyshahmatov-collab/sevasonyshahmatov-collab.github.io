@@ -17,6 +17,11 @@ html.p5 main .plgo{border-color:rgba(255,255,255,.18)!important}
 html.p5 main .rs.ot{background:#3a3a3a!important}
 html.p5 main .lgp{background:#000!important;box-shadow:0 0 0 1px rgba(255,255,255,.14)!important}
 html.p5 main th{background:#111!important;color:#8d8d8d!important;font:700 11px/1.2 var(--p5f)!important;letter-spacing:.16em;text-transform:uppercase}
+/* Шапка таблицы «Дома и в гостях»: оставляем нормальную высоту и читаемую подпись команды. */
+html.p5 main table.mq-ha thead th{position:static!important;top:auto!important;z-index:auto!important;vertical-align:bottom!important;letter-spacing:0!important;text-transform:none!important}
+html.p5 main table.mq-ha thead th .mq-th{display:grid!important;justify-items:center;align-content:start;gap:5px;min-height:80px;font:800 15px/1.15 var(--display)!important;letter-spacing:0!important;text-transform:none!important}
+html.p5 main table.mq-ha thead th .mq-th>span{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+html.p5 main table.mq-ha thead th .mq-th>small{display:block;font:600 12px/1 var(--display)!important;letter-spacing:0!important;text-transform:none!important}
 html.p5 main th.cl{color:#8d8d8d!important}
 
 /* ── заголовки: H1 героя — Oswald заглавными; заголовки разделов — подпись с золотой чертой + крупный Oswald ── */
