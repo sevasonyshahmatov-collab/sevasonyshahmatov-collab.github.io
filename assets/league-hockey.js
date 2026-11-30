@@ -121,7 +121,7 @@ function build(SE,PL){
  /* блок «Бомбардиры и лидеры» убран со страницы лиги (владелец 17.11): игроки — на отдельной странице «Игроки» */
  /* 17.11: цифры шапки «набегают» при появлении */
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('#hero .facts b.num').forEach(b=>{const n=b.firstChild;if(!n||n.nodeType!==3)return;const to=parseInt(n.nodeValue,10);if(!(to>0))return;
-  const t0=performance.now(),D=900;const tick=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);n.nodeValue=String(Math.round(to*e));if(k<1)requestAnimationFrame(tick)};n.nodeValue='0';requestAnimationFrame(tick)});
+  const t0=performance.now(),D=900;const tick=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);n.nodeValue=String(Math.round(to*e));if(k<1)requestAnimationFrame(tick)};n.nodeValue=String(to);/* значения не мигают нулями до завершения счётчика */});
  JV.reveal();JV.fitWords('.lgname h1,.sec-head h2');
  /* страница строится после загрузки данных — якорь из адреса (#clubs, #next…) докручиваем сами */
  if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),60)}
