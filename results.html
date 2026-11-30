@@ -1,43 +1,61 @@
 <!doctype html>
 <html lang="ru" data-theme="a">
-<head>
-<meta charset="utf-8"><!--jv-pl--><link rel="preload" as="script" href="assets/efir/efir-loader.js"><link rel="preload" as="script" href="assets/palettes.js"><link rel="preload" as="script" href="assets/nav.js"><link rel="preload" as="script" href="assets/footer.js"><link rel="preload" as="script" href="/data/results.js"><link rel="preload" as="script" href="assets/results.js"><!--/jv-pl--><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><script>/*тема: «Ночная арена» по умолчанию; ?bg=0 — старая*/(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("bg");if(q!==null)sessionStorage.setItem("jv-bg",/^[abcn]$/.test(q)?q:"0");var b=sessionStorage.getItem("jv-bg");if(b===null)b="n";if(b&&b!=="0")d.dataset.bg=b}catch(e){d.dataset.bg="n"}})()</script>
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<head><meta charset="utf-8"><meta name="theme-color" content="#0a0a0a"><base href="/"><script>(function(){var d=document.documentElement,t;try{t=new URLSearchParams(location.search).get("theme");if(t==="bw"||t==="alt")sessionStorage.setItem("v5t",t);t=sessionStorage.getItem("v5t")}catch(e){}d.dataset.v5t=t==="alt"?"alt":"bw"})()</script><script>/* v5: декоративный motion.js (его подключает nav.js) не грузим — анимации делает «кожа» */(function(){var a=Node.prototype.appendChild;Node.prototype.appendChild=function(n){if(n&&((n.tagName==="SCRIPT"&&/\/assets\/(motion\.js|bgv\/)/.test(n.src||""))||(n.tagName==="LINK"&&/\/assets\/bgv\//.test(n.href||""))))return n;return a.call(this,n)}})()</script><link rel="preload" as="font" type="font/woff2" href="/skin/fonts/oswald-cyrillic.woff2" crossorigin>
+<script>/*тема: «Ночная арена» по умолчанию; ?bg=0 — старая*/(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("bg");if(q!==null)sessionStorage.setItem("jv-bg",/^[abcn]$/.test(q)?q:"0");var b=sessionStorage.getItem("jv-bg");if(b===null)b="n";if(b&&b!=="0")d.dataset.bg=b}catch(e){d.dataset.bg="n"}})()</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Итоги прогнозов: все ставки канала со счётом и ссылкой на пост | JARVIS</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#060b1a">
+
+
 <link rel="stylesheet" href="assets/v3a.css">
 <link rel="stylesheet" href="assets/nav.css">
 <link rel="stylesheet" href="assets/home.css">
-<link rel="stylesheet" href="assets/results.css">
-<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-<link rel="manifest" href="site.webmanifest">
-<script src="assets/efir/efir-loader.js"></script>
-<script src="assets/palettes.js"></script>
+<link rel="stylesheet" href="assets/results.css" media="print" onload="this.media=&#39;all&#39;">
 <!--seo:begin-->
+
+
+
+
+
+
+
+
+<!--seo:end-->
+<!--jv-pl--><link rel="preload" as="script" href="assets/nav.js"><link rel="preload" as="script" href="assets/footer.js"><link rel="preload" as="script" href="/data/results.js"><link rel="preload" as="script" href="assets/results.js"><!--/jv-pl-->
+<link rel="stylesheet" href="/skin/skin5.css?v=202611290917"><script src="/skin/money5.js?v=202611290917"></script><script defer src="/skin/contrast5.js?v=202611290917"></script><link rel="stylesheet" href="/skin/hdr5.css?v=202611290917"><script defer src="/skin/hdr5.js?v=202611290917"></script>
+<link rel="stylesheet" href="/skin/lay5.css?v=202611290917">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48"><link rel="icon" href="/icon-32.png?v=4" sizes="32x32" type="image/png"><link rel="icon" href="/icon-16.png?v=4" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180"><link rel="manifest" href="/site.webmanifest?v=4">
+
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Итоги прогнозов: все ставки канала со счётом и ссылкой на пост | JARVIS</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Все прогнозы канала @jarvibet на хоккей и футбол: что зашло и что нет, со счётом матча и ссылкой на пост. Отдельно — ставки по модели, выбор автора и экспрессы.">
 <link rel="canonical" href="https://jarvisbet.ru/results.html">
 <meta property="og:url" content="https://jarvisbet.ru/results.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="JARVIS"><meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Итоги прогнозов: все ставки канала со счётом и ссылкой на пост | JARVIS"><meta property="og:description" content="Все прогнозы канала @jarvibet на хоккей и футбол: что зашло и что нет, со счётом матча и ссылкой на пост. Отдельно — ставки по модели, выбор автора и экспрессы.">
-<meta property="og:image" content="https://jarvisbet.ru/assets/og/og-home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Итоги прогнозов: все ставки канала со счётом и ссылкой на пост | JARVIS"><meta name="twitter:description" content="Все прогнозы канала @jarvibet на хоккей и футбол: что зашло и что нет, со счётом матча и ссылкой на пост. Отдельно — ставки по модели, выбор автора и экспрессы."><meta name="twitter:image" content="https://jarvisbet.ru/assets/og/og-home.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JARVIS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Итоги прогнозов: все ставки канала со счётом и ссылкой на пост | JARVIS">
+<meta property="og:description" content="Все прогнозы канала @jarvibet на хоккей и футбол: что зашло и что нет, со счётом матча и ссылкой на пост. Отдельно — ставки по модели, выбор автора и экспрессы.">
+<meta property="og:image" content="https://jarvisbet.ru/assets/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Итоги прогнозов: все ставки канала со счётом и ссылкой на пост | JARVIS">
+<meta name="twitter:description" content="Все прогнозы канала @jarvibet на хоккей и футбол: что зашло и что нет, со счётом матча и ссылкой на пост. Отдельно — ставки по модели, выбор автора и экспрессы.">
+<meta name="twitter:image" content="https://jarvisbet.ru/assets/og/og-home.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Итоги прогнозов: все ставки канала со счётом и ссылкой на пост | JARVIS","description":"Все прогнозы канала @jarvibet на хоккей и футбол: что зашло и что нет, со счётом матча и ссылкой на пост. Отдельно — ставки по модели, выбор автора и экспрессы.","inLanguage":"ru","isPartOf":{"@id":"https://jarvisbet.ru/#site"},"url":"https://jarvisbet.ru/results.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://jarvisbet.ru/"},{"@type":"ListItem","position":2,"name":"Итоги прогнозов","item":"https://jarvisbet.ru/results.html"}]}]}</script>
-<!--seo:end-->
 </head>
 <body>
-<a class="skip" href="#main">К содержанию</a>
+<a class="skip" href="/results.html#main">К содержанию</a>
 <header class="hd" id="hd">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="JARVIS, главная">JAR<i>V</i>IS</a>
+    <a class="logo" href="/" aria-label="JARVIS, главная">JAR<i>V</i>IS</a>
     <nav class="seg" aria-label="Вид спорта">
-      <a href="hockey/index.html">Хоккей</a>
-      <a href="football/index.html">Футбол</a>
+      <a href="/hockey/">Хоккей</a>
+      <a href="/football/">Футбол</a>
     </nav>
-    <nav class="nav" aria-label="Разделы"><a href="index.html#today">Сегодня</a><a href="model.html">Модель</a><a href="results.html" aria-current="page">Итоги</a><a href="index.html#faq">Вопросы</a></nav>
+    <nav class="nav" aria-label="Разделы"><a href="/#today">Сегодня</a><a href="/model.html">Модель</a><a href="/results.html" aria-current="page">Итоги</a><a href="/#faq">Вопросы</a></nav>
     <a class="btn btn-tg" href="https://t.me/jarvibet" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 3.2 2.9 10.4c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5ZM8.3 13.2l9.6-6c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4-1.6-5Z"/></svg><span>Получать прогнозы — бесплатно</span></a>
   </div>
 </header>
@@ -45,7 +63,7 @@
 <main id="main">
 <section class="hm rs-top" aria-labelledby="rs-h">
   <div class="wrap">
-    <p class="crumbs"><a href="index.html">Главная</a> › Итоги</p>
+    <p class="crumbs"><a href="/">Главная</a> › Итоги</p>
     <h1 id="rs-h">Итоги прогнозов</h1>
     <p class="lead" id="rs-lead">Все прогнозы канала @jarvibet: что зашло, что нет, со счётом матча и ссылкой на пост.</p>
     <p class="rs-trust">Каждая строка ведёт на пост в канале с временем публикации. Скриншотам без ссылки не верьте.</p>
@@ -112,8 +130,10 @@
 </main>
 
 <script src="assets/nav.js"></script>
-<script src="assets/footer.js"></script>
+<script src="/skin/footer5.js?v=202611290917"></script>
 <script src="/data/results.js"></script>
 <script src="assets/results.js"></script>
+<script defer src="/skin/skin5.js?v=202611290917"></script>
+<script defer src="/skin/lay5.js?v=202611290917"></script>
 </body>
 </html>

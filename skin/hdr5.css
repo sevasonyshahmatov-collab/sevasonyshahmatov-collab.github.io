@@ -1,0 +1,160 @@
+/* v5 · единая шапка (28.11, дополнение владельца): почти чёрный фон, белый текст, золото — только линии, активный пункт, наведение, фокус.
+   Одна «кожа» для двух шапок: разделы/внутренние (header.hd из nav.js) и главная (header.hdr из v4). Цвета клубов на страницах не трогаем. */
+:root{--h5gold:#d9b25f;--h5gold2:#f3d98f;--h5bg:rgba(9,9,9,.84);--h5bg2:rgba(6,6,6,.96);--h5line:rgba(255,255,255,.09);--h5ink:#fff;--h5ink2:rgba(255,255,255,.72);
+  --h5e:cubic-bezier(.19,1,.22,1);--h5r:12px;--h5h:42px;--h5f:"JV Text","Helvetica Neue",Arial,sans-serif;--h5d:"Oswald","Arial Narrow",sans-serif}
+
+/* ── корпус шапки ── */
+html body :is(header.hd,header.hdr):not(#x){background:var(--h5bg)!important;-webkit-backdrop-filter:blur(18px) saturate(1.1)!important;backdrop-filter:blur(18px) saturate(1.1)!important;
+  border-bottom:1px solid var(--h5line)!important;box-shadow:none!important;transition:background-color .6s var(--h5e),border-color .6s var(--h5e)}
+html body header.hd:not(#x)::before,html body header.hd:not(#x)::after{background:none!important;box-shadow:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+html body :is(header.hd,header.hdr):not(#x)>.wrap{transition:padding .6s var(--h5e)}
+/* при прокрутке вниз — компактнее и темнее, внизу тонкая золотая линия; вверх — как было (класс ставит hdr5.js) */
+html.h5-c body :is(header.hd,header.hdr):not(#x){background:var(--h5bg2)!important;border-bottom-color:rgba(217,178,95,.28)!important}
+html.h5-c body header.hd:not(#x) .hdrow,html.h5-c body header.hdr:not(#x)>.wrap{padding-top:0!important;padding-bottom:0!important}
+html.h5-c body :is(header.hd .logo,header.hdr .brand){transform:scale(.94)}
+:is(header.hd .logo,header.hdr .brand){transform-origin:0 50%;transition:transform .6s var(--h5e)}
+html.h5-c body :is(header.hd,header.hdr):not(#x) :is(.btn-tg,.sbtn,.hd-me,.fav-btn){--h5h:38px}
+
+/* ── логотип: JARVIS | ХОККЕЙ BETA — разрядка, без подсветки и цвета вида спорта ── */
+html body header.hd:not(#x) .logo :is(a,em){color:var(--h5ink)!important;text-shadow:none!important}
+html body header.hd:not(#x) .logo .lw{letter-spacing:.24em;margin-right:-.06em}
+html body header.hd:not(#x) .logo em{color:var(--h5ink)!important;letter-spacing:.2em!important}
+html body header.hd:not(#x) .logo s{color:rgba(217,178,95,.55)!important;text-decoration:none}
+html body header.hd:not(#x) .logo .beta{background:none!important;border:1px solid rgba(217,178,95,.5)!important;color:var(--h5gold2)!important;border-radius:999px!important;
+  font:700 9.5px/1 var(--h5f)!important;letter-spacing:.2em!important;padding:4px 7px 4px 9px!important;box-shadow:none!important}
+html body header.hdr:not(#x) .brand{color:var(--h5ink)!important;letter-spacing:.24em;text-shadow:none!important}
+html body header.hdr:not(#x) .brand i{font-style:normal;color:inherit!important}
+
+/* ── пункты меню: без заливки; наведение — золотая черта снизу растёт слева; выбранный — черта на месте ── */
+html body header.hd:not(#x) :is(.gnav,.seg),html body header.hdr:not(#x) :is(.nav,.seg){background:none!important;box-shadow:none!important;border:0!important}
+html body :is(header.hd .gnav>a,header.hd .gnav .gdd>a,header.hd .seg>a,header.hdr .nav>a,header.hdr .seg>a):not(#x){position:relative;background:none!important;box-shadow:none!important;
+  color:var(--h5ink2)!important;border-radius:0!important;transition:color .35s ease!important}
+html body :is(header.hd .gnav>a,header.hd .gnav .gdd>a,header.hd .seg>a,header.hdr .nav>a,header.hdr .seg>a):not(#x)::after{content:""!important;display:block!important;position:absolute!important;
+  left:12px!important;right:12px!important;bottom:4px!important;top:auto!important;height:1px!important;border-radius:0!important;background:var(--h5gold)!important;
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .55s var(--h5e)!important;opacity:1!important;width:auto!important}
+html body :is(header.hd .gnav>a,header.hd .gnav .gdd>a,header.hd .seg>a,header.hdr .nav>a,header.hdr .seg>a):not(#x):is(:hover,:focus-visible),
+html body header.hd:not(#x) .gnav .gdd:is(:hover,:focus-within,.open)>a{color:var(--h5ink)!important;background:none!important}
+html body :is(header.hd .gnav>a,header.hd .gnav .gdd>a,header.hd .seg>a,header.hdr .nav>a,header.hdr .seg>a):not(#x):is(:hover,:focus-visible)::after,
+html body header.hd:not(#x) .gnav .gdd:is(:hover,:focus-within,.open)>a::after{transform:scaleX(1)}
+html body :is(header.hd .gnav>a[aria-current],header.hd .gnav .gdd.on>a,header.hd .gnav>a.on,header.hd .seg>a[aria-current],header.hdr .seg>a[aria-current],header.hdr .nav>a.on):not(#x){color:var(--h5ink)!important;background:none!important}
+html body :is(header.hd .gnav>a[aria-current],header.hd .gnav .gdd.on>a,header.hd .gnav>a.on,header.hd .seg>a[aria-current],header.hdr .seg>a[aria-current],header.hdr .nav>a.on):not(#x)::after{transform:scaleX(1);height:2px!important}
+html body header.hd:not(#x) .gdd .cr{opacity:.55;transition:transform .5s var(--h5e)}
+html body :is(header.hd,header.hdr):not(#x) a:focus-visible,html body :is(header.hd,header.hdr):not(#x) button:focus-visible{outline:1px solid var(--h5gold)!important;outline-offset:3px;box-shadow:none!important}
+
+/* ── выпадающие меню: тёмная панель, сверху тонкая золотая линия; раскрытие — мягкая маска сверху вниз, пункты по очереди ── */
+html body header.hd:not(#x) .gdd-m{background:#0b0b0b!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:18px!important;padding:12px!important;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.95)!important;opacity:0;visibility:hidden;transform:none!important;
+  clip-path:inset(0 0 100% 0 round 18px);transition:clip-path .7s var(--h5e),opacity .35s ease,visibility 0s linear .7s!important}
+html body header.hd:not(#x) .gdd-m::after{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--h5gold),transparent);pointer-events:none}
+html body header.hd:not(#x) .gdd:is(:hover,:focus-within,.open) .gdd-m{opacity:1;visibility:visible;clip-path:inset(0 0 0 0 round 18px);transition:clip-path .7s var(--h5e),opacity .3s ease,visibility 0s!important}
+html body header.hd:not(#x) .gdd-m a{position:relative;background:none!important;box-shadow:none!important;color:var(--h5ink2)!important;border-radius:10px!important;padding:11px 14px!important;
+  opacity:0;transform:translateY(-8px);transition:opacity .5s ease,transform .6s var(--h5e),color .3s ease,padding .4s var(--h5e)!important;transition-delay:calc(var(--h5i,0) * 45ms)!important}
+html body header.hd:not(#x) .gdd:is(:hover,:focus-within,.open) .gdd-m a{opacity:1;transform:none}
+html body header.hd:not(#x) .gdd-m a::before{content:"";position:absolute;left:4px;top:50%;width:0;height:1px;background:var(--h5gold);transition:width .45s var(--h5e)}
+html body header.hd:not(#x) .gdd-m a:is(:hover,:focus-visible){color:var(--h5ink)!important;padding-left:24px!important;background:none!important}
+html body header.hd:not(#x) .gdd-m a:is(:hover,:focus-visible)::before{width:12px}
+html body header.hd:not(#x) .gdd-m a[aria-current]{box-shadow:none!important;color:var(--h5gold2)!important}
+html body header.hd:not(#x) .gdd-m .gcol+.gcol{border-left:1px solid rgba(217,178,95,.32)!important;padding-left:12px;margin-left:4px}
+html body header.hd:not(#x) .gdd-m .gch{color:var(--h5ink)!important;font-weight:700!important;letter-spacing:.02em}
+html body header.hd:not(#x) .gdd-m .gli{background:#000!important;box-shadow:0 0 0 1px rgba(255,255,255,.12)!important;border-radius:50%!important}
+
+/* ── кнопки справа: одна высота, одинаковые скругления ── */
+html body header.hd:not(#x) :is(.sbtn,.hd-me,.fav-btn){height:var(--h5h)!important;min-height:0!important;border-radius:var(--h5r)!important;background:rgba(255,255,255,.04)!important;
+  border:1px solid rgba(255,255,255,.12)!important;box-shadow:none!important;color:var(--h5ink)!important;transition:border-color .35s ease,background-color .35s ease,height .6s var(--h5e)!important}
+html body header.hd:not(#x) :is(.sbtn,.hd-me,.fav-btn):hover{border-color:var(--h5gold)!important;background:rgba(217,178,95,.07)!important}
+html body header.hd:not(#x) :is(.sbtn,.hd-me,.fav-btn) svg{color:var(--h5ink)!important}
+html body header.hd:not(#x) .sbtn kbd{background:none!important;border:1px solid rgba(255,255,255,.2)!important;color:var(--h5ink2)!important;border-radius:6px!important;box-shadow:none!important}
+/* «Прогнозы в Telegram»: белая, при наведении мягкий золотой блик проходит слева направо */
+html body :is(header.hd,header.hdr):not(#x) .btn-tg{position:relative;overflow:hidden;height:var(--h5h)!important;border-radius:var(--h5r)!important;background:#fff!important;color:#0a0a0a!important;
+  border:0!important;box-shadow:none!important;transition:height .6s var(--h5e),background-color .4s ease!important}
+html body :is(header.hd,header.hdr):not(#x) .btn-tg svg{color:#0a0a0a!important;position:relative;z-index:1}
+html body :is(header.hd,header.hdr):not(#x) .btn-tg>span{position:relative;z-index:1}
+html body :is(header.hd,header.hdr):not(#x) .btn-tg::before{content:""!important;position:absolute;inset:0;z-index:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(243,217,143,.85) 48%,rgba(217,178,95,.9) 52%,transparent 70%)!important;transform:translateX(-110%);transition:transform 1.1s var(--h5e)!important;opacity:1!important}
+html body :is(header.hd,header.hdr):not(#x) .btn-tg:hover::before{transform:translateX(110%)}
+html body :is(header.hd,header.hdr):not(#x) .btn-tg:hover{background:#fff!important;color:#0a0a0a!important}
+
+/* ── окно поиска (mfind): тёмное, золотой фокус ── */
+html body :is(.sdlg,.sdialog,.msd,.mf-dlg,dialog.search,.srch,.sd):not(#x){background:#0b0b0b!important;color:#fff!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:20px!important;box-shadow:0 40px 90px -30px #000!important}
+html body :is(.sdlg,.sdialog,.msd,.mf-dlg,dialog.search,.srch,.sd):not(#x) input{background:#141414!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:12px!important;box-shadow:none!important}
+html body :is(.sdlg,.sdialog,.msd,.mf-dlg,dialog.search,.srch,.sd):not(#x) input:focus{border-color:var(--h5gold)!important;box-shadow:0 0 0 3px rgba(217,178,95,.18)!important;outline:0!important}
+html body :is(.sdlg,.sdialog,.msd,.mf-dlg,dialog.search,.srch,.sd):not(#x) :is(a,li,button)[aria-selected="true"],html body :is(.sdlg,.sdialog,.msd,.mf-dlg,dialog.search,.srch,.sd):not(#x) :is(a,li):hover{background:rgba(217,178,95,.1)!important;color:#fff!important}
+
+/* ── подменю раздела (subbar) ── */
+html body header.hd:not(#x) .subbar{background:rgba(0,0,0,.35)!important;border-top:1px solid var(--h5line)!important}
+html body header.hd:not(#x) .subbar .nav a{color:var(--h5ink2)!important}
+html body header.hd:not(#x) .subbar .nav a[aria-current],html body header.hd:not(#x) .subbar .nav a.on{color:#fff!important}
+html body header.hd:not(#x) .subbar .bar{background:var(--h5gold)!important;height:1px!important}
+
+/* ── мобильное меню: тёмная панель, пункты по очереди, золотая черта у выбранного ── */
+html body header.hd:not(#x) .mbtn{border-radius:var(--h5r)!important;background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important}
+html body header.hd:not(#x) .mpanel,html body .mmenu:not(#x){background:#090909!important;border-top:1px solid rgba(217,178,95,.3)!important}
+html body header.hd:not(#x) .mpanel :is(a,button,b),html body .mmenu:not(#x)>a:not(.btn){color:#fff!important;background:none!important;box-shadow:none!important}
+html body header.hd:not(#x) .mpanel .mgrp:not(.mseg) a,html body header.hd:not(#x) .mpanel .msub a{color:var(--h5ink2)!important}
+html body header.hd:not(#x) .mpanel a[aria-current]{color:var(--h5gold2)!important;box-shadow:inset 2px 0 0 var(--h5gold)!important;padding-left:12px!important}
+html body header.hd:not(#x) .mpanel .mseg{background:none!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:var(--h5r)!important}
+html body header.hd:not(#x) .mpanel .mseg a[aria-current]{background:#fff!important;color:#0a0a0a!important;box-shadow:none!important;border-radius:9px!important;padding-left:revert!important}
+html body header.hd:not(#x) .mpanel :is(.mme,.msearch){border:1px solid rgba(255,255,255,.12)!important;border-radius:var(--h5r)!important}
+html body header.hd:not(#x) .mpanel .mtg{background:#fff!important;color:#0a0a0a!important;border-radius:var(--h5r)!important}
+html body header.hd:not(#x) .mpanel .mtg *{color:#0a0a0a!important}
+@media (prefers-reduced-motion:no-preference){
+  html body header.hd:not(#x) .mpanel:not([hidden])>*{animation:h5In .7s var(--h5e) both;animation-delay:calc(var(--h5i,0) * 50ms)}
+  html body .mmenu:not(#x)>*{transition-delay:calc(var(--h5i,0) * 50ms)}
+}
+@keyframes h5In{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+
+/* при «уменьшить движение» — без анимаций */
+@media (prefers-reduced-motion:reduce){
+  html body header.hd:not(#x) .gdd-m,html body header.hd:not(#x) .gdd-m a,:is(header.hd .logo,header.hdr .brand),html body :is(header.hd,header.hdr):not(#x) .btn-tg::before{transition:none!important}
+  html body header.hd:not(#x) .gdd-m{clip-path:none}
+  html body header.hd:not(#x) .gdd-m a{transform:none;opacity:1}
+}
+
+/* ── правки по скриншотам: колонки лиг без серых плашек, поиск .cbx, место справа, главная, нижняя панель телефона ── */
+html body header.hd:not(#x) .gdd-m :is(.gcols,.gcol){background:none!important;box-shadow:none!important;border-radius:0!important}
+html body header.hd:not(#x) .gdd-m .gch{border-bottom:1px solid rgba(255,255,255,.08)!important;border-radius:0!important;margin-bottom:6px}
+@media (max-width:1560px){html body header.hd:not(#x) .sbtn :is(.sb-t,kbd){display:none!important}html body header.hd:not(#x) .gnav>a,html body header.hd:not(#x) .gnav .gdd>a{padding-left:11px!important;padding-right:11px!important}}
+html body .cbx:not(#x),html body .cbx:not(#x) *{--paper:#0b0b0b;--paper-2:#121212;--paper-3:#1a1a1a}
+html body .cbx.on:not(#x){background:#0b0b0b!important;border:1px solid var(--h5gold)!important;box-shadow:0 0 0 3px rgba(217,178,95,.16),0 30px 70px -30px #000!important;border-radius:var(--h5r)!important}
+html body .cbx:not(#x) :is(ul,ol,.cbx-l,.cbx-p,.cbx-list,.cbx-dd,[role="listbox"],.cbx-hint,p){background:#0b0b0b!important;border-color:rgba(255,255,255,.1)!important;color:var(--h5ink2)!important}
+html body .cbx:not(#x) a{background:none!important;color:#fff!important;border-radius:10px!important}
+html body .cbx:not(#x) a:is(:hover,[aria-selected="true"],.on,.act){background:rgba(217,178,95,.12)!important;box-shadow:inset 2px 0 0 var(--h5gold)!important}
+html body .cbx:not(#x) kbd{background:none!important;border:1px solid rgba(255,255,255,.2)!important;color:var(--h5ink2)!important}
+html body header.hdr:not(#x) .seg>a{border:0!important;padding-left:12px!important;padding-right:12px!important}
+html body nav.tb:not(#x){background:rgba(8,8,8,.94)!important;border-top:1px solid rgba(255,255,255,.08)!important;box-shadow:none!important}
+html body nav.tb:not(#x) .tb-i{color:rgba(255,255,255,.6)!important;background:none!important}
+html body nav.tb:not(#x) .tb-i:is([aria-current],.on){color:#fff!important}
+html body nav.tb:not(#x) .tb-i:is([aria-current],.on)::before{background:var(--h5gold)!important}
+/* результаты поиска (#sp-res): тёмная панель, золотая линия сверху, выбранная строка — золотая черта слева */
+html body #sp-res:not(#x){background:#0b0b0b!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:16px!important;box-shadow:0 40px 80px -30px #000!important;--paper:#0b0b0b;--paper-2:#121212;--paper-3:#161616}
+html body #sp-res:not(#x)::before{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--h5gold),transparent)}
+html body #sp-res:not(#x) :is(a,li,div){background-color:transparent!important}
+html body #sp-res:not(#x) a{border-radius:10px!important;transition:background-color .25s ease,box-shadow .25s ease!important}
+html body #sp-res:not(#x) a:is(:hover,[aria-selected="true"],.on,.act,.sel){background-color:rgba(217,178,95,.1)!important;box-shadow:inset 2px 0 0 var(--h5gold)!important}
+html body #sp-res:not(#x) :is(h3,h4,.h,b.h,.sp-h){color:var(--h5gold2)!important;letter-spacing:.2em}
+html body .cbx:not(#x) .cbx-esc{background:none!important;border:1px solid rgba(255,255,255,.2)!important;color:var(--h5ink2)!important;border-radius:6px!important}
+/* нижняя панель «Ещё» на телефоне (.tbs): заголовки групп — золото, пункты по очереди, без синего */
+html body .tbs:not(#x){background:#090909!important;border-top:1px solid rgba(217,178,95,.3)!important}
+html body .tbs:not(#x) .tbs-t{color:var(--h5gold2)!important;letter-spacing:.2em;font-size:12px!important}
+html body .tbs:not(#x) :is(a,button){color:#fff!important}
+html body .tbs:not(#x) :is(input,.tbs-q){background:#141414!important;border:1px solid rgba(255,255,255,.1)!important;color:#fff!important}
+html body .tbs:not(#x) :is(input,.tbs-q):focus-within{border-color:var(--h5gold)!important}
+@media (prefers-reduced-motion:no-preference){html body .tbs:not(#x) .tbs-sec{animation:h5In .7s var(--h5e) both}
+  html body .tbs:not(#x) .tbs-sec:nth-child(2){animation-delay:.06s}html body .tbs:not(#x) .tbs-sec:nth-child(3){animation-delay:.12s}html body .tbs:not(#x) .tbs-sec:nth-child(4){animation-delay:.18s}html body .tbs:not(#x) .tbs-sec:nth-child(5){animation-delay:.24s}}
+/* кнопка «Прогнозы в Telegram» видна в шапке на всех страницах ПК (на купоне её прятало старое правило) */
+@media (min-width:761px){html body header.hd:not(#x) .btn-tg{visibility:visible!important;opacity:1!important}}
+
+/* ── логотип v5 (вариант А, 29.11): знак «J» с золотой чертой перед словом JARVIS — в шапке и подвале ── */
+html body header.hd:not(#x) .logo .lw,html body header.hdr:not(#x) .brand,html body footer .jvf-logo>span:first-child{display:inline-flex!important;align-items:center;gap:12px}
+html body header.hd:not(#x) .logo .lw::before,html body header.hdr:not(#x) .brand::before,html body footer .jvf-logo>span:first-child::before{
+  content:"";flex:none;width:30px;height:30px;border-radius:8px;background:url(/icon-48.png?v=4) center/cover no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+html.h5-c body :is(header.hd .logo .lw,header.hdr .brand)::before{width:26px;height:26px}
+html body footer.foot .wrap>.mega:not(#x){position:relative}
+@media (max-width:760px){html body header.hd:not(#x) .logo .lw::before,html body header.hdr:not(#x) .brand::before{width:26px;height:26px;border-radius:7px}}
+/* правки по скриншотам: в «JAR<i>V</i>IS» без расползания; заголовки колонок подвала — золото вместо синего/зелёного */
+html body header.hdr:not(#x) .brand,html body header.hd:not(#x) .logo .lw,html body footer .jvf-logo>span:first-child{gap:0!important}
+html body header.hdr:not(#x) .brand::before,html body header.hd:not(#x) .logo .lw::before,html body footer .jvf-logo>span:first-child::before{margin-right:12px}
+html body footer.jvf :is(nav,div,section)>b:first-child{color:#d9b25f!important}
+html body footer.jvf .jvf-logo~*:is(i,span,u):empty,html body footer.jvf .jvf-logo::after{background:#d9b25f!important}
+/* владелец 29.11 (TASK-match-pages): знак «J» рядом с JARVIS внутри сайта НЕ ставить — только значок вкладки/приложения */
+html body header.hd:not(#x) .logo .lw::before,html body header.hdr:not(#x) .brand::before,html body footer .jvf-logo>span:first-child::before{content:none!important;display:none!important}

@@ -1,37 +1,60 @@
 <!doctype html>
 <html lang="ru" data-sport="hockey" data-theme="arena">
-<head>
-<meta charset="utf-8"><!--jv-pl--><link rel="preload" as="script" href="assets/efir/efir-loader.js"><link rel="preload" as="script" href="assets/palettes.js"><link rel="preload" as="script" href="assets/brain.js"><link rel="preload" as="script" href="/data/today.js"><link rel="preload" as="script" href="/data/model.js"><link rel="preload" as="script" href="/data/lines.js"><link rel="preload" as="script" href="assets/nav.js"><link rel="preload" as="script" href="assets/footer.js"><link rel="preload" as="script" href="assets/model.js"><!--/jv-pl--><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><script>/*тема: «Ночная арена» по умолчанию; ?bg=0 — старая*/(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("bg");if(q!==null)sessionStorage.setItem("jv-bg",/^[abcn]$/.test(q)?q:"0");var b=sessionStorage.getItem("jv-bg");if(b===null)b="n";if(b&&b!=="0")d.dataset.bg=b}catch(e){d.dataset.bg="n"}})()</script>
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<head><meta charset="utf-8"><meta name="theme-color" content="#0a0a0a"><base href="/"><script>(function(){var d=document.documentElement,t;try{t=new URLSearchParams(location.search).get("theme");if(t==="bw"||t==="alt")sessionStorage.setItem("v5t",t);t=sessionStorage.getItem("v5t")}catch(e){}d.dataset.v5t=t==="alt"?"alt":"bw"})()</script><script>/* v5: декоративный motion.js (его подключает nav.js) не грузим — анимации делает «кожа» */(function(){var a=Node.prototype.appendChild;Node.prototype.appendChild=function(n){if(n&&((n.tagName==="SCRIPT"&&/\/assets\/(motion\.js|bgv\/)/.test(n.src||""))||(n.tagName==="LINK"&&/\/assets\/bgv\//.test(n.href||""))))return n;return a.call(this,n)}})()</script><link rel="preload" as="font" type="font/woff2" href="/skin/fonts/oswald-cyrillic.woff2" crossorigin>
+<script>/*тема: «Ночная арена» по умолчанию; ?bg=0 — старая*/(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("bg");if(q!==null)sessionStorage.setItem("jv-bg",/^[abcn]$/.test(q)?q:"0");var b=sessionStorage.getItem("jv-bg");if(b===null)b="n";if(b&&b!=="0")d.dataset.bg=b}catch(e){d.dataset.bg="n"}})()</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Как считает модель JARVIS: простыми словами</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#060b1a">
+
+
 <script>/* вид спорта страницы: ?s=h (хоккей) | ?s=f (футбол); палитра: ?theme=arena|a|b|c */
 (()=>{const q=new URLSearchParams(location.search),d=document.documentElement;
 if(q.get('s')==='f')d.dataset.sport='football';
 const t=q.get('theme');if(/^(arena|a|b|c)$/.test(t||''))d.dataset.theme=t;
-document.querySelector('meta[name=theme-color]').content={arena:'#071225',a:'#0a1220',b:'#0b2a84',c:'#e3eff9'}[d.dataset.theme]||'#071225'})();</script>
+})();</script>
 <link rel="stylesheet" href="assets/v3a.css">
 <link rel="stylesheet" href="assets/nav.css">
-<link rel="stylesheet" href="assets/lines.css">
+<link rel="stylesheet" href="assets/lines.css" media="print" onload="this.media=&#39;all&#39;">
 <link rel="stylesheet" href="assets/model.css">
-<script src="assets/efir/efir-loader.js"></script>
-<script src="assets/palettes.js"></script>
+
+
 <!--seo:begin-->
+
+
+
+
+
+
+
+
+<!--seo:end-->
+<!--jv-pl--><link rel="preload" as="script" href="assets/brain.js"><link rel="preload" as="script" href="/data/today.js"><link rel="preload" as="script" href="/data/model.js"><link rel="preload" as="script" href="/data/lines.js"><link rel="preload" as="script" href="assets/nav.js"><link rel="preload" as="script" href="assets/footer.js"><link rel="preload" as="script" href="assets/model.js"><!--/jv-pl-->
+<link rel="stylesheet" href="/skin/skin5.css?v=202611290917"><script src="/skin/money5.js?v=202611290917"></script><script defer src="/skin/contrast5.js?v=202611290917"></script><link rel="stylesheet" href="/skin/hdr5.css?v=202611290917"><script defer src="/skin/hdr5.js?v=202611290917"></script>
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48"><link rel="icon" href="/icon-32.png?v=4" sizes="32x32" type="image/png"><link rel="icon" href="/icon-16.png?v=4" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180"><link rel="manifest" href="/site.webmanifest?v=4">
+
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Как считает модель JARVIS: простыми словами</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Откуда модель берёт данные, как считает ожидаемые голы и вероятности исходов, чем отличается от линии букмекеров и в чём её ограничения.">
 <link rel="canonical" href="https://jarvisbet.ru/model.html">
 <meta property="og:url" content="https://jarvisbet.ru/model.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="JARVIS"><meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Как считает модель JARVIS: простыми словами"><meta property="og:description" content="Откуда модель берёт данные, как считает ожидаемые голы и вероятности исходов, чем отличается от линии букмекеров и в чём её ограничения.">
-<meta property="og:image" content="https://jarvisbet.ru/assets/og/og-home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Как считает модель JARVIS: простыми словами"><meta name="twitter:description" content="Откуда модель берёт данные, как считает ожидаемые голы и вероятности исходов, чем отличается от линии букмекеров и в чём её ограничения."><meta name="twitter:image" content="https://jarvisbet.ru/assets/og/og-home.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JARVIS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Как считает модель JARVIS: простыми словами">
+<meta property="og:description" content="Откуда модель берёт данные, как считает ожидаемые голы и вероятности исходов, чем отличается от линии букмекеров и в чём её ограничения.">
+<meta property="og:image" content="https://jarvisbet.ru/assets/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Как считает модель JARVIS: простыми словами">
+<meta name="twitter:description" content="Откуда модель берёт данные, как считает ожидаемые голы и вероятности исходов, чем отличается от линии букмекеров и в чём её ограничения.">
+<meta name="twitter:image" content="https://jarvisbet.ru/assets/og/og-home.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Как считает модель JARVIS: простыми словами","description":"Откуда модель берёт данные, как считает ожидаемые голы и вероятности исходов, чем отличается от линии букмекеров и в чём её ограничения.","inLanguage":"ru","isPartOf":{"@id":"https://jarvisbet.ru/#site"},"url":"https://jarvisbet.ru/model.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://jarvisbet.ru/"},{"@type":"ListItem","position":2,"name":"Как считает модель","item":"https://jarvisbet.ru/model.html"}]}]}</script>
-<!--seo:end-->
 </head>
 <body class="md">
-<a class="skip" href="#main">К содержанию</a>
-<header class="hd" id="hd"><div class="wrap"><a class="logo" href="index.html" aria-label="JARVIS, на главную">JARVIS</a></div></header>
+<a class="skip" href="/model.html#main">К содержанию</a>
+<header class="hd" id="hd"><div class="wrap"><a class="logo" href="/" aria-label="JARVIS, на главную">JARVIS</a></div></header>
 
 <main id="main">
 <section class="md-top">
@@ -39,7 +62,7 @@ document.querySelector('meta[name=theme-color]').content={arena:'#071225',a:'#0a
     <p class="md-kick">Как это устроено</p>
     <h1>Как считает<br><span>модель JARVIS</span></h1>
     <p class="md-lead">Без формул и без магии. Модель оценивает, сколько голов забьёт каждая команда, и по этому считает шансы на победу, ничью и тотал. Рядом мы всегда показываем линию букмекера, чтобы вы видели обе цифры и могли сравнить.</p>
-    <ul class="md-sw" aria-label="Вид спорта"><li><a id="sw-h" href="model.html?s=h">Хоккей: КХЛ и НХЛ</a></li><li><a id="sw-f" href="model.html?s=f">Футбол</a></li></ul>
+    <ul class="md-sw" aria-label="Вид спорта"><li><a id="sw-h" href="/model.html?s=h">Хоккей: КХЛ и НХЛ</a></li><li><a id="sw-f" href="/model.html?s=f">Футбол</a></li></ul>
     <div class="md-brain"></div>
   </div>
 </section>
@@ -138,7 +161,7 @@ document.querySelector('meta[name=theme-color]').content={arena:'#071225',a:'#0a
       <li><b>Чистая случайность.</b> Даже у верно оценённого матча в спорте большой разброс.</li>
     </ul>
     <p class="md-warn"><b>Гарантий нет.</b> У любой модели бывают плохие серии, и у нашей тоже. Вероятность 60 % значит, что из десяти похожих матчей примерно в четырёх всё пойдёт иначе. Прогноз на сайте и в канале — это мнение модели, а не обещание результата.</p>
-    <p style="margin:14px 0 0">Как это выглядит на деле — на странице <a href="results.html">«Итоги прогнозов»</a>: все прогнозы канала со счётом матча, зашедшие и нет.</p>
+    <p style="margin:14px 0 0">Как это выглядит на деле — на странице <a href="/results.html">«Итоги прогнозов»</a>: все прогнозы канала со счётом матча, зашедшие и нет.</p>
   </div>
 </section>
 
@@ -169,7 +192,7 @@ document.querySelector('meta[name=theme-color]').content={arena:'#071225',a:'#0a
 <footer>
   <div class="wrap">
     <div class="fcols">
-      <nav aria-label="Подвал"><a href="index.html">Главная</a><a href="hockey/index.html">Хоккей</a><a href="football/index.html">Футбол</a><a href="https://t.me/jarvibet" target="_blank" rel="noopener">Telegram</a></nav>
+      <nav aria-label="Подвал"><a href="/">Главная</a><a href="/hockey/">Хоккей</a><a href="/football/">Футбол</a><a href="https://t.me/jarvibet" target="_blank" rel="noopener">Telegram</a></nav>
       <p>© JARVIS, @jarvibet</p>
     </div>
   </div>
@@ -179,7 +202,8 @@ document.querySelector('meta[name=theme-color]').content={arena:'#071225',a:'#0a
 <script src="/data/model.js"></script>
 <script src="/data/lines.js"></script>
 <script src="assets/nav.js"></script>
-<script src="assets/footer.js"></script>
+<script src="/skin/footer5.js?v=202611290917"></script>
 <script src="assets/model.js"></script>
+<script defer src="/skin/skin5.js?v=202611290917"></script>
 </body>
 </html>

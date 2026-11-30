@@ -1,0 +1,64 @@
+/* v5 · ритм фонов (владелец 29.11): соседние секции разного цвета, граница видна, карточки отличаются от фона секции.
+   Уровни: b0 почти чёрный · b1 графит · b2 тёплый тёмно-серый · L молочный (1–3 ключевых блока, тёмный текст). Золото — только акценты.
+   html.bgH — главная, html.bgK — купон, html.p5 — образцы этапа 4. */
+:root{--b0:#0a0a0a;--b1:#141414;--b2:#1c1b19;--bL:#f5f3ee;--bc0:#161616;--bc1:#1f1f1f;--bc2:#26241f;--bline:rgba(255,255,255,.08);--bgold:rgba(217,178,95,.35)}
+
+/* ═════ главная ═════ */
+html.bgH main > section.sec{border-top:1px solid var(--bline)!important}
+html.bgH:root:root #doors:not(#x){background:var(--b1)!important}
+html.bgH:root:root #results:not(#x){background:var(--b0)!important}
+html.bgH:root:root #model:not(#x){background:var(--b2)!important}
+html.bgH:root:root #subscribe:not(#x){background:var(--b1)!important}
+html.bgH:root:root #faq:not(#x){background:var(--b2)!important}
+html.bgH:root:root :is(#today,#fresh,#table):not(#x){background:var(--bL)!important;border-top:0!important}
+html.bgH main > section.full{border-top:1px solid var(--bgold)}
+/* карточки светлее своей секции */
+html.bgH:root .doors .door{background:linear-gradient(165deg,#242424,#191919)!important;border-color:rgba(255,255,255,.12)!important}
+html.bgH:root #results .mo,html.bgH:root #results #chart,html.bgH:root #results .chart{background:var(--bc0)!important;border-color:rgba(255,255,255,.1)!important}
+html.bgH:root #results .mo:last-child{background:linear-gradient(165deg,rgba(217,178,95,.1),var(--bc0))!important}
+html.bgH:root #model :is(.scard,.mstat){background:var(--bc2)!important;border-color:rgba(255,255,255,.1)!important}
+html.bgH:root #subscribe :is(a,div)[class*="tile"],html.bgH:root #subscribe .ch a{background:var(--bc1)!important}
+html.bgH:root #faq :is(details,summary){border-color:rgba(255,255,255,.12)!important}
+html.bgH:root #today .mc,html.bgH:root #fresh #feed>.pc{background:#fff!important;border-color:#e3dfd4!important}
+
+/* ═════ купон ═════ */
+html.bgK body main#main .fc-top:not(#x){background:var(--b0)!important;border-bottom:1px solid var(--bgold)}
+html.bgK body main#main .fc-sec:not(#x){background:var(--b1)!important;padding-top:clamp(48px,6vw,88px)!important}
+html.bgK body .kp-auto:not(#x){background:linear-gradient(165deg,#222,#1a1a1a)!important;border-color:rgba(255,255,255,.12)!important}
+html.bgK body .kp-auto:not(#x) :is(.k5-in input,.k5-an input){background:#101010!important}
+html.bgK body .kp-list:not(#x) .kp-m{background:var(--bc1)!important;border-color:rgba(255,255,255,.1)!important}
+html.bgK body .kp-list:not(#x) .kp-o:not([aria-pressed="true"]){background:#262626!important}
+html.bgK body .kp-list:not(#x) .kp-day{padding-top:16px;border-top:1px solid var(--bline)}
+
+/* ═════ образцы этапа 4: секции на всю ширину, три тёмных уровня по кругу + один светлый ключевой блок ═════ */
+html.p5 main section:is(.lay,.tmsec,.fc-sec,.pp-sec,.nxs):not(#x),html.p5 main > section:not(:first-of-type):not(#x),html.p5 .nxs:not(#x){
+  position:relative;box-shadow:0 0 0 100vmax var(--sbg,transparent);clip-path:inset(0 -100vmax);background:var(--sbg,transparent)!important;
+  padding-top:clamp(56px,7vw,96px)!important;padding-bottom:clamp(56px,7vw,96px)!important;margin-top:0!important;border-top:1px solid var(--bline)!important}
+html.p5.lay-on section.lay:not(#x){background:var(--sbg)!important}
+/* лёгкий оттенок клуба в графите (если у страницы есть цвет клуба --hx / --c1) */
+html.p5 main section:is(.lay,.tmsec,.fc-sec,.pp-sec):nth-of-type(3n+2),html.p5 main > section:nth-of-type(3n+2){--sbg:color-mix(in srgb,var(--hx,var(--c1,#141414)) 7%,#141414)}
+html.p5 main section:is(.lay,.tmsec,.fc-sec,.pp-sec):nth-of-type(3n),html.p5 main > section:nth-of-type(3n){--sbg:#1c1b19}
+html.p5 main section:is(.lay,.tmsec,.fc-sec,.pp-sec):nth-of-type(3n+1),html.p5 main > section:nth-of-type(3n+1):not(:first-of-type){--sbg:#0a0a0a}
+html.p5 .nxs{--sbg:#141414}
+/* карточки на тёмных секциях — светлее фона */
+html.p5{--p5c:#1f1f1f}
+html.p5 main :is(section:nth-of-type(3n),.pp-sec:nth-of-type(3n)){--p5c:#2a2823}
+
+/* светлый ключевой блок: команда — таблица; матч — «Коротко о матче»; разбор — «Что говорит модель»; игрок — «Сезон» */
+html.p5 :is(#table.tmsec,section.fc-sec:has(.mx-text),body:not(.club):not(.fc) main > section.v5-r:not(.pp-sec):nth-of-type(4),#s-season):not(#x){
+  --sbg:var(--bL);--p5c:#fff;--p5l:rgba(0,0,0,.1);--ink:#121212!important;--ink-2:#4a4a4a!important;--ink-3:#6b6b6b!important;--l-ink:#121212;--l-ink2:#555;--rule:rgba(0,0,0,.1)!important;
+  color:#121212!important;border-top:0!important}
+html.p5 :is(#table.tmsec,section.fc-sec:has(.mx-text),body:not(.club):not(.fc) main > section.v5-r:not(.pp-sec):nth-of-type(4),#s-season):not(#x) :is(h2,h3,.lay-e,.lay-t,.lay-hero-l,p,li,span,small,b,strong,em,time,a:not(.btn),td,div:not([class*="bar"])){color:#121212!important;text-shadow:none!important}
+html.p5 :is(#table.tmsec,section.fc-sec:has(.mx-text),body:not(.club):not(.fc) main > section.v5-r:not(.pp-sec):nth-of-type(4),#s-season):not(#x) :is(p,small,.lay-e,td.d,.mt-note){color:#4a4a4a!important}
+html.p5 :is(#table.tmsec,section.fc-sec:has(.mx-text),body:not(.club):not(.fc) main > section.v5-r:not(.pp-sec):nth-of-type(4),#s-season):not(#x) :is(.mx-text,.pp-tile,.tmtable,.st,.formbox){background:#fff!important;border:1px solid #e3dfd4!important;box-shadow:0 20px 40px -30px rgba(0,0,0,.25)!important}
+html.p5 #table.tmsec:not(#x) .tmtable tr.me :is(td,span,b,a){color:#fff!important}
+html.p5 #s-season:not(#x) .pp-tile em{border-color:#cfcabd!important}
+html.p5 .lay-h .lay-e::before{height:1px!important;border-radius:0!important}
+html.p5 :is(#table.tmsec,section.fc-sec:has(.mx-text)):not(#x) :is(.lay-t,.lay-h.lay-plain .lay-e,.lay-hero-l){color:#121212!important;opacity:1!important;-webkit-text-fill-color:#121212}
+/* разбор и игрок: контент в узкой колонке — секции как большие панели со скруглением (без «полосы» на всю ширину) */
+html.p5 body:not(.club):not(.fc) main section:is(.pp-sec,.nxs):not(#x),html.p5 body:not(.club):not(.fc) main > section:not(:first-of-type):not(#x){
+  box-shadow:none!important;clip-path:none!important;border-radius:28px!important;border:1px solid var(--bline)!important;
+  padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20px,4vw,56px)!important;margin-top:16px!important}
+html.p5 body:not(.club):not(.fc) main section:is(#s-season,.v5-r:not(.pp-sec):nth-of-type(4)):not(#x){border-color:#e3dfd4!important}
+html.p5 #table.tmsec:not(#x) .tmtable tbody tr:not(.me) td:first-child{background:#fff!important;color:#121212!important}
+html.p5 #table.tmsec:not(#x) .tmtable tbody tr.me td:first-child{background:#1d1d1d!important}

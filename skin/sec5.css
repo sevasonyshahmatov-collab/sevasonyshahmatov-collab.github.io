@@ -1,0 +1,309 @@
+/* v5 · разделы «Хоккей» и «Футбол» в теме bw (задание 28.11) — один паттерн для обоих:
+   чёрный первый экран (линия на игровой день, дата сверху слева, сводка + табло, ровные внутренние отступы) →
+   белые «Матчи дня» → чёрный «Купон» → белые «Лиги и клубы» → чёрный подвал. Только цвет/отступы/сетка, без анимаций. */
+html[data-v5t="bw"]{--s5k:#0a0a0a;--s5k2:#121212;--s5w:#fff;--s5w2:#f4f4f1;--s5l:rgba(255,255,255,.14);--s5l2:rgba(255,255,255,.24);--s5g:#a3a3a3;--s5g2:#5c5c5c;--s5r:20px}
+/* дата из линии убрана — она сверху слева */
+.hs-date{display:none!important}
+.hs-kick i,.hs-kick span{display:none!important}
+
+/* ── линия матчей: весь игровой день, едет/листается ── */
+html[data-v5t="bw"] .hs-strip{min-height:100px;background:var(--s5k2)!important;border-top:1px solid var(--s5l)!important;border-bottom:1px solid var(--s5l)!important}
+html[data-v5t="bw"] .hs-m{flex-basis:244px;padding:16px 24px;gap:10px}
+html[data-v5t="bw"] .hs-m .hs-st{font-weight:700}
+html[data-v5t="bw"] .hs-m.is-main::after{background:#fff!important}
+
+/* ── шапка первого экрана: дата слева сверху, справа — «Статистика» ── */
+html[data-v5t="bw"] .hs-front{padding-top:clamp(32px,4vw,52px);padding-bottom:clamp(56px,7vw,96px)}
+html[data-v5t="bw"] .hs-head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k s" "h s";grid-template-rows:1fr auto;column-gap:40px;align-items:end;padding-bottom:32px;border-color:var(--s5l)!important}
+html[data-v5t="bw"] .hs-kick{grid-area:k;margin:0 0 16px!important;font:600 clamp(18px,1.6vw,22px)/1 "Oswald","Arial Narrow",sans-serif!important;letter-spacing:.06em!important;color:var(--s5g)!important}
+html[data-v5t="bw"] .hs-h1{grid-area:h}
+html[data-v5t="bw"] .hs-hx{grid-area:s}
+.s5-stat{grid-area:s;align-self:end;display:grid;grid-template-columns:minmax(0,1fr) 22px;grid-template-areas:"k go" "b go" "s go";gap:6px 20px;min-width:300px;max-width:380px;
+  padding:20px 24px;border:1px solid rgba(255,255,255,.24);border-radius:18px;background:rgba(255,255,255,.04);color:#fff!important;text-decoration:none!important;
+  font-family:"JV Text","Helvetica Neue",Arial,sans-serif;transition:background-color .2s,color .2s,border-color .2s}
+.s5-stat-k{grid-area:k;font:700 12px/1 inherit;letter-spacing:.12em;text-transform:uppercase;color:#a3a3a3}
+.s5-stat b{grid-area:b;font:700 26px/1.05 "Oswald","Arial Narrow",sans-serif;letter-spacing:.005em}
+.s5-stat small{grid-area:s;font:500 13.5px/1.35 inherit;color:#bdbdbd}
+.s5-stat svg{grid-area:go;align-self:center;width:22px;height:22px;transition:transform .2s}
+.s5-stat:hover{background:#fff;color:#0a0a0a!important;border-color:#fff}
+.s5-stat:hover :is(.s5-stat-k,small){color:#4a4a4a}
+.s5-stat:hover svg{transform:translateX(4px)}
+.s5-stat:focus-visible{outline:2px solid #fff;outline-offset:3px}
+html:not([data-v5t="bw"]) .s5-stat{border-color:var(--v5-rule,rgba(255,255,255,.2));background:var(--v5-card,transparent)}
+
+/* ── сводка, три цифры, «Главное за вечер», табло: воздух внутри плашек ── */
+html[data-v5t="bw"] .hs-main{margin-top:clamp(32px,3.6vw,48px)}
+html[data-v5t="bw"] .hs-v7{column-gap:clamp(28px,3.4vw,48px);row-gap:32px}
+html[data-v5t="bw"] .hs-sum{font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:#cfcfcf!important}
+html[data-v5t="bw"] .hs-sum b{color:#fff!important}
+html[data-v5t="bw"] .hs-st3{margin-top:28px;border-radius:var(--s5r)!important;border:1px solid var(--s5l)!important;background:rgba(255,255,255,.03)!important}
+html[data-v5t="bw"] .hs-st3 li,html[data-v5t="bw"] .hs-st3 li+li{padding:24px 24px 22px!important;gap:8px}
+html[data-v5t="bw"] .hs-st3 li+li{border-left:1px solid var(--s5l)!important}
+html[data-v5t="bw"] .hs-st3 b{font-size:clamp(30px,2.6vw,38px)!important;color:#fff!important}
+html[data-v5t="bw"] .hs-st3 span{line-height:1.4}
+html[data-v5t="bw"] .hs-v7-sl{gap:16px}
+html[data-v5t="bw"] .hs-v7-sl .hs-sl{border-radius:var(--s5r)!important;border:1px solid var(--s5l)!important;background:rgba(255,255,255,.03)!important;overflow:hidden}
+html[data-v5t="bw"] .hs-sl>li{border-bottom:0!important}
+html[data-v5t="bw"] .hs-sl>li+li{border-top:1px solid var(--s5l)!important}
+html[data-v5t="bw"] .hs-sli,html[data-v5t="bw"] .hs-sli.is-on{padding:20px 24px!important;column-gap:20px;row-gap:7px}
+html[data-v5t="bw"] .hs-sli.is-on{box-shadow:inset 3px 0 0 #fff!important;background:rgba(255,255,255,.05)!important}
+html[data-v5t="bw"] .hs-sli-l{color:#bdbdbd!important}
+html[data-v5t="bw"] .hs-sli-h{font-size:20px;line-height:1.2}
+html[data-v5t="bw"] .hs-v7-sl .hs-more{margin:8px 0 0 4px;color:#d4d4d4}
+html[data-v5t="bw"] .hs-board{padding:0 32px 30px!important;border-radius:var(--s5r)!important;border:1px solid var(--s5l)!important;background:rgba(255,255,255,.035)!important}
+html[data-v5t="bw"] .hs-bd-top{margin:0 -32px 30px!important;padding:0 20px 0 32px!important;min-height:72px;border-color:var(--s5l)!important}
+html[data-v5t="bw"] .hs-bd-stripe{border-radius:var(--s5r) var(--s5r) 0 0!important}
+html[data-v5t="bw"] .hs-slide{gap:24px}
+html[data-v5t="bw"] .hs-sl-head{gap:28px}
+html[data-v5t="bw"] .hs-ck-p{padding:6px 12px;border-radius:8px}
+html[data-v5t="bw"] .hs-mb{height:38px;border-radius:10px}
+html[data-v5t="bw"] .hs-mb i{padding:0 14px}
+html[data-v5t="bw"] .hs-md{gap:10px}
+html[data-v5t="bw"] .hs-fm-g{gap:14px}
+html[data-v5t="bw"] .hs-fm-r{padding:14px 18px!important;border-radius:12px!important}
+html[data-v5t="bw"] .hs-fl{padding:18px 22px!important;border-radius:0 12px 12px 0!important;line-height:1.55}
+html[data-v5t="bw"] .hs-btn{padding:16px 26px;border-radius:999px!important}
+html[data-v5t="bw"] .hs-ctl-b{width:40px;height:40px;border-radius:10px!important}
+html[data-v5t="bw"] .hs-pg{margin-top:30px}
+
+/* ── «Матчи дня» — белый во всю ширину ── */
+html[data-v5t="bw"] #matches{background:var(--s5w)!important;color:#111!important;border-radius:0!important;margin:0!important;box-shadow:none!important;
+  padding-top:clamp(64px,8vw,112px)!important;padding-bottom:clamp(64px,8vw,112px)!important}
+html[data-v5t="bw"] #matches .v5-lit{display:none!important}
+html[data-v5t="bw"] #matches .sec-head{margin-bottom:28px}
+html[data-v5t="bw"] #matches h2{font-size:clamp(36px,4.6vw,64px)!important;color:#0a0a0a!important;text-shadow:none!important}
+
+html[data-v5t="bw"] main{padding-bottom:0!important}
+
+@media (max-width:860px){
+  html[data-v5t="bw"] .hs-head{grid-template-columns:minmax(0,1fr);grid-template-areas:"k" "h" "s";row-gap:0}
+  .s5-stat{min-width:0;max-width:none;margin-top:24px}
+  html[data-v5t="bw"] .hs-board{padding:0 20px 24px!important}
+  html[data-v5t="bw"] .hs-bd-top{margin:0 -20px 22px!important;padding:0 12px 0 20px!important;min-height:64px}
+  html[data-v5t="bw"] .hs-st3 li,html[data-v5t="bw"] .hs-st3 li+li{padding:18px 16px!important}
+  html[data-v5t="bw"] .hs-sli,html[data-v5t="bw"] .hs-sli.is-on{padding:18px 18px!important;column-gap:14px}
+  html[data-v5t="bw"] .hs-m{flex-basis:216px;padding:14px 18px}
+  html[data-v5t="bw"] .hs-fm-g{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ══════════ этап 2 (28.11): один язык для разделов — золото только тонкими акцентами ══════════ */
+:root{--s5gold:#d9b25f;--s5gold2:#f3d98f;--s5ink:#0a0a0a;--s5paper:#f4f4f1;--s5e:cubic-bezier(.19,1,.22,1)}
+/* первый экран: без «свечения» заголовка, золотая черта у даты, золотые активные состояния */
+html[data-v5t="bw"] .hs-h1{text-shadow:none!important;letter-spacing:-.005em}
+html[data-v5t="bw"] .hs-kick{display:flex!important;align-items:center;gap:14px}
+html[data-v5t="bw"] .hs-kick::before{content:"";width:32px;height:1px;background:var(--s5gold);flex:none}
+html[data-v5t="bw"] .hs-m.is-main::after{background:var(--s5gold)!important}
+html[data-v5t="bw"] .hs-sli.is-on{box-shadow:inset 2px 0 0 var(--s5gold)!important}
+html[data-v5t="bw"] .hs-sli:hover .hs-sli-h{color:var(--s5gold2)!important}
+html[data-v5t="bw"] .hs-btn:hover{background:var(--s5gold)!important;color:#171106!important;border-color:var(--s5gold)!important}
+html[data-v5t="bw"] .hs-ctl-b:hover{border-color:var(--s5gold)!important;color:var(--s5gold2)!important}
+.s5-stat{border-color:rgba(217,178,95,.42)}
+.s5-stat-k{color:var(--s5gold2)}
+.s5-stat:hover{background:rgba(217,178,95,.1);color:#fff!important;border-color:var(--s5gold)}
+.s5-stat:hover :is(.s5-stat-k){color:var(--s5gold2)}.s5-stat:hover small{color:#d6d6d6}.s5-stat:hover svg{color:var(--s5gold2)}
+@media (prefers-reduced-motion:no-preference){
+  html[data-v5t="bw"] .hs-kick{animation:s5Up 1.1s var(--s5e) .05s both}
+  html[data-v5t="bw"] .hs-h1{animation:s5Up 1.3s var(--s5e) .12s both}
+  .s5-stat{animation:s5Up 1.3s var(--s5e) .3s both}
+}
+@keyframes s5Up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+/* меню: «Статистика» */
+.s5-navst{position:relative}
+.s5-navst-m{display:block;padding:14px 4px;font-weight:700;border-top:1px solid rgba(255,255,255,.12);color:var(--s5gold2)!important}
+
+/* «Матчи дня» (белый): заголовок с подписью, пилюли лиг, карточки с воздухом и золотым hover */
+html[data-v5t="bw"] #matches .sec-head{align-items:flex-end;gap:32px;margin-bottom:36px!important}
+html[data-v5t="bw"] #matches h2{font-family:"Oswald","Arial Narrow",sans-serif!important;font-weight:700!important;text-transform:uppercase;font-size:clamp(44px,5.2vw,80px)!important;line-height:.92!important;letter-spacing:-.005em}
+html[data-v5t="bw"] #matches h2::before{content:"Матчи и расчёт модели";display:block;margin-bottom:18px;padding-left:46px;font:700 12px/1 "JV Text","Helvetica Neue",Arial,sans-serif;letter-spacing:.28em;color:#6b6b6b;
+  background:linear-gradient(var(--s5gold),var(--s5gold)) 0 50%/32px 1px no-repeat}
+html[data-v5t="bw"] #matches .mf-box{border-radius:999px!important;padding-left:22px!important;min-height:56px;border-color:#dcd9d0!important;background:#fff!important}
+html[data-v5t="bw"] #matches .mf-box:focus-within{border-color:var(--s5gold)!important;box-shadow:0 0 0 4px rgba(217,178,95,.18)!important}
+html[data-v5t="bw"] #matches #ltabs{gap:10px;margin-bottom:12px}
+html[data-v5t="bw"] #matches .tab{border-radius:999px!important;padding:11px 18px!important;border:1px solid #dcd9d0!important;background:#fff!important;color:#0a0a0a!important;transition:border-color .25s,background-color .25s}
+html[data-v5t="bw"] #matches .tab:hover{border-color:#0a0a0a!important}
+html[data-v5t="bw"] #matches .tab[aria-selected="true"],html[data-v5t="bw"] #matches .tab.on{background:#0a0a0a!important;color:#fff!important;border-color:#0a0a0a!important}
+html[data-v5t="bw"] #matches .tab[aria-selected="true"] .c,html[data-v5t="bw"] #matches .tab.on .c{color:var(--s5gold2)!important}
+html[data-v5t="bw"] #matches .dayh{display:flex;align-items:center;gap:14px;padding:30px 4px 14px!important;letter-spacing:.22em!important;color:#6b6b6b!important}
+html[data-v5t="bw"] #matches .dayh::before{content:"";width:24px;height:1px;background:var(--s5gold)}
+html[data-v5t="bw"] #matches li.match{border-radius:22px!important;border:1px solid #e6e3da!important;background:#fff!important;box-shadow:0 1px 0 rgba(0,0,0,.02)!important;transition:border-color .3s,box-shadow .4s var(--s5e),transform .4s var(--s5e)}
+html[data-v5t="bw"] #matches li.match:hover{border-color:rgba(217,178,95,.85)!important;box-shadow:0 24px 48px -28px rgba(0,0,0,.28)!important;transform:translateY(-2px)}
+html[data-v5t="bw"] #matches li.match .mhead{padding:24px 26px!important}
+html[data-v5t="bw"] #matches li.match .quotes{border-radius:14px!important}
+
+/* ── общие элементы новых блоков ── */
+.s5-sec{position:relative;padding:clamp(88px,10vw,148px) 0!important;margin:0!important;border-radius:0!important}
+.s5-dark{background:var(--s5ink)!important;color:#fff!important}
+.s5-light{background:var(--s5paper)!important;color:#0a0a0a!important}
+.s5-k{display:flex;align-items:center;gap:14px;margin:0 0 22px;font:700 12px/1 "JV Text","Helvetica Neue",Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#8d8d8d}
+.s5-light .s5-k{color:#6b6b6b}
+.s5-k i{display:block;width:32px;height:1px;background:var(--s5gold)}
+html .s5-sec .s5-h2{margin:0;font:700 clamp(44px,5.4vw,84px)/.92 "Oswald","Arial Narrow",sans-serif!important;text-transform:uppercase;letter-spacing:-.005em;color:inherit!important;text-shadow:none!important}
+.s5-lead{margin:26px 0 0;max-width:34em;font:400 clamp(16px,1.2vw,18px)/1.65 "JV Text","Helvetica Neue",Arial,sans-serif;color:#a9a9a9}
+.s5-light .s5-lead{color:#555}
+.s5-lead b{color:#fff;font-weight:600}
+.s5-btn{display:inline-flex;align-items:center;gap:12px;padding:18px 28px;border-radius:999px;font:600 16px/1 "JV Text","Helvetica Neue",Arial,sans-serif;text-decoration:none!important;transition:background-color .3s,color .3s,border-color .3s}
+.s5-btn svg{width:18px;height:18px;transition:transform .35s var(--s5e)}
+.s5-btn:hover svg{transform:translateX(4px)}
+.s5-btn-gold{background:var(--s5gold);color:#171106!important}
+.s5-btn-gold:hover{background:var(--s5gold2)}
+.s5-btn-line{border:1px solid rgba(255,255,255,.3);color:#fff!important}
+.s5-btn-line:hover{border-color:var(--s5gold);color:var(--s5gold2)!important}
+.s5-btn:focus-visible,.s5-tabs button:focus-visible{outline:2px solid var(--s5gold);outline-offset:3px}
+html[data-v5t="bw"] #jvf,html[data-v5t="bw"] footer{border-top:1px solid rgba(217,178,95,.28)}
+
+/* ── «Купон» (тёмный): текст слева, «билет» справа ── */
+.s5-kup-w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,6vw,104px);align-items:center}
+.s5-steps{list-style:none;margin:40px 0 44px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.s5-steps li{padding-top:18px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:10px}
+.s5-steps b{font:600 14px/1 "Oswald","Arial Narrow",sans-serif;letter-spacing:.1em;color:var(--s5gold2)}
+.s5-steps span{font:500 15px/1.4 "JV Text","Helvetica Neue",Arial,sans-serif;color:#e8e8e8}
+.s5-ticket{position:relative;padding:30px 32px 28px;border-radius:24px;background:#f6f3ea;color:#121212;box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(217,178,95,.25)}
+.s5-ticket::before{content:"";position:absolute;left:32px;right:32px;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--s5gold),transparent)}
+.s5-tk-h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:18px}
+.s5-tk-h b{font:700 30px/1 "Oswald","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.s5-tk-h span{font:600 12px/1 "JV Text",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7a52}
+.s5-tk-rows{list-style:none;margin:0;padding:0}
+.s5-tk-rows li{display:grid;grid-template-columns:22px 58px minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 0;border-top:1px solid #e2dccb}
+.s5-tk-n{font:600 13px/1 "Oswald",sans-serif;color:#a08a55}
+.s5-tk-em{display:flex}.s5-tk-em img{width:30px;height:30px;object-fit:contain}.s5-tk-em img+img{margin-left:-4px}
+.s5-tk-t{display:flex;flex-direction:column;gap:5px;min-width:0}
+.s5-tk-t b{font:700 16px/1.2 "JV Text",Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s5-tk-t small{font-size:12.5px;color:#7a7568}
+.s5-tk-q{font:700 10px/1.35 "JV Text",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a99a72;text-align:right}
+.s5-tk-ph{height:63px;background:linear-gradient(90deg,#efe9da,#f6f2e7,#efe9da) 0 0/200% 100%;animation:s5Sh 1.6s linear infinite}
+.s5-tk-empty{display:block!important;color:#7a7568;font-size:15px}
+@keyframes s5Sh{to{background-position:-200% 0}}
+.s5-tk-cut{position:relative;height:1px;margin:10px -32px 22px;border-top:2px dashed #ddd5bf}
+.s5-tk-cut::before,.s5-tk-cut::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:var(--s5ink)}
+.s5-tk-cut::before{left:-14px}.s5-tk-cut::after{right:-14px}
+.s5-tk-f{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.s5-tk-f span{font:600 12px/1 "JV Text",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7a7568}
+.s5-tk-f p{display:flex;gap:8px;margin:0}
+.s5-tk-f i{font:600 16px/1 "Oswald",sans-serif;font-style:normal;padding:10px 16px;border-radius:999px;border:1px solid #d6ccb1;color:#3a3527}
+.s5-tk-f i.on{background:#121212;border-color:#121212;color:var(--s5gold2)}
+
+/* ── «Лиги и клубы» (светлый): вкладки, таблица, ближайшие матчи ── */
+.s5-lg-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:32px 64px;align-items:end;margin-bottom:44px}
+.s5-lg-h .s5-lead{margin:0;justify-self:end}
+.s5-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.s5-tabs button{display:inline-flex;align-items:center;gap:10px;padding:10px 20px 10px 12px;border-radius:999px;border:1px solid #d9d6cc;background:#fff;color:#0a0a0a;font:700 15px/1 "JV Text",Arial,sans-serif;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
+.s5-tabs button img{width:26px;height:26px;object-fit:contain}
+.s5-tabs button:hover{border-color:#0a0a0a}
+.s5-tabs button.on{background:#0a0a0a;border-color:#0a0a0a;color:#fff}
+
+.s5-lg-b{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;align-items:start}
+.s5-tbl-w{background:#fff;border-radius:24px;padding:10px 28px 26px;border:1px solid #e6e3da;overflow-x:auto}
+.s5-tbl{width:100%;border-collapse:collapse;font:500 15px/1.2 "JV Text",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.s5-tbl th{padding:18px 8px 14px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8d8d8d;text-align:center}
+.s5-tbl td{padding:13px 8px;border-top:1px solid #efece4;text-align:center;color:#333}
+.s5-tbl .s5-tl{text-align:left}
+.s5-tbl td.s5-tl{display:flex;align-items:center;gap:12px}
+.s5-tbl td.s5-tl a{font-weight:700;color:#0a0a0a!important;white-space:nowrap;text-decoration:none!important;background:linear-gradient(var(--s5gold),var(--s5gold)) 0 100%/0 1px no-repeat;transition:background-size .35s var(--s5e)}
+.s5-tbl td.s5-tl a:hover{background-size:100% 1px}
+.s5-tbl td.s5-tl small{font-size:12px;color:#9a9a9a}
+.s5-tem{width:28px;height:28px;object-fit:contain;flex:none}
+.s5-tn{width:34px;color:#9a9a9a!important;font-weight:700}
+.s5-tbl tbody tr:first-child .s5-tn{color:#a8842f!important}
+.s5-tp{font:700 18px/1 "Oswald",sans-serif!important;color:#0a0a0a!important}
+.s5-tbl tbody tr{transition:background-color .2s}.s5-tbl tbody tr:hover{background:#faf8f2}
+.s5-form{display:inline-flex;gap:4px}.s5-form i{width:8px;height:8px;border-radius:50%;background:#2fae66}.s5-form i.l{background:#e5484d}.s5-form-0{color:#bbb}
+.s5-more{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding-bottom:4px;border-bottom:1px solid var(--s5gold);font:700 15px/1 "JV Text",Arial,sans-serif;color:#0a0a0a!important;text-decoration:none!important}
+.s5-more svg,.s5-links svg{width:16px;height:16px;transition:transform .3s var(--s5e)}
+.s5-more:hover svg,.s5-links a:hover svg{transform:translateX(4px)}
+.s5-next{background:var(--s5ink);color:#fff;border-radius:24px;padding:30px 30px 18px}
+.s5-next-h{margin:0 0 8px;font:700 12px/1 "JV Text",Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--s5gold2)}
+.s5-next ul{list-style:none;margin:0;padding:0}
+.s5-next li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:center;padding:15px 0;border-top:1px solid rgba(255,255,255,.12)}
+.s5-next li:first-child{border-top:0}
+.s5-nx-em{display:flex}.s5-nx-em img{width:26px;height:26px;object-fit:contain}.s5-nx-em img+img{margin-left:-2px}
+.s5-next li b{display:block;font:600 15px/1.25 "JV Text",Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s5-next li small{display:block;margin-top:4px;font-size:12.5px;color:#9a9a9a}
+.s5-nx-0{display:block!important;color:#9a9a9a}
+.s5-links{display:grid;margin-top:14px;border-top:1px solid rgba(255,255,255,.2)}
+.s5-links a{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.1);font:600 15px/1 "JV Text",Arial,sans-serif;color:#fff!important;text-decoration:none!important;transition:color .25s}
+.s5-links a:last-child{border-bottom:0}
+.s5-links a:hover{color:var(--s5gold2)!important}
+/* футбол: тот же блок на своих данных (вкладки лиг, клубы, таблица) */
+html[data-v5t="bw"] .s5-lg-fb{background:var(--s5paper)!important;color:#0a0a0a!important}
+html[data-v5t="bw"] .s5-lg-fb #wallbox{background:#fff;border-radius:24px;padding:26px 28px 28px;border:1px solid #e6e3da;margin-top:8px}
+html[data-v5t="bw"] .s5-lg-fb :is(h3,.wallh){color:#0a0a0a!important;font-family:"Oswald","Arial Narrow",sans-serif!important;text-transform:uppercase}
+html[data-v5t="bw"] .s5-lg-fb .note{color:#6b6b6b!important;margin-top:22px}
+
+/* ── «Бот» (тёмный): текст слева, четыре возможности справа ── */
+.s5-bot-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,104px);align-items:start}
+.s5-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.s5-note{margin:22px 0 0;font-size:13px;color:#7d7d7d}
+.s5-feat{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.16)}
+.s5-feat li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:28px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.s5-feat b{font:600 15px/1.6 "Oswald",sans-serif;letter-spacing:.1em;color:var(--s5gold2)}
+html .s5-feat h3{margin:0 0 8px;font:600 clamp(22px,2vw,28px)/1.1 "Oswald","Arial Narrow",sans-serif!important;text-transform:uppercase;color:#fff!important}
+.s5-feat p{margin:0;font-size:15.5px;line-height:1.55;color:#a9a9a9}
+
+/* ── появление при прокрутке (классы ставит sec5.js; без JS и при «уменьшить движение» всё видно) ── */
+html.s5-anim [data-s5r]{opacity:0;transform:translateY(40px);transition:opacity 1s var(--s5e),transform 1.3s var(--s5e)}
+html.s5-anim [data-s5r].in{opacity:1;transform:none}
+html.s5-anim .s5-k i{width:0;transition:width 1.2s var(--s5e) .25s}
+html.s5-anim .in .s5-k i,html.s5-anim .s5-k.in i{width:32px}
+html.s5-anim :is(.s5-steps li,.s5-feat li){opacity:0;transform:translateY(22px);transition:opacity .9s var(--s5e),transform 1.1s var(--s5e)}
+html.s5-anim .in :is(.s5-steps li),html.s5-anim .s5-feat.in li{opacity:1;transform:none}
+html.s5-anim :is(.s5-steps li,.s5-feat li):nth-child(2){transition-delay:.1s}
+html.s5-anim :is(.s5-steps li,.s5-feat li):nth-child(3){transition-delay:.2s}
+html.s5-anim :is(.s5-steps li,.s5-feat li):nth-child(4){transition-delay:.3s}
+
+@media (max-width:1023px){
+  .s5-kup-w,.s5-bot-w,.s5-lg-b{grid-template-columns:minmax(0,1fr)}
+  .s5-lg-h{grid-template-columns:minmax(0,1fr)}.s5-lg-h .s5-lead{justify-self:start}
+}
+@media (max-width:640px){
+  .s5-steps{grid-template-columns:minmax(0,1fr);gap:0;margin:32px 0}
+  .s5-steps li{flex-direction:row;align-items:baseline;gap:16px;padding:14px 0}
+  .s5-ticket{padding:24px 20px 22px}.s5-tk-cut{margin:10px -20px 20px}
+  .s5-tk-rows li{grid-template-columns:50px minmax(0,1fr);row-gap:6px}.s5-tk-n,.s5-tk-q{display:none}
+  .s5-tbl-w{padding:6px 14px 20px;border-radius:20px}
+  .s5-tbl .s5-tf,.s5-tbl .s5-tg{display:none}
+  .s5-tbl td.s5-tl small{display:none}
+  .s5-tbl td,.s5-tbl th{padding-left:5px;padding-right:5px}
+  .s5-next{padding:24px 20px 10px}
+  .s5-feat li{grid-template-columns:44px minmax(0,1fr);padding:22px 0}
+  .s5-btn{width:100%;justify-content:center}
+  html[data-v5t="bw"] #matches li.match .mhead{padding:18px 16px!important}
+}
+@media (prefers-reduced-motion:reduce){.s5-tk-ph{animation:none}}
+
+/* сильнее общих правил сайта (nav.css гасит фон секций, у таблиц и кнопок свои стили) */
+html body section.s5-sec.s5-light:not(#x){background:var(--s5paper)!important;color:#0a0a0a!important}
+html body section.s5-sec.s5-dark:not(#x){background:var(--s5ink)!important;color:#fff!important}
+html body .s5-sec .s5-h2:not(#x){text-transform:uppercase!important;color:inherit!important}
+html body .s5-light:not(#x) :is(.s5-h2,h2,h3){color:#0a0a0a!important}
+html body .s5-lg .s5-tabs button:not(#x){background:#fff!important;color:#0a0a0a!important;border:1px solid #d9d6cc!important;border-radius:999px!important;box-shadow:none!important}
+html body .s5-lg .s5-tabs button:not(#x):hover{border-color:#0a0a0a!important}
+html body .s5-lg .s5-tabs button.on:not(#x){background:#0a0a0a!important;color:#fff!important;border-color:#0a0a0a!important}
+html body .s5-tbl:not(#x) :is(th,td){background:none!important;position:static!important;box-shadow:none!important}
+html body .s5-tbl:not(#x) th{color:#8d8d8d!important;border:0!important}
+html body .s5-tbl:not(#x) td{color:#333!important;border:0!important;border-top:1px solid #efece4!important}
+html body .s5-tbl:not(#x) thead tr{background:none!important}
+html body .s5-next:not(#x){background:var(--s5ink)!important;color:#fff!important}
+.s5-form i.d{background:#b9b4a6}.s5-t0{padding:28px 8px!important;color:#8d8d8d!important;text-align:left!important}
+@media (max-width:640px){
+  html body .s5-lg .s5-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * var(--gut,16px));margin-right:calc(-1 * var(--gut,16px));padding:2px var(--gut,16px) 6px;scroll-snap-type:x proximity}
+  html body .s5-lg .s5-tabs::-webkit-scrollbar{display:none}
+  html body .s5-lg .s5-tabs button{flex:none;scroll-snap-align:start}
+}
+/* значки лиг во вкладках — в тёмном кружке, без фильтров (белые знаки КХЛ/НХЛ/АПЛ/ЛЧ видны всегда) */
+html body .s5-lg .s5-tabs button img{width:30px;height:30px;padding:5px;flex:none;background:#0a0a0a;border-radius:50%!important;object-fit:contain;filter:none!important}
+html body .s5-lg .s5-tabs button.on img{box-shadow:0 0 0 1px rgba(243,217,143,.7)}
+
+/* ── эффекты на ПК (sec5.js fx): заголовки по строкам, «колода» в блоке бота ── */
+html.s5-fx:not(.s5-fx-on) :is(.s5-sec .s5-h2,#matches .sec-head h2){visibility:hidden}
+.s5-ln{padding-bottom:.04em}
+html.s5-deck .s5-bot-w{align-items:start}
+html.s5-deck .s5-bot-l{position:sticky;top:140px}
+html.s5-deck .s5-feat{border-top:0;padding-bottom:24px}
+html.s5-deck .s5-feat li{position:sticky;margin:0 0 30vh;padding:40px 44px 44px;grid-template-columns:96px minmax(0,1fr);gap:12px;min-height:240px;align-content:start;
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:26px;background:linear-gradient(160deg,#191919,#0f0f0f);box-shadow:0 -30px 60px -30px rgba(0,0,0,.85);will-change:transform}
+html.s5-deck .s5-feat li:last-child{margin-bottom:0}
+html.s5-deck .s5-feat li::before{content:"";position:absolute;left:44px;right:44px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(217,178,95,.7),transparent)}
+html.s5-deck .s5-feat b{font-size:44px;line-height:.9;letter-spacing:0;font-weight:700}
+html.s5-deck .s5-feat h3{font-size:clamp(28px,2.4vw,36px)!important;margin-bottom:12px!important}
+html.s5-deck .s5-feat p{font-size:16.5px;max-width:30em}
+html.s5-deck .s5-feat li{opacity:1!important;transform:none}

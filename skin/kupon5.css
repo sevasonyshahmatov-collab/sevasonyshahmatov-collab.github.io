@@ -1,0 +1,221 @@
+/* v5 · страницы купона (хоккей, футбол) — 28.11. Только оформление поверх kupon.css; разметку рисует kupon.js, логику не трогаем.
+   Почти чёрный фон, белый текст, золото — линии, выбранное, фокус. Купон справа — светлый «билет» (как на странице раздела), sticky на ПК. */
+:root{--k5g:#d9b25f;--k5g2:#f3d98f;--k5k:#0a0a0a;--k5c:#121212;--k5c2:#181818;--k5l:rgba(255,255,255,.1);--k5l2:rgba(255,255,255,.18);--k5e:cubic-bezier(.19,1,.22,1);
+  --k5f:"JV Text","Helvetica Neue",Arial,sans-serif;--k5d:"Oswald","Arial Narrow",sans-serif;--k5paper:#f6f3ea}
+html body:not(#x){background:var(--k5k)!important}
+html body main#main :is(.fc-top,.fc-sec):not(#x){background:var(--k5k)!important;color:#fff!important}
+
+/* ── шапка страницы: крошки, подпись с золотой чертой, заголовок Oswald заглавными ── */
+html body .fc-top:not(#x){padding:clamp(48px,6vw,88px) 0 clamp(32px,4vw,56px)!important}
+html body .fc-crumbs:not(#x){margin-bottom:36px;font:600 13px/1 var(--k5f);color:#8d8d8d!important}
+html body .fc-crumbs:not(#x) a{color:#bdbdbd!important;text-decoration:none!important;background:linear-gradient(var(--k5g),var(--k5g)) 0 100%/0 1px no-repeat;transition:background-size .4s var(--k5e),color .3s}
+html body .fc-crumbs:not(#x) a:hover{color:#fff!important;background-size:100% 1px}
+html body .fc-crumbs:not(#x) i{color:var(--k5g)!important;font-style:normal;margin:0 6px}
+html body .fc-crumbs:not(#x) [aria-current]{color:#fff!important}
+.k5-k{display:flex;align-items:center;gap:14px;margin:0 0 22px;font:700 12px/1 var(--k5f);letter-spacing:.28em;text-transform:uppercase;color:#8d8d8d}
+.k5-k i{display:block;width:32px;height:1px;background:var(--k5g)}
+html body h1.k5-h1:not(#x){margin:0;font:700 clamp(52px,7vw,108px)/.9 var(--k5d)!important;text-transform:uppercase;letter-spacing:-.005em;color:#fff!important;text-shadow:none!important}
+html body .fc-top:not(#x) .lead{margin:28px 0 0;max-width:36em;font:400 clamp(16px,1.25vw,19px)/1.6 var(--k5f)!important;color:#a9a9a9!important}
+html body .fc-top:not(#x) .fc-upd{margin-top:18px;font:600 12px/1 var(--k5f)!important;letter-spacing:.14em;text-transform:uppercase;color:#7d7d7d!important}
+html body .fc-top:not(#x) .fc-upd *{color:inherit!important}
+
+/* ── сетка: слева конструктор и матчи, справа купон-билет (sticky) ── */
+html body .kp-grid:not(#x){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(340px,420px)!important;gap:clamp(32px,4vw,56px)!important;align-items:start!important}
+html body .fc-sec:not(#x){padding:0 0 clamp(64px,8vw,112px)!important}
+
+/* ── «Какой кэф хотите?»: воздух, крупное поле кэфа, переключатели лиг и дней, золотая кнопка ── */
+html body .kp-auto:not(#x){position:relative;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:32px!important;padding:clamp(28px,3.4vw,48px)!important;
+  border-radius:24px!important;background:linear-gradient(165deg,#161616,#0e0e0e)!important;border:1px solid var(--k5l)!important;box-shadow:none!important;color:#fff!important}
+html body .kp-auto:not(#x)::before{content:"";position:absolute;left:40px;right:40px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--k5g),transparent)}
+html body .kp-auto:not(#x) h2{margin:0 0 14px!important;font:700 clamp(32px,3.4vw,48px)/.95 var(--k5d)!important;text-transform:uppercase;color:#fff!important}
+html body .kp-auto:not(#x) p{margin:0!important;max-width:34em;font:400 16px/1.6 var(--k5f)!important;color:#a9a9a9!important}
+html body .kp-auto:not(#x) .kp-18{display:block;margin-top:12px;font-size:12.5px!important;color:#7d7d7d!important}
+html body .kp-want:not(#x){display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;align-items:end!important;gap:24px!important;padding-top:32px!important;border-top:1px solid var(--k5l)!important}
+html body .kp-want:not(#x) .kp-alg{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px!important;align-self:end}
+html body .kp-want:not(#x) .kp-alg::before{content:"Лиги";flex-basis:100%;margin-bottom:4px;font:700 11px/1 var(--k5f);letter-spacing:.24em;text-transform:uppercase;color:#8d8d8d}
+html body .kp-want:not(#x) .kp-alg small{flex-basis:100%;font:500 12.5px/1.3 var(--k5f)!important;color:#7d7d7d!important;margin-top:2px}
+.k5-in{display:flex;flex-direction:column;gap:10px}
+.k5-in>span{font:700 11px/1 var(--k5f);letter-spacing:.24em;text-transform:uppercase;color:var(--k5g2)}
+html body .k5-in:not(#x) input{width:180px!important;height:84px!important;padding:0 18px!important;border-radius:18px!important;border:1px solid var(--k5l2)!important;background:#0a0a0a!important;
+  color:#fff!important;font:700 48px/1 var(--k5d)!important;text-align:center;box-shadow:none!important;transition:border-color .3s,box-shadow .3s}
+html body .k5-in:not(#x) input::placeholder{color:#4a4a4a!important}
+html body .k5-in:not(#x) input:focus{outline:0!important;border-color:var(--k5g)!important;box-shadow:0 0 0 4px rgba(217,178,95,.16)!important}
+html body .kp-want:not(#x) .btn{height:84px!important;padding:0 36px!important;border-radius:18px!important;background:var(--k5g)!important;color:#171106!important;border:0!important;
+  font:700 17px/1 var(--k5f)!important;box-shadow:none!important;transition:background-color .3s!important}
+html body .kp-want:not(#x) .btn:hover{background:var(--k5g2)!important}
+html body .kp-opts:not(#x){display:flex!important;flex-wrap:wrap;gap:16px 32px!important;align-items:center!important;margin:0!important;padding:0!important;border:0!important}
+html body .kp-opts:not(#x) .kp-og{display:flex!important;align-items:center;gap:10px!important}
+html body .kp-opts:not(#x) .kp-og>span{font:700 11px/1 var(--k5f)!important;letter-spacing:.24em;text-transform:uppercase;color:#8d8d8d!important;margin-right:6px}
+html body .kp-opts:not(#x) .kp-anl input{width:84px!important;height:42px!important;border-radius:999px!important;border:1px solid var(--k5l2)!important;background:#0a0a0a!important;color:#fff!important;text-align:center;font:600 15px/1 var(--k5f)!important}
+html body .kp-opts:not(#x) .kp-anl input:focus{outline:0!important;border-color:var(--k5g)!important}
+
+/* ── переключатели (лиги, дни, фильтр матчей): пилюли; выбранное — белое, наведение — золотая рамка ── */
+html body :is(.kp-alg,.kp-filt):not(#x) button{height:42px!important;padding:0 18px!important;border-radius:999px!important;border:1px solid var(--k5l2)!important;background:none!important;color:#d6d6d6!important;
+  font:600 14.5px/1 var(--k5f)!important;box-shadow:none!important;transition:border-color .3s,background-color .3s,color .3s!important}
+html body :is(.kp-alg,.kp-filt):not(#x) button:hover{border-color:var(--k5g)!important;color:#fff!important}
+html body :is(.kp-alg,.kp-filt):not(#x) button[aria-pressed="true"]{background:#fff!important;border-color:#fff!important;color:#0a0a0a!important}
+html body .kp-filt:not(#x){display:flex;flex-wrap:wrap;gap:12px 28px;margin:40px 0 8px!important}
+html body .kp-filt:not(#x)>div{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ── список матчей: заголовки дней и групп, тёмные карточки, кнопки событий ── */
+html body .kp-list:not(#x) .kp-day{margin:48px 0 8px!important;font:700 clamp(28px,2.6vw,40px)/1 var(--k5d)!important;text-transform:uppercase;color:#fff!important}
+html body .kp-list:not(#x) .kp-grp{display:flex;align-items:center;gap:14px;margin:28px 0 12px!important;font:700 11.5px/1 var(--k5f)!important;letter-spacing:.24em;text-transform:uppercase;color:#8d8d8d!important}
+html body .kp-list:not(#x) .kp-grp::before{content:"";width:24px;height:1px;background:var(--k5g)}
+html body .kp-list:not(#x) .kp-grp::after{content:"";flex:1;height:1px;background:var(--k5l)}
+html body .kp-list:not(#x) .kp-m{margin-bottom:12px!important;padding:20px 24px!important;border-radius:20px!important;background:var(--k5c)!important;border:1px solid var(--k5l)!important;box-shadow:none!important;
+  transition:border-color .35s,background-color .35s!important}
+html body .kp-list:not(#x) .kp-m:hover{border-color:rgba(217,178,95,.45)!important}
+html body .kp-list:not(#x) .kp-m::before,html body .kp-list:not(#x) .kp-m::after{background:none!important;box-shadow:none!important}
+html body .kp-list:not(#x) .kp-tms b{color:#fff!important;font:700 17px/1.2 var(--k5f)!important}
+html body .kp-list:not(#x) .kp-when time{color:#fff!important;font:600 18px/1 var(--k5d)!important}
+html body .kp-list:not(#x) .kp-lg{color:#8d8d8d!important;background:none!important;border:1px solid var(--k5l)!important;border-radius:999px!important}
+html body .kp-list:not(#x) .kp-mk h4{color:#8d8d8d!important;font:700 11px/1 var(--k5f)!important;letter-spacing:.2em;text-transform:uppercase}
+html body .kp-list:not(#x) .kp-o{border-radius:14px!important;background:var(--k5c2)!important;border:1px solid var(--k5l)!important;color:#fff!important;box-shadow:none!important;
+  transition:border-color .3s,background-color .3s,transform .4s var(--k5e)!important}
+html body .kp-list:not(#x) .kp-o i{color:#8d8d8d!important;font-style:normal}
+html body .kp-list:not(#x) .kp-o b{color:#fff!important;font-family:var(--k5d)!important;font-size:22px!important}
+html body .kp-list:not(#x) .kp-o small{color:#8d8d8d!important}
+html body .kp-list:not(#x) .kp-o.val b{color:var(--k5g2)!important}
+html body .kp-list:not(#x) .kp-o:hover:not(:disabled){border-color:var(--k5g)!important;transform:translateY(-1px)}
+html body .kp-list:not(#x) .kp-o[aria-pressed="true"]{background:var(--k5g)!important;border-color:var(--k5g)!important}
+html body .kp-list:not(#x) .kp-o[aria-pressed="true"] :is(i,b,small){color:#171106!important}
+html body .kp-list:not(#x) .kp-o:disabled{opacity:.35}
+html body .kp-list:not(#x) .kp-more{border-radius:14px!important;background:none!important;border:1px solid var(--k5l)!important;color:#d6d6d6!important}
+html body .kp-list:not(#x) .kp-more:hover,html body .kp-list:not(#x) .kp-more[aria-expanded="true"]{border-color:var(--k5g)!important;color:#fff!important}
+html body .kp-list:not(#x) :is(.kp-det,.kp-all,.kp-mks){background:none!important;border-color:var(--k5l)!important}
+html body .kp-saved:not(#x){border-color:var(--k5l)!important;background:var(--k5c)!important;border-radius:20px!important}
+
+/* ── купон-«билет»: светлая карточка, золотая линия, перфорация перед итогом; sticky на ПК ── */
+html body .kp-slip:not(#x){padding:28px 28px 26px!important;border-radius:24px!important;background:var(--k5paper)!important;color:#121212!important;border:0!important;
+  box-shadow:0 50px 90px -40px rgba(0,0,0,.95),0 0 0 1px rgba(217,178,95,.28)!important;transition:transform .6s var(--k5e),box-shadow .6s var(--k5e)}
+html body .kp-slip:not(#x)::before{content:"";position:absolute;left:28px;right:28px;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--k5g),transparent)}
+html body .kp-slip:not(#x):not(:has(.kp-sh))::after{content:"Купон";display:block;order:-1;position:absolute;left:28px;top:26px;font:700 30px/1 var(--k5d);text-transform:uppercase;letter-spacing:.04em;color:#121212}
+html body .kp-slip:not(#x):not(:has(.kp-sh)){padding-top:84px!important}
+html body .kp-slip:not(#x) :is(p,span,small,label,li,b,h2,h3){color:#121212}
+html body .kp-slip:not(#x) :is(p,small,.kp-src){color:#6d675a!important}
+html body .kp-slip:not(#x) .kp-sh{display:flex;align-items:baseline;gap:10px;padding-bottom:16px;border-bottom:1px solid #e2dccb!important;background:none!important}
+html body .kp-slip:not(#x) .kp-sh h2{margin:0 auto 0 0!important;font:700 30px/1 var(--k5d)!important;text-transform:uppercase;letter-spacing:.04em;color:#121212!important}
+html body .kp-slip:not(#x) .kp-sh h2 em{display:inline-grid;place-items:center;min-width:26px;height:26px;margin-left:8px;border-radius:999px;background:#121212;color:var(--k5g2)!important;font:700 14px/1 var(--k5f);font-style:normal;vertical-align:4px}
+html body .kp-slip:not(#x) .kp-sh button{background:none!important;border:0!important;color:#8a7a52!important;font:700 12px/1 var(--k5f)!important;letter-spacing:.14em;text-transform:uppercase;box-shadow:none!important}
+html body .kp-slip:not(#x) .kp-sh button:hover{color:#121212!important}
+html body .kp-slip:not(#x) .kp-legs{margin:0!important;padding:0!important;list-style:none}
+html body .kp-slip:not(#x) .kp-legs>li{padding:16px 0!important;border-top:1px solid #e2dccb!important;border-left:0!important;background:none!important;box-shadow:none!important}
+html body .kp-slip:not(#x) .kp-legs>li:first-child{border-top:0!important}
+html body .kp-slip:not(#x) .kp-lm span{font:600 11.5px/1 var(--k5f)!important;letter-spacing:.14em;text-transform:uppercase;color:#a08a55!important}
+html body .kp-slip:not(#x) .kp-lm b{display:block;margin-top:6px;font:700 16px/1.25 var(--k5f)!important;color:#121212!important}
+html body .kp-slip:not(#x) .kp-legs ul li{color:#3a3527!important}
+html body .kp-slip:not(#x) [data-rm]{width:26px;height:26px;border-radius:999px!important;border:1px solid #d6ccb1!important;background:none!important;color:#6d675a!important;transition:background-color .25s,color .25s,border-color .25s}
+html body .kp-slip:not(#x) [data-rm]:hover{background:#121212!important;color:#fff!important;border-color:#121212!important}
+html body .kp-slip:not(#x) input{background:#fff!important;border:1px solid #d6ccb1!important;color:#121212!important;border-radius:10px!important;box-shadow:none!important}
+html body .kp-slip:not(#x) input:focus{outline:0!important;border-color:var(--k5g)!important;box-shadow:0 0 0 3px rgba(217,178,95,.2)!important}
+html body .kp-slip:not(#x) .kp-sum{position:relative;margin-top:14px!important;padding-top:26px!important;border-top:2px dashed #ddd5bf!important;background:none!important}
+html body .kp-slip:not(#x) .kp-sum::before,html body .kp-slip:not(#x) .kp-sum::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:var(--k5k)}
+html body .kp-slip:not(#x) .kp-sum::before{left:-42px}html body .kp-slip:not(#x) .kp-sum::after{right:-42px}
+html body .kp-slip:not(#x) .kp-big span{font:700 11px/1 var(--k5f)!important;letter-spacing:.2em;text-transform:uppercase;color:#8a7a52!important}
+html body .kp-slip:not(#x) .kp-big b{font:700 40px/1 var(--k5d)!important;color:#121212!important}
+html body .kp-slip:not(#x) .kp-meter{background:#e2dccb!important;border-radius:999px!important;height:4px!important}
+html body .kp-slip:not(#x) .kp-meter i{background:linear-gradient(90deg,var(--k5g),var(--k5g2))!important;border-radius:999px!important}
+html body .kp-slip:not(#x) .kp-win b{font-family:var(--k5d)!important;font-size:22px!important;color:#121212!important}
+html body .kp-slip:not(#x) .kp-ev{color:#1d7a43!important}
+html body .kp-slip:not(#x) .kp-ev:not(.up){color:#8a7a52!important}
+html body .kp-slip:not(#x) .kp-act .btn{width:100%;height:56px!important;border-radius:14px!important;background:#121212!important;color:#fff!important;border:0!important;box-shadow:none!important;transition:background-color .3s,color .3s!important}
+html body .kp-slip:not(#x) .kp-act .btn *{color:inherit!important}
+html body .kp-slip:not(#x) .kp-act .btn:hover{background:var(--k5g)!important;color:#171106!important}
+html body .kp-slip:not(#x) .kp-act div button{border-radius:999px!important;border:1px solid #d6ccb1!important;background:none!important;color:#3a3527!important;box-shadow:none!important}
+html body .kp-slip:not(#x) .kp-act div button:hover{border-color:#121212!important;color:#121212!important}
+/* билет «оживает», когда добавили или убрали событие (класс ставит kupon5.js) */
+html body .kp-slip.k5-bump:not(#x){transform:translateY(-3px) scale(1.012);box-shadow:0 60px 100px -40px rgba(0,0,0,.95),0 0 0 1px rgba(217,178,95,.75),0 0 40px -10px rgba(217,178,95,.45)!important}
+
+/* ── «Как читать цифры» — светлый блок (чередование) ── */
+html body .kp-about.k5-light:not(#x){margin-top:56px!important;padding:clamp(28px,3.4vw,48px)!important;border-radius:24px!important;background:#f4f4f1!important;color:#0a0a0a!important;border:0!important}
+html body .kp-about.k5-light:not(#x) h2{font:700 clamp(28px,2.6vw,40px)/1 var(--k5d)!important;text-transform:uppercase;color:#0a0a0a!important;margin:0 0 18px!important}
+html body .kp-about.k5-light:not(#x) p{color:#444!important;line-height:1.65!important}
+html body .kp-about.k5-light:not(#x) b{color:#0a0a0a!important}
+html body .kp-about.k5-light:not(#x) a{color:#0a0a0a!important;border-bottom:1px solid var(--k5g);text-decoration:none!important}
+html body .kp-about.k5-light:not(#x) .fc-legal{color:#7a7a7a!important;font-size:13px!important}
+
+/* ── мобильная панель купона и лист снизу ── */
+html body .kp-bar:not(#x){background:#121212!important;color:#fff!important;border:1px solid rgba(217,178,95,.5)!important;border-radius:16px!important;box-shadow:0 20px 40px -10px #000!important}
+html body .kp-bar:not(#x) *{color:inherit!important}
+html body .kp-bar:not(#x) i{color:var(--k5g2)!important;font-style:normal}
+html body .kp-toast:not(#x){background:#121212!important;color:#fff!important;border:1px solid rgba(217,178,95,.5)!important;border-radius:14px!important}
+
+/* ── появление блоков (kupon5.js ставит классы; без JS и при «уменьшить движение» всё видно) ── */
+html.k5-anim [data-k5r]{opacity:0;transform:translateY(32px);transition:opacity 1s var(--k5e),transform 1.2s var(--k5e)}
+html.k5-anim [data-k5r].in{opacity:1;transform:none}
+html.k5-fx:not(.k5-fx-on) h1.k5-h1{visibility:hidden}
+.k5-ln{padding-bottom:.04em}
+
+@media (max-width:1023px){
+  html body .kp-grid:not(#x){grid-template-columns:minmax(0,1fr)!important}
+}
+@media (max-width:860px){
+  html body .kp-want:not(#x){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:16px!important}
+  html body .kp-want:not(#x) .kp-alg{grid-column:1/-1}
+  html body .k5-in:not(#x) input{width:100%!important;height:72px!important;font-size:40px!important}
+  html body .kp-want:not(#x) .btn{height:72px!important;padding:0 20px!important}
+  html body .kp-list:not(#x) .kp-m{padding:16px!important}
+  /* на телефоне купон — лист снизу (kupon.js): тоже светлый билет */
+  html.kp-open body .kp-slip:not(#x){border-radius:24px 24px 0 0!important}
+  html body .kp-slip:not(#x) .kp-sum::before,html body .kp-slip:not(#x) .kp-sum::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){html body .kp-slip.k5-bump:not(#x){transform:none}}
+@media (min-width:1024px){html body .kp-slip:not(#x){position:sticky!important;top:96px!important}}
+/* билет: без синих рамок и плашек внутри итога; переключатель «Экспресс / Ординары» — чёрный и бумажный */
+html body .kp-slip:not(#x) .kp-sum{border-left:0!important;border-right:0!important;border-bottom:0!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;box-shadow:none!important}
+html body .kp-slip:not(#x) .kp-big>div{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;text-align:left!important}
+html body .kp-slip:not(#x) .kp-big{gap:24px!important}
+html body .kp-slip:not(#x) .kp-ev{background:#efe9da!important;border:0!important;border-radius:12px!important}
+html body .kp-slip:not(#x) .kp-legs>li+li{border-top:1px dashed #ddd5bf!important}
+html body .kp-slip:not(#x) :is(.kp-mode,.kp-tabs,.kp-sw) button,html body .kp-slip:not(#x) .kp-sh~div:not(.kp-sum):not(.kp-act) button[aria-pressed]{background:#ebe5d6!important;color:#3a3527!important;border:0!important;box-shadow:none!important;border-radius:999px!important}
+html body .kp-slip:not(#x) button[aria-pressed="true"]{background:#121212!important;color:var(--k5g2)!important}
+
+/* ══ панель «Какой кэф хотите?» v2 (владелец 28.11): две колонки без дыр; слева лиги/дни/события, справа кэф + кнопка столбиком ══ */
+html body .kp-auto:not(#x){gap:32px!important}
+.k5-cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start;padding-top:32px;border-top:1px solid var(--k5l)}
+.k5-left{display:flex;flex-direction:column;gap:24px;min-width:0}
+html body .k5-opts:not(#x){display:flex!important;flex-direction:column!important;gap:24px!important;margin:0!important;padding:0!important;border:0!important}
+html body .k5-opts[hidden]:not(#x){display:none!important}
+.k5-row{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:16px}
+.k5-lab{font:700 11px/1 var(--k5f);letter-spacing:.24em;text-transform:uppercase;color:#8d8d8d}
+html body .k5-row:not(#x) :is(.kp-alg,#kp-ad){display:flex!important;flex-wrap:wrap;align-items:center;gap:8px!important;margin:0!important;padding:0!important;background:none!important;border:0!important}
+html body .k5-row:not(#x) .kp-alg::before{content:none!important}
+html body .k5-row:not(#x) #kp-ad>span{display:none!important}
+html body .k5-row:not(#x) #kp-alg-n{flex-basis:auto!important;margin:0 0 0 8px!important;font:500 13px/1.3 var(--k5f)!important;color:#8d8d8d!important}
+.k5-an{display:inline-flex}
+html body .k5-an:not(#x) input{width:72px!important;height:48px!important;padding:0!important;border-radius:14px!important;border:1px solid var(--k5l2)!important;background:#0a0a0a!important;color:#fff!important;
+  font:700 26px/1 var(--k5d)!important;text-align:center!important;box-shadow:none!important}
+html body .k5-an:not(#x) input:focus{outline:0!important;border-color:var(--k5g)!important;box-shadow:0 0 0 3px rgba(217,178,95,.16)!important}
+html body .k5-an:not(#x) input::placeholder{color:#fff!important;opacity:1}
+.k5-right{display:flex;flex-direction:column;gap:16px}
+html body .k5-right:not(#x) .k5-in{gap:12px}
+html body .k5-right:not(#x) .k5-in input{width:100%!important;height:112px!important;padding:0 0 4px!important;border-radius:20px!important;border:1px solid var(--k5l2)!important;background:#0a0a0a!important;
+  color:#fff!important;font:700 76px/1 var(--k5d)!important;text-align:center!important;letter-spacing:.01em}
+html body .k5-right:not(#x) .k5-in input::placeholder{color:#fff!important;opacity:1}
+html body .k5-right:not(#x) .k5-in input:focus{border-color:var(--k5g)!important;box-shadow:0 0 0 4px rgba(217,178,95,.16)!important}
+html body .k5-right:not(#x) .btn{width:100%!important;height:64px!important;padding:0 24px!important;border-radius:18px!important;background:var(--k5g)!important;color:#171106!important;border:0!important;
+  font:700 17px/1 var(--k5f)!important;box-shadow:none!important;justify-content:center;transition:background-color .3s!important}
+html body .k5-right:not(#x) .btn:hover{background:var(--k5g2)!important}
+html body .k5-right:not(#x) .btn *{color:inherit!important}
+@media (max-width:860px){
+  .k5-cols{grid-template-columns:minmax(0,1fr);gap:32px}
+  .k5-row{grid-template-columns:minmax(0,1fr);gap:10px}
+  html body .k5-right:not(#x) .k5-in input{height:96px!important;font-size:64px!important}
+}
+
+/* ══ карточки матчей: полные названия — без больших логотипов, команды двумя строками со значком ══ */
+html body .kp-list:not(#x) .kp-m .kp-logos{display:none!important}
+html body .kp-list:not(#x) .kp-m .kp-hd{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:8px 16px!important;min-width:0}
+html body .kp-list:not(#x) .kp-m .kp-tms{display:flex!important;flex-direction:column!important;gap:10px!important;min-width:0!important;width:auto!important}
+html body .kp-list:not(#x) .kp-m .kp-tms b{display:flex!important;align-items:center!important;gap:12px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  max-width:none!important;text-align:left!important;justify-content:flex-start!important;font-size:17px!important;line-height:1.2!important}
+html body .kp-list:not(#x) .kp-m .kp-tms b img{display:block!important;width:30px!important;height:30px!important;flex:none!important;object-fit:contain!important}
+html body .kp-list:not(#x) .kp-m .kp-when{display:flex!important;flex-direction:column;align-items:flex-end;gap:8px}
+/* панель: подпись над пилюлями, всё по одной левой линии (старый kupon.css центрировал) */
+html body .kp-auto:not(#x) .k5-cols,html body .kp-auto:not(#x) .k5-left,html body .kp-auto:not(#x) .k5-row{text-align:left!important;justify-items:start!important;justify-content:start!important}
+html body .kp-auto:not(#x) .k5-row{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+html body .kp-auto:not(#x) .k5-row :is(.kp-alg,#kp-ad){justify-content:flex-start!important;width:auto!important}
+html body .kp-auto:not(#x) .k5-an{justify-content:flex-start!important;margin:0!important}
+@media (min-width:861px){.k5-cols{grid-template-columns:minmax(0,1fr) 320px}}
+html body .kp-auto:not(#x) .k5-opts{align-items:stretch!important}
+html body .kp-auto:not(#x) .k5-left>.k5-row,html body .kp-auto:not(#x) .k5-opts>.k5-row{width:100%!important}
