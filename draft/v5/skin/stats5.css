@@ -159,3 +159,8 @@ html main.st .st-h2,html main.st .st-h1{letter-spacing:-.005em}
 nav.gnav .s5-navst.on{background:#fff;color:#0a0a0a!important;border-radius:8px}
 .s5-navst-m{display:block;padding:14px 4px;font-weight:700;border-top:1px solid rgba(255,255,255,.12);color:#f3d98f!important}
 .st-mega{margin-bottom:.16em!important}
+.st-res{display:flex;flex-direction:column;align-items:flex-start;gap:4px;white-space:normal;line-height:1.2}
+.st-res-main{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.st-cash{font:600 11px/1.25 "JV Text","Helvetica Neue",Arial,sans-serif;white-space:normal}
+.st-month-sums{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-left:auto;font:600 14px/1.3 "JV Text","Helvetica Neue",Arial,sans-serif;color:var(--k)}
+.st-month-sums b{font-weight:800}.st-month-sums small{flex-basis:100%;font:500 11px/1.25 "JV Text","Helvetica Neue",Arial,sans-serif;color:var(--g2)}

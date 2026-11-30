@@ -147,3 +147,6 @@
 
 @media (max-width:860px){.rs-row a[href*="t.me"]{display:inline-block;padding-block:12px}}
 .rs-top .rs-trust{margin:10px 0 0;font:600 14px/1.45 var(--display);color:#ffd27a;max-width:60ch}
+.rs-row .rres{display:grid;gap:4px;line-height:1.15;white-space:normal}
+.rs-row .rres b{font:800 13px/1 var(--display)}
+.rs-row .rres .r-money{font:600 11px/1.2 var(--display);opacity:.9;white-space:normal}

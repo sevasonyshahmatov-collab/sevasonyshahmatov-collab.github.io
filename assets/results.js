@@ -89,6 +89,9 @@ const pass=p=>(F.kind==='all'||p.kind===F.kind)
  &&(F.src==='all'||(p.kind==='single'&&p.src===F.src))&&(F.res==='all'||p.r===F.res)&&(F.m==='all'||p.d.slice(0,7)===F.m);
 const row=p=>{
  const ex=p.kind==='express',fb=p.sport==='football';
+ const stake=ex?(p.legs&&p.legs.length===2?20000:30000):10000;
+ const net=p.r==='w'?(p.kef?Math.round((p.kef-1)*stake):null):p.r==='l'?-stake:p.r==='p'?0:null;
+ const cash=net==null?(p.r==='w'?'выигрыш без кэфа':'ожидается'):(net>0?'+':net<0?'−':'')+Math.abs(net).toLocaleString('ru-RU')+' ₽';
  const tag=ex?'<span class="rtag ex">Экспресс</span>':p.src==='model'?'<span class="rtag">Модель</span>':p.src==='author'?'<span class="rtag au">Автор</span>':'';
  const em=e=>e?`<img class="rs-em" src="${esc(e)}" alt="" width="22" height="22" loading="lazy">`:'';   /* эмблема у названия (владелец 11.11) */
  const tm=(e,n)=>`<span class="rs-tm">${em(e)}${esc(n)}</span>`;
@@ -99,7 +102,7 @@ const row=p=>{
   <span class="rmt">${title}<small>${p.d.slice(11,16)!=='00:00'?p.d.slice(11,16)+' МСК':''}${pm}</small></span>
   <span class="rbet">${tag}${bet}</span>
   <span class="rkef"><i>кэф </i>${p.kef?num(p.kef):'—'}</span><span class="rsc">${esc(p.sc||'')}</span>
-  <span class="rres ${p.r||'n'}">${p.r?(window.JVI||(()=>''))({w:'ok',l:'no',p:'ret'}[p.r]||'')+RES[p.r]:'Без итога'}</span>
+  <span class="rres ${p.r||'n'}"><b>${p.r?(window.JVI||(()=>''))({w:'ok',l:'no',p:'ret'}[p.r]||'')+RES[p.r]:'Без итога'}</b><small class="r-money">${'Ставка '+stake.toLocaleString('ru-RU')+' ₽ · '+cash}</small></span>
   <a class="rpost" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">Пост №${esc(p.id)}</a>
   ${ex?`<ul class="rs-legs">${p.legs.map(l=>`<li><b>${tm(l.he,l.h)} — ${tm(l.ae,l.a)}${l.sc?' '+esc(l.sc):''}</b><span>${esc(l.bet)}${l.kef?' · '+num(l.kef):''}</span>${l.r?`<span class="${l.r}">${(window.JVI||(()=>''))({w:'ok',l:'no',p:'ret'}[l.r]||'')}${l.r==='w'?'зашло':l.r==='l'?'не зашло':'возврат'}</span>`:''}</li>`).join('')}</ul>`:''}</li>`};
 const draw=()=>{
@@ -115,5 +118,5 @@ $('#rs-filters').addEventListener('click',e=>{const b=e.target.closest('button')
 $('#rs-more').addEventListener('click',()=>{shown+=STEP;draw()});
 draw();
 const pend=D.picks.filter(p=>!p.r).length,bysc=D.picks.filter(p=>p.rs==='score').length;
-$('#rs-pend').textContent=(pend?`Без итога сейчас ${pend}: матч ещё не сыгран или ставку нельзя проверить по счёту (броски, первый гол). `:'')+(bysc?`У ${bysc} футбольных прогнозов итога в канале не было — он поставлен по счёту матча.`:'');
+$('#rs-pend').textContent='Рублёвый расчёт: ординар 10 000 ₽, двойник 20 000 ₽, тройник 30 000 ₽; показана чистая прибыль или убыток. '+(pend?`Без итога сейчас ${pend}: матч ещё не сыгран или ставку нельзя проверить по счёту (броски, первый гол). `:'')+(bysc?`У ${bysc} футбольных прогнозов итога в канале не было — он поставлен по счёту матча.`:'');
 })();
