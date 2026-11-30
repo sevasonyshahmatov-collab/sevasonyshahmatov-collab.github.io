@@ -339,7 +339,7 @@ function factsFor(m, F) {
 
 /* ── данные вечера ── */
 let C = null, ACTIVE_STATE = '', ACTIVE_PAINT_TIMER = 0;
-function stateSignature() { return C ? C.rows.map(r => r.m.key + ':' + stateOf(r.m)).join('|') : ''; }
+function stateSignature() { const ms = C ? (C.schedule || C.rows.map(r => r.m)) : []; return ms.map(m => m.key + ':' + stateOf(m)).join('|'); }
 function queueActivePaint() {
   if (!C) return;
   clearTimeout(ACTIVE_PAINT_TIMER);
@@ -551,14 +551,28 @@ function paintV7(Cx, main) {
   const pager = el('div', 'hs-pg'); pager.setAttribute('role', 'group'); pager.setAttribute('aria-label', 'Выбор матча');
   board.append(stripe, top, stage, pager);
   main.append(sumW, board, slW);
-  if (!rows.length) {
-    board.hidden = true;
-    ol.append(el('li', 'hs-sl-none', 'Все матчи игрового дня завершены.'));
-    return;
-  }
+
+  /* Список независим от большого табло: три ближайших матча из расписания ведут прямо на разбор. */
+  const upcoming = (Cx.schedule || Cx.rows.map(r => r.m)).filter(m =>
+    LG[m.lg] && hasPage(m) && stateOf(m) !== 'past'
+  ).slice().sort((a, b) => tms(a.t) - tms(b.t)).slice(0, 3);
+  upcoming.forEach((m, j) => {
+    const st = stateOf(m), sameDay = gday(m) === Cx.day;
+    const labelText = st === 'live' ? 'СЕЙЧАС ИДЁТ' : j === 0 ? 'БЛИЖАЙШИЙ МАТЧ' : 'СЛЕДУЮЩИЙ МАТЧ';
+    const timing = sameDay
+      ? hmN(m) + ' МСК' + (st === 'live' ? ' · идёт' : ' · ' + until(tms(m.t)))
+      : msk(tms(m.t), {day: 'numeric', month: 'short'}) + ' · ' + hmN(m) + ' МСК';
+    const a = el('a', 'hs-sli'); a.href = linkOf(m);
+    a.setAttribute('aria-label', 'Открыть разбор: ' + m.hn + ' — ' + m.an);
+    a.append(pairOf(m, 'hs-mini hs-sli-p'), el('span', 'hs-sli-l', labelText),
+      el('b', 'hs-sli-h', m.hn + ' — ' + m.an),
+      el('span', 'hs-sli-s', LG[m.lg] + ' · ' + timing), svg('hs-sli-go', I.arrow));
+    const li = el('li'); li.append(a); ol.append(li);
+  });
+  if (!upcoming.length) ol.append(el('li', 'hs-sl-none', rows.length ? 'Нет предстоящих матчей с опубликованным разбором.' : 'Матчи игрового дня завершены.'));
+
+  if (!rows.length) { board.hidden = true; return; }
   const n = Cx.rows.length;
-  const feature = el('button', 'hs-sli'); feature.type = 'button'; feature.setAttribute('aria-label', 'Показать следующий матч игрового дня');
-  const featureItem = el('li'); featureItem.append(feature); ol.append(featureItem);
   const show = (i, dir) => {
     const r = rows[i], m = r.m;
     counter.textContent = 'Матч ' + (r.i + 1) + ' из ' + n;
@@ -570,22 +584,16 @@ function paintV7(Cx, main) {
     s.append(slideHead(r, false), modelEl(r)); if (fm) s.append(fm); s.append(factEl(r), ct);
     stage.replaceChildren(s); animateIn(s, dir);
     pager.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
-    const st = stateOf(m), stateLabel = st === 'live' ? 'СЕЙЧАС ИДЁТ' : 'ПРЕДСТОЯЩИЙ МАТЧ';
-    feature.dataset.i = String(i);
-    feature.replaceChildren(pairOf(m, 'hs-mini hs-sli-p'), el('span', 'hs-sli-l', stateLabel),
-      el('b', 'hs-sli-h', m.hn + ' — ' + m.an),
-      el('span', 'hs-sli-s', LG[m.lg] + ' · ' + hmN(m) + ' МСК' + (st === 'live' ? ' · идёт' : ' · ' + until(tms(m.t)))), svg('hs-sli-go', I.arrow));
     root.dataset.hsCurrentKey = m.key;
     markStrip(m.key); clocks();
   };
-  const rot = rotator({n, host: board, show});
+  const rot = rotator({n: rows.length, host: board, show});
   rows.forEach((r, i) => {
     const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', r.m.hn + ' — ' + r.m.an + ', ' + hm(r.m));
     const pr = el('i', 'hs-prog'); pr.dataset.prog = i; b.append(pr); b.addEventListener('click', () => rot.go(i));
     pager.append(b);
   });
   top.append(controls(rot));
-  feature.addEventListener('click', () => { rot.next(); if (innerWidth <= 860) board.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'nearest'}); });
   const keep = rows.findIndex(r => r.m.key === root.dataset.hsCurrentKey);
   rot.go(keep >= 0 ? keep : startIndex(rows));
 }
@@ -777,7 +785,7 @@ async function render() {
 
   /* первый экран: данные всех матчей дня — со страниц разборов */
   const Fs = await Promise.all(list.map(factsOf));
-  C = build(day, list, Fs);
+  C = build(day, list, Fs); C.schedule = all.slice().sort((a, b) => tms(a.t) - tms(b.t));
   root.querySelector('.hs-main').classList.remove('is-sk');
   paint();
   if (cards.length) {
