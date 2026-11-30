@@ -158,3 +158,27 @@ html body footer.jvf :is(nav,div,section)>b:first-child{color:#d9b25f!important}
 html body footer.jvf .jvf-logo~*:is(i,span,u):empty,html body footer.jvf .jvf-logo::after{background:#d9b25f!important}
 /* владелец 29.11 (TASK-match-pages): знак «J» рядом с JARVIS внутри сайта НЕ ставить — только значок вкладки/приложения */
 html body header.hd:not(#x) .logo .lw::before,html body header.hdr:not(#x) .brand::before,html body footer .jvf-logo>span:first-child::before{content:none!important;display:none!important}
+
+/* Наведение на JARVIS открывает короткий переход в футбольный раздел. */
+html body header.hd:not(#x) .logo.lg2{position:relative}
+html body header.hd:not(#x) .logo .h5-football{position:absolute;z-index:30;left:-10px;top:calc(100% + 8px);display:flex;align-items:center;min-height:40px;padding:0 16px;
+  border:1px solid rgba(217,178,95,.42);border-radius:11px;background:#090909;color:var(--h5ink2)!important;font:700 13px/1 var(--h5f);letter-spacing:.06em;text-decoration:none!important;
+  box-shadow:0 14px 35px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-5px);transition:opacity .18s ease,transform .22s var(--h5e),visibility 0s linear .22s}
+html body header.hd:not(#x) .logo:is(:hover,:focus-within) .h5-football{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .22s var(--h5e),visibility 0s}
+html body header.hd:not(#x) .logo .h5-football:hover,html body header.hd:not(#x) .logo .h5-football:focus-visible{color:var(--h5gold2)!important;border-color:var(--h5gold);box-shadow:0 0 0 1px rgba(217,178,95,.18),0 14px 35px rgba(0,0,0,.55)}
+html body header.hdr:not(#x) .h5-brand-wrap{position:relative;display:inline-flex;align-items:center}
+html body header.hdr:not(#x) .h5-brand-wrap .h5-football{left:-10px;top:calc(100% + 8px)}
+html body header.hdr:not(#x) .h5-brand-wrap:is(:hover,:focus-within) .h5-football{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .22s var(--h5e),visibility 0s}
+html body header.hdr:not(#x) .h5-brand-wrap .h5-football:hover,html body header.hdr:not(#x) .h5-brand-wrap .h5-football:focus-visible{color:var(--h5gold2)!important;border-color:var(--h5gold);box-shadow:0 0 0 1px rgba(217,178,95,.18),0 14px 35px rgba(0,0,0,.55)}
+@media (max-width:760px){html body header.hd:not(#x) .logo .h5-football{display:none}}
+@media (max-width:760px){html body header.hdr:not(#x) .h5-brand-wrap .h5-football{display:none}}
+
+/* Кнопка возврата по истории просмотра на страницах хоккея. */
+html body .h5-back{position:fixed;z-index:70;left:18px;bottom:22px;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px 0 12px;
+  border:1px solid rgba(217,178,95,.42);border-radius:999px;background:rgba(9,9,9,.92);color:#fff;font:700 13px/1 var(--h5f);letter-spacing:.02em;
+  box-shadow:0 8px 25px rgba(0,0,0,.32);cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:color .2s ease,border-color .2s ease,background .2s ease,transform .2s ease}
+html body .h5-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .h5-back:hover{color:var(--h5gold2);border-color:var(--h5gold);background:rgba(15,15,15,.98);transform:translateX(-2px)}
+html body .h5-back:focus-visible{outline:2px solid var(--h5gold);outline-offset:3px}
+@media (max-width:760px){html body .h5-back{left:12px;bottom:82px;min-height:40px}}
+@media (prefers-reduced-motion:reduce){html body .h5-back,html body :is(header.hd .logo,header.hdr .h5-brand-wrap) .h5-football{transition:none}}
