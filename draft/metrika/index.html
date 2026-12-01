@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Яндекс Метрика — настройка</title>
+<style>
+:root{--bg:#f4f2ec;--card:#fff;--ink:#141414;--mute:#5d5d5d;--line:#e3dfd4;--acc:#c79a2c;--code:#f1ede2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1012;--card:#18191c;--ink:#eeeeea;--mute:#a3a39c;--line:#2a2b30;--acc:#e6b84a;--code:#222328}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;margin:34px 0 10px}
+p.lead{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+ol,ul{padding-left:22px;margin:8px 0}li{margin:6px 0}
+code,.id{font:600 15px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:2px 6px;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{text-align:left;padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600;border-top:0}
+.ok{color:#2f8f4e;font-weight:700}.warn{border-left:4px solid var(--acc)}
+a{color:inherit;text-underline-offset:3px}.btn{display:inline-block;margin:4px 8px 4px 0;padding:10px 14px;border-radius:10px;background:var(--acc);color:#111;font-weight:700;text-decoration:none}
+@media (max-width:600px){table,tbody,tr,td{display:block}tr{border-top:1px solid var(--line);padding:6px 0}td{border:0;padding:3px 0}th{display:none}}
+</style></head>
+<body><main>
+<h1>Яндекс Метрика для jarvisbet.ru</h1>
+<p class="lead">Счётчик создаёте вы (5 минут, нужен только ваш аккаунт Яндекса). Код на сайте уже готов: как только пришлёте номер счётчика, включу его на всех страницах.</p>
+
+<div class="card warn"><b>Проверить, как работает код, можно уже сейчас.</b> Откройте <a href="/draft/v5/?ymdebug=1">черновик главной с панелью проверки</a>, нажмите «Принять» в плашке внизу, затем «Открыть бот» или «Футбол» в шапке: в правом верхнем углу видно каждую цель, которая уйдёт в Метрику. Страница матча: <a href="/draft/v5/khl/2026-11-02-akbars-ska/?ymdebug=1">Ак Барс — СКА</a>. Пока номер не задан, данные никуда не отправляются.</div>
+
+<h2>1. Создать счётчик</h2>
+<div class="card"><ol>
+<li>Откройте <a href="https://metrika.yandex.ru/list" target="_blank" rel="noopener">metrika.yandex.ru/list</a> и нажмите <b>«Добавить счётчик»</b>.</li>
+<li><b>Имя счётчика:</b> <code>JARVIS</code></li>
+<li><b>Адрес сайта:</b> <code>jarvisbet.ru</code></li>
+<li><b>Принимать данные только с указанных адресов:</b> <span class="ok">включить</span> (защита от чужого «мусорного» трафика).</li>
+<li><b>Часовой пояс:</b> (GMT+03:00) Москва. Можно поставить свой, но потом его не поменять.</li>
+<li><b>Валюта:</b> российский рубль. <b>Тайм-аут визита:</b> 30 минут (по умолчанию).</li>
+<li><b>Вебвизор, карта скроллинга, аналитика форм:</b> <span class="ok">включить</span>.</li>
+<li><b>Автоматические цели:</b> <span class="ok">включить</span>.</li>
+<li><b>Электронная коммерция:</b> не включать.</li>
+<li>Отметьте согласие с условиями и нажмите <b>«Создать счётчик»</b>.</li>
+<li>Метрика покажет код для вставки. <b>Вставлять его никуда не нужно.</b> Скопируйте только <b>номер счётчика</b> (8–9 цифр, он есть в коде после <code>ym(</code> и в списке счётчиков) и пришлите мне в чат.</li>
+</ol></div>
+
+<h2>2. Настройки счётчика</h2>
+<div class="card"><p style="margin-top:0">Счётчик → <b>Настройка</b>:</p><ul>
+<li>Вкладка «Счётчик»: <b>Отслеживание хеша в адресной строке</b> и <b>Точный показатель отказов</b> уже включены в коде сайта; если в интерфейсе есть такие галочки, тоже поставьте.</li>
+<li>Вкладка «Фильтры»: <b>Не учитывать мои визиты</b> — включить. <b>Фильтрация роботов</b> — «по строгим правилам и поведению».</li>
+<li>Вкладка «Вебвизор»: запись <b>«Из браузера»</b>, сохранение страниц — по умолчанию. Содержимое полей ввода не записывается.</li>
+<li>Не обязательно: в разделе «Доступ» можно дать гостевой доступ другому аккаунту, если кто-то будет помогать смотреть отчёты.</li>
+</ul></div>
+
+<h2>3. Цели</h2>
+<div class="card"><p style="margin-top:0">Счётчик → <b>Настройка → Цели → «Добавить цель»</b>. Для каждой строки: тип <b>«JavaScript-событие»</b>, идентификатор — ровно как в таблице, условие «совпадает».</p>
+<table><tr><th>Название цели</th><th>Идентификатор</th><th>Когда срабатывает</th></tr>
+<tr><td>Переход в Telegram</td><td><span class="id">tg_click</span></td><td>Клик по любой ссылке на Telegram: канал, бот, t.me</td></tr>
+<tr><td>Переход в бота</td><td><span class="id">tg_bot</span></td><td>Клик по ссылке на бота (JarvisTablePayBot и др.). Главная цель сайта</td></tr>
+<tr><td>Открыл страницу матча</td><td><span class="id">match_open</span></td><td>Открыта страница матча любой лиги или прогноза</td></tr>
+<tr><td>Хоккей / Футбол</td><td><span class="id">sport_switch</span></td><td>Нажатие «Хоккей» или «Футбол» в шапке и на главной</td></tr>
+</table>
+<p>Цель <b>tg_bot</b> отметьте как <b>ключевую</b> (переключатель «Ключевая цель» при создании), это главная конверсия.</p>
+<p style="margin-bottom:0">Вместе с целями уходят параметры: куда перешли (<code>to</code>), с какой страницы (<code>from</code>), метка бота (<code>start</code>, например <code>site_home</code>), лига и дата матча. Их видно в отчёте «Параметры визитов».</p></div>
+
+<h2>4. Что будет на сайте</h2>
+<div class="card"><ul>
+<li>Внизу появится плашка «Принять / Отказаться». Метрика включается <b>только после «Принять»</b> — так требует закон о персональных данных; политика (п. 3) уже обновлена в черновике: <a href="/draft/privacy.html#p3">черновик политики</a>.</li>
+<li>Включены: вебвизор, карта кликов и скроллинга, внешние ссылки, точный показатель отказов, отслеживание хешей, цели выше.</li>
+<li>Код стоит в общих скриптах шапки и подвала, поэтому он есть на главной, страницах матчей, команд, итогах и прогнозах и не пропадает, когда бот перегенерирует страницы.</li>
+</ul></div>
+<p><a class="btn" href="https://metrika.yandex.ru/list" target="_blank" rel="noopener">Открыть Метрику</a><a class="btn" href="/draft/v5/?ymdebug=1">Проверка в черновике</a></p>
+</main></body></html>

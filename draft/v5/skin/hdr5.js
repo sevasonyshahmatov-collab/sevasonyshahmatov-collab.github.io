@@ -35,3 +35,5 @@
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
   setTimeout(function () { links(); order(); }, 1600);          // шапку разделов дорисовывает nav.js
 })();
+/* Яндекс Метрика + согласие (01.12): общий загрузчик, переживает перегенерацию страниц */
+(function(){try{if(!document.querySelector('script[src*="consent.js"]')){var c=document.createElement('script');c.async=true;c.src='/draft/assets/consent.js?v=2';document.head.appendChild(c)}}catch(e){}})();
