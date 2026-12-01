@@ -274,7 +274,7 @@ addEventListener('hashchange',()=>{id=decodeURIComponent(location.hash.slice(1))
 var ON=['/khl/2026-12-01-avtomobilist-barys/','/khl/2026-12-02-avangard-spartak/'];
 if(q==='0'||(q!=='1'&&ON.indexOf(P)<0))return;
 document.documentElement.classList.add('mv6');window.JV_V6=1;
-var b=(document.currentScript&&document.currentScript.src)||new URL('/assets/nav.js',location.href).href,V='?v=20261201c';
+var b=(document.currentScript&&document.currentScript.src)||new URL('/assets/nav.js',location.href).href,V='?v=20261201d';
 var l=document.createElement('link');l.rel='stylesheet';l.href=new URL('match-v6.css'+V,b).href;document.head.appendChild(l);
 var s=document.createElement('script');s.src=new URL('match-v6.js'+V,b).href;document.head.appendChild(s)})();
 

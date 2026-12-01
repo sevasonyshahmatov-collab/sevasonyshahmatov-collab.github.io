@@ -64,7 +64,7 @@ function upItem(x,nm,em,cls){
 function upcoming(D,M,nm){
  const L=upcomingList(D,M);if(!L.length)return;
  const q=new URLSearchParams(location.search).get('up');
- const mode=q||window.JV_V6_UP||'';
+ const mode=q||window.JV_V6_UP||'c';
  const cards=cls=>L.map(x=>upItem(x,nm,em,cls)).join('');
  const lgName='КХЛ';
  if(mode==='a'||mode==='all'){
