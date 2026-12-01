@@ -1145,8 +1145,6 @@ bundesliga/stuttgart/index.html
 bundesliga/union-berlin/index.html
 bundesliga/werder-bremen/index.html
 data/daily_log.json
-data/deckbg/epl_2026-12-01_coventry_city_ipswich_town-m.webp
-data/deckbg/epl_2026-12-01_coventry_city_ipswich_town.webp
 data/deckbg/epl_2026-12-02_aston_villa_everton-m.webp
 data/deckbg/epl_2026-12-02_aston_villa_everton.webp
 data/deckbg/epl_2026-12-02_bournemouth_brighton_hove_albion-m.webp
@@ -1163,13 +1161,9 @@ data/deckbg/epl_2026-12-02_manchester_city_leeds_united-m.webp
 data/deckbg/epl_2026-12-02_manchester_city_leeds_united.webp
 data/deckbg/epl_2026-12-02_newcastle_united_manchester_united-m.webp
 data/deckbg/epl_2026-12-02_newcastle_united_manchester_united.webp
+data/deckbg/epl_2026-12-03_tottenham_hotspur_fulham-m.webp
+data/deckbg/epl_2026-12-03_tottenham_hotspur_fulham.webp
 data/deckbg/index.json
-data/deckbg/khl_2026-12-01_akbars_salavat-m.webp
-data/deckbg/khl_2026-12-01_akbars_salavat.webp
-data/deckbg/khl_2026-12-01_avtomobilist_barys-m.webp
-data/deckbg/khl_2026-12-01_avtomobilist_barys.webp
-data/deckbg/khl_2026-12-01_lada_traktor-m.webp
-data/deckbg/khl_2026-12-01_lada_traktor.webp
 data/deckbg/khl_2026-12-02_avangard_spartak-m.webp
 data/deckbg/khl_2026-12-02_avangard_spartak.webp
 data/deckbg/khl_2026-12-02_cska_severstal-m.webp
@@ -1182,6 +1176,10 @@ data/deckbg/khl_2026-12-02_neftekhimik_amur-m.webp
 data/deckbg/khl_2026-12-02_neftekhimik_amur.webp
 data/deckbg/khl_2026-12-02_torpedo_sochi-m.webp
 data/deckbg/khl_2026-12-02_torpedo_sochi.webp
+data/deckbg/khl_2026-12-03_avtomobilist_traktor-m.webp
+data/deckbg/khl_2026-12-03_avtomobilist_traktor.webp
+data/deckbg/khl_2026-12-03_metallurg_ska-m.webp
+data/deckbg/khl_2026-12-03_metallurg_ska.webp
 data/deckbg/laliga_2026-12-02_barcelona_atletico_madrid-m.webp
 data/deckbg/laliga_2026-12-02_barcelona_atletico_madrid.webp
 data/deckbg/laliga_2026-12-02_real_sociedad_real_madrid-m.webp
@@ -1204,6 +1202,12 @@ data/deckbg/nhl_2026-12-02_nhl_sea_dallas-m.webp
 data/deckbg/nhl_2026-12-02_nhl_sea_dallas.webp
 data/deckbg/nhl_2026-12-02_nhl_wsh_nhl_van-m.webp
 data/deckbg/nhl_2026-12-02_nhl_wsh_nhl_van.webp
+data/deckbg/nhl_2026-12-03_nhl_mtl_nhl_tbl-m.webp
+data/deckbg/nhl_2026-12-03_nhl_mtl_nhl_tbl.webp
+data/deckbg/nhl_2026-12-03_nhl_stl_nhl_pit-m.webp
+data/deckbg/nhl_2026-12-03_nhl_stl_nhl_pit.webp
+data/deckbg/nhl_2026-12-03_nhl_uta_nhl_wpg-m.webp
+data/deckbg/nhl_2026-12-03_nhl_uta_nhl_wpg.webp
 data/leaders.js
 data/lines.js
 data/lines.json
@@ -1372,11 +1376,6 @@ epl/2026-11-29-sunderland-tottenham-hotspur/bg-m.webp
 epl/2026-11-29-sunderland-tottenham-hotspur/bg.webp
 epl/2026-11-29-sunderland-tottenham-hotspur/index.html
 epl/2026-11-29-sunderland-tottenham-hotspur/og.jpg
-epl/2026-12-01-coventry-city-ipswich-town/.bgv
-epl/2026-12-01-coventry-city-ipswich-town/bg-m.webp
-epl/2026-12-01-coventry-city-ipswich-town/bg.webp
-epl/2026-12-01-coventry-city-ipswich-town/index.html
-epl/2026-12-01-coventry-city-ipswich-town/og.jpg
 epl/2026-12-02-aston-villa-everton/.bgv
 epl/2026-12-02-aston-villa-everton/bg-m.webp
 epl/2026-12-02-aston-villa-everton/bg.webp
@@ -1707,6 +1706,7 @@ football/data/ph/143020.webp
 football/data/ph/143564.webp
 football/data/ph/144759.webp
 football/data/ph/145078.webp
+football/data/ph/145392.webp
 football/data/ph/145565.webp
 football/data/ph/146127.webp
 football/data/ph/146335.webp
@@ -1720,6 +1720,7 @@ football/data/ph/149306.webp
 football/data/ph/149622.webp
 football/data/ph/149981.webp
 football/data/ph/150081.webp
+football/data/ph/150199.webp
 football/data/ph/150451.webp
 football/data/ph/151799.webp
 football/data/ph/152469.webp
@@ -1819,6 +1820,7 @@ football/data/ph/181192.webp
 football/data/ph/181312.webp
 football/data/ph/181530.webp
 football/data/ph/181729.webp
+football/data/ph/181836.webp
 football/data/ph/181946.webp
 football/data/ph/182245.webp
 football/data/ph/184118.webp
@@ -1852,6 +1854,7 @@ football/data/ph/190974.webp
 football/data/ph/190977.webp
 football/data/ph/191222.webp
 football/data/ph/191360.webp
+football/data/ph/191450.webp
 football/data/ph/191574.webp
 football/data/ph/192015.webp
 football/data/ph/192060.webp
@@ -2044,6 +2047,7 @@ football/data/ph/228707.webp
 football/data/ph/229018.webp
 football/data/ph/229744.webp
 football/data/ph/230945.webp
+football/data/ph/231049.webp
 football/data/ph/231050.webp
 football/data/ph/231167.webp
 football/data/ph/231182.webp
@@ -2081,6 +2085,7 @@ football/data/ph/234698.webp
 football/data/ph/234878.webp
 football/data/ph/234951.webp
 football/data/ph/235072.webp
+football/data/ph/235180.webp
 football/data/ph/235500.webp
 football/data/ph/235504.webp
 football/data/ph/235662.webp
@@ -2124,6 +2129,7 @@ football/data/ph/239411.webp
 football/data/ph/239574.webp
 football/data/ph/239738.webp
 football/data/ph/239925.webp
+football/data/ph/240055.webp
 football/data/ph/240109.webp
 football/data/ph/240209.webp
 football/data/ph/240233.webp
@@ -2239,6 +2245,7 @@ football/data/ph/258894.webp
 football/data/ph/258906.webp
 football/data/ph/258909.webp
 football/data/ph/258910.webp
+football/data/ph/258915.webp
 football/data/ph/258917.webp
 football/data/ph/258933.webp
 football/data/ph/258963.webp
@@ -2357,6 +2364,7 @@ football/data/ph/271769.webp
 football/data/ph/271873.webp
 football/data/ph/271904.webp
 football/data/ph/272135.webp
+football/data/ph/272239.webp
 football/data/ph/272585.webp
 football/data/ph/272624.webp
 football/data/ph/272694.webp
@@ -2413,6 +2421,7 @@ football/data/ph/277292.webp
 football/data/ph/277307.webp
 football/data/ph/277313.webp
 football/data/ph/277327.webp
+football/data/ph/277376.webp
 football/data/ph/277377.webp
 football/data/ph/277525.webp
 football/data/ph/277531.webp
@@ -2572,6 +2581,7 @@ football/data/ph/291934.webp
 football/data/ph/292062.webp
 football/data/ph/292199.webp
 football/data/ph/292389.webp
+football/data/ph/292921.webp
 football/data/ph/293236.webp
 football/data/ph/293400.webp
 football/data/ph/294039.webp
@@ -2664,6 +2674,7 @@ football/data/ph/304592.webp
 football/data/ph/304793.webp
 football/data/ph/304871.webp
 football/data/ph/304918.webp
+football/data/ph/304933.webp
 football/data/ph/304965.webp
 football/data/ph/305060.webp
 football/data/ph/305503.webp
@@ -2687,6 +2698,7 @@ football/data/ph/306615.webp
 football/data/ph/306647.webp
 football/data/ph/306664.webp
 football/data/ph/306806.webp
+football/data/ph/306935.webp
 football/data/ph/307019.webp
 football/data/ph/307111.webp
 football/data/ph/307114.webp
@@ -2778,6 +2790,7 @@ football/data/ph/315454.webp
 football/data/ph/315530.webp
 football/data/ph/315626.webp
 football/data/ph/315668.webp
+football/data/ph/315681.webp
 football/data/ph/316128.webp
 football/data/ph/316560.webp
 football/data/ph/317233.webp
@@ -2859,6 +2872,7 @@ football/data/ph/325410.webp
 football/data/ph/325555.webp
 football/data/ph/325564.webp
 football/data/ph/325992.webp
+football/data/ph/326078.webp
 football/data/ph/326642.webp
 football/data/ph/326736.webp
 football/data/ph/326900.webp
@@ -2893,9 +2907,11 @@ football/data/ph/331636.webp
 football/data/ph/332081.webp
 football/data/ph/332246.webp
 football/data/ph/332343.webp
+football/data/ph/332352.webp
 football/data/ph/332354.webp
 football/data/ph/332465.webp
 football/data/ph/332563.webp
+football/data/ph/332574.webp
 football/data/ph/332613.webp
 football/data/ph/332648.webp
 football/data/ph/332684.webp
@@ -2909,13 +2925,16 @@ football/data/ph/333399.webp
 football/data/ph/333419.webp
 football/data/ph/333837.webp
 football/data/ph/333845.webp
+football/data/ph/333892.webp
 football/data/ph/333927.webp
 football/data/ph/334268.webp
 football/data/ph/334359.webp
 football/data/ph/334374.webp
 football/data/ph/334794.webp
 football/data/ph/335201.webp
+football/data/ph/335203.webp
 football/data/ph/335240.webp
+football/data/ph/335877.webp
 football/data/ph/336104.webp
 football/data/ph/336388.webp
 football/data/ph/336394.webp
@@ -2955,6 +2974,7 @@ football/data/ph/341333.webp
 football/data/ph/341375.webp
 football/data/ph/341418.webp
 football/data/ph/341494.webp
+football/data/ph/341756.webp
 football/data/ph/342136.webp
 football/data/ph/342667.webp
 football/data/ph/342763.webp
@@ -2969,6 +2989,7 @@ football/data/ph/345106.webp
 football/data/ph/345152.webp
 football/data/ph/345323.webp
 football/data/ph/345390.webp
+football/data/ph/345556.webp
 football/data/ph/345563.webp
 football/data/ph/345581.webp
 football/data/ph/345605.webp
@@ -2982,6 +3003,7 @@ football/data/ph/346612.webp
 football/data/ph/346617.webp
 football/data/ph/346619.webp
 football/data/ph/346622.webp
+football/data/ph/346636.webp
 football/data/ph/346662.webp
 football/data/ph/346676.webp
 football/data/ph/346820.webp
@@ -2990,6 +3012,7 @@ football/data/ph/346844.webp
 football/data/ph/346916.webp
 football/data/ph/346974.webp
 football/data/ph/347018.webp
+football/data/ph/347384.webp
 football/data/ph/347408.webp
 football/data/ph/347520.webp
 football/data/ph/347940.webp
@@ -3000,6 +3023,7 @@ football/data/ph/350205.webp
 football/data/ph/350501.webp
 football/data/ph/350513.webp
 football/data/ph/350661.webp
+football/data/ph/350711.webp
 football/data/ph/350947.webp
 football/data/ph/351301.webp
 football/data/ph/351373.webp
@@ -3078,6 +3102,7 @@ football/data/ph/362585.webp
 football/data/ph/362926.webp
 football/data/ph/363039.webp
 football/data/ph/363068.webp
+football/data/ph/363150.webp
 football/data/ph/363538.webp
 football/data/ph/363886.webp
 football/data/ph/364080.webp
@@ -3136,6 +3161,7 @@ football/data/ph/372788.webp
 football/data/ph/372851.webp
 football/data/ph/373927.webp
 football/data/ph/37442.webp
+football/data/ph/374519.webp
 football/data/ph/374812.webp
 football/data/ph/375371.webp
 football/data/ph/375383.webp
@@ -3173,6 +3199,7 @@ football/data/ph/384372.webp
 football/data/ph/384519.webp
 football/data/ph/385998.webp
 football/data/ph/386454.webp
+football/data/ph/386466.webp
 football/data/ph/386505.webp
 football/data/ph/386509.webp
 football/data/ph/386592.webp
@@ -3197,6 +3224,7 @@ football/data/ph/395463.webp
 football/data/ph/395638.webp
 football/data/ph/395939.webp
 football/data/ph/395941.webp
+football/data/ph/396504.webp
 football/data/ph/396630.webp
 football/data/ph/397384.webp
 football/data/ph/397392.webp
@@ -3214,6 +3242,7 @@ football/data/ph/402888.webp
 football/data/ph/403234.webp
 football/data/ph/403371.webp
 football/data/ph/403592.webp
+football/data/ph/405755.webp
 football/data/ph/406832.webp
 football/data/ph/407614.webp
 football/data/ph/408110.webp
@@ -7811,7 +7840,6 @@ hockey/data/pp/khl/46723.json
 hockey/data/pp/khl/46963.json
 hockey/data/pp/khl/46967.json
 hockey/data/pp/khl/46983.json
-hockey/data/pp/khl/46987.json
 hockey/data/pp/khl/46991.json
 hockey/data/pp/khl/46995.json
 hockey/data/pp/khl/46999.json
@@ -8003,6 +8031,7 @@ hockey/data/pp/khl/8871.json
 hockey/data/pp/khl/8887.json
 hockey/data/pp/khl/8903.json
 hockey/data/pp/khl/8911.json
+hockey/data/pp/khl/8915.json
 hockey/data/pp/khl/8927.json
 hockey/data/pp/khl/8943.json
 hockey/data/pp/khl/8963.json
@@ -9684,6 +9713,9 @@ laliga/2026-11-29-valencia-osasuna/bg-m.webp
 laliga/2026-11-29-valencia-osasuna/bg.webp
 laliga/2026-11-29-valencia-osasuna/index.html
 laliga/2026-11-29-valencia-osasuna/og.jpg
+laliga/2026-11-30-espanyol-getafe/.bgv
+laliga/2026-11-30-espanyol-getafe/bg-m.webp
+laliga/2026-11-30-espanyol-getafe/bg.webp
 laliga/2026-11-30-espanyol-getafe/og.jpg
 laliga/2026-12-02-barcelona-atletico-madrid/.bgv
 laliga/2026-12-02-barcelona-atletico-madrid/bg-m.webp
@@ -9745,6 +9777,8 @@ laliga/2026-12-07-sevilla-malaga/bg-m.webp
 laliga/2026-12-07-sevilla-malaga/bg.webp
 laliga/2026-12-07-sevilla-malaga/index.html
 laliga/2026-12-07-sevilla-malaga/og.jpg
+laliga/2026-12-09-rayo-vallecano-athletic-club/index.html
+laliga/2026-12-09-rayo-vallecano-athletic-club/og.jpg
 laliga/alaves/index.html
 laliga/athletic-club/index.html
 laliga/atletico-madrid/index.html
@@ -11263,6 +11297,26 @@ nhl/2026-12-08-vancouver-washington/bg-m.webp
 nhl/2026-12-08-vancouver-washington/bg.webp
 nhl/2026-12-08-vancouver-washington/index.html
 nhl/2026-12-08-vancouver-washington/og.jpg
+nhl/2026-12-09-calgary-nashville/index.html
+nhl/2026-12-09-calgary-nashville/og.jpg
+nhl/2026-12-09-carolina-rangers/index.html
+nhl/2026-12-09-carolina-rangers/og.jpg
+nhl/2026-12-09-florida-boston/index.html
+nhl/2026-12-09-florida-boston/og.jpg
+nhl/2026-12-09-minnesota-edmonton/index.html
+nhl/2026-12-09-minnesota-edmonton/og.jpg
+nhl/2026-12-09-montreal-vegas/index.html
+nhl/2026-12-09-montreal-vegas/og.jpg
+nhl/2026-12-09-ottawa-anaheim/index.html
+nhl/2026-12-09-ottawa-anaheim/og.jpg
+nhl/2026-12-09-pittsburgh-chicago/index.html
+nhl/2026-12-09-pittsburgh-chicago/og.jpg
+nhl/2026-12-09-san-jose-seattle/index.html
+nhl/2026-12-09-san-jose-seattle/og.jpg
+nhl/2026-12-09-st-louis-colorado/index.html
+nhl/2026-12-09-st-louis-colorado/og.jpg
+nhl/2026-12-09-winnipeg-philadelphia/index.html
+nhl/2026-12-09-winnipeg-philadelphia/og.jpg
 nhl/anaheim/index.html
 nhl/boston/index.html
 nhl/buffalo/index.html
@@ -11685,6 +11739,9 @@ seriea/2026-11-29-udinese-fiorentina/bg-m.webp
 seriea/2026-11-29-udinese-fiorentina/bg.webp
 seriea/2026-11-29-udinese-fiorentina/index.html
 seriea/2026-11-29-udinese-fiorentina/og.jpg
+seriea/2026-11-30-cagliari-milan/.bgv
+seriea/2026-11-30-cagliari-milan/bg-m.webp
+seriea/2026-11-30-cagliari-milan/bg.webp
 seriea/2026-11-30-cagliari-milan/og.jpg
 seriea/2026-11-30-lecce-atalanta/.bgv
 seriea/2026-11-30-lecce-atalanta/bg-m.webp
@@ -11990,6 +12047,24 @@ ucl/2026-12-08-villarreal-sabah/bg-m.webp
 ucl/2026-12-08-villarreal-sabah/bg.webp
 ucl/2026-12-08-villarreal-sabah/index.html
 ucl/2026-12-08-villarreal-sabah/og.jpg
+ucl/2026-12-09-arsenal-real-madrid/index.html
+ucl/2026-12-09-arsenal-real-madrid/og.jpg
+ucl/2026-12-09-borussia-dortmund-internazionale/index.html
+ucl/2026-12-09-borussia-dortmund-internazionale/og.jpg
+ucl/2026-12-09-lask-linz-fenerbahce/index.html
+ucl/2026-12-09-lask-linz-fenerbahce/og.jpg
+ucl/2026-12-09-lens-bodo-glimt/index.html
+ucl/2026-12-09-lens-bodo-glimt/og.jpg
+ucl/2026-12-09-liverpool-porto/index.html
+ucl/2026-12-09-liverpool-porto/og.jpg
+ucl/2026-12-09-psv-eindhoven-atletico-madrid/index.html
+ucl/2026-12-09-psv-eindhoven-atletico-madrid/og.jpg
+ucl/2026-12-09-real-betis-como/index.html
+ucl/2026-12-09-real-betis-como/og.jpg
+ucl/2026-12-09-slovan-bratislava-shakhtar-donetsk/index.html
+ucl/2026-12-09-slovan-bratislava-shakhtar-donetsk/og.jpg
+ucl/2026-12-09-stuttgart-lille/index.html
+ucl/2026-12-09-stuttgart-lille/og.jpg
 ucl/aek-athens/index.html
 ucl/bodo-glimt/index.html
 ucl/club-brugge/index.html
