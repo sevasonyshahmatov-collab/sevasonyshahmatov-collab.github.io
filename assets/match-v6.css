@@ -248,6 +248,7 @@ main#main>.mx-hero .wrap,main#main>.wrap.mx-head{max-width:1600px!important}
 html.mv6 main>section.fc-sec{display:none!important}
 html.mv6 .mx-head .lay-hero{display:none!important}
 html.mv6 .gr-cta{display:none!important}
+html.mv6 main .mx-head{padding-bottom:36px!important}html.mv6 main .mx-h1{line-height:1.08!important}@media (max-width:640px){html.mv6 main .mx-head{padding-bottom:24px!important}}
 html.mv6 .m6-draft{display:none}
 /* --- ближайшие матчи --- */
 .j6-tn{white-space:nowrap}
