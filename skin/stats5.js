@@ -5,6 +5,7 @@
 (function () {
   /* «Статистика» в меню шапки — активный пункт (как в разделах, sec5.js) */
   (function nav() {
+    if (!/\/(hockey|football)\//.test(location.pathname)) return;
     var sp = /\/football\//.test(location.pathname) ? 'football' : 'hockey', href = '/' + sp + '/stats/';
     var put = function () {
       var g = document.querySelector('nav.gnav');
@@ -16,7 +17,7 @@
 
   'use strict';
   var root = document.querySelector('main.st'); if (!root) return;
-  var SPORT = root.dataset.sport === 'football' ? 'football' : 'hockey';
+  var SPORT = root.dataset.sport === 'football' ? 'football' : root.dataset.sport === 'all' ? 'all' : 'hockey';   /* all — /results.html (01.12) */
   var LG = {khl: 'КХЛ', nhl: 'НХЛ', ucl: 'Лига чемпионов', uel: 'Лига Европы', uecl: 'Лига конференций', epl: 'АПЛ', laliga: 'Ла Лига', seriea: 'Серия А',
     bundesliga: 'Бундеслига', ligue1: 'Лига 1', rpl: 'РПЛ', foot: 'Другие турниры'};
   var MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -44,7 +45,7 @@
   });
 
   function draw(J) {
-    var all = (J.picks || []).filter(function (x) { return x.sport === SPORT; }).sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : b.id - a.id; });
+    var all = (J.picks || []).filter(function (x) { return SPORT === 'all' || x.sport === SPORT; }).sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : b.id - a.id; });
     var done = all.filter(function (x) { return x.r === 'w' || x.r === 'l' || x.r === 'p'; });
     var T = agg(done);
     var b = $('built'); if (b && J.built) b.textContent = 'Обновлено ' + dday(J.built) + ', ' + J.built.slice(11, 16) + ' МСК';
@@ -163,7 +164,7 @@
       if (x.kind === 'express') {
         var det = el('details', 'st-exp'), sm = el('summary', '', x.bet || 'Экспресс');
         det.append(sm); var ul = el('ul');
-        (x.legs || []).forEach(function (g) { var l = el('li'); l.append(el('b', '', g.h + ' — ' + g.a + (g.sc ? ' · ' + g.sc : '')), el('span', '', g.bet + (g.kef ? ' · ' + dec(g.kef, 2) : '') + (g.r === 'w' ? ' ✓' : g.r === 'l' ? ' ✕' : ''))); ul.append(l); });
+        (x.legs || []).forEach(function (g) { var l = el('li'); l.append(el('b', '', g.h + ' — ' + g.a + (g.sc ? ' · ' + g.sc : '')), el('span', '', g.bet + (g.kef ? ' · ' + dec(g.kef, 2) : '') + (g.r === 'w' ? ' ✓' : g.r === 'l' ? ' ✕' : g.r === 'p' ? ' ↺ возврат' : ''))); ul.append(l); });
         det.append(ul); mid.append(det);
       } else {
         var tm = el('p', 'st-tm');
@@ -177,7 +178,7 @@
       var stake = stakeOf(x), net = netOf(x);
       var fin = net == null ? (x.r === 'w' ? 'выигрыш без кэфа' : 'ожидается') : rub(net);
       res.append(main, el('small', 'st-cash', 'Ставка ' + stake.toLocaleString('ru-RU') + ' ₽ · ' + fin));
-      var go = el('a', 'st-post', 'Пост →'); go.href = x.url; go.target = '_blank'; go.rel = 'noopener'; go.setAttribute('aria-label', 'Пост с разбором в канале: ' + (x.h ? x.h + ' — ' + x.a : x.bet));
+      var ext = /^https:\/\/t\.me\//.test(x.url || ''), go = el('a', 'st-post', x.id ? 'Пост →' : ext ? 'Канал →' : 'Разбор →'); go.href = x.url; if (ext) { go.target = '_blank'; go.rel = 'noopener'; } go.setAttribute('aria-label', 'Пост с разбором в канале: ' + (x.h ? x.h + ' — ' + x.a : x.bet));
       li.append(when, mid, k, sc, res, go);
       return li;
     }
