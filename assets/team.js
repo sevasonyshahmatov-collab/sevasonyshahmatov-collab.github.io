@@ -288,37 +288,53 @@ if(nextG){
  tick();setInterval(tick,30000);
 }
 
-/* ── 2б. тренды: «n из N» по сыгранным матчам сезона (без примера), последние 10 / весь сезон, все / дома / в гостях ── */
+/* ── 2б. тренды v6: горячие серии + строки с процентом, вердиктом и лентой матчей с эмблемами соперников ── */
 {const box=document.getElementById('trendsBox'),st={per:'l10',ven:'all'};
  const prevLoss=new Map();real.forEach((g,i)=>prevLoss.set(g,i>0&&real[i-1].gf<real[i-1].ga));
  const DEF=[
-  {id:'t45',t:'Тотал больше 4,5',ok:g=>g.gf+g.ga>4.5},
-  {id:'t55',t:'Тотал больше 5,5',ok:g=>g.gf+g.ga>5.5,keep:1},
-  {id:'t65',t:'Тотал больше 6,5',ok:g=>g.gf+g.ga>6.5},
-  {id:'win',t:'Победа в основное время',ok:g=>g.gf>g.ga&&!g.x},
-  {id:'ot',t:'Матч дошёл до ОТ или буллитов',ok:g=>!!g.x},
-  {id:'btts',t:'Обе команды забили',ok:g=>g.gf>0&&g.ga>0},
-  {id:'sc3',t:'Забила 3 и больше',ok:g=>g.gf>=3},
-  {id:'ga3',t:'Пропустила 3 и больше',ok:g=>g.ga>=3},
-  {id:'bounce',t:'Победа после поражения',ok:g=>g.gf>g.ga,pre:g=>prevLoss.get(g)}];
+  {id:'t45',t:'Тотал больше 4,5',s:'тотал больше 4,5',ok:g=>g.gf+g.ga>4.5},
+  {id:'t55',t:'Тотал больше 5,5',s:'тотал больше 5,5',ok:g=>g.gf+g.ga>5.5,keep:1},
+  {id:'t65',t:'Тотал больше 6,5',s:'тотал больше 6,5',ok:g=>g.gf+g.ga>6.5},
+  {id:'win',t:'Победа в основное время',s:'победа в основное время',ok:g=>g.gf>g.ga&&!g.x},
+  {id:'ot',t:'Матч дошёл до ОТ или буллитов',s:'овертайм или буллиты',ok:g=>!!g.x},
+  {id:'btts',t:'Обе команды забили',s:'обе забили',ok:g=>g.gf>0&&g.ga>0},
+  {id:'sc3',t:'Забила 3 и больше',s:'забила 3+',ok:g=>g.gf>=3},
+  {id:'ga3',t:'Пропустила 3 и больше',s:'пропустила 3+',ok:g=>g.ga>=3},
+  {id:'bounce',t:'Победа после поражения',s:'победа после поражения',ok:g=>g.gf>g.ga,pre:g=>prevLoss.get(g)}];
  const calc=()=>{let a=real.filter(g=>st.ven==='all'||(st.ven==='home'?g.h:!g.h));if(st.per==='l10')a=a.slice(-10);
-  let r=DEF.map(d=>{const s=d.pre?a.filter(d.pre):a;return {...d,N:s.length,n:s.filter(d.ok).length,seq:s.map(d.ok)}}).filter(x=>x.N>=5);
-  // из линий тотала оставляем 5,5 и ту из двух других, что дальше от 50 %
+  let r=DEF.map(d=>{const s=d.pre?a.filter(d.pre):a,seq=s.map(d.ok);
+   let k=0;const last=seq[seq.length-1];for(let i=seq.length-1;i>=0&&seq[i]===last;i--)k++;
+   return {...d,N:s.length,n:seq.filter(Boolean).length,seq,games:s,run:k,runYes:!!last}}).filter(x=>x.N>=5);
   const tot=r.filter(x=>/^t[46]5$/.test(x.id)).sort((x,y)=>Math.abs(y.n/y.N-.5)-Math.abs(x.n/x.N-.5));
   const drop=new Set(tot.slice(1).map(x=>x.id));r=r.filter(x=>!drop.has(x.id)||x.keep);
   return {a,r:r.sort((x,y)=>Math.abs(y.n/y.N-.5)-Math.abs(x.n/x.N-.5)).slice(0,8)}};
  const unit={all:'',home:' домашних',away:' гостевых'};
- const draw=()=>{const {a,r}=calc(),scope=st.per==='l10'?`последних${unit[st.ven]}`:`${unit[st.ven]?unit[st.ven].trim()+' ':''}матчей сезона`;
-  document.getElementById('trList').innerHTML=r.length?r.map(x=>{const txt=`${x.t} — ${x.n} из ${x.N} ${scope}`;
-   return `<li class="tr" aria-label="${esc(txt)}"><span class="trt">${esc(x.t)}</span>
-   <span class="trd" aria-hidden="true">${x.seq.map(v=>`<i class="${v?'y':'n'}"></i>`).join('')}</span>
-   <span class="trn"><b class="num">${x.n} из ${x.N}</b><small>${esc(scope)}</small></span></li>`}).join('')
-   :`<li class="tr none">Для такого среза мало сыгранных матчей — нужно хотя бы 5.</li>`};
+ const pct=x=>Math.round(x.n/x.N*100);
+ const verdict=p=>p>=90?['Почти всегда','t6-v5']:p>=70?['Часто','t6-v4']:p>=55?['Чаще да','t6-v3']:p>45?['50 на 50','t6-v0']:p>30?['Чаще нет','t6-v2']:p>10?['Редко','t6-v1']:['Почти никогда','t6-v1'];
+ const runTxt=x=>x.run>=3?(x.runYes?`🔥 ${x.run} ${plural(x.run,'матч','матча','матчей')} подряд`:`❄ не было ${x.run} ${plural(x.run,'матч','матча','матчей')}`):'';
+ const tile=(g,ok)=>{const t=day(g.d),tt=`${t.d} ${t.mon} · ${g.h?'дома':'в гостях'} · ${nm(g.o)} · ${g.gf}:${g.ga}${g.x?' '+g.x:''}`;
+  return `<li class="${ok?'y':'n'}" title="${esc(tt)}"><img src="../assets/em/s/${esc(g.o)}.webp" alt="${esc(nm(g.o))}" loading="lazy" width="28" height="28"><b>${g.gf}:${g.ga}${g.x?`<sup>${esc(g.x)}</sup>`:''}</b><small>${t.d}.${String(g.d).slice(5,7)} · ${g.h?'д':'г'}</small></li>`};
+ const draw=()=>{const {r}=calc(),scope=st.per==='l10'?`последних${unit[st.ven]}`:`${unit[st.ven]?unit[st.ven].trim()+' ':''}матчей сезона`;
+  const hot=r.slice(0,3);
+  document.getElementById('t6Hot').innerHTML=hot.map(x=>{const p=pct(x),[v,c]=verdict(p),R=34,L=2*Math.PI*R;
+   return `<div class="t6-card ${c}"><svg class="t6-ring" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="${R}" class="t6-rb"/><circle cx="42" cy="42" r="${R}" class="t6-rf" stroke-dasharray="${(L*p/100).toFixed(1)} ${L.toFixed(1)}"/></svg>
+    <span class="t6-rp">${p}<small>%</small></span>
+    <div class="t6-ct"><span class="t6-tag">${v}</span><b>${esc(x.t)}</b><span class="t6-cn">${x.n} из ${x.N} ${esc(scope)}</span>${runTxt(x)?`<span class="t6-run">${runTxt(x)}</span>`:''}</div></div>`}).join('');
+  document.getElementById('trList').innerHTML=r.length?r.map(x=>{const p=pct(x),[v,c]=verdict(p),txt=`${x.t} — ${x.n} из ${x.N} ${scope}`;
+   const gs=x.games.map((g,i)=>[g,x.seq[i]]).reverse();
+   return `<li class="t6-row ${c}" aria-label="${esc(txt)}">
+    <div class="t6-h"><span class="t6-tt">${esc(x.t)}</span><span class="t6-tag">${v}</span>${runTxt(x)?`<span class="t6-run">${runTxt(x)}</span>`:''}</div>
+    <div class="t6-m"><span class="t6-bar"><i style="width:${p}%"></i></span><span class="t6-pc">${p}%</span><span class="t6-nn">${x.n} из ${x.N}</span></div>
+    <ol class="t6-gm" aria-hidden="true">${gs.map(([g,ok])=>tile(g,ok)).join('')}</ol></li>`}).join('')
+   :`<li class="t6-none">Для такого среза мало сыгранных матчей — нужно хотя бы 5.</li>`};
  if(real.length>=5){
   box.innerHTML=`<div class="sec-head" data-rv><h2>Тренды</h2></div>
+   <p class="t6-sub">Как часто это случалось в матчах команды «${esc(nm(ID))}». Вверху — самые яркие закономерности. Под каждой строкой — сами матчи, свежий слева.</p>
    <div class="trctl" data-rv><div class="gfilter"><div class="seg" id="trPer" role="group" aria-label="Период"><button type="button" aria-pressed="true" data-v="l10">Последние 10</button><button type="button" aria-pressed="false" data-v="all">Весь сезон</button></div></div>
     <div class="gfilter"><div class="seg" id="trVen" role="group" aria-label="Где играли"><button type="button" aria-pressed="true" data-v="all">Все</button><button type="button" aria-pressed="false" data-v="home">Дома</button><button type="button" aria-pressed="false" data-v="away">В гостях</button></div></div></div>
-   <ol class="trs" id="trList" data-rv></ol>`;
+   <div class="t6-hot" id="t6Hot"></div>
+   <ol class="t6-list" id="trList"></ol>
+   <p class="t6-leg"><span><i class="y"></i>случилось</span><span><i class="n"></i>не случилось</span><span>д — дома, г — в гостях · первым в счёте — голы «${esc(nm(ID))}»</span></p>`;
   document.getElementById('trends').hidden=false;
   for(const [id,key] of [['trPer','per'],['trVen','ven']])document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
    st[key]=b.dataset.v;document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});

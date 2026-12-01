@@ -568,3 +568,56 @@ body .g.h2g.nx{grid-template-columns:110px 32px minmax(0,1fr) auto}
 /* Владелец 14.11: со страниц клубов убраны «Игроки» и всё ниже (ставки клуба, «Что дальше»); ссылки на них в меню клуба — тоже */
 .tmsec#players,.tmsec#picks,body:has(.tmhero) .nxs{display:none!important}
 :is(header,#hd,.hd,.nav,.subnav,.tm-stick) a:is([href="#players"],[href="#picks"]){display:none!important}
+
+/* тренды v6 (с 01.12): чёрно-белые, единственный цветной акцент — цвет клуба (--team). Префикс t6- */
+#trendsBox{--t6a:var(--team,#fff);--t6bg:#111;--t6l:rgba(255,255,255,.09)}
+#trendsBox .t6-sub{margin:-6px 0 18px;max-width:760px;font:400 17px/1.45 var(--body,system-ui);color:rgba(255,255,255,.7)}
+#trendsBox .trctl{margin-bottom:20px}
+.t6-hot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.t6-card{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;padding:20px 22px;border-radius:18px;background:var(--t6bg);border:1px solid var(--t6l);border-top:4px solid var(--t6a);overflow:hidden}
+.t6-ring{width:96px;height:96px;transform:rotate(-90deg);grid-row:1}
+.t6-rb{fill:none;stroke:rgba(255,255,255,.1);stroke-width:8}
+.t6-rf{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round}
+.t6-v1 .t6-rf,.t6-v2 .t6-rf{stroke:rgba(255,255,255,.45)}
+.t6-rp{position:absolute;left:22px;top:50%;width:96px;transform:translateY(-50%);text-align:center;font:800 25px/1 var(--display);color:#fff;letter-spacing:-.02em}
+.t6-rp small{font-size:13px;opacity:.7}
+.t6-ct{display:grid;gap:6px;min-width:0}
+.t6-ct b{font:700 21px/1.15 var(--display);color:#fff}
+.t6-cn{font:500 14px/1.2 var(--body,system-ui);color:rgba(255,255,255,.6)}
+.t6-tag{justify-self:start;display:inline-block;padding:4px 10px;border-radius:99px;font:700 12px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;background:#fff;color:#000}
+.t6-v1 .t6-tag,.t6-v2 .t6-tag{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.t6-v0 .t6-tag{background:rgba(255,255,255,.12);color:rgba(255,255,255,.8)}
+.t6-run{justify-self:start;font:600 14px/1.2 var(--body,system-ui);color:rgba(255,255,255,.85)}
+.t6-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.t6-row{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,1.1fr);grid-template-areas:"h m" "g g";gap:12px 28px;align-items:center;padding:18px 22px;border-radius:16px}
+.t6-h{grid-area:h;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-width:0}
+.t6-tt{font:700 21px/1.15 var(--display);color:#fff}
+.t6-m{grid-area:m;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px}
+.t6-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.t6-bar i{display:block;height:100%;border-radius:inherit;background:#fff}
+.t6-v1 .t6-bar i,.t6-v2 .t6-bar i{background:rgba(255,255,255,.45)}
+.t6-v0 .t6-bar i{background:rgba(255,255,255,.7)}
+.t6-pc{font:800 30px/1 var(--display);color:#fff;min-width:72px;text-align:right}
+.t6-nn{font:500 15px/1 var(--body,system-ui);color:rgba(255,255,255,.55);white-space:nowrap}
+.t6-gm{grid-area:g;list-style:none;margin:0;padding:2px 0 4px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.t6-gm li{flex:0 0 auto;display:grid;justify-items:center;gap:3px;width:62px;padding:8px 4px 6px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);opacity:.45;filter:grayscale(1)}
+.t6-gm li.y{opacity:1;filter:none;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.75)}
+.t6-gm img{width:28px;height:28px;object-fit:contain}
+.t6-gm b{font:700 15px/1 var(--display);color:#fff;white-space:nowrap}
+.t6-gm sup{font-size:9px;margin-left:1px;color:rgba(255,255,255,.7)}
+.t6-gm small{font:500 11px/1 var(--body,system-ui);color:rgba(255,255,255,.55);white-space:nowrap}
+.t6-gm li:first-child{position:relative}
+.t6-gm li:first-child::after{content:'';position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--t6a)}
+.t6-none{padding:18px;color:rgba(255,255,255,.6)}
+.t6-leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;font:500 14px/1.3 var(--body,system-ui);color:rgba(255,255,255,.55)}
+.t6-leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(255,255,255,.25)}
+.t6-leg i.y{background:rgba(255,255,255,.3);border-color:#fff}
+@media (min-width:1300px){.t6-tt,.t6-ct b{font-size:23px}.t6-pc{font-size:34px}.t6-gm li{width:68px}}
+@media (max-width:1000px){.t6-hot{grid-template-columns:1fr}.t6-row{grid-template-columns:1fr;grid-template-areas:"h" "m" "g"}}
+@media (max-width:560px){
+ .t6-card{grid-template-columns:76px minmax(0,1fr);padding:16px;gap:14px}.t6-ring{width:76px;height:76px}.t6-rp{left:16px;width:76px;font-size:20px}
+ .t6-hot{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-16px;padding-right:16px}.t6-card{flex:0 0 84%;scroll-snap-align:start}
+ .t6-ct b,.t6-tt{font-size:18px}.t6-row{padding:14px}.t6-pc{font-size:24px;min-width:56px}.t6-gm li{width:56px}
+}
+/* скин lay5 делает строки списка «без фона» — возвращаем карточки; слева полоса цвета клуба */
+html.lay-on section.lay .t6-list>li,.t6-list>li{background:var(--t6bg)!important;border:1px solid var(--t6l)!important;border-left:4px solid var(--t6a)!important}
