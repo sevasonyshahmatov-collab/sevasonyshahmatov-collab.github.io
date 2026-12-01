@@ -69,360 +69,470 @@
 <div class="wrap mx-head"><h1 class="mx-h1">Автомобилист — Барыс <span>прогноз на матч 1 декабря</span></h1></div>
 </section>
 <style>
-/* ===== JARVIS · страница матча v6 (черновик) ===== */
-.m6{--h:#fff;--a:#28aabe;--y:#f5c84c;--bg:#0a0a0a;--c1:#131313;--c2:#1b1b1b;--ln:rgba(255,255,255,.1);--i2:#a3a3a3;--i3:#6f6f6f;--g:#22c55e;--r:#ef4444;color:#f5f5f5;font-family:var(--tx,"JV Text",Arial,sans-serif)}
+/* ===== JARVIS · страница матча v6.1 (черновик) ===== */
+.m6{--H:#e30613;--A:#2aa7b8;--y:#f5c84c;--c1:#121212;--c2:#1a1a1a;--c3:#232323;--ln:rgba(255,255,255,.09);--i2:#a3a3a3;--i3:#6b6b6b;color:#f5f5f5;font-family:var(--tx,"JV Text",Arial,sans-serif);font-size:15px}
 .m6 *{box-sizing:border-box}
-.m6 .w{max-width:1272px;margin:0 auto;padding:0 44px}
-.m6 h2{font:600 clamp(28px,3.2vw,40px)/1 var(--hd,"Oswald",sans-serif);letter-spacing:-.01em;margin:0 0 10px!important;padding:0!important;text-transform:none;line-height:1.12!important;height:auto!important;max-width:none!important}
-.m6 .kick{font:700 11px/1 var(--tx);letter-spacing:.18em;text-transform:uppercase;color:var(--y);margin:0 0 10px;display:flex;gap:8px;align-items:center}
-.m6 .kick:before{content:"";width:18px;height:2px;background:var(--y)}
-.m6 .sub{color:var(--i2);font-size:15px;margin:0 0 22px!important;padding:0!important;max-width:680px}
-.m6 .sec{padding:56px 0 0;scroll-margin-top:130px}
-.m6 .card{background:var(--c1);border:1px solid var(--ln);border-radius:18px;padding:24px}
-.m6 .num{font-family:var(--hd,"Oswald",sans-serif);font-weight:600;letter-spacing:-.02em}
-.m6 .muted{color:var(--i3);font-size:13px}
-.m6 .tH{color:var(--h)}.m6 .tA{color:var(--a)}
-/* липкая навигация */
-.m6-nav{position:sticky;top:var(--jv-top,64px);z-index:20;background:rgba(10,10,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
-.m6-nav .w{display:flex;align-items:center;gap:16px;height:60px}
-.m6-mini{display:flex;align-items:center;gap:8px;font:600 15px var(--hd,"Oswald");white-space:nowrap;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
-.m6-nav.stuck .m6-mini{opacity:1;transform:none}
-.m6-mini img{width:24px;height:24px}
+.m6 button{font:inherit;color:inherit}
+.m6 .j6-w{max-width:1272px;margin:0 auto;padding:0 44px}
+.m6 .j6-O{font-family:var(--hd,"Oswald",sans-serif);font-weight:600;letter-spacing:-.01em}
+.m6 h2{font:600 clamp(28px,3.2vw,40px)/1.12 var(--hd,"Oswald",sans-serif)!important;margin:0 0 10px!important;padding:0!important;height:auto!important;text-transform:none;max-width:none!important}
+.m6 .j6-kick{font:700 11px/1 var(--tx);letter-spacing:.18em;text-transform:uppercase;color:var(--y);margin:0 0 12px;display:flex;gap:8px;align-items:center}
+.m6 .j6-kick:before{content:"";width:18px;height:2px;background:var(--y)}
+.m6 .j6-sub{color:var(--i2);font-size:15px;margin:0 0 22px!important;padding:0!important;max-width:720px;line-height:1.5}
+.m6 .j6-sec{padding:64px 0 0;scroll-margin-top:130px}
+.m6 .j6-card{background:var(--c1);border:1px solid var(--ln);border-radius:20px;padding:24px;position:relative}
+.m6 .j6-muted{color:var(--i3);font-size:13px;line-height:1.45}
+.m6 .j6-cH{color:var(--H)}.m6 .j6-cA{color:var(--A)}
+.m6 .j6-hd{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.m6 .j6-hd h4{font:700 12px var(--tx);letter-spacing:.14em;text-transform:uppercase;color:var(--i2);margin:0}
+.m6 .j6-cr{width:24px;height:24px;object-fit:contain;flex:none}
+/* сегменты */
+.j6-seg{display:inline-flex;background:#0b0b0b;border:1px solid var(--ln);border-radius:12px;padding:3px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.j6-seg::-webkit-scrollbar{display:none}
+.j6-seg button{border:0;background:none;padding:7px 12px;border-radius:9px;font:600 13px var(--tx)!important;color:var(--i2)!important;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.j6-seg button:hover{color:#fff!important}
+.j6-seg button.j6-on{background:#fff;color:#0a0a0a!important}
+.j6-segs{display:flex;gap:8px;flex-wrap:wrap}
+.j6-pane{animation:m6f .35s ease both}
+@keyframes m6f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* навигация */
+.m6-nav{position:sticky;top:var(--jv-top,64px);z-index:20;background:rgba(10,10,10,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.m6-nav .j6-w{display:flex;align-items:center;gap:16px;height:60px}
+.m6-mini{flex:none;display:flex;align-items:center;gap:8px;font:600 15px var(--hd,"Oswald");white-space:nowrap;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
+.m6-nav.j6-stuck .m6-mini{opacity:1;transform:none}
 .m6-mini em{font-style:normal;color:var(--i2);font:500 13px var(--tx)}
-.m6-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
+.m6-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}.m6-tabs a:first-child{margin-left:auto}
 .m6-tabs::-webkit-scrollbar{display:none}
-.m6-tabs a{color:var(--i2);text-decoration:none;font:600 14px var(--tx);padding:9px 14px;border-radius:999px;white-space:nowrap;transition:.2s}
-.m6-tabs a:hover{color:#fff;background:var(--c2)}
-.m6-tabs a.on{color:#0a0a0a!important;background:#fff}
+.m6-tabs a{color:var(--i2)!important;text-decoration:none;font:600 14px var(--tx);padding:9px 14px;border-radius:999px;white-space:nowrap;transition:.2s}
+.m6-tabs a:hover{color:#fff!important;background:var(--c2)}
+.m6-tabs a.j6-on{color:#0a0a0a!important;background:#fff}
+.m6-draft{margin-top:28px;background:var(--y);color:#0a0a0a;font:700 12px var(--tx);text-align:center;padding:8px 16px;letter-spacing:.04em}
 /* вердикт */
-.m6-hero{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;padding-top:28px}
-.m6-verdict{position:relative;overflow:hidden;padding:30px}
-.m6-verdict:after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(245,200,76,.16),transparent);pointer-events:none}
-.m6-verdict h3{font:600 clamp(30px,3.6vw,48px)/1.02 var(--hd,"Oswald");margin:6px 0 14px;text-transform:uppercase}
-.m6-verdict h3 b{color:var(--y);font-weight:600}
-.m6-verdict p{color:#d4d4d4;font-size:16px;line-height:1.55;margin:0 0 22px;max-width:560px}
-.m6-bar{display:flex;height:56px;border-radius:14px;overflow:hidden;gap:3px}
-.m6-bar div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;min-width:64px;transition:flex-grow .9s cubic-bezier(.2,.8,.2,1)}
-.m6-bar .num{font-size:24px;line-height:1}
-.m6-bar small{font-size:11px;opacity:.75;white-space:nowrap}
-.m6-bar .b1{background:#fff;color:#0a0a0a}.m6-bar .bx{background:#2b2b2b;align-items:center}.m6-bar .b2{background:var(--a);color:#06161a;align-items:flex-end}
-.m6-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.m6-kpi{background:var(--c2);border-radius:12px;padding:14px 16px}
-.m6-kpi .num{font-size:28px;line-height:1}
-.m6-kpi span{display:block;color:var(--i2);font-size:12px;margin-top:6px}
-.m6-conf{display:flex;gap:4px;margin-top:8px}.m6-conf i{flex:1;height:6px;border-radius:3px;background:#2b2b2b}.m6-conf i.on{background:var(--y)}
-/* счета */
-.m6-scores h4,.m6 .card h4{font:700 12px var(--tx);letter-spacing:.14em;text-transform:uppercase;color:var(--i2);margin:0 0 14px}
-.m6-top{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px}
-.m6-top div{background:var(--c2);border-radius:12px;padding:12px 6px;text-align:center}
-.m6-top div:first-child{background:var(--y);color:#0a0a0a}
-.m6-top .num{font-size:24px;display:block;line-height:1}
-.m6-top small{font-size:12px;opacity:.75}
-.m6-heat{display:grid;grid-template-columns:28px repeat(7,1fr);gap:3px;font-size:11px}
-.m6-heat b{display:flex;align-items:center;justify-content:center;color:var(--i3);font-weight:600}
-.m6-heat i{aspect-ratio:1.5;border-radius:5px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;color:rgba(255,255,255,.85)}
-.m6-heat .ax{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--i3);font-size:11px;margin-top:4px}
+.j6-g-top{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;padding-top:28px}
+.j6-vd{overflow:hidden;padding:30px}
+.j6-vd:after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(closest-side,rgba(245,200,76,.14),transparent);pointer-events:none}
+.j6-vd h3{font:600 clamp(30px,3.4vw,46px)/1.02 var(--hd,"Oswald");margin:4px 0 14px;text-transform:uppercase}
+.j6-vd h3 b{color:var(--y);font-weight:600}
+.j6-vd p.j6-lead{color:#d4d4d4;font-size:16px;line-height:1.55;margin:0 0 20px;max-width:580px}
+.j6-bar3{display:flex;height:58px;border-radius:14px;overflow:hidden;gap:3px}
+.j6-bar3 div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;min-width:60px;transition:flex-grow .9s cubic-bezier(.2,.8,.2,1)}
+.j6-bar3 .j6-O{font-size:24px;line-height:1}
+.j6-bar3 small{font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.j6-bar3 .j6-b1{background:var(--H);color:#fff}.j6-bar3 .j6-bx{background:var(--c3);align-items:center}.j6-bar3 .j6-b2{background:var(--A);color:#04161a;align-items:flex-end;text-align:right}
+.j6-bar2{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:3px;margin:10px 0 6px}
+.j6-bar2 i{display:block}
+.j6-rowlbl{display:flex;justify-content:space-between;font-size:13px;color:var(--i2)}
+.j6-rowlbl b{color:#fff;font:600 16px var(--hd,"Oswald")}
+.j6-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.j6-kpi{background:var(--c2);border-radius:12px;padding:14px}
+.j6-kpi .j6-O{font-size:26px;line-height:1}
+.j6-kpi span{display:block;color:var(--i2);font-size:12px;margin-top:6px;line-height:1.3}
+.j6-conf{display:flex;gap:4px;margin-top:8px}.j6-conf i{flex:1;height:6px;border-radius:3px;background:#2b2b2b}.j6-conf i.j6-on{background:var(--y)}
+.j6-tl{display:grid;gap:12px}
+.j6-tlr{display:grid;grid-template-columns:120px 1fr 54px;gap:14px;align-items:center}
+.j6-tlr .j6-t{font:600 15px var(--hd,"Oswald")}.j6-tlr .j6-t small{display:block;font:500 11px var(--tx);color:var(--i3)}
+.j6-tlr .j6-tr{height:30px;background:var(--c2);border-radius:8px;overflow:hidden;position:relative}
+.j6-tlr .j6-tr i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(245,200,76,.35),var(--y));border-radius:8px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.j6-tlr .j6-tr em{position:absolute;left:10px;top:7px;font:600 12px var(--tx);font-style:normal;color:#0a0a0a;mix-blend-mode:normal}
+.j6-tlr .j6-v{text-align:right;font:600 20px var(--hd,"Oswald")}
+.j6-top5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.j6-top5 div{background:var(--c2);border-radius:12px;padding:12px 4px;text-align:center}
+.j6-top5 div:first-child{background:var(--y);color:#0a0a0a}
+.j6-top5 .j6-O{font-size:24px;display:block;line-height:1}
+.j6-top5 small{font-size:12px;opacity:.75}
+.j6-heat{display:grid;grid-template-columns:24px repeat(7,1fr);gap:3px;font-size:11px}
+.j6-heat b{display:flex;align-items:center;justify-content:center;color:var(--i3);font-weight:600}
+.j6-heat i{aspect-ratio:1.6;border-radius:5px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;cursor:default;transition:transform .15s}
+.j6-heat i:hover{transform:scale(1.12);outline:1px solid #fff}
+.j6-heat .j6-ax{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--i3);font-size:11px;margin-top:4px}
 /* модель vs линия */
-.m6-vs{display:grid;gap:10px}
-.m6-vrow{display:grid;grid-template-columns:150px 1fr 120px;align-items:center;gap:18px;background:var(--c1);border:1px solid var(--ln);border-radius:14px;padding:16px 20px}
-.m6-vrow .lbl{font:600 18px var(--hd,"Oswald")}
-.m6-vrow .lbl small{display:block;font:500 12px var(--tx);color:var(--i2)}
-.m6-track{position:relative;height:34px}
-.m6-track .ln{position:absolute;left:0;right:0;top:16px;height:2px;background:#262626}
-.m6-track .pt{position:absolute;top:8px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%)}
-.m6-track .pt.md{background:var(--y);box-shadow:0 0 0 4px rgba(245,200,76,.2)}
-.m6-track .pt.bk{background:#0a0a0a;border:2px solid #8a8a8a}
-.m6-track .gap{position:absolute;top:15px;height:4px;background:linear-gradient(90deg,rgba(245,200,76,.15),rgba(245,200,76,.6));border-radius:2px}
-.m6-delta{text-align:right;font:600 22px var(--hd,"Oswald")}
-.m6-delta small{display:block;font:500 12px var(--tx);color:var(--i2)}
-.m6-delta.up{color:var(--y)}
-.m6-leg{display:flex;gap:18px;color:var(--i2);font-size:13px;margin-top:12px;flex-wrap:wrap}
-.m6-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.j6-vs{display:grid;gap:10px}
+.j6-vr{display:grid;grid-template-columns:130px 1fr 110px;align-items:center;gap:16px;background:var(--c2);border-radius:14px;padding:14px 18px}
+.j6-vr .j6-l{font:600 17px var(--hd,"Oswald")}.j6-vr .j6-l small{display:block;font:500 12px var(--tx);color:var(--i2)}
+.j6-trk{position:relative;height:30px}
+.j6-trk .j6-ln{position:absolute;left:0;right:0;top:14px;height:2px;background:#2c2c2c}
+.j6-trk .j6-pt{position:absolute;top:6px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);transition:left .7s cubic-bezier(.2,.8,.2,1)}
+.j6-trk .j6-md{background:var(--y);box-shadow:0 0 0 4px rgba(245,200,76,.2);z-index:2}
+.j6-trk .j6-bk{background:#0a0a0a;border:2px solid #8a8a8a}
+.j6-trk .j6-gp{position:absolute;top:13px;height:4px;background:rgba(245,200,76,.45);border-radius:2px;transition:.7s}
+.j6-dl{text-align:right;font:600 21px var(--hd,"Oswald")}.j6-dl small{display:block;font:500 11px var(--tx);color:var(--i2)}
+.j6-dl.j6-up{color:var(--y)}
+.j6-leg{display:flex;gap:16px;color:var(--i2);font-size:13px;margin-top:14px;flex-wrap:wrap}
+.j6-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 /* факторы */
-.m6-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.m6-fact{background:var(--c1);border:1px solid var(--ln);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:190px}
-.m6-fact .tag{align-self:flex-start;font:700 11px var(--tx);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
-.m6-fact .tag.h{background:#fff;color:#0a0a0a}.m6-fact .tag.a{background:var(--a);color:#06161a}.m6-fact .tag.n{background:#2b2b2b;color:#ddd}
-.m6-fact .num{font-size:40px;line-height:1}
-.m6-fact .num small{font-size:18px;color:var(--i2)}
-.m6-fact p{margin:0;color:#cfcfcf;font-size:14px;line-height:1.45}
-.m6-fact b{color:#fff}
+.j6-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.j6-fact{background:var(--c1);border:1px solid var(--ln);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:200px;transition:border-color .2s,transform .2s}
+.j6-fact:hover{border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+.j6-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font:700 11px var(--tx);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px 5px 5px;border-radius:999px;background:var(--c3)}
+.j6-tag img{width:18px;height:18px}
+.j6-fact .j6-O{font-size:42px;line-height:1}.j6-fact .j6-O small{font-size:18px;color:var(--i2)}
+.j6-fact p{margin:0;color:#cfcfcf;font-size:14px!important;line-height:1.45!important;font-family:var(--tx)!important}.j6-fact .j6-fb{color:#fff!important;font-weight:700!important}
+.j6-meter{display:flex;gap:3px;margin-top:auto}.j6-meter i{flex:1;height:4px;border-radius:2px;background:var(--c3)}
 /* сравнение */
-.m6-cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.m6-crow{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln)}
-.m6-crow:last-child{border:0}
-.m6-crow .v{font:600 20px var(--hd,"Oswald")}
-.m6-crow .v.r{text-align:right}
-.m6-crow .v.best{color:var(--y)}
-.m6-crow .mid{text-align:center}
-.m6-crow .mid span{font-size:12px;color:var(--i2);display:block;margin-bottom:6px}
-.m6-dual{display:flex;height:6px;gap:3px}
-.m6-dual i{border-radius:3px;display:block}
-.m6-dual i:first-child{background:#fff}.m6-dual i:last-child{background:var(--a)}
-.m6-chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.m6-chead span{display:flex;align-items:center;gap:8px;font:600 16px var(--hd,"Oswald")}
-.m6-chead img{width:26px;height:26px}
+.j6-g-cmp{display:grid;grid-template-columns:1fr 1.25fr;gap:20px}
+.j6-radar{width:100%;max-width:440px;display:block;margin:0 auto}
+.j6-radar text{font:600 12px var(--tx,Arial);fill:#a3a3a3}
+.j6-radar .j6-poly{transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.j6-crow{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln)}
+.j6-crow:last-child{border:0}
+.j6-crow .j6-v{font:600 20px var(--hd,"Oswald")}.j6-crow .j6-v.j6-r{text-align:right}.j6-crow .j6-v.j6-best{color:var(--y)}
+.j6-crow .j6-mid{text-align:center}.j6-crow .j6-mid span{font-size:12px;color:var(--i2);display:block;margin-bottom:6px}
+.j6-dual{display:flex;height:6px;gap:3px}.j6-dual i{border-radius:3px;display:block;transition:flex-grow .6s}
+.j6-dual i:first-child{background:var(--H)}.j6-dual i:last-child{background:var(--A)}
+.j6-th{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font:600 16px var(--hd,"Oswald")}
+.j6-th span{display:flex;align-items:center;gap:8px}
 /* форма */
-.m6-form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.m6-frow{display:flex;gap:8px;margin:14px 0 18px}
-.m6-g{flex:1;border-radius:12px;padding:10px 6px;text-align:center;background:var(--c2);position:relative}
-.m6-g:before{content:"";position:absolute;left:10px;right:10px;top:0;height:3px;border-radius:0 0 3px 3px}
-.m6-g.W:before{background:var(--g)}.m6-g.L:before{background:var(--r)}
-.m6-g b{display:block;font:600 20px var(--hd,"Oswald")}
-.m6-g small{font-size:11px;color:var(--i2)}
-.m6-spark{width:100%;height:64px;display:block}
-.m6-rest{display:flex;gap:10px;margin-top:6px}
-.m6-rest div{flex:1;background:var(--c2);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--i2)}
-.m6-rest b{display:block;color:#fff;font:600 18px var(--hd,"Oswald")}
-/* игроки и вратари */
-.m6-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.m6-pl{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14px}
-.m6-pl:last-child{border:0}
-.m6-pl em{font-style:normal;color:var(--i3);font:600 14px var(--hd,"Oswald")}
-.m6-pl .pts{display:flex;align-items:center;gap:8px}
-.m6-pl .pts i{display:block;height:6px;border-radius:3px}
-.m6-pl .pts b{font:600 16px var(--hd,"Oswald");min-width:14px;text-align:right}
-.m6-pl small{color:var(--i3)}
-.m6-gk{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.m6-gkc{background:var(--c2);border-radius:14px;padding:16px;position:relative;overflow:hidden}
-.m6-gkc .no{position:absolute;right:10px;top:-6px;font:600 64px var(--hd,"Oswald");color:rgba(255,255,255,.05)}
-.m6-gkc b{display:block;font-size:14px;margin-bottom:10px}
-.m6-ring{display:flex;align-items:center;gap:12px}
-.m6-ring svg{width:58px;height:58px;flex:none}
-.m6-ring div{font-size:12px;color:var(--i2);line-height:1.5}
-.m6-ring div strong{color:#fff}
+.j6-g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.j6-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.j6-chip{flex:0 0 auto;width:66px;border-radius:12px;padding:8px 4px 8px;text-align:center;background:var(--c2);position:relative;border:1px solid transparent}
+.j6-chip img{width:26px;height:26px;display:block;margin:0 auto 4px}
+.j6-chip b{display:block;font:600 17px var(--hd,"Oswald")}
+.j6-chip small{display:block;font-size:10px;color:var(--i3);margin-top:2px}
+.j6-chip .j6-r{position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:5px;font:700 9px/16px var(--tx);color:#0a0a0a}
+.j6-chip.j6-W .j6-r{background:#fff}.j6-chip.j6-L .j6-r{background:#3a3a3a;color:#bbb}.j6-chip.j6-O .j6-r{background:var(--y)}
+.j6-chip.j6-home{border-color:rgba(255,255,255,.14)}
+.j6-fsum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.j6-fsum div{background:var(--c2);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--i2)}
+.j6-fsum b{display:block;color:#fff;font:600 20px var(--hd,"Oswald")}
+.j6-chart{width:100%;height:auto;display:block}
+.j6-chart text{font:500 11px var(--tx,Arial);fill:#6b6b6b}
+/* игроки */
+.j6-pl{display:grid;grid-template-columns:26px 24px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.j6-pl:last-child{border:0}
+.j6-pl em{font-style:normal;color:var(--i3);font:600 14px var(--hd,"Oswald");text-align:center}
+.j6-pl small{color:var(--i3);display:block;font-size:12px}
+.j6-pl .j6-bb{display:flex;align-items:center;gap:8px;justify-content:flex-end;min-width:120px}
+.j6-pl .j6-bb i{display:block;height:6px;border-radius:3px;transition:width .6s}
+.j6-pl .j6-bb b{font:600 18px var(--hd,"Oswald");min-width:26px;text-align:right}
+.j6-gk{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.j6-gkc{background:var(--c2);border-radius:14px;padding:14px 16px;position:relative;overflow:hidden;display:flex;gap:12px;align-items:center}
+.j6-gkc .j6-no{position:absolute;right:8px;bottom:-14px;font:600 64px var(--hd,"Oswald");color:rgba(255,255,255,.06)!important;z-index:0}.j6-gkc>*{position:relative;z-index:1}.j6-gkc>.j6-no{position:absolute}
+.j6-gkc svg{width:60px;height:60px;flex:none}
+.j6-gkc b{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:4px}
+.j6-gkc div{font-size:12px;color:var(--i2);line-height:1.5}
+.j6-gkc strong{color:#fff}
 /* h2h */
-.m6-h2h{display:grid;grid-template-columns:320px 1fr;gap:20px}
-.m6-hsum{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.m6-hsum .num{font-size:84px;line-height:1}
-.m6-hsum .num i{font-style:normal;color:var(--i3)}
-.m6-hl{display:grid;grid-template-columns:80px 1fr 90px 1fr;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:14px}
-.m6-hl:last-child{border:0}
-.m6-hl .d{color:var(--i3);font-size:13px}
-.m6-hl .s{text-align:center;font:600 20px var(--hd,"Oswald");background:var(--c2);border-radius:10px;padding:4px 0}
-.m6-hl .s small{font:600 10px var(--tx);color:var(--i2);margin-left:4px}
-.m6-hl .t2{text-align:right}
-.m6-hl .won{color:#fff;font-weight:700}.m6-hl .lost{color:var(--i2)}
-/* голосование */
-.m6-poll{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:linear-gradient(120deg,#141414,#101820);border:1px solid var(--ln);border-radius:22px;padding:30px}
-.m6-poll h3{font:600 32px/1.05 var(--hd,"Oswald");margin:0 0 6px;text-transform:uppercase}
-.m6-poll p{margin:0;color:var(--i2)}
-.m6-pbtn{display:flex;gap:10px}
-.m6-pbtn button{min-width:130px;border:1px solid var(--ln);background:var(--c2);color:#fff;border-radius:14px;padding:14px 16px;font:600 16px var(--hd,"Oswald");cursor:pointer;transition:.2s;text-align:left}
-.m6-pbtn button small{display:block;font:500 12px var(--tx);color:var(--i2);margin-top:4px}
-.m6-pbtn button:hover{border-color:#fff}
-.m6-pbtn button.sel{background:#fff;color:#0a0a0a}.m6-pbtn button.sel small{color:#444}
-.m6-pres{grid-column:1/-1;display:none;color:#d4d4d4;font-size:15px;border-top:1px solid var(--ln);padding-top:16px}
-.m6-pres.on{display:block}
-/* другие матчи и CTA */
-.m6-day{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.m6-dm{display:flex;justify-content:space-between;align-items:center;background:var(--c1);border:1px solid var(--ln);border-radius:14px;padding:16px 18px;color:#fff;text-decoration:none;transition:.2s}
-.m6-dm:hover{border-color:rgba(255,255,255,.4)}
-.m6-dm b{font:600 17px var(--hd,"Oswald")}
-.m6-dm span{color:var(--i2);font-size:13px}
-.m6-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#fff;color:#0a0a0a;border-radius:20px;padding:26px 30px;margin:56px 0 20px}
-.m6-cta b{font:600 28px/1.05 var(--hd,"Oswald");text-transform:uppercase;display:block}
-.m6-cta a{background:#0a0a0a;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px;white-space:nowrap}
+.j6-g-h2h{display:grid;grid-template-columns:340px 1fr;gap:20px}
+.j6-hs{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:6px}
+.j6-hs .j6-big{font:600 88px/1 var(--hd,"Oswald")}.j6-hs .j6-big i{font-style:normal;color:var(--i3)}
+.j6-hstat{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:14px}
+.j6-hstat div{background:var(--c2);border-radius:10px;padding:10px;font-size:12px;color:var(--i2)}
+.j6-hstat b{display:block;color:#fff;font:600 20px var(--hd,"Oswald")}
+.j6-hl{display:grid;grid-template-columns:86px 1fr 92px 1fr;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.j6-hl:last-child{border:0}
+.j6-hl .j6-d{color:var(--i3);font-size:13px}
+.j6-hl .j6-s{text-align:center;font:600 20px var(--hd,"Oswald");background:var(--c2);border-radius:10px;padding:4px 0}
+.j6-hl .j6-s small{font:600 10px var(--tx);color:var(--i2);margin-left:4px}
+.j6-hl .j6-t2{text-align:right}.j6-hl .j6-won{color:#fff;font-weight:700}.j6-hl .j6-lost{color:var(--i3)}
+/* календарь */
+.j6-cal{display:grid;gap:8px}
+.j6-cm{display:grid;grid-template-columns:90px 1fr 150px;gap:12px;align-items:center;background:var(--c2);border-radius:12px;padding:12px 14px;font-size:14px}
+.j6-cm .j6-d{color:var(--i2);font-size:13px}.j6-cm .j6-d b{display:block;color:#fff;font:600 16px var(--hd,"Oswald")}
+.j6-cm .j6-o{display:flex;align-items:center;gap:8px}.j6-cm .j6-o small{color:var(--i3)}
+.j6-cm .j6-k{display:flex;gap:4px;justify-content:flex-end}
+.j6-cm .j6-k span{background:#0b0b0b;border-radius:7px;padding:4px 7px;font:600 13px var(--hd,"Oswald");min-width:42px;text-align:center}
+.j6-cm .j6-k span.j6-f{background:#fff;color:#0a0a0a}
+.j6-diff{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--i2)}
+.j6-diff .j6-dots{display:flex;gap:4px}.j6-diff .j6-dots i{width:22px;height:8px;border-radius:4px}
+/* опрос, день, cta */
+.j6-poll{display:grid;grid-template-columns:1fr auto;gap:24px 30px;align-items:center;background:linear-gradient(120deg,#151515,#0f1a1e);border:1px solid var(--ln);border-radius:22px;padding:30px}
+.j6-poll h3{font:600 32px/1.05 var(--hd,"Oswald");margin:0 0 6px;text-transform:uppercase}
+.j6-poll p{margin:0;color:var(--i2)}
+.j6-pb{display:flex;gap:10px}
+.j6-pb button{min-width:136px;border:1px solid var(--ln);background:var(--c2);border-radius:14px;padding:14px 16px;font:600 16px var(--hd,"Oswald")!important;cursor:pointer;transition:.2s;text-align:left}
+.j6-pb button small{display:block;font:500 12px var(--tx);color:var(--i2);margin-top:4px}
+.j6-pb button:hover{border-color:#fff}
+.j6-pb button.j6-sel{background:#fff;color:#0a0a0a!important}.j6-pb button.j6-sel small{color:#444}
+.j6-pres{grid-column:1/-1;display:none;color:#d4d4d4;font-size:15px;border-top:1px solid var(--ln);padding-top:16px}
+.j6-pres.j6-on{display:block}
+.j6-day{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.j6-dm{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--c1);border:1px solid var(--ln);border-radius:14px;padding:16px 18px;color:#fff!important;text-decoration:none!important;transition:.2s}
+.j6-dm:hover{border-color:rgba(255,255,255,.4)}
+.j6-dm b{font:600 17px var(--hd,"Oswald")}.j6-dm span{color:var(--i2);font-size:13px}
+.j6-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#fff;color:#0a0a0a;border-radius:20px;padding:26px 30px;margin:64px 0 20px}
+.j6-cta b{font:600 28px/1.05 var(--hd,"Oswald");text-transform:uppercase;display:block;margin-bottom:4px}
+.j6-cta a{background:#0a0a0a;color:#fff!important;text-decoration:none!important;font-weight:700;padding:14px 22px;border-radius:12px;white-space:nowrap}
 .m6-note{color:var(--i3);font-size:12px;margin:0 0 40px}
-.m6-draft{margin-top:28px;background:var(--y);color:#0a0a0a;font:700 12px var(--tx);text-align:center;padding:8px;letter-spacing:.06em}
-/* reveal */
-.m6 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.m6 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.m6 .rv{opacity:1;transform:none;transition:none}.m6-bar div{transition:none}}
-/* адаптив */
-@media (max-width:1000px){.m6-hero,.m6-cmp,.m6-form,.m6-two,.m6-h2h{grid-template-columns:1fr}.m6-facts{grid-template-columns:1fr 1fr}.m6-day{grid-template-columns:1fr}.m6-poll{grid-template-columns:1fr}}
-@media (max-width:640px){.m6 .w{padding:0 16px}.m6 .sec{padding-top:40px}.m6-mini{display:none}.m6-tabs{justify-content:flex-start}.m6-verdict{padding:22px}.m6-kpis{grid-template-columns:1fr 1fr 1fr;gap:6px}.m6-kpi{padding:10px}.m6-kpi .num{font-size:22px}.m6-facts{grid-template-columns:1fr}.m6-fact{min-height:0}.m6-vrow{grid-template-columns:1fr 80px;gap:8px 12px}.m6-vrow .m6-track{grid-column:1/-1;grid-row:2}.m6-top{grid-template-columns:repeat(5,1fr);gap:5px}.m6-top .num{font-size:19px}.m6-gk{grid-template-columns:1fr}.m6-hl{grid-template-columns:62px 1fr 74px 1fr;gap:8px;font-size:13px}.m6-pbtn{flex-direction:column}.m6-pbtn button{width:100%}.m6-cta{flex-direction:column;align-items:flex-start}.m6-bar small{display:none}.m6-bar div{padding:0 10px;min-width:48px}.m6-bar .num{font-size:20px}}
-/* прячем старые вставки, которые скрипты сайта добавляют под шапкой */
-.m6-page .mx-head{padding-bottom:0}
+.j6-rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.j6-rv.j6-in{opacity:1;transform:none}
+.j6-skel{min-height:200px;display:flex;align-items:center;justify-content:center;color:var(--i3)}
+@media (prefers-reduced-motion:reduce){.j6-rv{opacity:1;transform:none;transition:none}.j6-pane{animation:none}}
+@media (max-width:1000px){.j6-g-top,.j6-g-cmp,.j6-g2,.j6-g-h2h{grid-template-columns:1fr}.j6-facts{grid-template-columns:1fr 1fr}.j6-day{grid-template-columns:1fr}.j6-poll{grid-template-columns:1fr}.j6-kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.m6 .j6-w{padding:0 16px}.m6 .j6-sec{padding-top:44px}.m6 .j6-card{padding:18px;border-radius:16px}.m6-mini{display:none}.m6-tabs{justify-content:flex-start}.j6-vd{padding:22px}.j6-facts{grid-template-columns:1fr}.j6-fact{min-height:0}.j6-vr{grid-template-columns:1fr 92px;gap:8px 12px}.j6-vr .j6-trk{grid-column:1/-1;grid-row:2}.j6-top5 .j6-O{font-size:19px}.j6-top5{gap:5px}.j6-gk{grid-template-columns:1fr}.j6-hl{grid-template-columns:58px 1fr 70px 1fr;gap:8px;font-size:13px}.j6-pb{flex-direction:column}.j6-pb button{width:100%}.j6-cta{flex-direction:column;align-items:flex-start}.j6-bar3 small{display:none}.j6-bar3 div{padding:0 10px;min-width:46px}.j6-bar3 .j6-O{font-size:20px}.j6-tlr{grid-template-columns:92px 1fr 46px;gap:10px}.j6-fsum{grid-template-columns:1fr 1fr}.j6-cm{grid-template-columns:64px 1fr;}.j6-cm .j6-k{grid-column:1/-1;justify-content:flex-start}.j6-hs .j6-big{font-size:68px}.m6 .j6-hd{align-items:flex-start}}
 </style>
 
-<div class="m6 m6-page">
-<div class="m6-draft">ЧЕРНОВИК · новая страница матча v6 · данные взяты со страницы матча 01.12</div>
-
-<nav class="m6-nav" id="m6nav" aria-label="Разделы матча"><div class="w">
- <div class="m6-mini"><img src="../../assets/em/avtomobilist.webp" alt=""> Автомобилист — Барыс <img src="../../assets/em/barys.webp" alt=""> <em>17:00 МСК</em></div>
+<div class="m6" id="m6">
+<div class="m6-draft">ЧЕРНОВИК v6.1 · новая страница матча · все блоки считаются из данных сайта</div>
+<nav class="m6-nav" id="m6nav" aria-label="Разделы матча"><div class="j6-w">
+ <div class="m6-mini" id="m6mini"></div>
  <div class="m6-tabs">
-  <a href="#verdict" class="on">Прогноз</a><a href="#line">Модель и линия</a><a href="#facts">Факторы</a><a href="#cmp">Сравнение</a><a href="#form">Форма</a><a href="#players">Игроки</a><a href="#h2h">Личные встречи</a><a href="#poll">Ваш прогноз</a>
+  <a href="#s-verdict" class="j6-on">Прогноз</a><a href="#s-line">Модель и линия</a><a href="#s-facts">Факторы</a><a href="#s-cmp">Сравнение</a><a href="#s-form">Форма</a><a href="#s-players">Игроки</a><a href="#s-h2h">Личные встречи</a><a href="#s-cal">Календарь</a><a href="#s-poll">Ваш прогноз</a>
  </div>
 </div></nav>
-
-<div class="w">
-
-<!-- 1. ВЕРДИКТ -->
-<section class="sec m6-hero" id="verdict" style="padding-top:28px">
- <div class="card m6-verdict rv">
-  <div class="kick">Вердикт JARVIS</div>
-  <h3>Небольшой перевес у <b>Автомобилиста</b></h3>
-  <p>Хозяева дома выигрывают 10 из 13, у них 4 дня отдыха против одного у «Барыса», который едет третьим выездом подряд со сменой часового пояса. Но «Барыс» забивает больше и опасен в атаке, поэтому шанс на результативный матч заметный.</p>
-  <div class="m6-bar" aria-label="Вероятности исходов">
-   <div class="b1" style="flex-grow:47"><span class="num">47%</span><small>Автомобилист</small></div>
-   <div class="bx" style="flex-grow:22"><span class="num">22%</span><small>ничья в осн. время</small></div>
-   <div class="b2" style="flex-grow:31"><span class="num">31%</span><small>Барыс</small></div>
-  </div>
-  <div class="m6-kpis">
-   <div class="m6-kpi"><div class="num">2,7 : 2,2</div><span>ожидаемые голы</span></div>
-   <div class="m6-kpi"><div class="num">36%</div><span>тотал больше 5,5</span></div>
-   <div class="m6-kpi"><div class="num" style="font-size:16px;margin-top:4px">Средняя</div><div class="m6-conf"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><span>уверенность модели</span></div>
-  </div>
- </div>
- <div class="card m6-scores rv">
-  <h4>Самые вероятные счета</h4>
-  <div class="m6-top" id="m6top"></div>
-  <h4 style="margin-top:4px">Карта счетов в основное время</h4>
-  <div class="m6-heat" id="m6heat"></div>
-  <p class="muted" style="margin:12px 0 0">Распределение по ожидаемым голам модели (2,7 и 2,2). Ярче — вероятнее.</p>
- </div>
-</section>
-
-<!-- 2. МОДЕЛЬ И ЛИНИЯ -->
-<section class="sec" id="line">
- <div class="kick">Модель и линия</div>
- <h2>Где модель расходится с букмекерами</h2>
- <p class="sub">Сравниваем вероятность модели с вероятностью, заложенной в коэффициенты (маржа убрана). Это справка, не рекомендация.</p>
- <div class="m6-vs" id="m6vs"></div>
- <div class="m6-leg"><span><i style="background:var(--y)"></i>Модель JARVIS</span><span><i style="border:2px solid #8a8a8a"></i>Линия букмекеров</span><span>Тотал 5,0: больше 1,75, меньше 2,00</span></div>
-</section>
-
-<!-- 3. ФАКТОРЫ -->
-<section class="sec" id="facts">
- <div class="kick">Что решает матч</div>
- <h2>4 фактора, которые учла модель</h2>
- <p class="sub">Метка показывает, в чью пользу фактор.</p>
- <div class="m6-facts">
-  <div class="m6-fact rv"><span class="tag h">Автомобилист</span><div class="num">4 <small>дня</small> vs 1</div><p><b>Отдых.</b> Хозяева отдыхали четыре дня, «Барыс» играл 29.11 в Нижнекамске.</p></div>
-  <div class="m6-fact rv"><span class="tag h">Автомобилист</span><div class="num">10<small>/13</small></div><p><b>Крепость дома.</b> На «УГМК Арене» пропускают всего 1,6 за игру.</p></div>
-  <div class="m6-fact rv"><span class="tag h">Автомобилист</span><div class="num">+2 <small>ч</small></div><p><b>Дорога.</b> Третий выезд подряд для «Барыса», 550 км и смена часового пояса.</p></div>
-  <div class="m6-fact rv"><span class="tag a">Барыс</span><div class="num">101</div><p><b>Атака.</b> У «Барыса» больше всех голов из двух команд: 101 против 81 у хозяев.</p></div>
- </div>
-</section>
-
-<!-- 4. СРАВНЕНИЕ -->
-<section class="sec" id="cmp">
- <div class="kick">Лицом к лицу</div>
- <h2>Сравнение команд</h2>
- <p class="sub">Хозяева в домашних матчах, гости в выездных. Жёлтым выделено лучшее.</p>
- <div class="m6-cmp">
-  <div class="card rv"><div class="m6-chead"><span><img src="../../assets/em/avtomobilist.webp" alt="">Дома</span><span>В гостях<img src="../../assets/em/barys.webp" alt=""></span></div><div id="m6cmp1"></div></div>
-  <div class="card rv"><div class="m6-chead"><span><img src="../../assets/em/avtomobilist.webp" alt="">6-е место</span><span>8-е место<img src="../../assets/em/barys.webp" alt=""></span></div><div id="m6cmp2"></div></div>
- </div>
-</section>
-
-<!-- 5. ФОРМА -->
-<section class="sec" id="form">
- <div class="kick">Форма</div>
- <h2>Последние 5 матчей</h2>
- <p class="sub">Обе команды выиграли по 2 из 5. Линия под карточками — разница шайб по ходу серии.</p>
- <div class="m6-form">
-  <div class="card rv" id="m6f1"></div>
-  <div class="card rv" id="m6f2"></div>
- </div>
-</section>
-
-<!-- 6. ИГРОКИ -->
-<section class="sec" id="players">
- <div class="kick">Игроки</div>
- <h2>Кто в форме и кто в воротах</h2>
- <p class="sub">Очки (голы + передачи) за 5 последних матчей. Вратари — цифры сезона, стартового клубы объявляют перед игрой.</p>
- <div class="m6-two">
-  <div class="card rv"><h4>Лидеры по очкам</h4><div class="m6-two" style="gap:24px" id="m6pl"></div></div>
-  <div class="card rv"><h4>Вратари</h4><div id="m6gk"></div></div>
- </div>
-</section>
-
-<!-- 7. H2H -->
-<section class="sec" id="h2h">
- <div class="kick">История</div>
- <h2>Личные встречи</h2>
- <div class="m6-h2h">
-  <div class="card m6-hsum rv"><div class="muted">Последние 6 встреч</div><div class="num">4<i>:</i>2</div><div style="display:flex;gap:24px;font:600 15px var(--hd,'Oswald')"><span>Автомобилист</span><span class="tA">Барыс</span></div><p class="muted" style="margin:12px 0 0">Три из шести встреч решились в овертайме или по буллитам</p></div>
-  <div class="card rv" id="m6h2h"></div>
- </div>
-</section>
-
-<!-- 8. ОПРОС -->
-<section class="sec" id="poll">
- <div class="m6-poll rv">
-  <div><h3>А вы как думаете?</h3><p>Выберите исход и сравните с моделью. Итог покажем после матча.</p></div>
-  <div class="m6-pbtn" id="m6poll">
-   <button data-v="1">Автомобилист<small>модель: 47%</small></button>
-   <button data-v="x">Ничья<small>модель: 22%</small></button>
-   <button data-v="2">Барыс<small>модель: 31%</small></button>
-  </div>
-  <div class="m6-pres" id="m6pres"></div>
- </div>
-</section>
-
-<!-- 9. ДЕНЬ -->
-<section class="sec">
- <div class="kick">Этим вечером</div>
- <h2>Другие матчи КХЛ</h2>
- <p class="sub">1 декабря, время московское.</p>
- <div class="m6-day">
-  <a class="m6-dm" href="#"><b>Лада — Трактор</b><span>18:00</span></a>
-  <a class="m6-dm" href="#"><b>Ак Барс — Салават Юлаев</b><span>19:00</span></a>
-  <a class="m6-dm" href="/hockey/forecast-khl.html"><b>Все прогнозы КХЛ</b><span>→</span></a>
- </div>
- <div class="m6-cta"><div><b>Прогноз на этот матч выйдет в Telegram</b>Бесплатно, до начала игры, итоги каждое утро.</div><a href="https://t.me/jarvibet">Открыть канал</a></div>
- <p class="m6-note">Цифры считает модель по данным сайта, а не эксперт. Это вероятности, а не гарантия исхода. 18+. Аналитика, не призыв делать ставки.</p>
-</section>
-
-</div>
+<div class="j6-w" id="m6root"><div class="j6-card j6-skel" style="margin-top:28px">Загружаем статистику…</div></div>
 </div>
 
 <script>
 (()=>{
-const $=s=>document.querySelector(s);
-const fmt=x=>(Math.round(x*10)/10).toString().replace('.',',');
-// Пуассон по ожидаемым голам
-const lh=2.7,la=2.2,f=[1];for(let i=1;i<10;i++)f[i]=f[i-1]*i;
+/* ---------- настройки матча (в шаблоне подставляет генератор) ---------- */
+const M={lg:'khl',h:'avtomobilist',a:'barys',date:'2026-12-01',time:'17:00',
+ p:[.47,.22,.31],xg:[2.7,2.2],odds:[1.75,4.30,4.05],tot:{line:5,o:1.75,u:2.00},
+ arena:'УГМК Арена, Екатеринбург',
+ travel:{h:200,a:550,tz:2},
+ day:[['Лада — Трактор','18:00','#'],['Ак Барс — Салават Юлаев','19:00','#']]};
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const nf=(x,d=1)=>(Math.round(x*10**d)/10**d).toFixed(d).replace('.',',').replace(/,0+$/,'');
+const pc=x=>Math.round(x*100)+'%';
+const em=s=>`/assets/em/${s}.webp`;
+const MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const dd=s=>{const [y,m,d]=s.slice(0,10).split('-');return `${+d} ${MON[m-1]}`};
+const ddy=s=>{const [y,m,d]=s.slice(0,10).split('-');return `${d}.${m}.${y.slice(2)}`};
+
+fetch('/assets/data/teams.json').then(r=>r.json()).then(D=>build(D)).catch(e=>{$('#m6root').innerHTML='<div class="j6-card j6-skel" style="margin-top:28px">Не удалось загрузить данные</div>';console.error(e)});
+
+function build(D){
+const T=D.teams,N=D.names,H=T[M.h],A=T[M.a];
+const nm=s=>N[s]||(T[s]&&T[s].name)||s;
+const css=$('#m6').style;css.setProperty('--H',H.colors?.[0]||'#fff');css.setProperty('--A',A.colors?.[0]||'#28aabe');
+const HN=H.name,AN=A.name;
+$('#m6mini').innerHTML=`<img class="j6-cr" src="${em(M.h)}" alt=""> ${HN} — ${AN} <img class="j6-cr" src="${em(M.a)}" alt=""> <em>${M.time} МСК</em>`;
+
+/* --- игры, результаты --- */
+const played=t=>t.games.filter(g=>g.gf!=null&&g.d.slice(0,10)<M.date);
+const res=g=>g.gf>g.ga?(g.x?'WO':'W'):(g.x?'O':'L'); // W / WO (победа в ОТ/Б) / O (поражение ОТ/Б) / L
+const pts=g=>{const r=res(g);return r==='W'||r==='WO'?2:r==='O'?1:0};
+const HG=played(H),AG=played(A);
+const stat=gs=>{const n=gs.length||1,w=gs.filter(g=>g.gf>g.ga).length;return{n:gs.length,w,wp:w/n,gf:gs.reduce((s,g)=>s+g.gf,0)/n,ga:gs.reduce((s,g)=>s+g.ga,0)/n,o55:gs.filter(g=>g.gf+g.ga>5.5).length/n,ot:gs.filter(g=>g.x).length/n,cs:gs.filter(g=>g.ga===0).length,btts:gs.filter(g=>g.gf>0&&g.ga>0).length/n,pts:gs.reduce((s,g)=>s+pts(g),0)}};
+
+/* --- Пуассон --- */
+const f=[1];for(let i=1;i<15;i++)f[i]=f[i-1]*i;
 const P=(l,k)=>Math.exp(-l)*l**k/f[k];
-const g=[];for(let h=0;h<7;h++)for(let a=0;a<7;a++)g.push({h,a,p:P(lh,h)*P(la,a)});
-const top=[...g].sort((x,y)=>y.p-x.p).slice(0,5);
-$('#m6top').innerHTML=top.map(s=>`<div><span class="num">${s.h}:${s.a}</span><small>${fmt(s.p*100)}%</small></div>`).join('');
-const mx=top[0].p;let hm='';
-for(let h=6;h>=0;h--){hm+=`<b>${h}</b>`;for(let a=0;a<7;a++){const p=P(lh,h)*P(la,a),t=p/mx;const col=h>a?'255,255,255':h<a?'40,170,190':'245,200,76';hm+=`<i style="background:rgba(${col},${(0.05+t*.75).toFixed(2)});color:${t>.55&&h>=a?'#0a0a0a':'rgba(255,255,255,.85)'}" title="${h}:${a} — ${fmt(p*100)}%">${p>.02?Math.round(p*100):''}</i>`}}
-hm+=`<b></b>`+[0,1,2,3,4,5,6].map(a=>`<b>${a}</b>`).join('')+`<div class="ax"><span>↑ голы Автомобилиста</span><span>голы Барыса →</span></div>`;
-$('#m6heat').innerHTML=hm;
-// модель vs линия
-const odds=[1.75,4.30,4.05],inv=odds.map(o=>1/o),sm=inv.reduce((a,b)=>a+b),bk=inv.map(x=>x/sm*100);
-const md=[47,22,31],nm=[['Автомобилист','П1 · 1,75'],['Ничья','Х · 4,30'],['Барыс','П2 · 4,05']];
-$('#m6vs').innerHTML=md.map((m,i)=>{const b=bk[i],d=m-b,lo=Math.min(m,b),hi=Math.max(m,b);const sc=v=>v/70*100;
-return `<div class="m6-vrow rv"><div class="lbl">${nm[i][0]}<small>${nm[i][1]}</small></div><div class="m6-track"><span class="ln"></span><span class="gap" style="left:${sc(lo)}%;width:${sc(hi-lo)}%"></span><span class="pt bk" style="left:${sc(b)}%" title="линия ${fmt(b)}%"></span><span class="pt md" style="left:${sc(m)}%" title="модель ${m}%"></span></div><div class="m6-delta ${d>3?'up':''}">${d>0?'+':''}${fmt(d)} п.п.<small>модель ${m}% · линия ${fmt(b)}%</small></div></div>`}).join('');
+const grid=[];for(let h=0;h<11;h++)for(let a=0;a<11;a++)grid.push({h,a,p:P(M.xg[0],h)*P(M.xg[1],a)});
+const pT=fn=>grid.filter(fn).reduce((s,x)=>s+x.p,0);
+
+/* --- отдых --- */
+const days=(a,b)=>Math.round((new Date(b)-new Date(a.slice(0,10)))/864e5);
+const hLast=HG.at(-1),aLast=AG.at(-1);
+const hRest=days(hLast.d,M.date)-1,aRest=days(aLast.d,M.date)-1;
+const in7=gs=>gs.filter(g=>days(g.d,M.date)<=6).length+1;
+const fav=M.p[0]>=M.p[2]?0:1;const favN=fav?AN:HN;const gapP=Math.abs(M.p[0]-M.p[2]);
+const lvl=gapP>.2?'Явный':gapP>.08?'Небольшой':'Минимальный';
+const conf=gapP>.25?5:gapP>.15?4:gapP>.08?3:2;
+
+const hH=H.tr.home,aA=A.tr.away;
+const sH=stat(HG),sA=stat(AG);
+
+/* ---------- разметка ---------- */
+const seg=(id,opts,on=0)=>`<div class="j6-seg" data-seg="${id}">${opts.map((o,i)=>`<button type="button" data-v="${o[0]}" class="${i===on?'j6-on':''}">${o[1]}</button>`).join('')}</div>`;
+$('#m6root').innerHTML=`
+<section class="j6-sec j6-g-top" id="s-verdict" style="padding-top:28px">
+ <div class="j6-card j6-vd j6-rv">
+  <div class="j6-kick">Вердикт JARVIS</div>
+  <h3>${lvl} перевес у <b>${fav?AN:HN}${fav?'а':'а'}</b></h3>
+  <p class="j6-lead">${HN} дома выигрывает ${hH[0]} из ${hH[0]+hH[1]}, у хозяев ${hRest} дн. отдыха против ${aRest} у гостей. ${AN} на выезде — ${aA[0]} побед в ${aA[0]+aA[1]} матчах, зато забивает ${nf(sA.gf)} за игру. Модель ждёт ${nf(M.xg[0]+M.xg[1])} шайбы на двоих.</p>
+  <div class="j6-hd"><h4>Вероятности</h4>${seg('vd',[['res','Исход'],['tot','Тоталы'],['ind','Голы команд']])}</div>
+  <div id="p-vd"></div>
+  <div class="j6-kpis">
+   <div class="j6-kpi"><div class="j6-O">${nf(M.xg[0])} : ${nf(M.xg[1])}</div><span>ожидаемые голы</span></div>
+   <div class="j6-kpi"><div class="j6-O">${pc(pT(x=>x.h+x.a>5.5))}</div><span>тотал больше 5,5</span></div>
+   <div class="j6-kpi"><div class="j6-O">${pc(pT(x=>x.h>0&&x.a>0))}</div><span>обе забьют</span></div>
+   <div class="j6-kpi"><div class="j6-O" style="font-size:16px;margin-top:2px">${['','Низкая','Низкая','Средняя','Высокая','Высокая'][conf]}</div><div class="j6-conf">${[1,2,3,4,5].map(i=>`<i class="${i<=conf?'j6-on':''}"></i>`).join('')}</div><span>уверенность</span></div>
+  </div>
+ </div>
+ <div class="j6-card j6-rv">
+  <div class="j6-hd"><h4>Счёт матча</h4>${seg('sc',[['top','Топ счетов'],['map','Карта счетов']])}</div>
+  <div id="p-sc"></div>
+ </div>
+</section>
+
+<section class="j6-sec" id="s-line">
+ <div class="j6-kick">Модель и линия</div>
+ <h2>Где модель расходится с букмекерами</h2>
+ <p class="j6-sub">Вероятность модели против вероятности в коэффициентах (маржа убрана). Справка, не рекомендация.</p>
+ <div class="j6-card j6-rv"><div class="j6-hd"><h4>Рынок</h4>${seg('ln',[['1x2','Исход 1X2'],['tot',`Тотал ${nf(M.tot.line)}`]])}</div><div id="p-ln"></div>
+ <div class="j6-leg"><span><i style="background:var(--y)"></i>Модель JARVIS</span><span><i style="border:2px solid #8a8a8a"></i>Линия букмекеров</span></div></div>
+</section>
+
+<section class="j6-sec" id="s-facts">
+ <div class="j6-kick">Что решает матч</div>
+ <h2>Факторы, которые учла модель</h2>
+ <p class="j6-sub">Метка — в чью пользу фактор, полоска — насколько он весомый.</p>
+ <div class="j6-facts" id="p-facts"></div>
+</section>
+
+<section class="j6-sec" id="s-cmp">
+ <div class="j6-kick">Лицом к лицу</div>
+ <h2>Сравнение команд</h2>
+ <p class="j6-sub">Переключайте период: весь сезон, последние матчи или профиль «хозяева дома против гостей на выезде». Жёлтым — лучшее.</p>
+ <div class="j6-g-cmp">
+  <div class="j6-card j6-rv"><div class="j6-hd"><h4>Профиль команды</h4>${seg('rd',[['both','Обе'],['h',HN],['a',AN]])}</div><div id="p-rd"></div></div>
+  <div class="j6-card j6-rv"><div class="j6-hd"><h4>Цифры</h4>${seg('cmp',[['season','Сезон'],['l10','10 матчей'],['l5','5 матчей'],['ha','Дома / в гостях']])}</div>
+   <div class="j6-th"><span><img class="j6-cr" src="${em(M.h)}" alt="">${HN}</span><span>${AN}<img class="j6-cr" src="${em(M.a)}" alt=""></span></div><div id="p-cmp"></div></div>
+ </div>
+</section>
+
+<section class="j6-sec" id="s-form">
+ <div class="j6-kick">Форма</div>
+ <h2>Как команды подходят к матчу</h2>
+ <p class="j6-sub">Карточки — результаты с логотипом соперника (рамка — домашний матч). График — очки по ходу сезона: 2 за победу, 1 за поражение в овертайме или по буллитам.</p>
+ <div class="j6-card j6-rv" style="margin-bottom:20px"><div class="j6-hd"><h4>Последние матчи</h4><div class="j6-segs">${seg('fn',[['5','5'],['10','10'],['all','Сезон']])}${seg('fv',[['all','Все'],['home','Дома'],['away','В гостях']])}</div></div><div class="j6-g2" id="p-form"></div></div>
+ <div class="j6-card j6-rv"><div class="j6-hd"><h4>Очки по ходу сезона</h4>${seg('ch',[['pts','Очки'],['gd','Разница шайб'],['gpg','Голы за игру']])}</div><div id="p-ch"></div></div>
+</section>
+
+<section class="j6-sec" id="s-players">
+ <div class="j6-kick">Игроки</div>
+ <h2>Лидеры и вратари</h2>
+ <p class="j6-sub">Статистика игроков за сезон. Стартового вратаря клубы обычно объявляют перед игрой.</p>
+ <div class="j6-g2">
+  <div class="j6-card j6-rv"><div class="j6-hd"><h4>Лидеры</h4><div class="j6-segs">${seg('pm',[['pts','Очки'],['g','Голы'],['a','Передачи'],['pm','+/−'],['pim','Штраф']])}</div></div>
+   <div style="margin:-6px 0 10px">${seg('pt',[['both','Обе команды'],['h',HN],['a',AN]])}</div><div id="p-pl"></div></div>
+  <div class="j6-card j6-rv"><div class="j6-hd"><h4>Вратари</h4>${seg('gk',[['sv','% отражённых'],['gaa','Пропускают'],['w','Победы']])}</div><div id="p-gk"></div></div>
+ </div>
+</section>
+
+<section class="j6-sec" id="s-h2h">
+ <div class="j6-kick">История</div>
+ <h2>Личные встречи</h2>
+ <div class="j6-card j6-rv" style="padding:0;background:none;border:0;margin-bottom:14px">${seg('hh',[['all','Все'],['h',`Дома у «${HN}»`],['a',`Дома у «${AN}»`],['ss','Этот сезон']])}</div>
+ <div class="j6-g-h2h" id="p-hh"></div>
+</section>
+
+<section class="j6-sec" id="s-cal">
+ <div class="j6-kick">Что дальше</div>
+ <h2>Календарь команд</h2>
+ <p class="j6-sub">Ближайшие матчи после этой игры с коэффициентами П1 / Х / П2. Белым — фаворит линии.</p>
+ <div class="j6-card j6-rv"><div class="j6-hd"><h4>Ближайшие матчи</h4>${seg('cl',[['h',HN],['a',AN]])}</div><div id="p-cl"></div></div>
+</section>
+
+<section class="j6-sec" id="s-poll">
+ <div class="j6-poll j6-rv">
+  <div><h3>А вы как думаете?</h3><p>Выберите исход и сравните с моделью. После матча покажем, кто был ближе.</p></div>
+  <div class="j6-pb" id="pb">
+   <button type="button" data-v="1">${HN}<small>модель: ${pc(M.p[0])}</small></button>
+   <button type="button" data-v="x">Ничья<small>модель: ${pc(M.p[1])}</small></button>
+   <button type="button" data-v="2">${AN}<small>модель: ${pc(M.p[2])}</small></button>
+  </div>
+  <div class="j6-pres" id="pres"></div>
+ </div>
+</section>
+
+<section class="j6-sec">
+ <div class="j6-kick">Этим вечером</div>
+ <h2>Другие матчи ${M.lg.toUpperCase()==='KHL'?'КХЛ':'НХЛ'}</h2>
+ <p class="j6-sub">${+M.date.slice(8)} ${['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][+M.date.slice(5,7)-1]}, время московское.</p>
+ <div class="j6-day">${M.day.map(x=>`<a class="j6-dm" href="${x[2]}"><b>${x[0]}</b><span>${x[1]}</span></a>`).join('')}<a class="j6-dm" href="/hockey/forecast-khl.html"><b>Все прогнозы КХЛ</b><span>→</span></a></div>
+ <div class="j6-cta"><div><b>Прогноз на этот матч выйдет в Telegram</b>Бесплатно, до начала игры, итоги каждое утро.</div><a href="https://t.me/jarvibet">Открыть канал</a></div>
+ <p class="m6-note">Цифры считает модель по данным сайта, а не эксперт. Это вероятности, а не гарантия исхода. 18+. Аналитика, не призыв делать ставки. Арена: ${M.arena}.</p>
+</section>`;
+
+/* ---------- панели ---------- */
+const R={};
+// вердикт
+R.vd=v=>{
+ if(v==='res'){const ph=M.p[0]+M.p[1]*M.p[0]/(M.p[0]+M.p[2]);
+  return `<div class="j6-bar3"><div class="j6-b1" style="flex-grow:${M.p[0]*100}"><span class="j6-O">${pc(M.p[0])}</span><small>${HN}</small></div><div class="j6-bx" style="flex-grow:${M.p[1]*100}"><span class="j6-O">${pc(M.p[1])}</span><small>ничья в осн. время</small></div><div class="j6-b2" style="flex-grow:${M.p[2]*100}"><span class="j6-O">${pc(M.p[2])}</span><small>${AN}</small></div></div>
+  <div style="margin-top:16px"><div class="j6-rowlbl"><span>С учётом овертайма и буллитов</span><span><b>${pc(ph)}</b> : <b>${pc(1-ph)}</b></span></div><div class="j6-bar2"><i style="flex:${ph};background:var(--H)"></i><i style="flex:${1-ph};background:var(--A)"></i></div><div class="j6-muted">Оценка: ничью в основное время делим пропорционально шансам команд.</div></div>`}
+ if(v==='tot')return `<div class="j6-tl">${[3.5,4.5,5.5,6.5,7.5].map(l=>{const p=pT(x=>x.h+x.a>l);return `<div class="j6-tlr"><span class="j6-t">Больше ${nf(l)}<small>меньше: ${pc(1-p)}</small></span><span class="j6-tr"><i style="width:${p*100}%"></i></span><span class="j6-v">${pc(p)}</span></div>`}).join('')}</div><p class="j6-muted" style="margin:12px 0 0">Тотал в основное время по ожидаемым голам модели.</p>`;
+ return `<div class="j6-tl">${[[HN,0],[AN,1]].map(([n,i])=>[1.5,2.5,3.5].map(l=>{const p=pT(x=>(i?x.a:x.h)>l);return `<div class="j6-tlr"><span class="j6-t">${n}<small>больше ${nf(l)}</small></span><span class="j6-tr"><i style="width:${p*100}%;background:${i?'var(--A)':'var(--H)'}"></i></span><span class="j6-v">${pc(p)}</span></div>`}).join('')).join('')}</div>`};
+// счёт
+R.sc=v=>{const top=[...grid].sort((x,y)=>y.p-x.p);const mx=top[0].p;
+ if(v==='top')return `<div class="j6-top5">${top.slice(0,5).map(s=>`<div><span class="j6-O">${s.h}:${s.a}</span><small>${nf(s.p*100)}%</small></div>`).join('')}</div>
+ <div class="j6-tl">${[['Победа хозяев с разницей 2+',x=>x.h-x.a>=2],['Победа хозяев в одну шайбу',x=>x.h-x.a===1],['Ничья',x=>x.h===x.a],['Победа гостей в одну шайбу',x=>x.a-x.h===1],['Победа гостей с разницей 2+',x=>x.a-x.h>=2]].map(([n,fn])=>{const p=pT(fn);return `<div class="j6-tlr" style="grid-template-columns:1fr 120px 46px"><span style="font-size:13px;color:#cfcfcf">${n}</span><span class="j6-tr" style="height:10px"><i style="width:${p*200}%"></i></span><span class="j6-v" style="font-size:16px">${pc(p)}</span></div>`}).join('')}</div>`;
+ let h='';for(let i=6;i>=0;i--){h+=`<b>${i}</b>`;for(let j=0;j<7;j++){const p=P(M.xg[0],i)*P(M.xg[1],j),t=p/mx;const c=i>j?'227,6,19':i<j?'42,167,184':'245,200,76';h+=`<i style="background:rgba(${c},${(.06+t*.8).toFixed(2)});color:${t>.6?'#fff':'rgba(255,255,255,.75)'}" title="${i}:${j} — ${nf(p*100)}%">${p>.015?Math.round(p*100):''}</i>`}}
+ return `<div class="j6-heat">${h}<b></b>${[0,1,2,3,4,5,6].map(j=>`<b>${j}</b>`).join('')}<div class="j6-ax"><span>↑ голы «${HN}»</span><span>голы «${AN}» →</span></div></div><p class="j6-muted" style="margin:10px 0 0">Красное — победа хозяев, бирюзовое — гостей, жёлтое — ничья. Ярче — вероятнее.</p>`};
+// линия
+R.ln=v=>{let rows;
+ if(v==='1x2'){const inv=M.odds.map(o=>1/o),s=inv.reduce((a,b)=>a+b);rows=[[HN,'П1 · '+nf(M.odds[0],2),M.p[0],inv[0]/s],['Ничья','Х · '+nf(M.odds[1],2),M.p[1],inv[1]/s],[AN,'П2 · '+nf(M.odds[2],2),M.p[2],inv[2]/s]]}
+ else{const L=M.tot.line,po=pT(x=>x.h+x.a>L),pu=pT(x=>x.h+x.a<L),io=1/M.tot.o,iu=1/M.tot.u,s=io+iu;rows=[[`Больше ${nf(L)}`,'кэф '+nf(M.tot.o,2),po/(po+pu),io/s],[`Меньше ${nf(L)}`,'кэф '+nf(M.tot.u,2),pu/(po+pu),iu/s]]}
+ return `<div class="j6-vs">${rows.map(([n,s,m,b])=>{const d=(m-b)*100,sc=x=>Math.min(x*100/80*100,100);return `<div class="j6-vr"><div class="j6-l">${n}<small>${s}</small></div><div class="j6-trk"><span class="j6-ln"></span><span class="j6-gp" style="left:${sc(Math.min(m,b))}%;width:${sc(Math.abs(m-b))}%"></span><span class="j6-pt j6-bk" style="left:${sc(b)}%"></span><span class="j6-pt j6-md" style="left:${sc(m)}%"></span></div><div class="j6-dl ${d>3?'j6-up':''}">${d>0?'+':''}${nf(d)} п.п.<small>модель ${pc(m)} · линия ${pc(b)}</small></div></div>`}).join('')}</div>${v==='tot'?'<p class="j6-muted" style="margin:12px 0 0">При ровно 5 шайбах ставка на целый тотал возвращается, поэтому сравниваем без этого исхода.</p>':''}`};
+// факторы
+const fct=[
+ {s:hRest>aRest?'h':hRest<aRest?'a':'n',w:Math.min(5,Math.abs(hRest-aRest)+1),big:`${hRest} <small>vs</small> ${aRest}`,t:`<span class=\"fb\">Отдых.</span> Дней с прошлой игры. У гостей ${in7(AG)} матча за 7 дней, у хозяев ${in7(HG)}.`},
+ {s:'h',w:hH[0]/(hH[0]+hH[1])>.65?5:3,big:`${hH[0]}<small>/${hH[0]+hH[1]}</small>`,t:`<span class=\"fb\">Дома.</span> ${HN} выигрывает дома ${pc(hH[0]/(hH[0]+hH[1]))} матчей.`},
+ {s:M.travel.tz?'h':'n',w:M.travel.tz?3:1,big:`+${M.travel.tz} <small>ч</small>`,t:`<span class=\"fb\">Дорога.</span> У гостей ${M.travel.a} км перелёта и смена часового пояса.`},
+ {s:sA.gf>sH.gf?'a':'h',w:4,big:`${nf(Math.max(sA.gf,sH.gf))}`,t:`<span class=\"fb\">Атака.</span> ${sA.gf>sH.gf?AN:HN} забивает ${nf(Math.max(sA.gf,sH.gf))} за игру против ${nf(Math.min(sA.gf,sH.gf))} у соперника.`},
+ {s:sH.ga<sA.ga?'h':'a',w:4,big:`${nf(Math.min(sH.ga,sA.ga))}`,t:`<span class=\"fb\">Оборона.</span> ${sH.ga<sA.ga?HN:AN} пропускает ${nf(Math.min(sH.ga,sA.ga))} за игру, соперник — ${nf(Math.max(sH.ga,sA.ga))}.`},
+ {s:H.axes[2]>A.axes[2]?'h':'a',w:3,big:`${nf(Math.max(H.raw[2],A.raw[2])*100)}<small>%</small>`,t:`<span class=\"fb\">Вратари.</span> Процент отражённых бросков команды: ${nf(H.raw[2]*100)}% против ${nf(A.raw[2]*100)}%.`},
+ {s:H.raw[3]>A.raw[3]?'h':'a',w:3,big:`${nf(Math.max(H.raw[3],A.raw[3]),2)}`,t:`<span class=\"fb\">Большинство.</span> Голов в большинстве за игру: ${nf(H.raw[3],2)} против ${nf(A.raw[3],2)}.`},
+ {s:H.l10>A.l10?'h':A.l10>H.l10?'a':'n',w:Math.min(5,Math.abs(H.l10-A.l10)),big:`${H.l10} <small>vs</small> ${A.l10}`,t:`<span class=\"fb\">Последние 10.</span> Очков за 10 матчей у ${HN} и ${AN}.`}];
+$('#p-facts').innerHTML=fct.map(x=>`<div class="j6-fact j6-rv"><span class="j6-tag">${x.s==='n'?'Нейтрально':`<img src="${em(x.s==='h'?M.h:M.a)}" alt="">${x.s==='h'?HN:AN}`}</span><div class="j6-O">${x.big}</div><p>${x.t}</p><div class="j6-meter">${[1,2,3,4,5].map(i=>`<i style="background:${i<=x.w?(x.s==='a'?'var(--A)':x.s==='h'?'var(--H)':'#666'):''}"></i>`).join('')}</div></div>`).join('');
+// радар
+R.rd=v=>{const ax=D.axes,n=ax.length,cx=220,cy=200,r=140;const pt=(i,val)=>{const an=-Math.PI/2+i*2*Math.PI/n,k=val/100*r;return[cx+Math.cos(an)*k,cy+Math.sin(an)*k]};
+ let g='';for(const q of [25,50,75,100])g+=`<polygon points="${ax.map((_,i)=>pt(i,q).join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,${q===100?.18:.07})"/>`;
+ ax.forEach((a,i)=>{const [x,y]=pt(i,100),[lx,ly]=pt(i,122);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,.07)"/><text x="${lx}" y="${ly+4}" text-anchor="${Math.abs(lx-cx)<10?'middle':lx>cx?'start':'end'}">${a}</text>`});
+ const poly=(t,c,o)=>`<polygon class="j6-poly" points="${t.axes.map((val,i)=>pt(i,val).join(',')).join(' ')}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`+t.axes.map((val,i)=>{const [x,y]=pt(i,val);return `<circle cx="${x}" cy="${y}" r="3.5" fill="${c}"/>`}).join('');
+ const hc=getComputedStyle($('#m6')).getPropertyValue('--H').trim(),ac=getComputedStyle($('#m6')).getPropertyValue('--A').trim();
+ if(v!=='a')g+=poly(H,hc,v==='h'?.35:.18);if(v!=='h')g+=poly(A,ac,v==='a'?.35:.18);
+ const list=(v==='both'?null:(v==='h'?H:A));
+ return `<svg class="j6-radar" viewBox="-50 0 540 400">${g}</svg>`+(list?`<div class="j6-tl" style="margin-top:6px">${ax.map((a,i)=>`<div class="j6-tlr" style="grid-template-columns:110px 1fr 40px"><span style="font-size:13px">${a}</span><span class="j6-tr" style="height:8px"><i style="width:${list.axes[i]}%;background:${v==='h'?'var(--H)':'var(--A)'}"></i></span><span class="j6-v" style="font-size:15px">${list.axes[i]}</span></div>`).join('')}</div>`:`<p class="j6-muted" style="text-align:center;margin:0">Рейтинг 0–100 относительно лиги. Нажмите на команду, чтобы увидеть цифры.</p>`)};
 // сравнение
-const row=(n,h,a,better,suf='')=>{const hv=parseFloat(String(h).replace(',','.')),av=parseFloat(String(a).replace(',','.'));const s=hv+av||1;const hb=better==='h',ab=better==='a';
-return `<div class="m6-crow"><span class="v ${hb?'best':''}">${h}${suf}</span><div class="mid"><span>${n}</span><div class="m6-dual"><i style="flex:${hv/s}"></i><i style="flex:${av/s}"></i></div></div><span class="v r ${ab?'best':''}">${a}${suf}</span></div>`};
-$('#m6cmp1').innerHTML=row('Процент побед',77,45,'h','%')+row('Забивают за игру','3,2','2,8','h')+row('Пропускают за игру','1,6','2,8','h')+row('Тотал больше 5,5',38,50,'','%')+row('Доходили до овертайма',23,15,'','%');
-$('#m6cmp2').innerHTML=row('Очки',34,33,'h')+row('Победы',15,16,'a')+row('Забито',81,101,'a')+row('Пропущено',72,91,'h')+row('Матчей',30,32,'');
+R.cmp=v=>{let a,b,sub='';
+ if(v==='season'){a=stat(HG);b=stat(AG)}else if(v==='l10'){a=stat(HG.slice(-10));b=stat(AG.slice(-10))}else if(v==='l5'){a=stat(HG.slice(-5));b=stat(AG.slice(-5))}else{a=stat(HG.filter(g=>g.h));b=stat(AG.filter(g=>!g.h));sub=`<p class="j6-muted" style="margin:10px 0 0">${HN} — ${a.n} домашних матчей, ${AN} — ${b.n} выездных.</p>`}
+ const row=(n,x,y,hi,fmt)=>{const best=hi===null?'':(hi?(x>y?'h':x<y?'a':''):(x<y?'h':x>y?'a':''));const s=(x+y)||1;return `<div class="j6-crow"><span class="j6-v ${best==='h'?'j6-best':''}">${fmt(x)}</span><div class="j6-mid"><span>${n}</span><div class="j6-dual"><i style="flex-grow:${x/s}"></i><i style="flex-grow:${y/s}"></i></div></div><span class="j6-v j6-r ${best==='a'?'j6-best':''}">${fmt(y)}</span></div>`};
+ return row('Матчей',a.n,b.n,null,x=>x)+row('Побед',a.wp,b.wp,true,pc)+row('Очков за игру',a.pts/a.n,b.pts/b.n,true,x=>nf(x,2))+row('Забивают за игру',a.gf,b.gf,true,x=>nf(x))+row('Пропускают за игру',a.ga,b.ga,false,x=>nf(x))+row('Тотал больше 5,5',a.o55,b.o55,null,pc)+row('Обе забили',a.btts,b.btts,null,pc)+row('Овертайм или буллиты',a.ot,b.ot,null,pc)+row('Сухие матчи',a.cs,b.cs,true,x=>x)+sub};
 // форма
-const form=(name,crest,games,rest,last)=>{let d=0,pts=[0];games.forEach(x=>{d+=x[1]-x[2];pts.push(d)});const mn=Math.min(...pts),mxx=Math.max(...pts),r=(mxx-mn)||1;
-const path=pts.map((v,i)=>`${i?'L':'M'}${(i/(pts.length-1)*100).toFixed(1)} ${(54-(v-mn)/r*44).toFixed(1)}`).join(' ');
-return `<div class="m6-chead"><span><img src="../../assets/em/${crest}.webp" alt="">${name}</span><span class="muted">${games.filter(x=>x[0]==='W').length} из 5</span></div>
-<div class="m6-frow">${games.map(x=>`<div class="m6-g ${x[0]}"><b>${x[1]}:${x[2]}</b><small>${x[0]==='W'?'победа':'поражение'}</small></div>`).join('')}</div>
-<svg class="m6-spark" viewBox="0 0 100 60" preserveAspectRatio="none"><line x1="0" x2="100" y1="${(54-(0-mn)/r*44).toFixed(1)}" y2="${(54-(0-mn)/r*44).toFixed(1)}" stroke="rgba(255,255,255,.15)" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/><path d="${path}" fill="none" stroke="${crest==='barys'?'#28aabe':'#fff'}" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
-<div class="m6-rest">${rest.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div><p class="muted" style="margin:10px 0 0">${last}</p>`};
-$('#m6f1').innerHTML=form('Автомобилист','avtomobilist',[['W',2,1],['L',0,1],['W',4,2],['L',2,4],['L',2,3]],[['4 дня','отдыха'],['3 матча','за 7 дней'],['200 км','перелёт']],'Прошлый: 26.11, Трактор — Автомобилист 3:2 ОТ');
-$('#m6f2').innerHTML=form('Барыс','barys',[['L',1,3],['L',1,2],['W',2,1],['W',7,4],['L',2,4]],[['1 день','отдыха'],['4 матча','за 7 дней'],['+2 ч','смена пояса']],'Прошлый: 29.11, Нефтехимик — Барыс 4:2');
+let FN='5',FV='all';
+const formP=()=>{const one=(t,gs,slug)=>{let g=gs.filter(x=>FV==='all'||(FV==='home'?x.h:!x.h));g=FN==='all'?g:g.slice(-+FN);const s=stat(g);
+ const L={W:'В',WO:'В',O:'ОТ',L:'П'};return `<div><div class="j6-th"><span><img class="j6-cr" src="${em(slug)}" alt="">${t.name}</span><span class="j6-muted" style="font:500 13px var(--tx)">${s.w} побед из ${s.n}</span></div>
+ <div class="j6-chips">${g.slice().reverse().map(x=>{const r=res(x);return `<div class="j6-chip j6-${r==='WO'?'W':r} ${x.h?'j6-home':''}" title="${x.h?t.name+' — '+nm(x.o):nm(x.o)+' — '+t.name}, ${dd(x.d)}"><span class="j6-r">${L[r]}</span><img src="${em(x.o)}" alt="" loading="lazy"><b>${x.gf}:${x.ga}</b><small>${dd(x.d)}${x.x?' · '+x.x:''}</small></div>`}).join('')||'<span class="j6-muted">Нет матчей</span>'}</div>
+ <div class="j6-fsum"><div><b>${s.pts}</b>очков</div><div><b>${nf(s.gf)}</b>забивают</div><div><b>${nf(s.ga)}</b>пропускают</div><div><b>${pc(s.o55)}</b>тотал 5,5+</div></div></div>`};
+ $('#p-form').innerHTML=one(H,HG,M.h)+one(A,AG,M.a);$('#p-form').classList.remove('j6-pane');void $('#p-form').offsetWidth;$('#p-form').classList.add('j6-pane')};
+// график
+R.ch=v=>{const ser=gs=>{let c=0,gf=0;return gs.map((g,i)=>{if(v==='pts')c+=pts(g);else if(v==='gd')c+=g.gf-g.ga;else{gf+=g.gf;c=gf/(i+1)}return c})};
+ const s1=ser(HG),s2=ser(AG),all=[...s1,...s2,0];let mn=Math.min(...all),mx=Math.max(...all);if(mx===mn)mx=mn+1;const n=Math.max(s1.length,s2.length);
+ const W=Math.max(300,($('#p-ch')||{}).clientWidth||1000),Hh=W<600?200:240,pl=36,pr=14,pt=14,pb=26,X=i=>pl+i/(n-1)*(W-pl-pr),Y=y=>pt+(1-(y-mn)/(mx-mn))*(Hh-pt-pb);
+ const path=s=>s.map((y,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(y).toFixed(1)}`).join(' ');
+ let g='';const ticks=4;for(let k=0;k<=ticks;k++){const y=mn+(mx-mn)*k/ticks;g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(y)}" y2="${Y(y)}" stroke="rgba(255,255,255,.06)"/><text x="${pl-8}" y="${Y(y)+4}" text-anchor="end">${v==='gpg'?nf(y):Math.round(y)}</text>`}
+ for(let i=0;i<n;i+=(W<600?10:5))g+=`<text x="${X(i)}" y="${Hh-6}" text-anchor="middle">${i+1}</text>`;
+ const end=(s,c)=>`<circle cx="${X(s.length-1)}" cy="${Y(s.at(-1))}" r="5" fill="${c}"/>`;
+ return `<svg class="j6-chart" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="xMidYMid meet">${g}<path d="${path(s1)}" fill="none" stroke="var(--H)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path d="${path(s2)}" fill="none" stroke="var(--A)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>${end(s1,'var(--H)')}${end(s2,'var(--A)')}</svg>
+ <div class="j6-leg"><span><i style="background:var(--H)"></i>${HN}: ${v==='gpg'?nf(s1.at(-1)):s1.at(-1)}</span><span><i style="background:var(--A)"></i>${AN}: ${v==='gpg'?nf(s2.at(-1)):s2.at(-1)}</span><span>по оси X — номер матча в сезоне</span></div>`};
 // игроки
-const pl=(t,c,arr)=>`<div><div class="m6-chead"><span><img src="../../assets/em/${t}.webp" alt=""></span></div>${arr.map((p,i)=>`<div class="m6-pl"><em>${i+1}</em><div>${p[0]}<br><small>${p[1]} г · ${p[2]} п</small></div><div class="pts"><i style="width:${(p[1]+p[2])*12}px;background:${c}"></i><b>${p[1]+p[2]}</b></div></div>`).join('')}</div>`;
-$('#m6pl').innerHTML=pl('avtomobilist','#fff',[['Барабанов А.',0,4],['Шаров А.',3,0],['Голышев А.',1,2],['Горбунов Р.',1,2],['Воробьёв К.',1,1]])+pl('barys','#28aabe',[['Симонов С.',1,3],['Приски Ч.',0,4],['Бэйли Дж.',2,1],['Томпсон Т.',1,2],['Пилон Г.',0,3]]);
-const ring=(v,c)=>{const r=24,L=2*Math.PI*r,k=(v-85)/10;return `<svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="${r}" fill="none" stroke="#2b2b2b" stroke-width="6"/><circle cx="29" cy="29" r="${r}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${L*k} ${L}" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" fill="#fff" font-size="12" font-family="Oswald" font-weight="600">${String(v).replace('.',',')}</text></svg>`};
-const gk=(t,c,arr)=>`<div class="m6-chead" style="margin:4px 0 10px"><span><img src="../../assets/em/${t}.webp" alt="">${t==='barys'?'Барыс':'Автомобилист'}</span></div><div class="m6-gk" style="margin-bottom:14px">${arr.map(g=>`<div class="m6-gkc"><span class="no">${g[1]}</span><b>${g[0]}</b><div class="m6-ring">${ring(g[3],c)}<div><strong>${g[2]}</strong> игр<br><strong>${String(g[4]).replace('.',',')}</strong> пропуск. за игру<br><strong>${g[5]}</strong> на ноль</div></div></div>`).join('')}</div>`;
-$('#m6gk').innerHTML=gk('avtomobilist','#fff',[['Аликин Евгений',18,22,92.8,2.08,1],['Галкин Владимир',1,8,93.4,2.00,1]])+gk('barys','#28aabe',[['Шутов Андрей',43,20,92.4,2.33,3],['Николаев Дмитрий',72,12,93.0,2.17,0]]);
-// h2h
-const H=[['12.01.26','Автомобилист',2,1,'Барыс','ОТ'],['25.12.25','Барыс',1,4,'Автомобилист',''],['16.12.25','Автомобилист',1,4,'Барыс',''],['07.11.25','Барыс',3,2,'Автомобилист','ОТ'],['07.01.25','Барыс',2,3,'Автомобилист','Б'],['07.11.24','Барыс',1,3,'Автомобилист','']];
-$('#m6h2h').innerHTML=H.map(m=>`<div class="m6-hl"><span class="d">${m[0]}</span><span class="${m[2]>m[3]?'won':'lost'}">${m[1]}</span><span class="s">${m[2]}:${m[3]}${m[5]?`<small>${m[5]}</small>`:''}</span><span class="t2 ${m[3]>m[2]?'won':'lost'}">${m[4]}</span></div>`).join('');
-// опрос (локально, в черновике)
-const K='m6poll-khl-2026-12-01-avtomobilist-barys',txt={1:'Вы за Автомобилиста — модель согласна, это её фаворит (47%).',x:'Вы ждёте ничью в основное время — модель даёт 22%, такие матчи в паре бывали: 3 из 6 последних дошли до ОТ или буллитов.',2:'Вы за Барыс — модель считает это вероятнее, чем линия букмекеров (31% против ~24%).'};
-const show=v=>{document.querySelectorAll('#m6poll button').forEach(b=>b.classList.toggle('sel',b.dataset.v===v));$('#m6pres').textContent=txt[v]+' Голос сохранён на этом устройстве.';$('#m6pres').classList.add('on')};
+let PM='pts',PT='both';
+const plP=()=>{const lab={pts:'очк.',g:'гол.',a:'пер.',pm:'+/−',pim:'мин'};let L=[];
+ if(PT!=='a')L.push(...H.pl.sk.map(p=>({...p,t:M.h})));if(PT!=='h')L.push(...A.pl.sk.map(p=>({...p,t:M.a})));
+ L=L.filter(p=>p.gp>=5).sort((x,y)=>y[PM]-x[PM]||y.pts-x.pts).slice(0,8);const mx=Math.max(...L.map(p=>Math.abs(p[PM])),1);
+ $('#p-pl').innerHTML=`<div class="j6-pane">${L.map((p,i)=>`<div class="j6-pl"><em>${i+1}</em><img class="j6-cr" src="${em(p.t)}" alt=""><div>${p.n}<small>${p.pos} · №${p.no} · ${p.gp} игр · ${p.g}+${p.a}</small></div><div class="j6-bb"><i style="width:${Math.abs(p[PM])/mx*90}px;background:${p.t===M.h?'var(--H)':'var(--A)'}"></i><b>${PM==='pm'&&p.pm>0?'+':''}${p[PM]}</b></div></div>`).join('')}</div>`};
+R.gk=v=>{const L=[...H.pl.gk.map(g=>({...g,t:M.h})),...A.pl.gk.map(g=>({...g,t:M.a}))].filter(g=>g.gp>=5).sort((x,y)=>v==='gaa'?x.gaa-y.gaa:y[v]-x[v]);
+ const ring=(g)=>{const r=24,C=2*Math.PI*r;let k=v==='sv'?(g.sv-86)/9:v==='gaa'?(4-g.gaa)/2.5:g.w/Math.max(...L.map(x=>x.w));k=Math.max(.04,Math.min(1,k));const lbl=v==='sv'?nf(g.sv):v==='gaa'?nf(g.gaa,2):g.w;const c=g.t===M.h?'var(--H)':'var(--A)';
+  return `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="${r}" fill="none" stroke="#2b2b2b" stroke-width="6"/><circle cx="30" cy="30" r="${r}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*k} ${C}" transform="rotate(-90 30 30)"/><text x="30" y="34" text-anchor="middle" fill="#fff" font-size="12" font-family="Oswald" font-weight="600">${lbl}</text></svg>`};
+ return `<div class="j6-gk">${L.map(g=>`<div class="j6-gkc"><span class="j6-no">${g.no}</span>${ring(g)}<div><b><img class="j6-cr" style="width:16px;height:16px" src="${em(g.t)}" alt="">${g.n}</b><strong>${g.gp}</strong> игр · <strong>${g.w}</strong>–${g.l}<br><strong>${nf(g.sv)}%</strong> · <strong>${nf(g.gaa,2)}</strong> пропуск.<br><strong>${g.so}</strong> на ноль</div></div>`).join('')}</div><p class="j6-muted" style="margin:12px 0 0">Вратари с 5+ матчами в сезоне. Кольцо — выбранный показатель.</p>`};
+// личные встречи
+const hh=[];const seen=new Set();
+HG.filter(g=>g.o===M.a).forEach(g=>{seen.add(g.d.slice(0,10));hh.push({d:g.d.slice(0,10),hh:g.h,gf:g.gf,ga:g.ga,x:g.x,ss:1})});
+(H.h2h?.[M.a]||[]).forEach(r=>{if(!seen.has(r[0]))hh.push({d:r[0],hh:r[1],gf:r[2],ga:r[3],x:r[4]})});
+hh.sort((x,y)=>y.d.localeCompare(x.d));
+R.hh=v=>{const L=hh.filter(m=>v==='all'||(v==='h'?m.hh:v==='a'?!m.hh:m.ss));const w=L.filter(m=>m.gf>m.ga).length,n=L.length||1;
+ return `<div class="j6-card j6-hs j6-rv j6-in"><div class="j6-muted">${L.length} ${L.length===1?'встреча':L.length<5?'встречи':'встреч'}</div><div class="j6-big">${w}<i>:</i>${L.length-w}</div><div style="display:flex;gap:22px;font:600 15px var(--hd,'Oswald')"><span class="j6-cH">${HN}</span><span class="j6-cA">${AN}</span></div>
+ <div class="j6-hstat"><div><b>${nf(L.reduce((s,m)=>s+m.gf+m.ga,0)/n)}</b>шайб за матч</div><div><b>${L.filter(m=>m.gf+m.ga>5.5).length}</b>с тоталом 5,5+</div><div><b>${L.filter(m=>m.x).length}</b>до ОТ или буллитов</div><div><b>${L.length?dd(L[0].d):'—'}</b>последняя встреча</div></div></div>
+ <div class="j6-card j6-rv j6-in">${L.map(m=>{const hn=m.hh?HN:AN,an=m.hh?AN:HN,hs=m.hh?m.gf:m.ga,as=m.hh?m.ga:m.gf;return `<div class="j6-hl"><span class="j6-d">${ddy(m.d)}</span><span class="${hs>as?'j6-won':'j6-lost'}">${hn}</span><span class="j6-s">${hs}:${as}${m.x?`<small>${m.x}</small>`:''}</span><span class="j6-t2 ${as>hs?'j6-won':'j6-lost'}">${an}</span></div>`}).join('')||'<p class="j6-muted">Нет встреч</p>'}</div>`};
+// календарь
+R.cl=v=>{const t=v==='h'?H:A,slug=v==='h'?M.h:M.a;const up=t.games.filter(g=>g.d.slice(0,10)>M.date&&g.k).slice(0,5);
+ const diff=up.map(g=>{const p=(1/g.k[0])/(1/g.k[0]+1/g.k[2]);return g.h?p:1-p});
+ return `<div class="j6-cal">${up.map(g=>{const fi=g.k[0]<g.k[2]?0:2;return `<div class="j6-cm"><span class="j6-d"><b>${dd(g.d)}</b>${g.d.slice(11,16)} МСК</span><span class="j6-o"><img class="j6-cr" src="${em(g.o)}" alt="">${g.h?'дома':'в гостях'} — ${nm(g.o)}</span><span class="j6-k">${g.k.map((k,i)=>`<span class="${i===fi?'j6-f':''}">${nf(k,2)}</span>`).join('')}</span></div>`}).join('')||'<p class="j6-muted">Нет данных</p>'}</div>
+ <div class="j6-diff">Шансы ${t.name} по линии:<span class="j6-dots">${diff.map(p=>`<i title="${pc(p)}" style="background:${p>.55?'#fff':p>.45?'#777':'#333'}"></i>`).join('')}</span><span>${diff.filter(p=>p>.55).length} из ${diff.length} — фаворит</span></div>`};
+
+/* ---------- переключатели ---------- */
+const render=(id,v)=>{const el=$('#p-'+id);if(!el||!R[id])return;if(id==='hh'){el.innerHTML=R[id](v);el.classList.remove('j6-pane');void el.offsetWidth;el.classList.add('j6-pane');return}el.innerHTML=`<div class="j6-pane">${R[id](v)}</div>`};
+$$('.j6-seg').forEach(s=>{const id=s.dataset.seg;s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',s).forEach(x=>x.classList.toggle('j6-on',x===b));const v=b.dataset.v;
+ if(id==='fn'){FN=v;formP()}else if(id==='fv'){FV=v;formP()}else if(id==='pm'){PM=v;plP()}else if(id==='pt'){PT=v;plP()}else render(id,v)});
+ if(R[id])render(id,$('button.j6-on',s).dataset.v)});
+formP();plP();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const b=document.querySelector('[data-seg="ch"] button.j6-on');if(b)render('ch',b.dataset.v)},200)});
+
+/* ---------- опрос ---------- */
+const K='m6poll-'+M.lg+'-'+M.date+'-'+M.h+'-'+M.a,txt={1:`Вы за «${HN}» — модель согласна, это её фаворит (${pc(M.p[0])}).`,x:`Вы ждёте ничью в основное время — модель даёт ${pc(M.p[1])}.`,2:`Вы за «${AN}» — модель даёт ${pc(M.p[2])}.`};
+const show=v=>{$$('#pb button').forEach(b=>b.classList.toggle('j6-sel',b.dataset.v===v));$('#pres').textContent=txt[v]+' Голос сохранён на этом устройстве.';$('#pres').classList.add('j6-on')};
 try{const s=localStorage.getItem(K);if(s)show(s)}catch(e){}
-document.querySelectorAll('#m6poll button').forEach(b=>b.onclick=()=>{try{localStorage.setItem(K,b.dataset.v)}catch(e){}show(b.dataset.v)});
-// липкая навигация и подсветка раздела
-const nav=$('#m6nav'),links=[...document.querySelectorAll('.m6-tabs a')],secs=links.map(a=>$(a.getAttribute('href')));
-const onS=()=>{nav.classList.toggle('stuck',nav.getBoundingClientRect().top<=parseInt(getComputedStyle(nav).top)+1);let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<180)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))};
+$$('#pb button').forEach(b=>b.onclick=()=>{try{localStorage.setItem(K,b.dataset.v)}catch(e){}show(b.dataset.v)});
+
+/* ---------- навигация и появление ---------- */
+const nav=$('#m6nav'),links=$$('.m6-tabs a'),secs=links.map(a=>$(a.getAttribute('href')));
+const onS=()=>{nav.classList.toggle('j6-stuck',nav.getBoundingClientRect().top<=parseInt(getComputedStyle(nav).top)+1);let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<200)cur=i});links.forEach((a,i)=>a.classList.toggle('j6-on',i===cur))};
 addEventListener('scroll',onS,{passive:true});onS();
-// появление блоков
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.m6 .rv').forEach(el=>io.observe(el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('j6-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+$$('.m6 .j6-rv').forEach(el=>io.observe(el));
+}
 })();
 </script>
 </main>
