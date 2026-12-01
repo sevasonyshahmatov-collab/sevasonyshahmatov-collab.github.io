@@ -13,7 +13,7 @@
    • «Настройки cookies» в подвале (data-consent-reset) сбрасывают ответ и снова показывают плашку. */
 (()=>{
 if(window.JV_YM_LOADED)return;window.JV_YM_LOADED=true;
-const YM_ID='00000000';               /* ← номер счётчика Яндекс Метрики (8–9 цифр). '00000000' = заглушка */
+const YM_ID='114811335';              /* номер счётчика Яндекс Метрики (jarvisbet.ru) */
 const WEBVISOR=true;                  /* вебвизор: запись действий; описан в privacy.html, п. 3 */
 const REAL=/^\d{5,12}$/.test(YM_ID)&&!/^0+$/.test(YM_ID);
 const K='jv-consent';
