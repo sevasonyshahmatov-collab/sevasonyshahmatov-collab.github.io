@@ -4,7 +4,7 @@
 const D=window.__RESULTS;if(!D||!D.picks)return;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const safeUrl=u=>/^https:\/\/t\.me\/[\w/+-]+$/.test(String(u||''))?u:'#';   /* ссылки из данных — только на посты канала */
+const safeUrl=u=>/^https:\/\/t\.me\/[\w/+-]+$/.test(String(u||''))||/^\/prognozy\/[\w-]+\.html$/.test(String(u||''))?u:'#';   /* ссылки из данных — только на посты канала */
 const num=(x,d)=>x==null?'—':Number(x).toFixed(d==null?2:d).replace('.',',');
 const sign=x=>(x>0?'+':x<0?'−':'')+num(Math.abs(x),1);
 const MG=['','января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -103,7 +103,7 @@ const row=p=>{
   <span class="rbet">${tag}${bet}</span>
   <span class="rkef"><i>кэф </i>${p.kef?num(p.kef):'—'}</span><span class="rsc">${esc(p.sc||'')}</span>
   <span class="rres ${p.r||'n'}"><b>${p.r?(window.JVI||(()=>''))({w:'ok',l:'no',p:'ret'}[p.r]||'')+RES[p.r]:'Без итога'}</b><small class="r-money">${'Ставка '+stake.toLocaleString('ru-RU')+' ₽ · '+cash}</small></span>
-  <a class="rpost" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">Пост №${esc(p.id)}</a>
+  ${p.id?`<a class="rpost" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">Пост №${esc(p.id)}</a>`:`<a class="rpost" href="${esc(safeUrl(p.url))}">Разбор на сайте</a>`}
   ${ex?`<ul class="rs-legs">${p.legs.map(l=>`<li><b>${tm(l.he,l.h)} — ${tm(l.ae,l.a)}${l.sc?' '+esc(l.sc):''}</b><span>${esc(l.bet)}${l.kef?' · '+num(l.kef):''}</span>${l.r?`<span class="${l.r}">${(window.JVI||(()=>''))({w:'ok',l:'no',p:'ret'}[l.r]||'')}${l.r==='w'?'зашло':l.r==='l'?'не зашло':'возврат'}</span>`:''}</li>`).join('')}</ul>`:''}</li>`};
 const draw=()=>{
  const rows=D.picks.filter(pass),w=rows.filter(p=>p.r==='w').length,l=rows.filter(p=>p.r==='l').length;
