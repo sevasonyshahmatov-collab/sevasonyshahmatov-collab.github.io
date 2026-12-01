@@ -22,13 +22,14 @@ function deriveM(D,DAY){
  const time=(($('main>.mx-hero .mx-time')||{}).textContent||g.d?.slice(11,16)||'').trim();
  let p=$$('main .mx-model .mx-bar b').map(b=>num(b.textContent)/100);
  if(p.length!==3||p.some(isNaN)){p=g.pm?g.pm.slice():null}
- if(!p)return null;
- const s=p[0]+p[1]+p[2];p=p.map(x=>x/s);
  let odds=$$('main .mx-model .mt-odds b').map(b=>num(b.textContent));
  if(odds.length!==3||odds.some(isNaN))odds=g.k?g.k.slice():null;
  let xg=null,xgEst=false;
  for(const li of $$('main .mx-model .mx-stats li')){if(/ожидаемые голы/i.test(li.textContent)){const v=(li.querySelector('b')||{}).textContent||'';const q=v.split(':').map(num);if(q.length===2&&!q.some(isNaN))xg=q}}
  if(!xg){const H=T[h],A=T[a];xg=[(H.raw[0]+A.raw[1])/2*1.04,(A.raw[0]+H.raw[1])/2*.96];xgEst=true}
+ if(!p&&g.k&&g.k.length===3&&g.k.every(x=>x>1))p=g.k.map(x=>1/x);
+ if(!p){const f=(l,k)=>{let r=Math.exp(-l);for(let i=1;i<=k;i++)r*=l/i;return r};p=[0,0,0];for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){const v=f(xg[0],i)*f(xg[1],j);p[i>j?0:i===j?1:2]+=v}}
+ {const s=p[0]+p[1]+p[2];p=p.map(x=>x/s)}
  let tot=null;const ext=$('main .mx-model .fc-ext');
  if(ext){const t=ext.textContent.replace(/\s+/g,' ');const q=t.match(/Тотал\s*([\d,]+)\s*:\s*больше\s*([\d,]+)\s*,\s*меньше\s*([\d,]+)/i);if(q)tot={line:num(q[1]),o:num(q[2]),u:num(q[3])}}
  let arena='';for(const li of $$('main .mx-info .mx-facts li')){if(/Арена/i.test((li.querySelector('small')||{}).textContent||''))arena=((li.querySelector('b')||{}).textContent||'').trim()}
@@ -137,7 +138,7 @@ $('#m6root').innerHTML=`
 <section class="j6-sec j6-g-top" id="s-verdict" style="padding-top:28px">
  <div class="j6-card j6-vd j6-rv">
   <div class="j6-kick">Вердикт JARVIS</div>
-  <h3>${lvl} перевес у <b>${fav?AN:HN}${fav?'а':'а'}</b></h3>
+  <h3>${lvl} перевес: <b>${fav?AN:HN}</b></h3>
   <p class="j6-lead">${HN} дома выигрывает ${hH[0]} из ${hH[0]+hH[1]}, у хозяев ${hRest} дн. отдыха против ${aRest} у гостей. ${AN} на выезде — ${aA[0]} побед в ${aA[0]+aA[1]} матчах, зато забивает ${nf(sA.gf)} за игру. Модель ждёт ${nf(M.xg[0]+M.xg[1])} шайбы на двоих.</p>
   <div class="j6-hd"><h4>Вероятности</h4>${seg('vd',[['res','Исход'],['tot','Тоталы'],['ind','Голы команд']])}</div>
   <div id="p-vd"></div>
@@ -158,7 +159,7 @@ $('#m6root').innerHTML=`
  <div class="j6-kick">Модель и линия</div>
  <h2>Где модель расходится с букмекерами</h2>
  <p class="j6-sub">Вероятность модели против вероятности в коэффициентах (маржа убрана). Справка, не рекомендация.</p>
- <div class="j6-card j6-rv"><div class="j6-hd"><h4>Рынок</h4>${seg('ln',M.tot?[['1x2','Исход 1X2'],['tot',`Тотал ${nf(M.tot.line)}`]]:[['1x2','Исход 1X2']])}</div><div id="p-ln"></div>
+ <div class="j6-card j6-rv"><div class="j6-hd"><h4>Рынок</h4>${seg('ln',[...(M.odds?[['1x2','Исход 1X2']]:[]),...(M.tot?[['tot',`Тотал ${nf(M.tot.line)}`]]:[])])}</div><div id="p-ln"></div>
  <div class="j6-leg"><span><i style="background:var(--y)"></i>Модель JARVIS</span><span><i style="border:2px solid #8a8a8a"></i>Линия букмекеров</span></div></div>
 </section>
 
@@ -323,6 +324,7 @@ R.cl=v=>{const t=v==='h'?H:A,slug=v==='h'?M.h:M.a;const up=t.games.filter(g=>g.d
 
 /* ---------- переключатели ---------- */
 const render=(id,v)=>{const el=$('#p-'+id);if(!el||!R[id])return;if(id==='hh'){el.innerHTML=R[id](v);el.classList.remove('j6-pane');void el.offsetWidth;el.classList.add('j6-pane');return}el.innerHTML=`<div class="j6-pane">${R[id](v)}</div>`};
+if(!M.odds&&!M.tot){const sl=$('#s-line');if(sl)sl.remove();$$('a[href="#s-line"]').forEach(a=>a.remove())}
 $$('.j6-seg').forEach(s=>{const id=s.dataset.seg;s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',s).forEach(x=>x.classList.toggle('j6-on',x===b));const v=b.dataset.v;
  if(id==='fn'){FN=v;formP()}else if(id==='fv'){FV=v;formP()}else if(id==='pm'){PM=v;plP()}else if(id==='pt'){PT=v;plP()}else render(id,v)});
  if(R[id])render(id,$('button.j6-on',s).dataset.v)});

@@ -269,12 +269,11 @@ const ro=new ResizeObserver(go);ro.observe(document.documentElement);if(document
 addEventListener('load',()=>{go();setTimeout(go,400);setTimeout(go,1500)});
 addEventListener('hashchange',()=>{id=decodeURIComponent(location.hash.slice(1));stop=false;t0=Date.now();go()})})();
 
-/* страница матча v6 (assets/match-v6.js + .css, 01.12): КХЛ, сначала на тестовых матчах. ?v6=1 — включить на любом матче КХЛ, ?v6=0 — выключить */
+/* страница матча v6 (assets/match-v6.js + .css): с 01.12 на всех матчах КХЛ. ?v6=0 — показать старую страницу. Если скрипт не смог собрать страницу, класс mv6 снимается и видна старая */
 (function(){var P=location.pathname,q=new URLSearchParams(location.search).get('v6');if(!document.querySelector('main>.mx-hero')||!/^\/khl\/\d{4}-\d\d-\d\d-/.test(P))return;
-var ON=['/khl/2026-12-01-avtomobilist-barys/','/khl/2026-12-02-avangard-spartak/'];
-if(q==='0'||(q!=='1'&&ON.indexOf(P)<0))return;
+if(q==='0')return;
 document.documentElement.classList.add('mv6');window.JV_V6=1;
-var b=(document.currentScript&&document.currentScript.src)||new URL('/assets/nav.js',location.href).href,V='?v=20261201e';
+var b=(document.currentScript&&document.currentScript.src)||new URL('/assets/nav.js',location.href).href,V='?v=20261201i';
 var l=document.createElement('link');l.rel='stylesheet';l.href=new URL('match-v6.css'+V,b).href;document.head.appendChild(l);
 var s=document.createElement('script');s.src=new URL('match-v6.js'+V,b).href;document.head.appendChild(s)})();
 
