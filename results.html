@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru" data-theme="a">
-<head><meta charset="utf-8"><meta name="theme-color" content="#0a0a0a"><base href="/"><script>(function(){var d=document.documentElement,t;try{t=new URLSearchParams(location.search).get("theme");if(t==="bw"||t==="alt")sessionStorage.setItem("v5t",t);t=sessionStorage.getItem("v5t")}catch(e){}d.dataset.v5t=t==="alt"?"alt":"bw"})()</script><script>/* v5: декоративный motion.js (его подключает nav.js) не грузим — анимации делает «кожа» */(function(){var a=Node.prototype.appendChild;Node.prototype.appendChild=function(n){if(n&&((n.tagName==="SCRIPT"&&/\/assets\/(motion\.js|bgv\/)/.test(n.src||""))||(n.tagName==="LINK"&&/\/assets\/bgv\//.test(n.href||""))))return n;return a.call(this,n)}})()</script><link rel="preload" as="font" type="font/woff2" href="/skin/fonts/oswald-cyrillic.woff2" crossorigin>
+<head><meta charset="utf-8"><meta name="theme-color" content="#0a0a0a"><base href="/"><script>(function(){var d=document.documentElement,t;try{t=new URLSearchParams(location.search).get("theme");if(t==="bw"||t==="alt")sessionStorage.setItem("v5t",t);t=sessionStorage.getItem("v5t")}catch(e){}d.dataset.v5t=t==="alt"?"alt":"bw"})()</script><link rel="preload" as="font" type="font/woff2" href="/skin/fonts/oswald-cyrillic.woff2" crossorigin>
 <script>/*тема: «Ночная арена» по умолчанию; ?bg=0 — старая*/(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("bg");if(q!==null)sessionStorage.setItem("jv-bg",/^[abcn]$/.test(q)?q:"0");var b=sessionStorage.getItem("jv-bg");if(b===null)b="n";if(b&&b!=="0")d.dataset.bg=b}catch(e){d.dataset.bg="n"}})()</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="assets/v3a.css">
 <link rel="stylesheet" href="assets/nav.css">
 <link rel="stylesheet" href="assets/home.css">
-<link rel="stylesheet" href="assets/results.css?v=202612011300" media="print" onload="this.media=&#39;all&#39;">
+<script src="assets/efir/efir-loader.js"></script><script src="assets/palettes.js"></script>
+<link rel="stylesheet" href="assets/results.css?v=202612011700" media="print" onload="this.media=&#39;all&#39;">
 <!--seo:begin-->
 
 
@@ -20,9 +21,9 @@
 
 
 <!--seo:end-->
-<!--jv-pl--><link rel="preload" as="script" href="assets/nav.js"><link rel="preload" as="script" href="assets/footer.js"><link rel="preload" as="script" href="/data/results.js"><link rel="preload" as="script" href="assets/results.js?v=202612011630"><!--/jv-pl-->
-<link rel="stylesheet" href="/skin/skin5.css?v=202611290917"><script src="/skin/money5.js?v=202611290917"></script><script defer src="/skin/contrast5.js?v=202611290917"></script><link rel="stylesheet" href="/skin/hdr5.css?v=202611302200"><script defer src="/skin/hdr5.js?v=202611302200"></script>
-<link rel="stylesheet" href="/skin/lay5.css?v=202611290917">
+<!--jv-pl--><link rel="preload" as="script" href="assets/nav.js"><link rel="preload" as="script" href="assets/footer.js"><link rel="preload" as="script" href="/data/results.js"><link rel="preload" as="script" href="assets/results.js?v=202612011700"><!--/jv-pl-->
+<link rel="stylesheet" href="/skin/hdr5.css?v=202611302200"><script defer src="/skin/hdr5.js?v=202611302200"></script>
+
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48"><link rel="icon" href="/icon-32.png?v=4" sizes="32x32" type="image/png"><link rel="icon" href="/icon-16.png?v=4" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180"><link rel="manifest" href="/site.webmanifest?v=4">
 
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -132,8 +133,8 @@
 <script src="assets/nav.js"></script>
 <script src="/skin/footer5.js?v=202611290917"></script>
 <script src="/data/results.js"></script>
-<script src="assets/results.js?v=202612011630"></script>
-<script defer src="/skin/skin5.js?v=202611290917"></script>
-<script defer src="/skin/lay5.js?v=202611290917"></script>
+<script src="assets/results.js?v=202612011700"></script>
+
+
 </body>
 </html>
