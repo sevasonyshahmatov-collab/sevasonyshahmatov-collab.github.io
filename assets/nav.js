@@ -87,10 +87,10 @@ const SECTIONS={};
   const LS=(lg,base)=>[['Клубы','#clubs'],['Матчи','#next'],['Результаты','#results'],['Игроки','#players'],['Статистика','#stats']].map(([n,h])=>['',n,h==='#players'&&PLP[lg]?PLP[lg]:base+lg+h]);
   const FL=[['epl','АПЛ'],['laliga','Ла Лига'],['seriea','Серия А'],['bundesliga','Бундеслига'],['ligue1','Лига 1'],['rpl','РПЛ']];
   SECTIONS.hockey=[['m','Матчи','hockey/index.html',[['m','Ближайшие матчи','hockey/index.html'],['fc','Прогноз на сегодня — списком','hockey/forecast-khl.html']]],
-    ['lg','Лиги','hockey/league.html?lg=khl',[['khl','КХЛ','hockey/league.html?lg=khl',LS('khl','hockey/league.html?lg=')],['nhl','НХЛ','hockey/league.html?lg=nhl',LS('nhl','hockey/league.html?lg=')]]],
+    ['lg','Лиги','hockey/league.html?lg=khl',[['khl','КХЛ','hockey/league.html?lg=khl',LS('khl','hockey/league.html?lg=')],['nhl','НХЛ','hockey/league.html?lg=nhl',LS('nhl','hockey/league.html?lg=')],['vhl','ВХЛ','hockey/vhl/'],['ahl','АХЛ','hockey/ahl/']]],
     ['tr','Тренды','hockey/trends.html'],['deck','Выбрать матч','matches.html?s=h'],['kup','Купон','hockey/kupon.html']];
   SECTIONS.football=[['m','Матчи','football/index.html',[['m','Ближайшие матчи','football/index.html'],['fc','Прогноз на сегодня — списком','football/forecast-epl.html']]],
-    ['lg','Лиги','football/league.html?lg=epl',[...FL.map(([k,n])=>['lg-'+k,n,'football/league.html?lg='+k]),['ucl','Лига чемпионов','football/ucl.html'],['pl','Игроки','football/players.html']]],
+    ['lg','Лиги','football/league.html?lg=epl',[...FL.map(([k,n])=>['lg-'+k,n,'football/league.html?lg='+k]),['portugal','Португалия','football/portugal/'],['ucl','Лига чемпионов','football/ucl.html'],['pl','Игроки','football/players.html']]],
     ['tr','Тренды','football/trends.html'],['deck','Выбрать матч','matches.html?s=f'],['kup','Купон','football/kupon.html']];   /* купон и у футбола (владелец 21.11) */
 }
 /* какой пункт активен */
