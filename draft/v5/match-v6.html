@@ -96,7 +96,7 @@
 .j6-pane{animation:m6f .35s ease both}
 @keyframes m6f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* навигация */
-.m6-nav{position:sticky;top:var(--jv-top,64px);z-index:20;background:rgba(10,10,10,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.m6-nav{position:sticky;top:var(--jv-top,64px);transition:top .2s;z-index:20;background:rgba(10,10,10,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
 .m6-nav .j6-w{display:flex;align-items:center;gap:16px;height:60px}
 .m6-mini{flex:none;display:flex;align-items:center;gap:8px;font:600 15px var(--hd,"Oswald");white-space:nowrap;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
 .m6-nav.j6-stuck .m6-mini{opacity:1;transform:none}
@@ -528,8 +528,11 @@ $$('#pb button').forEach(b=>b.onclick=()=>{try{localStorage.setItem(K,b.dataset.
 
 /* ---------- навигация и появление ---------- */
 const nav=$('#m6nav'),links=$$('.m6-tabs a'),secs=links.map(a=>$(a.getAttribute('href')));
-const onS=()=>{nav.classList.toggle('j6-stuck',nav.getBoundingClientRect().top<=parseInt(getComputedStyle(nav).top)+1);let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<200)cur=i});links.forEach((a,i)=>a.classList.toggle('j6-on',i===cur))};
-addEventListener('scroll',onS,{passive:true});onS();
+const onS=()=>{nav.classList.toggle('j6-stuck',nav.getBoundingClientRect().top<=parseInt(nav.style.top||64)+1);let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<topOf()+nav.offsetHeight+40)cur=i});links.forEach((a,i)=>a.classList.toggle('j6-on',i===cur));if(onS.last!==cur){onS.last=cur;const a=links[cur],bx=a.parentElement;bx.scrollTo({left:a.offsetLeft-bx.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}};
+const topOf=()=>{const mb=document.querySelector('.mbar.on');const hd=document.querySelector('header');let t=hd?Math.max(0,hd.getBoundingClientRect().bottom):64;if(mb){const r=mb.getBoundingClientRect();if(r.bottom>0&&getComputedStyle(mb).visibility!=='hidden')t=Math.max(t,r.bottom)}return Math.round(t)};
+const place=()=>{nav.style.top=topOf()+'px'};
+links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();const t=secs[i];if(!t)return;const y=t.getBoundingClientRect().top+scrollY-topOf()-nav.offsetHeight-12;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});try{history.replaceState(null,'',location.pathname+location.search+a.getAttribute('href'))}catch(_){}}));
+addEventListener('scroll',()=>{place();onS()},{passive:true});addEventListener('resize',place);place();onS();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('j6-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
 $$('.m6 .j6-rv').forEach(el=>io.observe(el));
 }
