@@ -22,7 +22,7 @@
  const l=document.createElement('link');l.rel='stylesheet';l.href=base+'bgv/bgv.css?v=6';document.head.appendChild(l);
  const s=document.createElement('script');s.src=base+'bgv/bgv.js?v=6';s.defer=true;document.head.appendChild(s)})();
 /* 17.11 — варианты фона для сравнения: ?bg=a|b|c в адресе (запоминается на время вкладки, ?bg=0 — вернуть обычный). Стили — nav.css, разметка льда — v3a.js */
-(()=>{const d=document.documentElement;try{const q=new URLSearchParams(location.search).get('bg');if(q!==null)sessionStorage.setItem('jv-bg',/^[abcn]$/.test(q)?q:'0');let b=sessionStorage.getItem('jv-bg');if(b===null)b='n';if(b&&b!=='0')d.dataset.bg=b;else delete d.dataset.bg}catch(e){d.dataset.bg='n'}})(); /* 17.11: «Ночная арена» — основная тема */
+(()=>{const d=document.documentElement;try{const q=new URLSearchParams(location.search).get('bg');if(q!==null)sessionStorage.setItem('jv-bg',/^[abcn]$/.test(q)?q:'0');let b=sessionStorage.getItem('jv-bg');if(b===null)b=/\/results(\.html)?$/.test(location.pathname)?'0':'n';  /* 01.12: итоги — светлый вид (VSM) */if(b&&b!=='0')d.dataset.bg=b;else delete d.dataset.bg}catch(e){d.dataset.bg='n'}})(); /* 17.11: «Ночная арена» — основная тема */
 /* 19.11 «лёгкий режим» (владелец: «на рабочем компьютере сайт тормозит, на домашнем летает»). Если устройство не тянет
    эффекты — html.lite: без размытий, без живого фона клуба, зацикленные анимации останавливаются после одного круга.
    Решение запоминается (localStorage jv-lite); ?lite=1 / ?lite=0 — включить / выключить вручную.
