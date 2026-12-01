@@ -1,0 +1,290 @@
+/* ===== JARVIS · страница матча v6.1 (черновик) ===== */
+.m6{--H:#e30613;--A:#2aa7b8;--y:#f5c84c;--c1:#121212;--c2:#1a1a1a;--c3:#232323;--ln:rgba(255,255,255,.09);--i2:#a3a3a3;--i3:#6b6b6b;color:#f5f5f5;font-family:var(--tx,"JV Text",Arial,sans-serif);font-size:15px}
+.m6 *{box-sizing:border-box}
+.m6 button{font:inherit;color:inherit}
+.m6 .j6-w{max-width:1272px;margin:0 auto;padding:0 44px}
+.m6 .j6-O{font-family:var(--hd,"Oswald",sans-serif);font-weight:600;letter-spacing:-.01em}
+.m6 h2{font:600 clamp(28px,3.2vw,40px)/1.12 var(--hd,"Oswald",sans-serif)!important;margin:0 0 10px!important;padding:0!important;height:auto!important;text-transform:none;max-width:none!important}
+.m6 .j6-kick{font:700 11px/1 var(--tx);letter-spacing:.18em;text-transform:uppercase;color:var(--y);margin:0 0 12px;display:flex;gap:8px;align-items:center}
+.m6 .j6-kick:before{content:"";width:18px;height:2px;background:var(--y)}
+.m6 .j6-sub{color:var(--i2);font-size:15px;margin:0 0 22px!important;padding:0!important;max-width:720px;line-height:1.5}
+.m6 .j6-sec{padding:64px 0 0;scroll-margin-top:130px}
+.m6 .j6-card{background:var(--c1);border:1px solid var(--ln);border-radius:20px;padding:24px;position:relative}
+.m6 .j6-muted{color:var(--i3);font-size:13px;line-height:1.45}
+.m6 .j6-cH{color:var(--H)}.m6 .j6-cA{color:var(--A)}
+.m6 .j6-hd{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.m6 .j6-hd h4{font:700 12px var(--tx);letter-spacing:.14em;text-transform:uppercase;color:var(--i2);margin:0}
+.m6 .j6-cr{width:24px;height:24px;object-fit:contain;flex:none}
+/* сегменты */
+.j6-seg{display:inline-flex;background:#0b0b0b;border:1px solid var(--ln);border-radius:12px;padding:3px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.j6-seg::-webkit-scrollbar{display:none}
+.j6-seg button{border:0;background:none;padding:7px 12px;border-radius:9px;font:600 13px var(--tx)!important;color:var(--i2)!important;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.j6-seg button:hover{color:#fff!important}
+.j6-seg button.j6-on{background:#fff;color:#0a0a0a!important}
+.j6-segs{display:flex;gap:8px;flex-wrap:wrap}
+.j6-pane{animation:m6f .35s ease both}
+@keyframes m6f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* навигация */
+.m6-nav{position:sticky;top:var(--jv-top,64px);transition:top .2s;z-index:20;background:rgba(10,10,10,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.m6-nav .j6-w{display:flex;align-items:center;gap:16px;height:60px}
+.m6-mini{flex:none;display:flex;align-items:center;gap:8px;font:600 15px var(--hd,"Oswald");white-space:nowrap;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
+.m6-nav.j6-stuck .m6-mini{opacity:1;transform:none}
+.m6-mini em{font-style:normal;color:var(--i2);font:500 13px var(--tx)}
+.m6-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}.m6-tabs a:first-child{margin-left:auto}
+.m6-tabs::-webkit-scrollbar{display:none}
+.m6-tabs a{color:var(--i2)!important;text-decoration:none;font:600 14px var(--tx);padding:9px 14px;border-radius:999px;white-space:nowrap;transition:.2s}
+.m6-tabs a:hover{color:#fff!important;background:var(--c2)}
+.m6-tabs a.j6-on{color:#0a0a0a!important;background:#fff}
+.m6-draft{margin-top:28px;background:var(--y);color:#0a0a0a;font:700 12px var(--tx);text-align:center;padding:8px 16px;letter-spacing:.04em}
+/* вердикт */
+.j6-g-top{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;padding-top:28px}
+.j6-vd{overflow:hidden;padding:30px}
+.j6-vd:after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(closest-side,rgba(245,200,76,.14),transparent);pointer-events:none}
+.j6-vd h3{font:600 clamp(30px,3.4vw,46px)/1.02 var(--hd,"Oswald");margin:4px 0 14px;text-transform:uppercase}
+.j6-vd h3 b{color:var(--y);font-weight:600}
+.j6-vd p.j6-lead{color:#d4d4d4;font-size:16px;line-height:1.55;margin:0 0 20px;max-width:580px}
+.j6-bar3{display:flex;height:58px;border-radius:14px;overflow:hidden;gap:3px}
+.j6-bar3 div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;min-width:60px;transition:flex-grow .9s cubic-bezier(.2,.8,.2,1)}
+.j6-bar3 .j6-O{font-size:24px;line-height:1}
+.j6-bar3 small{font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.j6-bar3 .j6-b1{background:var(--H);color:#fff}.j6-bar3 .j6-bx{background:var(--c3);align-items:center}.j6-bar3 .j6-b2{background:var(--A);color:#04161a;align-items:flex-end;text-align:right}
+.j6-bar2{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:3px;margin:10px 0 6px}
+.j6-bar2 i{display:block}
+.j6-rowlbl{display:flex;justify-content:space-between;font-size:13px;color:var(--i2)}
+.j6-rowlbl b{color:#fff;font:600 16px var(--hd,"Oswald")}
+.j6-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.j6-kpi{background:var(--c2);border-radius:12px;padding:14px}
+.j6-kpi .j6-O{font-size:26px;line-height:1}
+.j6-kpi span{display:block;color:var(--i2);font-size:12px;margin-top:6px;line-height:1.3}
+.j6-conf{display:flex;gap:4px;margin-top:8px}.j6-conf i{flex:1;height:6px;border-radius:3px;background:#2b2b2b}.j6-conf i.j6-on{background:var(--y)}
+.j6-tl{display:grid;gap:12px}
+.j6-tlr{display:grid;grid-template-columns:120px 1fr 54px;gap:14px;align-items:center}
+.j6-tlr .j6-t{font:600 15px var(--hd,"Oswald")}.j6-tlr .j6-t small{display:block;font:500 11px var(--tx);color:var(--i3)}
+.j6-tlr .j6-tr{height:30px;background:var(--c2);border-radius:8px;overflow:hidden;position:relative}
+.j6-tlr .j6-tr i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(245,200,76,.35),var(--y));border-radius:8px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.j6-tlr .j6-tr em{position:absolute;left:10px;top:7px;font:600 12px var(--tx);font-style:normal;color:#0a0a0a;mix-blend-mode:normal}
+.j6-tlr .j6-v{text-align:right;font:600 20px var(--hd,"Oswald")}
+.j6-top5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.j6-top5 div{background:var(--c2);border-radius:12px;padding:12px 4px;text-align:center}
+.j6-top5 div:first-child{background:var(--y);color:#0a0a0a}
+.j6-top5 .j6-O{font-size:24px;display:block;line-height:1}
+.j6-top5 small{font-size:12px;opacity:.75}
+.j6-heat{display:grid;grid-template-columns:24px repeat(7,1fr);gap:3px;font-size:11px}
+.j6-heat b{display:flex;align-items:center;justify-content:center;color:var(--i3);font-weight:600}
+.j6-heat i{aspect-ratio:1.6;border-radius:5px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;cursor:default;transition:transform .15s}
+.j6-heat i:hover{transform:scale(1.12);outline:1px solid #fff}
+.j6-heat .j6-ax{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--i3);font-size:11px;margin-top:4px}
+/* модель vs линия */
+.j6-vs{display:grid;gap:10px}
+.j6-vr{display:grid;grid-template-columns:130px 1fr 110px;align-items:center;gap:16px;background:var(--c2);border-radius:14px;padding:14px 18px}
+.j6-vr .j6-l{font:600 17px var(--hd,"Oswald")}.j6-vr .j6-l small{display:block;font:500 12px var(--tx);color:var(--i2)}
+.j6-trk{position:relative;height:30px}
+.j6-trk .j6-ln{position:absolute;left:0;right:0;top:14px;height:2px;background:#2c2c2c}
+.j6-trk .j6-pt{position:absolute;top:6px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);transition:left .7s cubic-bezier(.2,.8,.2,1)}
+.j6-trk .j6-md{background:var(--y);box-shadow:0 0 0 4px rgba(245,200,76,.2);z-index:2}
+.j6-trk .j6-bk{background:#0a0a0a;border:2px solid #8a8a8a}
+.j6-trk .j6-gp{position:absolute;top:13px;height:4px;background:rgba(245,200,76,.45);border-radius:2px;transition:.7s}
+.j6-dl{text-align:right;font:600 21px var(--hd,"Oswald")}.j6-dl small{display:block;font:500 11px var(--tx);color:var(--i2)}
+.j6-dl.j6-up{color:var(--y)}
+.j6-leg{display:flex;gap:16px;color:var(--i2);font-size:13px;margin-top:14px;flex-wrap:wrap}
+.j6-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* факторы */
+.j6-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.j6-fact{background:var(--c1);border:1px solid var(--ln);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:200px;transition:border-color .2s,transform .2s}
+.j6-fact:hover{border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+.j6-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font:700 11px var(--tx);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px 5px 5px;border-radius:999px;background:var(--c3)}
+.j6-tag img{width:18px;height:18px}
+.j6-fact .j6-O{font-size:42px;line-height:1}.j6-fact .j6-O small{font-size:18px;color:var(--i2)}
+.j6-fact p{margin:0;color:#cfcfcf;font-size:14px!important;line-height:1.45!important;font-family:var(--tx)!important}.j6-fact .j6-fb{color:#fff!important;font-weight:700!important}
+.j6-meter{display:flex;gap:3px;margin-top:auto}.j6-meter i{flex:1;height:4px;border-radius:2px;background:var(--c3)}
+/* сравнение */
+.j6-g-cmp{display:grid;grid-template-columns:1fr 1.25fr;gap:20px}
+.j6-radar{width:100%;max-width:440px;display:block;margin:0 auto}
+.j6-radar text{font:600 12px var(--tx,Arial);fill:#a3a3a3}
+.j6-radar .j6-poly{transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.j6-crow{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln)}
+.j6-crow:last-child{border:0}
+.j6-crow .j6-v{font:600 20px var(--hd,"Oswald")}.j6-crow .j6-v.j6-r{text-align:right}.j6-crow .j6-v.j6-best{color:var(--y)}
+.j6-crow .j6-mid{text-align:center}.j6-crow .j6-mid span{font-size:12px;color:var(--i2);display:block;margin-bottom:6px}
+.j6-dual{display:flex;height:6px;gap:3px}.j6-dual i{border-radius:3px;display:block;transition:flex-grow .6s}
+.j6-dual i:first-child{background:var(--H)}.j6-dual i:last-child{background:var(--A)}
+.j6-th{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font:600 16px var(--hd,"Oswald")}
+.j6-th span{display:flex;align-items:center;gap:8px}
+/* форма */
+.j6-g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.j6-g2>*,.j6-g-top>*,.j6-g-cmp>*,.j6-g-h2h>*{min-width:0}.j6-chips{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#3a3a3a transparent;cursor:grab;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.j6-chips.j6-end{-webkit-mask-image:none;mask-image:none}.j6-chips.j6-drag{cursor:grabbing;scroll-snap-type:none}.j6-chips::-webkit-scrollbar{height:6px}.j6-chips::-webkit-scrollbar-thumb{background:#3a3a3a;border-radius:3px}.j6-chip{scroll-snap-align:start;user-select:none}.j6-chip img{pointer-events:none}
+.j6-chip{flex:0 0 auto;width:66px;border-radius:12px;padding:8px 4px 8px;text-align:center;background:var(--c2);position:relative;border:1px solid transparent}
+.j6-chip img{width:26px;height:26px;display:block;margin:0 auto 4px}
+.j6-chip b{display:block;font:600 17px var(--hd,"Oswald")}
+.j6-chip small{display:block;font-size:10px;color:var(--i3);margin-top:2px}
+.j6-chip .j6-r{position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:5px;font:700 9px/16px var(--tx);color:#0a0a0a}
+.j6-chip.j6-W .j6-r{background:#fff}.j6-chip.j6-L .j6-r{background:#3a3a3a;color:#bbb}.j6-chip.j6-O .j6-r{background:var(--y)}
+.j6-chip.j6-home{border-color:rgba(255,255,255,.14)}
+.j6-fsum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.j6-fsum div{background:var(--c2);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--i2)}
+.j6-fsum b{display:block;color:#fff;font:600 20px var(--hd,"Oswald")}
+.j6-chart{width:100%;height:auto;display:block}
+.j6-chart text{font:500 11px var(--tx,Arial);fill:#6b6b6b}
+/* игроки */
+.j6-pl{display:grid;grid-template-columns:26px 24px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.j6-pl:last-child{border:0}
+.j6-pl em{font-style:normal;color:var(--i3);font:600 14px var(--hd,"Oswald");text-align:center}
+.j6-pl small{color:var(--i3);display:block;font-size:12px}
+.j6-pl .j6-bb{display:flex;align-items:center;gap:8px;justify-content:flex-end;min-width:120px}
+.j6-pl .j6-bb i{display:block;height:6px;border-radius:3px;transition:width .6s}
+.j6-pl .j6-bb b{font:600 18px var(--hd,"Oswald");min-width:26px;text-align:right}
+.j6-gk{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.j6-gkc{background:var(--c2);border-radius:14px;padding:14px 16px;position:relative;overflow:hidden;display:flex;gap:12px;align-items:center}
+.j6-gkc .j6-no{position:absolute;right:8px;bottom:-14px;font:600 64px var(--hd,"Oswald");color:rgba(255,255,255,.06)!important;z-index:0}.j6-gkc>*{position:relative;z-index:1}.j6-gkc>.j6-no{position:absolute}
+.j6-gkc svg{width:60px;height:60px;flex:none}
+.j6-gkc b{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:4px}
+.j6-gkc div{font-size:12px;color:var(--i2);line-height:1.5}
+.j6-gkc strong{color:#fff}
+/* h2h */
+.j6-g-h2h{display:grid;grid-template-columns:340px 1fr;gap:20px}
+.j6-hs{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:6px}
+.j6-hs .j6-big{font:600 88px/1 var(--hd,"Oswald")}.j6-hs .j6-big i{font-style:normal;color:var(--i3)}
+.j6-hstat{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:14px}
+.j6-hstat div{background:var(--c2);border-radius:10px;padding:10px;font-size:12px;color:var(--i2)}
+.j6-hstat b{display:block;color:#fff;font:600 20px var(--hd,"Oswald")}
+.j6-hl{display:grid;grid-template-columns:86px 1fr 92px 1fr;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.j6-hl:last-child{border:0}
+.j6-hl .j6-d{color:var(--i3);font-size:13px}
+.j6-hl .j6-s{text-align:center;font:600 20px var(--hd,"Oswald");background:var(--c2);border-radius:10px;padding:4px 0}
+.j6-hl .j6-s small{font:600 10px var(--tx);color:var(--i2);margin-left:4px}
+.j6-hl .j6-t2{text-align:right}.j6-hl .j6-won{color:#fff;font-weight:700}.j6-hl .j6-lost{color:var(--i3)}
+/* календарь */
+.j6-cal{display:grid;gap:8px}
+.j6-cm{display:grid;grid-template-columns:90px 1fr 150px;gap:12px;align-items:center;background:var(--c2);border-radius:12px;padding:12px 14px;font-size:14px}
+.j6-cm .j6-d{color:var(--i2);font-size:13px}.j6-cm .j6-d b{display:block;color:#fff;font:600 16px var(--hd,"Oswald")}
+.j6-cm .j6-o{display:flex;align-items:center;gap:8px}.j6-cm .j6-o small{color:var(--i3)}
+.j6-cm .j6-k{display:flex;gap:4px;justify-content:flex-end}
+.j6-cm .j6-k span{background:#0b0b0b;border-radius:7px;padding:4px 7px;font:600 13px var(--hd,"Oswald");min-width:42px;text-align:center}
+.j6-cm .j6-k span.j6-f{background:#fff;color:#0a0a0a}
+.j6-diff{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--i2)}
+.j6-diff .j6-dots{display:flex;gap:4px}.j6-diff .j6-dots i{width:22px;height:8px;border-radius:4px}
+/* опрос, день, cta */
+.j6-poll{display:grid;grid-template-columns:1fr auto;gap:24px 30px;align-items:center;background:linear-gradient(120deg,#151515,#0f1a1e);border:1px solid var(--ln);border-radius:22px;padding:30px}
+.j6-poll h3{font:600 32px/1.05 var(--hd,"Oswald");margin:0 0 6px;text-transform:uppercase}
+.j6-poll p{margin:0;color:var(--i2)}
+.j6-pb{display:flex;gap:10px}
+.j6-pb button{min-width:136px;border:1px solid var(--ln);background:var(--c2);border-radius:14px;padding:14px 16px;font:600 16px var(--hd,"Oswald")!important;cursor:pointer;transition:.2s;text-align:left}
+.j6-pb button small{display:block;font:500 12px var(--tx);color:var(--i2);margin-top:4px}
+.j6-pb button:hover{border-color:#fff}
+.j6-pb button.j6-sel{background:#fff;color:#0a0a0a!important}.j6-pb button.j6-sel small{color:#444}
+.j6-pres{grid-column:1/-1;display:none;color:#d4d4d4;font-size:15px;border-top:1px solid var(--ln);padding-top:16px}
+.j6-pres.j6-on{display:block}
+.j6-day{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.j6-dm{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--c1);border:1px solid var(--ln);border-radius:14px;padding:16px 18px;color:#fff!important;text-decoration:none!important;transition:.2s}
+.j6-dm:hover{border-color:rgba(255,255,255,.4)}
+.j6-dm b{font:600 17px var(--hd,"Oswald")}.j6-dm span{color:var(--i2);font-size:13px}
+.j6-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#fff;color:#0a0a0a;border-radius:20px;padding:26px 30px;margin:64px 0 20px}
+.j6-cta b{font:600 28px/1.05 var(--hd,"Oswald");text-transform:uppercase;display:block;margin-bottom:4px}
+.j6-cta a{background:#0a0a0a;color:#fff!important;text-decoration:none!important;font-weight:700;padding:14px 22px;border-radius:12px;white-space:nowrap}
+.m6-note{color:var(--i3);font-size:12px;margin:0 0 40px}
+.j6-rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.j6-rv.j6-in{opacity:1;transform:none}
+.j6-skel{min-height:200px;display:flex;align-items:center;justify-content:center;color:var(--i3)}
+@media (prefers-reduced-motion:reduce){.j6-rv{opacity:1;transform:none;transition:none}.j6-pane{animation:none}}
+@media (max-width:1000px){.j6-g-top,.j6-g-cmp,.j6-g2,.j6-g-h2h{grid-template-columns:1fr}.j6-facts{grid-template-columns:1fr 1fr}.j6-day{grid-template-columns:1fr}.j6-poll{grid-template-columns:1fr}.j6-kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.m6 .j6-w{padding:0 16px}.m6 .j6-sec{padding-top:44px}.m6 .j6-card{padding:18px;border-radius:16px}.m6-mini{display:none}.m6-tabs{justify-content:flex-start}.j6-vd{padding:22px}.j6-facts{grid-template-columns:1fr}.j6-fact{min-height:0}.j6-vr{grid-template-columns:1fr 92px;gap:8px 12px}.j6-vr .j6-trk{grid-column:1/-1;grid-row:2}.j6-top5 .j6-O{font-size:19px}.j6-top5{gap:5px}.j6-gk{grid-template-columns:1fr}.j6-hl{grid-template-columns:58px 1fr 70px 1fr;gap:8px;font-size:13px}.j6-pb{flex-direction:column}.j6-pb button{width:100%}.j6-cta{flex-direction:column;align-items:flex-start}.j6-bar3 small{display:none}.j6-bar3 div{padding:0 10px;min-width:46px}.j6-bar3 .j6-O{font-size:20px}.j6-tlr{grid-template-columns:92px 1fr 46px;gap:10px}.j6-fsum{grid-template-columns:1fr 1fr}.j6-cm{grid-template-columns:64px 1fr;}.j6-cm .j6-k{grid-column:1/-1;justify-content:flex-start}.j6-hs .j6-big{font-size:68px}.m6 .j6-hd{align-items:flex-start}}
+
+/* ---- крупнее и шире на компьютере ---- */
+@media (min-width:1100px){
+main#main>.mx-hero .wrap,main#main>.wrap.mx-head{max-width:1600px!important}
+.m6{font-size:17px}
+.m6 .j6-w{max-width:1600px}
+.m6 h2{font-size:clamp(36px,3vw,54px)!important}
+.m6 .j6-kick{font-size:13px}
+.m6 .j6-sub{font-size:18px!important;max-width:920px}
+.m6 .j6-card{padding:30px;border-radius:22px}
+.m6 .j6-hd h4{font-size:14px}
+.m6 .j6-muted{font-size:15px}
+.j6-seg button{font-size:15px!important;padding:9px 16px}
+.m6-tabs a{font-size:16px;padding:10px 16px}
+.m6-mini{font-size:17px}
+.m6-draft{font-size:13px}
+.j6-vd h3{font-size:clamp(40px,3.4vw,62px)}
+.j6-vd p.j6-lead{font-size:19px;max-width:720px}
+.j6-bar3{height:72px}.j6-bar3 .j6-O{font-size:32px}.j6-bar3 small{font-size:13px}
+.j6-rowlbl{font-size:15px}.j6-rowlbl b{font-size:19px}
+.j6-bar2{height:12px}
+.j6-kpi{padding:18px}.j6-kpi .j6-O{font-size:34px}.j6-kpi span{font-size:14px}
+.j6-tlr{grid-template-columns:160px 1fr 70px}.j6-tlr .j6-t{font-size:18px}.j6-tlr .j6-t small{font-size:13px}.j6-tlr .j6-tr{height:34px}.j6-tlr .j6-v{font-size:25px}
+.j6-top5 div{padding:16px 6px}.j6-top5 .j6-O{font-size:32px}.j6-top5 small{font-size:14px}
+.j6-heat{font-size:13px;grid-template-columns:30px repeat(7,1fr)}.j6-heat i{font-size:12px}.j6-heat .j6-ax{font-size:13px}
+.j6-vr{grid-template-columns:180px 1fr 150px;padding:18px 22px}.j6-vr .j6-l{font-size:21px}.j6-vr .j6-l small{font-size:14px}.j6-dl{font-size:27px}.j6-dl small{font-size:13px}
+.j6-leg{font-size:15px}
+.j6-fact{padding:24px;min-height:230px}.j6-fact .j6-O{font-size:52px}.j6-fact .j6-O small{font-size:22px}.j6-fact p{font-size:16px!important}.j6-tag{font-size:12px}.j6-tag img{width:20px;height:20px}
+.j6-radar text{font-size:14px}
+.j6-crow{grid-template-columns:90px 1fr 90px;padding:14px 0}.j6-crow .j6-v{font-size:25px}.j6-crow .j6-mid span{font-size:14px}.j6-dual{height:8px}
+.j6-th{font-size:19px}.m6 .j6-cr{width:28px;height:28px}
+.j6-chip{width:80px;padding:10px 4px}.j6-chip img{width:32px;height:32px}.j6-chip b{font-size:21px}.j6-chip small{font-size:12px}.j6-chip .j6-r{width:18px;height:18px;line-height:18px;font-size:10px}
+.j6-fsum div{font-size:14px;padding:12px 14px}.j6-fsum b{font-size:26px}
+.j6-chart text{font-size:13px}
+.j6-pl{font-size:17px;padding:11px 0;grid-template-columns:30px 28px 1fr auto}.j6-pl small{font-size:13px}.j6-pl .j6-bb b{font-size:22px}.j6-pl em{font-size:16px}
+.j6-gkc{padding:18px}.j6-gkc svg{width:72px;height:72px}.j6-gkc b{font-size:16px}.j6-gkc div{font-size:14px}
+.j6-g-h2h{grid-template-columns:400px 1fr}
+.j6-hs .j6-big{font-size:112px}.j6-hstat div{font-size:14px;padding:12px}.j6-hstat b{font-size:26px}
+.j6-hl{font-size:17px;grid-template-columns:100px 1fr 110px 1fr;padding:13px 0}.j6-hl .j6-d{font-size:15px}.j6-hl .j6-s{font-size:24px}
+.j6-cm{font-size:17px;grid-template-columns:110px 1fr 190px;padding:14px 18px}.j6-cm .j6-d{font-size:14px}.j6-cm .j6-d b{font-size:20px}.j6-cm .j6-k span{font-size:16px;min-width:50px;padding:5px 8px}
+.j6-diff{font-size:15px}
+.j6-poll{padding:36px}.j6-poll h3{font-size:42px}.j6-poll p{font-size:18px}.j6-pb button{font-size:20px!important;min-width:160px;padding:16px 20px}.j6-pb button small{font-size:14px}.j6-pres{font-size:17px}
+.j6-dm{padding:20px 22px}.j6-dm b{font-size:21px}.j6-dm span{font-size:15px}
+.j6-cta{padding:32px 36px}.j6-cta b{font-size:36px}.j6-cta a{font-size:17px;padding:16px 26px}
+.m6-note{font-size:13px}
+}
+.j6-tn{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;min-width:0}.j6-tn .j6-cr{width:22px;height:22px}
+.j6-sc{width:16px;height:16px;object-fit:contain;vertical-align:-3px;margin-right:6px}
+.j6-dmt{display:flex;flex-direction:column;gap:8px;font:600 17px var(--hd,"Oswald")}
+.j6-hl .j6-t2 .j6-tn{flex-direction:row-reverse}
+.j6-bar3 small .j6-tn{gap:4px}.j6-bar3 small .j6-cr{width:14px;height:14px}
+.j6-pb button .j6-tn .j6-cr{width:22px;height:22px}
+@media (min-width:1100px){.j6-dmt{font-size:20px}.j6-tn .j6-cr{width:26px;height:26px}.j6-sc{width:18px;height:18px}}
+.j6-seg button{display:inline-flex;align-items:center;gap:6px}.j6-sc{display:inline-block!important;margin:0!important}.j6-leg .j6-sc{margin-right:6px!important}
+@media (min-width:1100px){.j6-radar{max-width:600px}}
+
+/* --- production wrapper --- */
+html.mv6 main>section.fc-sec{display:none!important}
+html.mv6 .mx-head .lay-hero{display:none!important}
+html.mv6 .m6-draft{display:none}
+/* --- ближайшие матчи --- */
+.j6-tn{white-space:nowrap}
+.j6-upa{padding:18px 0 4px}
+.j6-upa .j6-uh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.j6-upa .j6-uh h4{font:700 12px var(--tx);letter-spacing:.14em;text-transform:uppercase;color:var(--i2);margin:0}
+.j6-upa .j6-uh a{color:var(--i2)!important;font-size:13px;text-decoration:none!important}
+.j6-ustrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:#3a3a3a transparent;overscroll-behavior-x:contain}
+.j6-uc{flex:0 0 auto;min-width:250px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--c1);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;color:#fff!important;text-decoration:none!important;scroll-snap-align:start;transition:border-color .2s,transform .2s}
+.j6-uc:hover{border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+.j6-uc.j6-cur{border-color:var(--y);box-shadow:inset 0 0 0 1px var(--y)}
+.j6-ut{display:flex;flex-direction:column;align-items:center;min-width:52px}
+.j6-ut b{font:600 18px var(--hd,"Oswald")}
+.j6-ut small{font-size:11px;color:var(--i3)}
+.j6-live{font:700 11px var(--tx);font-style:normal;background:#ef4444;color:#fff;border-radius:6px;padding:3px 6px}
+.j6-ur{display:flex;flex-direction:column;gap:6px;font:600 15px var(--hd,"Oswald");min-width:0}.j6-ur .j6-tn{overflow:hidden;text-overflow:ellipsis;display:flex}.j6-uc{grid-template-columns:auto minmax(0,1fr) auto}.m6-nav.j6-hasub .m6-mini{display:none}
+.j6-ur .j6-cr{width:20px;height:20px}
+.j6-up{display:flex;flex-direction:column;align-items:flex-end}
+.j6-up b{font:600 18px var(--hd,"Oswald");color:var(--y)}
+.j6-up small{font-size:10px;color:var(--i3);display:flex;align-items:center;gap:4px}
+.j6-up .j6-sc{width:12px;height:12px}
+/* B: в липком меню */
+.j6-ubtn{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--y);color:#0a0a0a!important;border:0;border-radius:999px;padding:9px 14px;font:700 14px var(--tx)!important;cursor:pointer}
+.j6-ubtn i{font-style:normal;transition:transform .2s}.j6-ubtn.j6-open i{transform:rotate(180deg)}
+.j6-udrop{position:absolute;left:0;right:0;top:100%;background:rgba(12,12,12,.98);border-bottom:1px solid var(--ln);box-shadow:0 20px 40px rgba(0,0,0,.5);display:none}
+.j6-udrop.j6-open{display:block;animation:m6f .25s ease}
+.j6-udrop .j6-uw{max-width:1272px;margin:0 auto;padding:0 44px}@media (min-width:1100px){.j6-udrop .j6-uw{max-width:1600px}}@media (max-width:640px){.j6-udrop .j6-uw{padding:0 16px}}
+.j6-udrop .j6-ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;padding:16px 0 18px;max-height:60vh;overflow:auto}
+.j6-udrop .j6-uc{min-width:0}
+/* C: боковая шторка */
+.m6.j6-utab{position:fixed;font-size:13px;right:0;top:50%;transform:translateY(-50%);z-index:40;writing-mode:vertical-rl;background:var(--y);color:#0a0a0a;border:0;border-radius:12px 0 0 12px;padding:16px 10px;font:700 13px var(--tx);letter-spacing:.06em;cursor:pointer;box-shadow:-6px 0 20px rgba(0,0,0,.4)}
+.j6-upanel{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);z-index:60;background:#0e0e0e;border-left:1px solid var(--ln);transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.j6-upanel.j6-open{transform:none}
+.j6-upanel header{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 10px;font:600 22px var(--hd,"Oswald")}
+.j6-upanel header button{background:var(--c2);border:0;color:#fff;border-radius:10px;width:36px;height:36px;font-size:18px;cursor:pointer}
+.j6-upanel .j6-ugrid{display:flex;flex-direction:column;gap:8px;padding:6px 18px 24px;overflow:auto}
+.j6-upanel .j6-uc{min-width:0}
+.j6-ushade{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:55;opacity:0;pointer-events:none;transition:opacity .3s}
+.j6-ushade.j6-open{opacity:1;pointer-events:auto}
+@media (max-width:640px){.j6-uc{min-width:230px}.j6-utab{padding:12px 8px;font-size:12px}}
+@media (min-width:1100px){.j6-uc{min-width:290px;padding:14px 16px}.j6-ur{font-size:17px}.j6-ur .j6-cr{width:24px;height:24px}.j6-ut b,.j6-up b{font-size:21px}}
