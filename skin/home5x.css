@@ -311,3 +311,8 @@ html:root:root #tools:not(#x) .tl5-l a:hover{color:#fff!important}
 html:root:root #tools:not(#x) .tl5-more{font:700 16px/1 var(--text);color:#0a0a0a!important;border-bottom:1px solid var(--gold);padding-bottom:4px;text-decoration:none}
 @media (max-width:1023px){.tl5-g{grid-template-columns:repeat(2,minmax(0,1fr))}#tools .tl5-h{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.tl5-g{grid-template-columns:minmax(0,1fr)}.tl5-g li{padding:22px 20px}}
+
+/* 01.12: тонкая палочка между «Хоккей» и «Футбол» в шапке главной (VSM) */
+html:root .hdr .seg{align-items:center}
+html:root .hdr .seg>a+a{position:relative;margin-left:16px}
+html:root .hdr .seg>a+a::before{content:"";position:absolute;left:-11px;top:50%;width:1px;height:16px;transform:translateY(-50%);background:rgba(255,255,255,.28);pointer-events:none}
