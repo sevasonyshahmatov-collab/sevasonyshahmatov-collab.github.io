@@ -183,7 +183,7 @@
 .j6-th span{display:flex;align-items:center;gap:8px}
 /* форма */
 .j6-g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.j6-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.j6-g2>*,.j6-g-top>*,.j6-g-cmp>*,.j6-g-h2h>*{min-width:0}.j6-chips{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#3a3a3a transparent;cursor:grab;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.j6-chips.j6-end{-webkit-mask-image:none;mask-image:none}.j6-chips.j6-drag{cursor:grabbing;scroll-snap-type:none}.j6-chips::-webkit-scrollbar{height:6px}.j6-chips::-webkit-scrollbar-thumb{background:#3a3a3a;border-radius:3px}.j6-chip{scroll-snap-align:start;user-select:none}.j6-chip img{pointer-events:none}
 .j6-chip{flex:0 0 auto;width:66px;border-radius:12px;padding:8px 4px 8px;text-align:center;background:var(--c2);position:relative;border:1px solid transparent}
 .j6-chip img{width:26px;height:26px;display:block;margin:0 auto 4px}
 .j6-chip b{display:block;font:600 17px var(--hd,"Oswald")}
@@ -477,7 +477,7 @@ const formP=()=>{const one=(t,gs,slug)=>{let g=gs.filter(x=>FV==='all'||(FV==='h
  const L={W:'В',WO:'В',O:'ОТ',L:'П'};return `<div><div class="j6-th"><span><img class="j6-cr" src="${em(slug)}" alt="">${t.name}</span><span class="j6-muted" style="font:500 13px var(--tx)">${s.w} побед из ${s.n}</span></div>
  <div class="j6-chips">${g.slice().reverse().map(x=>{const r=res(x);return `<div class="j6-chip j6-${r==='WO'?'W':r} ${x.h?'j6-home':''}" title="${x.h?t.name+' — '+nm(x.o):nm(x.o)+' — '+t.name}, ${dd(x.d)}"><span class="j6-r">${L[r]}</span><img src="${em(x.o)}" alt="" loading="lazy"><b>${x.gf}:${x.ga}</b><small>${dd(x.d)}${x.x?' · '+x.x:''}</small></div>`}).join('')||'<span class="j6-muted">Нет матчей</span>'}</div>
  <div class="j6-fsum"><div><b>${s.pts}</b>очков</div><div><b>${nf(s.gf)}</b>забивают</div><div><b>${nf(s.ga)}</b>пропускают</div><div><b>${pc(s.o55)}</b>тотал 5,5+</div></div></div>`};
- $('#p-form').innerHTML=one(H,HG,M.h)+one(A,AG,M.a);$('#p-form').classList.remove('j6-pane');void $('#p-form').offsetWidth;$('#p-form').classList.add('j6-pane')};
+ $('#p-form').innerHTML=one(H,HG,M.h)+one(A,AG,M.a);$$('#p-form .j6-chips').forEach(c=>{const upd=()=>c.classList.toggle('j6-end',c.scrollLeft+c.clientWidth>=c.scrollWidth-4);upd();c.addEventListener('scroll',upd,{passive:true});let x0=null,s0=0;c.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;x0=e.clientX;s0=c.scrollLeft;c.classList.add('j6-drag')});addEventListener('pointermove',e=>{if(x0!==null)c.scrollLeft=s0-(e.clientX-x0)});addEventListener('pointerup',()=>{x0=null;c.classList.remove('j6-drag')})});$('#p-form').classList.remove('j6-pane');void $('#p-form').offsetWidth;$('#p-form').classList.add('j6-pane')};
 // график
 R.ch=v=>{const ser=gs=>{let c=0,gf=0;return gs.map((g,i)=>{if(v==='pts')c+=pts(g);else if(v==='gd')c+=g.gf-g.ga;else{gf+=g.gf;c=gf/(i+1)}return c})};
  const s1=ser(HG),s2=ser(AG),all=[...s1,...s2,0];let mn=Math.min(...all),mx=Math.max(...all);if(mx===mn)mx=mn+1;const n=Math.max(s1.length,s2.length);
