@@ -1,6 +1,7 @@
 (()=>{'use strict';
  const slug=location.pathname.split('/').filter(Boolean).pop();if(!['ahl','vhl','portugal'].includes(slug))return;
- const clubHref=id=>`/${slug==='portugal'?'football':'hockey'}/${slug}/club.html?id=${encodeURIComponent(id)}`;
+ const slugify=n=>{const m={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};return [...String(n).toLowerCase()].map(c=>m[c]??c).join('').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')};
+ const clubHref=id=>`/${slug==='portugal'?'football':'hockey'}/${slug}/${slugify(teams[String(id)]?.name||'team')}-${encodeURIComponent(id)}/`;
  const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
  const cfg={ahl:{logo:'https://theahl.com/wp-content/uploads/sites/3/2024/09/cropped-AHL_Primary22.png',games:72},vhl:{logo:'https://www.vhlru.ru/bitrix/templates/vhl_new/static/img/vhl-logo-2.svg',games:58},portugal:{logo:'/assets/lg/portugal.svg',games:34}}[slug];
  const em=t=>t?.logo?`<img class="em" src="${esc(t.logo)}" alt="" width="32" height="32" loading="lazy">`:'';
