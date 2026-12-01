@@ -10,30 +10,6 @@
   }
   /* быстрый переход к футболу по наведению на бренд и кнопка возврата в хоккейном разделе */
   function navigation() {
-    var logo = document.querySelector('header.hd .logo');
-    if (logo && !logo.querySelector('.h5-football')) {
-      var football = document.createElement('a');
-      football.className = 'h5-football';
-      football.href = '/football/';
-      football.textContent = 'Футбол';
-      football.setAttribute('aria-label', 'Перейти к футболу');
-      logo.appendChild(football);
-    }
-
-    var homeBrand = document.querySelector('header.hdr .brand');
-    if (homeBrand && !homeBrand.parentNode.classList.contains('h5-brand-wrap')) {
-      var brandWrap = document.createElement('span');
-      brandWrap.className = 'h5-brand-wrap';
-      homeBrand.parentNode.insertBefore(brandWrap, homeBrand);
-      brandWrap.appendChild(homeBrand);
-      var homeFootball = document.createElement('a');
-      homeFootball.className = 'h5-football h5-football-home';
-      homeFootball.href = '/football/';
-      homeFootball.textContent = 'Футбол';
-      homeFootball.setAttribute('aria-label', 'Перейти к футболу');
-      brandWrap.appendChild(homeFootball);
-    }
-
     if (document.body && document.body.dataset.field === 'hockey' && !document.getElementById('h5-back')) {
       var back = document.createElement('button');
       back.id = 'h5-back';
