@@ -316,3 +316,13 @@ html:root:root #tools:not(#x) .tl5-more{font:700 16px/1 var(--text);color:#0a0a0
 html:root .hdr .seg{align-items:center}
 html:root .hdr .seg>a+a{position:relative;margin-left:16px}
 html:root .hdr .seg>a+a::before{content:"";position:absolute;left:-11px;top:50%;width:1px;height:16px;transform:translateY(-50%);background:rgba(255,255,255,.28);pointer-events:none}
+
+/* 01.12: на главной вместо логотипа JARVIS — крупный «ХОККЕЙ | ФУТБОЛ» (VSM, черновик draft/v5/home-header.html). Внутри разделов шапка прежняя */
+@media (min-width:761px){
+ html:root body header.hdr:not(#x) .brand{display:none!important}
+ html:root body header.hdr:not(#x) .seg{margin-left:0!important;gap:0!important}
+ html:root body header.hdr:not(#x) .seg>a{font:600 clamp(22px,1.9vw,30px)/1 var(--head)!important;letter-spacing:.04em;text-transform:uppercase;color:#fff!important;padding:6px 0!important}
+ html:root body header.hdr:not(#x) .seg>a:hover{color:var(--gold2)!important}
+ html:root body header.hdr:not(#x) .seg>a+a{margin-left:44px!important}
+ html:root body header.hdr:not(#x) .seg>a+a::before{left:-23px!important;height:26px!important;background:rgba(255,255,255,.35)!important}
+}
