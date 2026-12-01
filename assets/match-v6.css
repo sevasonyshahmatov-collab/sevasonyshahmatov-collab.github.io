@@ -247,6 +247,7 @@ main#main>.mx-hero .wrap,main#main>.wrap.mx-head{max-width:1600px!important}
 /* --- production wrapper --- */
 html.mv6 main>section.fc-sec{display:none!important}
 html.mv6 .mx-head .lay-hero{display:none!important}
+html.mv6 .gr-cta{display:none!important}
 html.mv6 .m6-draft{display:none}
 /* --- ближайшие матчи --- */
 .j6-tn{white-space:nowrap}
