@@ -37,3 +37,24 @@
 })();
 /* Яндекс Метрика + согласие (01.12): общий загрузчик, переживает перегенерацию страниц */
 (function(){try{if(!document.querySelector('script[src*="consent.js"]')){var c=document.createElement('script');c.async=true;c.src='/draft/assets/consent.js?v=2';document.head.appendChild(c)}}catch(e){}})();
+/* 18+, «Прогнозы не гарантируют результат», политика и «Настройки cookies» в собственном подвале главной (footer.foot, 01.12).
+   Делаем здесь, а не в index.html, — переживает перегенерацию страниц ботом. Подвал footer5.js (.jvf) рисует это сам. */
+(function(){
+  var PRIV='/draft/privacy.html';
+  function css(){if(document.getElementById('jv18css'))return;var st=document.createElement('style');st.id='jv18css';
+    st.textContent='.jv18w{display:flex!important;align-items:center;gap:14px;margin:0!important}.jv18{flex:none;display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;border:3px solid #e5484d;color:#e5484d;font:800 17px/1 var(--display,Oswald,Arial,sans-serif);letter-spacing:-.02em}.jv18w>span:last-child{font-size:15px;line-height:1.45}.jv18w b{font-weight:800}';
+    document.head.appendChild(st);}
+  function run(){
+    var f=document.querySelector('footer.foot');if(!f||f.querySelector('.jv18'))return;css();
+    var ps=f.querySelectorAll('p'),p=null;for(var i=0;i<ps.length;i++){if(/18\+/.test(ps[i].textContent)){p=ps[i];break}}
+    var w=document.createElement('p');w.className='jv18w';
+    w.innerHTML='<span class="jv18" role="img" aria-label="Только для лиц старше 18 лет">18+</span><span><b>Прогнозы не гарантируют результат.</b> Это аналитика, а не призыв делать ставки. Сайт только для совершеннолетних.</span>';
+    if(p)p.replaceWith(w);else{var r=f.querySelector('.foot-row>div')||f.querySelector('.wrap')||f;r.insertBefore(w,r.firstChild)}
+    var nav=f.querySelector('nav');if(!nav)return;
+    var pl=nav.querySelector('a[href*="privacy"]');
+    if(pl){pl.setAttribute('href',PRIV);pl.textContent='Политика конфиденциальности'}
+    else{pl=document.createElement('a');pl.href=PRIV;pl.textContent='Политика конфиденциальности';nav.appendChild(pl)}
+    if(!nav.querySelector('[data-consent-reset]')){var c=document.createElement('a');c.href=PRIV+'#p3';c.textContent='Настройки cookies';c.setAttribute('data-consent-reset','');c.hidden=!window.JV_CONSENT_ON;nav.appendChild(c)}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
