@@ -125,6 +125,7 @@ const CARET='<svg class="cr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 
 const col=(x,cur)=>`<div class="gcol"><a class="gch" href="${esc(U(x[2]))}"${cur===x[0]?' aria-current="page"':''}>${/^(khl|nhl)$/.test(x[0])?`<span class="gli" aria-hidden="true"><img src="${esc(U('assets/lg/'+x[0]+'.webp'))}" alt=""></span>`:''}${esc(x[1])}</a>${x[3].map(y=>`<a href="${esc(U(y[2]))}">${esc(y[1])}</a>`).join('')}</div>`;
 const top=(s,cur)=>{if(!s[3])return link(s,cur);const cols=s[3].filter(x=>x[3]),rest=s[3].filter(x=>!x[3]);
   return `<div class="gdd${inG(s,cur)?' on':''}"><a href="${esc(U(s[2]))}" aria-haspopup="true"${inG(s,cur)?' aria-current="true"':''}>${esc(s[1])}${CARET}</a><div class="gdd-m${cols.length?' wide':''}${!cols.length&&rest.length>5?' grid':''}">${cols.length?`<div class="gcols">${cols.map(x=>col(x,cur)).join('')}</div>`:''}${rest.map(x=>link(x,cur)).join('')}</div></div>`};
+const USER='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
 const STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/></svg>';
 const TG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 3.2 2.9 10.4c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5ZM8.3 13.2l9.6-6c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4-1.6-5Z"/></svg>';
 
@@ -145,17 +146,24 @@ hd.innerHTML=`<div class="wrap hdrow">
     <a href="${esc(U('football/index.html'))}"${sport==='football'?' aria-current="true"':''}>Футбол</a>
   </nav>
   ${sec?`<nav class="gnav" aria-label="Разделы сайта">${sec.map(s=>top(s,act)).join('')}</nav>`:'<span class="gnav-sp"></span>'}
-  <a class="hd-me" href="${esc(U('me/index.html'))}"${file==='index.html'&&dir==='me'?' aria-current="page"':''} title="Мой JARVIS — избранные клубы">${STAR}<span>Мой JARVIS</span></a>
+  <button type="button" class="hd-me hd-acc" aria-disabled="true" title="Мой аккаунт — скоро">${USER}<span>Мой аккаунт</span></button>
   <button type="button" class="sbtn" aria-label="Поиск по сайту" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/> <path d="M21 21l-6 -6"/></svg><span class="sb-t">Поиск</span><kbd aria-hidden="true">/</kbd></button>
   <a class="btn btn-tg" href="https://t.me/jarvibet" target="_blank" rel="noopener" aria-label="Получать прогнозы в Telegram — бесплатно">${TG}<span>Получать прогнозы<span class="tl"> — бесплатно</span></span></a>
   <button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mpanel"><span class="mi" aria-hidden="true"></span><span class="mt">Меню</span></button>
 </div>
-<div class="mpanel" id="mpanel" hidden>${mseg}<a class="mme" href="${esc(U('me/index.html'))}">${STAR}<span>Мой JARVIS</span></a><button type="button" class="msearch" id="msearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/> <path d="M21 21l-6 -6"/></svg><span>Поиск: клуб, игрок, матч</span></button>${panel}<a class="mtg" href="https://t.me/jarvibet" target="_blank" rel="noopener">${TG}<span>Получать прогнозы — бесплатно</span></a></div>`;
+<div class="mpanel" id="mpanel" hidden>${mseg}<button type="button" class="mme hd-acc" aria-disabled="true">${USER}<span>Мой аккаунт</span><small class="acc-soon">скоро</small></button><button type="button" class="msearch" id="msearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/> <path d="M21 21l-6 -6"/></svg><span>Поиск: клуб, игрок, матч</span></button>${panel}<a class="mtg" href="https://t.me/jarvibet" target="_blank" rel="noopener">${TG}<span>Получать прогнозы — бесплатно</span></a></div>`;
 /* на телефоне в шапке место отдано кнопке подписки: переключатель спорта и поиск живут в меню */
 /* шапка всегда в одну строку (09.11: на 1440–1920 px кнопка уезжала за край): если не влезает — компактнее по шагам, в крайнем случае пункты в «Меню» */
 {const row=hd.querySelector('.hdrow'),L=['hd-c1','hd-c2','hd-c3'];
  const fit=()=>{if(!row)return;row.classList.remove(...L);if(innerWidth<=1100)return;for(const c of L){if(row.scrollWidth<=row.clientWidth+1)break;row.classList.add(c)}};
  fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit)}
+/* «Мой аккаунт»: личный кабинет в разработке — никуда не ведёт, показывает подсказку */
+{let tt=null,tm=0;const say=b=>{if(!tt){tt=document.createElement('div');tt.className='acc-tip';tt.setAttribute('role','status');tt.setAttribute('aria-live','polite');document.body.appendChild(tt)}
+ tt.innerHTML='<b>Личный кабинет скоро</b><span>Аккаунт пока недоступен — он в разработке. Здесь будут ваши избранные клубы, купоны и настройки.</span>';
+ const r=b.getBoundingClientRect(),w=Math.min(320,innerWidth-24);tt.style.width=w+'px';tt.style.left=Math.max(12,Math.min(r.right-w,innerWidth-w-12))+'px';tt.style.top=(r.bottom+10)+'px';
+ tt.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>tt.classList.remove('on'),3500)};
+ hd.querySelectorAll('.hd-acc').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();say(b)}));
+ addEventListener('scroll',()=>{if(tt)tt.classList.remove('on')},{passive:true})}
 {const ms=document.getElementById('msearch');if(ms)ms.addEventListener('click',()=>{const sb=hd.querySelector('.sbtn');if(sb){document.getElementById('mbtn').click();sb.click()}})}
 
 /* выпадающие группы — на сенсорных экранах первое касание открывает список */

@@ -292,3 +292,22 @@ html:root:root #honest-stats:not(#x) .hst5-more{font:700 16px/1 var(--text);colo
 .hdr .sbtn svg{width:20px;height:20px}
 .hdr .sbtn :is(kbd,.sb-t){display:none}
 @media(max-width:809px){.hdr .sbtn{margin-left:auto}.hdr .sbtn~.burger{margin-left:0}}
+
+/* ══ «Разберите матч сами» (01.12): светлый блок инструментов вместо «Честной статистики» ══ */
+html:root:root #tools:not(#x){background:#f5f3ee!important;color:#121212!important;border-top:0!important}
+#tools .tl5-h{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 48px}
+html:root:root #tools:not(#x) :is(.h2,h2){color:#0a0a0a!important}
+html:root:root #tools:not(#x) .tag{color:#5c5c5c!important}
+#tools .tl5-sub{margin:0;max-width:24em;font:500 17px/1.5 var(--text);color:#454545}
+.tl5-g{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tl5-g li{display:flex;flex-direction:column;gap:12px;padding:30px 28px 28px;border-radius:24px;background:#0f0f0f;border:1px solid #0f0f0f;color:#c4c4c4}
+.tl5-g .n{margin:0;font:700 14px/1 var(--head);letter-spacing:.08em;color:var(--gold2)}
+html:root:root #tools:not(#x) .tl5-g h3{margin:0;font:700 clamp(22px,1.8vw,28px)/1.1 var(--head);color:#fff!important;text-transform:uppercase}
+.tl5-g li>p:not(.n):not(.tl5-l){margin:0;font:500 15px/1.5 var(--text);color:#c4c4c4}
+.tl5-l{margin:auto 0 0!important;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);display:flex;gap:20px;flex-wrap:wrap}
+html:root:root #tools:not(#x) .tl5-l a{font:700 15px/1 var(--text);color:var(--gold2)!important;text-decoration:none}
+html:root:root #tools:not(#x) .tl5-l a:hover{color:#fff!important}
+.tl5-f{margin:32px 0 0}
+html:root:root #tools:not(#x) .tl5-more{font:700 16px/1 var(--text);color:#0a0a0a!important;border-bottom:1px solid var(--gold);padding-bottom:4px;text-decoration:none}
+@media (max-width:1023px){.tl5-g{grid-template-columns:repeat(2,minmax(0,1fr))}#tools .tl5-h{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.tl5-g{grid-template-columns:minmax(0,1fr)}.tl5-g li{padding:22px 20px}}

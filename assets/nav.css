@@ -635,3 +635,12 @@ html[data-bg="n"] body::before{animation:none!important;transform:none!important
 /* 19.11 владелец: «голографические вставки статичными». Вместе с ними замирает свет фона главной (лучи, пятна, пыль):
    покачивание размытых пятен под голограммой перерисовывало весь первый экран каждый кадр (12 → 60 кадров/с на офисном ПК) */
 .hm-bg *,.hm-bg *::before,.hm-bg *::after{animation:none!important}
+
+/* «Мой аккаунт» (01.12): кнопка-заглушка личного кабинета */
+.hd button.hd-acc,.mpanel button.hd-acc{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.hd button.hd-me{font:600 16px/1 var(--display)}
+.mpanel button.mme{display:flex;align-items:center;width:100%;text-align:left;background:none;border:0;color:inherit}
+.mpanel .acc-soon{margin-left:auto;font:700 11px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:6px;background:rgba(217,178,95,.16);color:#d9b25f}
+.acc-tip{position:fixed;z-index:1000;display:grid;gap:6px;padding:14px 16px;border-radius:12px;background:#111;color:#e6e6e6;border:1px solid rgba(217,178,95,.45);box-shadow:0 12px 32px rgba(0,0,0,.45);font:500 14px/1.45 var(--display,system-ui),system-ui,sans-serif;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.acc-tip b{color:#fff;font-weight:700;font-size:15px}
+.acc-tip.on{opacity:1;transform:none}
