@@ -50,12 +50,14 @@
     return {total: total, missingOdds: missingOdds};
   }
 
-  fetch('/draft/results-sync/results.json', {cache: 'no-cache'}).then(function (r) { return r.json(); }).then(draw).catch(function () {
+  fetch('/data/results.json', {cache: 'no-cache'}).then(function (r) { return r.json(); }).then(draw).catch(function () {
     $('list').replaceChildren(el('li', 'st-empty', 'Не удалось загрузить итоги. Обновите страницу чуть позже.'));
     $('cap').textContent = 'нет данных';
   });
 
+  var EM = {};
   function draw(J) {
+    (J.picks || []).forEach(function (x) { [x].concat(x.legs || []).forEach(function (g) { if (g.h && g.he) EM[g.h] = EM[g.h] || g.he; if (g.a && g.ae) EM[g.a] = EM[g.a] || g.ae; }); });
     var all = (J.picks || []).filter(function (x) { return SPORT === 'all' || x.sport === SPORT; }).sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : b.id - a.id; });
     var done = all.filter(function (x) { return x.r === 'w' || x.r === 'l' || x.r === 'p'; });
     var T = agg(done);
@@ -175,7 +177,7 @@
     filt.append(g1, g2, g3, g4, sums);
     filt.after(selection);
     var RES = {w: ['Зашло', '✓'], l: ['Не зашло', '✕'], p: ['Возврат', '↺']};
-    var crest = function (src) { var i = el('img'); i.src = '/' + src; i.alt = ''; i.width = i.height = 24; i.loading = 'lazy'; i.onerror = function () { i.style.visibility = 'hidden'; }; return i; };
+    var crest = function (src, px) { var i = el('img'); i.src = '/' + src; i.alt = ''; i.width = i.height = px || 24; i.loading = 'lazy'; i.onerror = function () { i.style.visibility = 'hidden'; }; return i; };
     function row(x) {
       var li = el('li', 'st-row r-' + (x.r || 'n'));
       var when = el('p', 'st-when'); when.append(el('b', '', dday(x.d)), el('span', '', LG[x.lg] || ''));
@@ -183,7 +185,10 @@
       if (x.kind === 'express') {
         var det = el('details', 'st-exp'), sm = el('summary', '', x.bet || (kindOf(x) === 'double' ? 'Двойник' : 'Экспресс'));
         det.append(sm); var ul = el('ul');
-        (x.legs || []).forEach(function (g) { var l = el('li'); l.append(el('b', '', g.h + ' — ' + g.a + (g.sc ? ' · ' + g.sc : '')), el('span', '', g.bet + (g.kef ? ' · ' + dec(g.kef, 2) : '') + (g.r === 'w' ? ' ✓' : g.r === 'l' ? ' ✕' : g.r === 'p' ? ' ↺ возврат' : ''))); ul.append(l); });
+        (x.legs || []).forEach(function (g) { var l = el('li'), b = el('b', 'st-lt'), he = g.he || EM[g.h], ae = g.ae || EM[g.a];   /* 02.12: эмблемы и у событий экспресса */
+          if (he) b.append(crest(he, 20)); b.append(el('span', '', g.h), el('i', '', '—'));
+          if (ae) b.append(crest(ae, 20)); b.append(el('span', '', g.a)); if (g.sc) b.append(el('em', '', '· ' + g.sc));
+          l.append(b, el('span', '', g.bet + (g.kef ? ' · ' + dec(g.kef, 2) : '') + (g.r === 'w' ? ' ✓' : g.r === 'l' ? ' ✕' : g.r === 'p' ? ' ↺ возврат' : ''))); ul.append(l); });
         det.append(ul); mid.append(det);
       } else {
         var tm = el('p', 'st-tm');
