@@ -11,6 +11,8 @@ published.json рассчитанные прогнозы, которых ещё 
 --check — только показать, что будет добавлено, ничего не записывая.
 """
 import json, sys, os, datetime, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import express_sync
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -99,11 +101,15 @@ def main():
     for p in add + settle:
         print(('+ ' if p in add else '= ') + '%s %s — %s: %s %s → %s %s' % (
             p['d'], p['h'], p['a'], p['bet'], p['kef'], p['r'], p['sc']))
-    if not add and not settle:
+    picks.extend(add)
+    try:
+        exn = express_sync.sync(picks)
+    except Exception as e:   # экспрессы не должны ломать догрузку ординаров
+        print('экспрессы: ошибка', e); exn = 0
+    if not add and not settle and not exn:
         print('нечего добавлять'); return
     if check:
         return
-    picks.extend(add)
     picks.sort(key=lambda p: p['d'], reverse=True)
     res['sum'] = summary(picks, res['sum'], len(settle))
     res['built'] = datetime.datetime.now(datetime.timezone.utc).astimezone(
@@ -116,7 +122,7 @@ def main():
     lite = {'built': res['built'], 'since': res['since'], 'sum': res['sum'], 'last_day': ld,
             'last': [p for p in done if day(p) == ld], 'recent': done[:20]}
     open(P('data', 'results-lite.js'), 'w', encoding='utf-8').write('window.__RESLITE=' + dump(lite) + ';\n')
-    print('записано: добавлено %d, рассчитано %d' % (len(add), len(settle)))
+    print('записано: ординаров +%d, рассчитано %d, экспрессы: изменений %d' % (len(add), len(settle), exn))
 
 
 if __name__ == '__main__':
