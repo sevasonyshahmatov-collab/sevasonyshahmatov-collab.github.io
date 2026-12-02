@@ -301,4 +301,4 @@ window.JVPair=function(a,b,da,db){
   return [ca?toh(ca):da,cb?toh(cb):db]};
 /*jv-grow*/(function(){try{var c=document.currentScript&&document.currentScript.src;if(!c||document.getElementById("jv-grow"))return;var e=document.createElement("script");e.id="jv-grow";e.defer=true;e.src=c.replace(/nav\.js(\?.*)?$/,"grow/grow.js?v=11262125");document.head.appendChild(e)}catch(x){}})();
 /* Яндекс Метрика + согласие (01.12): общий загрузчик, переживает перегенерацию страниц */
-(function(){try{if(!document.querySelector('script[src*="consent.js"]')){var c=document.createElement('script');c.async=true;c.src='/assets/consent.js?v=3';document.head.appendChild(c)}}catch(e){}})();
+(function(){try{if(!document.querySelector('script[src*="consent.js"]')){var c=document.createElement('script');c.async=true;c.src='/assets/consent.js?v=4';document.head.appendChild(c)}}catch(e){}})();

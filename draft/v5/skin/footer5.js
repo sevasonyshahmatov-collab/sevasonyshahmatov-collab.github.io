@@ -37,7 +37,7 @@ if(keep){keep.className='jvf-note';f.querySelector('.jvf-slot').replaceWith(keep
 {const cr=document.getElementById('lccredit');if(cr){cr.removeAttribute('id');cr.className='jvf-credit';const b=f.querySelector('.jvf-bot');if(b)b.after(cr);else f.appendChild(cr)}}
 if(old)old.replaceWith(f);else document.body.appendChild(f);
 /* документы и согласие на cookies (24.11): consent.js сам решает, показывать ли плашку (есть номер счётчика Метрики) */
-try{if(!document.querySelector('script[src*="consent.js"]')){const c=document.createElement('script');c.src='/draft/assets/consent.js?v=3';c.onload=()=>{if(window.JV_CONSENT_ON){const r=f.querySelector('[data-consent-reset]');if(r)r.hidden=false}};document.head.appendChild(c)}}catch(e){}
+try{if(!document.querySelector('script[src*="consent.js"]')){const c=document.createElement('script');c.src='/draft/assets/consent.js?v=4';c.onload=()=>{if(window.JV_CONSENT_ON){const r=f.querySelector('[data-consent-reset]');if(r)r.hidden=false}};document.head.appendChild(c)}}catch(e){}
 /* «Что дальше» в конце страниц лиг, трендов, игроков, клубов и итогов (14.11, п. 8). Не нужен на главной, в разделах
    Хоккей / Футбол, «Матчах дня», «Прогнозе на сегодня» и на странице матча — там свой следующий шаг */
 {const pth=location.pathname,fl=pth.split('/').pop()||'index.html',sp=document.documentElement.dataset.sport||'';

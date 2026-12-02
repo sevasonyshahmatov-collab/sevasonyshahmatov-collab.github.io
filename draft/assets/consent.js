@@ -50,31 +50,35 @@ function log(t){
 }
 
 /* ---------- загрузка счётчика ---------- */
-let loaded=false;const pending=[];
+let loaded=false,ready=false;const pending=[];
+/* 02.12: цели, вызванные при открытии страницы (match_open), уходили раньше первого просмотра и Метрика их теряла.
+   Теперь цели ждут, пока счётчик запустится и отправит просмотр (событие yacounterNNNinited), и только потом уходят. */
+function flush(why){if(ready)return;ready=true;log('счётчик готов ('+why+')');setTimeout(()=>{while(pending.length)send.apply(null,pending.shift())},why==='inited'?400:0)}
 function loadYM(){
  if(loaded)return;loaded=true;
  if(REAL){
+  document.addEventListener('yacounter'+YM_ID+'inited',()=>flush('inited'),{once:true});
   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
    for(var j=0;j<e.scripts.length;j++){if(e.scripts[j].src===r)return}
    k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id='+YM_ID,'ym');
-  window.ym(+YM_ID,'init',{ssr:true,clickmap:true,trackLinks:true,accurateTrackBounce:true,trackHash:true,webvisor:WEBVISOR,ecommerce:false});
- }
+  window.ym(+YM_ID,'init',{ssr:true,clickmap:true,trackLinks:true,accurateTrackBounce:true,trackHash:true,webvisor:WEBVISOR,ecommerce:false,triggerEvent:true});
+  setTimeout(()=>flush('по таймеру'),6000);   /* запас, если событие не пришло */
+ }else flush('заглушка');
  log('счётчик запущен: вебвизор, карта кликов, внешние ссылки, точный отказ, хеши'+(REAL?'':' (заглушка — данные никуда не уходят)'));
- while(pending.length)send.apply(null,pending.shift());
 }
 function send(name,params){
  if(REAL&&window.ym)window.ym(+YM_ID,'reachGoal',name,params);
  log('цель '+name+(params?' '+JSON.stringify(params):''));
 }
-/* цель: если согласия ещё нет, ждёт его в очереди этой страницы */
-function goal(name,params){if(loaded)send(name,params);else{pending.push([name,params]);log('в очереди до согласия: '+name)}}
+/* цель: ждёт согласия и запуска счётчика */
+function goal(name,params,atLoad){if(ready||loaded&&!atLoad)send(name,params);else{pending.push([name,params]);log((loaded?'ждёт запуска счётчика: ':'в очереди до согласия: ')+name)}}
 window.jvGoal=goal;
 
 /* ---------- цели ---------- */
 /* 1. страница матча / прогноза */
 (()=>{const p=location.pathname.replace(/^\/draft\/v\d+/,'').replace(/^\/draft/,'');
  const m=p.match(/^\/([a-z0-9]+(?:\/[a-z0-9]+)?)\/(\d{4}-\d{2}-\d{2})-([a-z0-9-]+?)(?:\.html|\/(?:index\.html)?)?$/);
- if(m)goal('match_open',{league:m[1],kind:m[1]==='prognozy'?'forecast':'match',date:m[2]});
+ if(m)goal('match_open',{league:m[1],kind:m[1]==='prognozy'?'forecast':'match',date:m[2]},true);
 })();
 /* 2. клики: Telegram и переключатель вида спорта */
 const done=new WeakMap();
@@ -122,6 +126,6 @@ const go=()=>{const v=get();showReset();setTimeout(showReset,1500);if(v==='y')lo
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-consent-reset]');if(!a)return;e.preventDefault();
  try{localStorage.removeItem(K)}catch(x){}
  if(loaded&&REAL){location.reload();return}
- loaded=false;banner()});
+ loaded=false;ready=false;banner()});
 if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
 })();

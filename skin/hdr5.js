@@ -43,7 +43,7 @@
   setTimeout(function () { order(); navigation(); }, 1600); // шапку разделов дорисовывает nav.js
 })();
 /* Яндекс Метрика + согласие (01.12): общий загрузчик, переживает перегенерацию страниц (главная и лиги без nav.js) */
-(function(){try{if(!document.querySelector('script[src*="consent.js"]')){var c=document.createElement('script');c.async=true;c.src='/assets/consent.js?v=3';document.head.appendChild(c)}}catch(e){}})();
+(function(){try{if(!document.querySelector('script[src*="consent.js"]')){var c=document.createElement('script');c.async=true;c.src='/assets/consent.js?v=4';document.head.appendChild(c)}}catch(e){}})();
 /* 18+, «Прогнозы не гарантируют результат», политика и «Настройки cookies» в собственном подвале главной (footer.foot, 01.12).
    Делаем здесь, а не в index.html, — переживает перегенерацию страниц ботом. Подвал footer5.js (.jvf) рисует это сам. */
 (function(){
