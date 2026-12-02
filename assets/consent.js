@@ -103,19 +103,33 @@ document.addEventListener('click',onClick,true);
 document.addEventListener('auxclick',e=>{if(e.button===1)onClick(e)},true);
 
 /* ---------- плашка согласия ---------- */
-const css=`.jvc{position:fixed;z-index:9000;left:50%;bottom:16px;transform:translateX(-50%);width:min(640px,calc(100% - 24px));display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;
- padding:14px 16px;border-radius:14px;background:rgba(10,16,30,.96);color:#eef3ff;box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 0 0 1px rgba(160,190,255,.16);font:500 14px/1.45 var(--text,system-ui)}
-.jvc p{margin:0;flex:1 1 300px}.jvc a{color:#fff;text-decoration:underline;text-underline-offset:3px}
-.jvc div{display:flex;gap:8px;flex:none}
-.jvc button{border:0;border-radius:10px;padding:10px 16px;font:700 14px/1 var(--text,system-ui);cursor:pointer}
-.jvc .y{background:#ffcc33;color:#111}.jvc .n{background:rgba(160,190,255,.14);color:#eef3ff}
-.jvc button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media (max-width:760px){.jvc{bottom:calc(76px + env(safe-area-inset-bottom))}.jvc div{width:100%}.jvc button{flex:1}}`;
+const css=`.jvc{--jvc-gold:#d9b25f;--jvc-gold2:#f3d98f;position:fixed;z-index:9000;left:50%;bottom:20px;transform:translateX(-50%);width:min(820px,calc(100% - 32px));box-sizing:border-box;
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 28px;padding:22px 24px 22px 28px;border-radius:24px;
+ background:#0f0f0f;color:#c4c4c4;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 60px -18px rgba(0,0,0,.6),0 2px 8px rgba(0,0,0,.25);
+ font:500 15px/1.5 var(--text,"JV Text","Helvetica Neue",Arial,sans-serif);-webkit-font-smoothing:antialiased;animation:jvc-in .45s cubic-bezier(.2,.8,.2,1) both}
+.jvc::before{content:"";position:absolute;left:28px;right:28px;top:-1px;height:1px;background:linear-gradient(90deg,var(--jvc-gold),rgba(217,178,95,0))}
+.jvc *{box-sizing:border-box}
+.jvc .t{min-width:0}
+.jvc .k{display:block;margin:0 0 6px;font:700 12px/1 var(--text,"JV Text","Helvetica Neue",Arial,sans-serif);letter-spacing:.22em;text-transform:uppercase;color:var(--jvc-gold2)}
+.jvc p{margin:0;color:#c4c4c4;font:inherit}
+.jvc a{color:#fff!important;text-decoration:none;border-bottom:1px solid var(--jvc-gold);padding-bottom:1px;transition:color .2s}
+.jvc a:hover{color:var(--jvc-gold2)!important}
+.jvc .b{display:flex;gap:10px;flex:none}
+.jvc button{-webkit-appearance:none;appearance:none;margin:0;min-height:44px;padding:0 22px;border-radius:12px;font:800 15px/1 var(--text,"JV Text","Helvetica Neue",Arial,sans-serif);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.jvc .y{background:#fff;color:#0a0a0a;border:1px solid #fff}
+.jvc .y:hover{background:var(--jvc-gold2);border-color:var(--jvc-gold2)}
+.jvc .n{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22)}
+.jvc .n:hover{border-color:#fff}
+.jvc button:focus-visible,.jvc a:focus-visible{outline:2px solid var(--jvc-gold2);outline-offset:3px}
+@keyframes jvc-in{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.jvc{animation:none}}
+@media (max-width:760px){.jvc{grid-template-columns:minmax(0,1fr);bottom:calc(76px + env(safe-area-inset-bottom));width:calc(100% - 24px);padding:18px 18px 16px;border-radius:20px;gap:14px;font-size:14px}
+ .jvc::before{left:18px;right:18px}.jvc .b{width:100%}.jvc button{flex:1;padding:0 12px}}`;
 function banner(){
  if(document.querySelector('.jvc'))return;
  const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
  const b=document.createElement('div');b.className='jvc';b.setAttribute('role','region');b.setAttribute('aria-label','Согласие на cookies');
- b.innerHTML=`<p>Мы используем cookies и Яндекс Метрику, чтобы считать посещения и делать сайт удобнее. Включим их только с вашего согласия. <a href="${U('privacy.html#p3')}">Подробнее</a></p><div><button type="button" class="n">Отказаться</button><button type="button" class="y">Принять</button></div>`;
+ b.innerHTML=`<div class="t"><span class="k">Cookies</span><p>Мы используем cookies и Яндекс Метрику, чтобы считать посещения и делать сайт удобнее. Включим их только с вашего согласия. <a href="${U('privacy.html#p3')}">Подробнее</a></p></div><div class="b"><button type="button" class="n">Отказаться</button><button type="button" class="y">Принять</button></div>`;
  b.querySelector('.y').onclick=()=>{set('y');b.remove();loadYM()};
  b.querySelector('.n').onclick=()=>{set('n');b.remove();pending.length=0;log('отказ: Метрика не загружается')};
  document.body.appendChild(b);
