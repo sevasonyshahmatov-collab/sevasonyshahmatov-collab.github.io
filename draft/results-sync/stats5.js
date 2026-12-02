@@ -209,7 +209,7 @@
       var when = el('p', 'st-when'); when.append(el('b', '', dday(x.d)), el('span', '', LG[x.lg] || ''));
       var mid = el('div', 'st-mid');
       if (x.kind === 'express') {
-        var det = el('details', 'st-exp'), sm = el('summary', '', x.bet || (kindOf(x) === 'double' ? 'Двойник' : 'Экспресс'));
+        var det = el('details', 'st-exp'); det.open = true; var sm = el('summary', '', x.bet || (kindOf(x) === 'double' ? 'Двойник' : 'Экспресс'));
         det.append(sm); var ul = el('ul');
         (x.legs || []).forEach(function (g) { var l = el('li'), b = el('b', 'st-lt'), he = g.he || EM[g.h], ae = g.ae || EM[g.a];   /* 02.12: эмблемы и у событий экспресса */
           if (he) b.append(crest(he, 20)); b.append(el('span', '', g.h), el('i', '', '—'));
