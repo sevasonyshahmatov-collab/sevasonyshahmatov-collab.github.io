@@ -166,3 +166,8 @@ nav.gnav .s5-navst.on{background:#fff;color:#0a0a0a!important;border-radius:8px}
 .st-month-sums b{font-weight:800}.st-month-sums small{flex-basis:100%;font:500 11px/1.25 "JV Text","Helvetica Neue",Arial,sans-serif;color:var(--g2)}
 
 .st .st-selection{margin:-12px 0 18px;font:600 14px/1.45 "JV Text","Helvetica Neue",Arial,sans-serif;color:var(--k)}
+
+/* 02.12: эмблемы у событий экспресса */
+.st-exp li .st-lt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.st-exp li .st-lt img{width:20px;height:20px;object-fit:contain;flex:none}
+.st-exp li .st-lt i,.st-exp li .st-lt em{font-style:normal;color:var(--g2)}
