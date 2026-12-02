@@ -171,3 +171,29 @@ nav.gnav .s5-navst.on{background:#fff;color:#0a0a0a!important;border-radius:8px}
 .st-exp li .st-lt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .st-exp li .st-lt img{width:20px;height:20px;object-fit:contain;flex:none}
 .st-exp li .st-lt i,.st-exp li .st-lt em{font-style:normal;color:var(--g2)}
+
+/* 02.12: фильтры строками — Спорт / Лига / Месяц / Исход / Тип ставки */
+.st-filt{display:flex;flex-direction:column;gap:10px}
+.st-frow{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px}
+.st-frow[hidden]{display:none}
+.st-flab{font:700 12px/1.2 "JV Text",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}
+.st-seg .st-chip{font-size:15px;padding:11px 20px}
+.st-month-sums{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding-top:14px;border-top:1px solid #e4e4de;text-align:left}
+.st-ms-h{font:700 12px/1.2 "JV Text",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}
+.st-ms-row{display:flex;flex-wrap:wrap;gap:8px}
+.st-ms{display:flex;flex-direction:column;gap:2px;padding:8px 14px;border:1px solid #e4e4de;border-radius:12px;min-width:110px}
+.st-ms.on{border-color:var(--k)}
+.st-ms small{font:600 12px/1.2 "JV Text",Arial,sans-serif;color:var(--g2)}
+.st-ms b{font:700 16px/1.2 "JV Text",Arial,sans-serif;color:var(--k)}
+.st-ms b.up{color:#1a7f37}.st-ms b.dn{color:#c0392b}
+.st-ms-note{color:var(--g2);font-size:12px}
+@media (max-width:620px){
+  .st-frow{grid-template-columns:1fr;gap:6px}
+  .st-frow .st-fg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
+  .st-frow .st-fg::-webkit-scrollbar{display:none}
+  .st-frow .st-chip{flex:none}
+}
+.st-filt .st-month-sums{display:grid;grid-template-columns:110px 1fr;column-gap:12px;row-gap:6px;align-items:center;margin-left:0;width:100%;text-align:left}
+.st-filt .st-ms-h{text-align:left}
+.st-filt .st-ms-note{grid-column:2;flex-basis:auto}
+@media (max-width:620px){.st-filt .st-month-sums{grid-template-columns:1fr}.st-filt .st-ms-note{grid-column:1}}
