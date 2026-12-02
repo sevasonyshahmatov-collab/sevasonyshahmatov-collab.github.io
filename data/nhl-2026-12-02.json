@@ -15,8 +15,8 @@
    ],
    "p3": [
     0.324,
-    0.222,
-    0.454
+    0.22,
+    0.456
    ],
    "form": {
     "Монреаль": {
@@ -76,11 +76,11 @@
      ],
      "points": 34,
      "games": 26,
-     "place": "4 на Востоке",
+     "place": "5 на Востоке",
      "gd": 11
     }
    },
-   "_z": "PVKL0MI4ewNdkkAcbVhUwNuiwJBvkH5grHHG4upXHMdlFL201RF6teQbZBDMD7VSNNB0r0c+RvZdhdndqy9cpv+Z9ee0AK8pzZJjNuSXur/nLfcE57Janx6pIh0ZHcdO5QiQXmUc7wnfYvjD9LJKRXxAHmgk9SLnEXjvArltPY6c3WjcpK0biq9YAszVrpodhhVNaD2NHH9v6LhQ4BvzziGecvH4jxERGkBjnOTmc2I9VADvZ/mO/4PyEjt/ds9byChZtuYqcpFMRfrts0LwVHzmP7/3XODUtYoOmWqwgJhivLDLRuDwkdw76X7BmXQyEPTY2HjjRgLyNdz66SPY98DRW0nr/+zExbWyGOupY2l3X2vaCy8Qbgc9fQ=="
+   "_z": "BPbqhALF2vpCotPK4jRA10ECtOLcxILe106AiMGOWpBr1FDA/UpWGjjaqD3m1++TYPLXzc/kzdExr6rB57y7UoJ9s6NCKG5Je+O5YmZL4RR8sKHEqTYBr+J0L3BHpM/sX/I96sQKgy8rJ4ZdEnlpR2vs0FhzpVfuCBQ2fozQOnQ6t+6zJWWZ9VKAd/+0t2xWgx2q9j0pDbK9fZNGp28cMrLHZ9rJvPN7F0MtDL9zVs5695VMj8TaZxTjLyhxhjdir/GaKh+MeHFoJXb+VBWY/5aAfDFkbDecQmRIlxCYlGPMDMenkr4zlFte4/A+YBH1i773xBhY0Nnk0mDZVeIU2KKUl4IxPzPonQld3tgipbTZiDOGpn1x8YV6iA=="
   },
   {
    "h": "Сент-Луис",
@@ -88,14 +88,14 @@
    "d": "2026-12-03 04:00",
    "arena": "",
    "x1x2": [
-    2.15,
-    4.21,
-    2.81
+    2.17,
+    4.23,
+    2.77
    ],
    "p3": [
     0.506,
-    0.204,
-    0.29
+    0.202,
+    0.291
    ],
    "form": {
     "Сент-Луис": {
@@ -159,7 +159,7 @@
      "gd": -15
     }
    },
-   "_z": "q+IQe0tZPm3oALg9as0ddwvyjlpSimN7Iru1XTGLlh/uylMzUms9dbifFoGWQF4O9uNk/CexHwBliCwp2NGlrC1aQNF7zI+JcbPxad6WxXTvKHnVlV2D19sDdyl8jNQf8P+Svqliyr9mBxAtWuaXec+u2mVxom1WMdE0avPvJjad1MXp4PpqqwQD7+m78uUIFlpfGAFS/I69Tfoq0b53KeANzEfqUXau9Jr6Oc+ZF0j9kMjT+bXocD4eEU0igPRqrWqzyuDjPuyXzBDHGxXheWUZLsfF/A1IgpeD8aSsChSR23BRmhFWbMVMejW7KWmIv2c1H3N7gQZVcg=="
+   "_z": "ctxInCQK176S3tA8htoUHPd4e1kKDrFX80nopWzE42vC9dpt+z/iCz45gyQjguh1+9Au+/E9kMUaEvKYI4hL96XaYs3VBRvnn41gsPR1zl0Ebk/uITl7tOhgMk02zN9J23wGodi3M6rF9n4fN7n1VqfSVjQvdp/Wbdaq1ars6sltkZ0SzMO7ZhHbFDPcycRf9KuCaT9Vqngo7rrXCUcEnluQLbmaTRKAPFcixMl+CPE9VXNE/gKbQQ4297vXjTQZnv4W9MgJCH6vnIsh+Tj68WqBTxEZDfbHHZNH6AaFRZ1QFiKqyrhbDN4qYWCUmuakzOPwS4KwI9q6Mg=="
   },
   {
    "h": "Юта",
@@ -167,14 +167,14 @@
    "d": "2026-12-03 05:30",
    "arena": "",
    "x1x2": [
-    2.2,
+    2.22,
     4.21,
-    2.74
+    2.7
    ],
    "p3": [
-    0.395,
-    0.215,
-    0.39
+    0.396,
+    0.213,
+    0.392
    ],
    "form": {
     "Юта": {
@@ -238,7 +238,7 @@
      "gd": -3
     }
    },
-   "_z": "bAW6dzijT8EJwd00nFbl48dzmI/88Fa3C446c61K/GduSqFE6KChSwJC7BTvsDzLgM0gBpbrhOzGd2tKqT/YZIQ+2Dl222oSfooYIlFvuEjoE/haouKXiL/tqNI6OBMpeYVKxc09JTO/Gft7+w15qMJpIduD4vkOUGMOhVfJ9EcLvLthJYUifu4Gaj7jNytez71+W2thMdCMPImmoHZ6oq6nuAHsNImnQY70k+0XLAhfKR5Wh7eAXMU71q4KuiY1NmuAoNUgguKtWffdimOs5YqB7S5NaLYLtvsq1gDQ0BoItMNy+WR8aakgaCVBrQ=="
+   "_z": "GwJpDXf4FUIqx4dWuds20lc7Mb8JE9fVJp/zEim7L/Tm1LUmWYvc+ZWEIwhuLXQTzTUMV3fKhQQfkuQcMBYDnQG1ntQEuUk/ztSMhSx9Ljg0NndpDqCCjQTTjSJGNurh/V8Cyu5IZ/6g6V0CIlZRJMj6853fGv8hCWkh6bdjgjtsHnZHMJaYdxwLdPi4FGXuNAHE1P8M6mdlX7wlh4zrlwhG4ph7BGPN71YS5ASsd6GGR1d1Ptew+Qzf7cjBJRU0hP0hIU0qAAWK9EQFow85s8260FrlHUv45XH/Z3x/1Xr+vQs8xSlJlZlyi9sjAwK8JuyJzKR7vgg0TTroRvXTueMuoIbXk1ebImBJr2CgiWbspb7ADw=="
   }
  ],
  "all": [
