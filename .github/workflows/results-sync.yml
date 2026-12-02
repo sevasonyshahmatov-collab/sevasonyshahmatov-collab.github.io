@@ -1,0 +1,37 @@
+name: Итоги — догрузка из stats/published.json
+# Бот перестал перезаписывать data/results*.json после ручной правки 30.11,
+# а stats/published.json (посты канала со счётом) обновляет исправно.
+# После каждого его обновления переносим новые рассчитанные прогнозы в итоги.
+on:
+  push:
+    branches: [main]
+    paths: [stats/published.json]
+  schedule:
+    - cron: '20 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: results-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Перенести итоги
+        run: python3 tools/results_sync.py
+      - name: Закоммитить
+        run: |
+          git diff --quiet -- data/ && { echo "без изменений"; exit 0; }
+          git config user.name "jarvis-results-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/results.json data/results.js data/results-lite.js
+          git commit -m "Итоги: догрузка из stats/published.json"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i*10))
+          done
+          exit 1
