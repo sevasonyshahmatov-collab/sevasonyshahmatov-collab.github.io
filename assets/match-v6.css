@@ -30,7 +30,7 @@
 .m6-mini{flex:none;display:flex;align-items:center;gap:8px;font:600 15px var(--hd,"Oswald");white-space:nowrap;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
 .m6-nav.j6-stuck .m6-mini{opacity:1;transform:none}
 .m6-mini em{font-style:normal;color:var(--i2);font:500 13px var(--tx)}
-.m6-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}.m6-tabs a:first-child{margin-left:auto}
+.m6-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}.m6-tabs a{flex:none}
 .m6-tabs::-webkit-scrollbar{display:none}
 .m6-tabs a{color:var(--i2)!important;text-decoration:none;font:600 14px var(--tx);padding:9px 14px;border-radius:999px;white-space:nowrap;transition:.2s}
 .m6-tabs a:hover{color:#fff!important;background:var(--c2)}

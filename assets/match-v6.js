@@ -92,7 +92,7 @@ function upcoming(D,M,nm){
 }
 
 const ROOT_HTML='<div class="m6" id="m6">\n<nav class="m6-nav" id="m6nav" aria-label="Разделы матча"><div class="j6-w">\n <div class="m6-mini" id="m6mini"></div>\n <div class="m6-tabs">\n  <a href="#s-verdict" class="j6-on">Прогноз</a><a href="#s-line">Модель и линия</a><a href="#s-facts">Факторы</a><a href="#s-cmp">Сравнение</a><a href="#s-form">Форма</a><a href="#s-players">Игроки</a><a href="#s-h2h">Личные встречи</a><a href="#s-cal">Календарь</a><a href="#s-poll">Ваш прогноз</a>\n </div>\n</div></nav>\n<div class="j6-w" id="m6root"><div class="j6-card j6-skel" style="margin-top:28px">Загружаем статистику…</div></div>\n</div>';
-const done=ok=>{if(!ok)document.documentElement.classList.remove('mv6')};
+const done=ok=>{if(!ok)document.documentElement.classList.remove('mv6');dispatchEvent(new Event('jv-match-rendered'))};
 const date=(location.pathname.match(/(\d{4}-\d\d-\d\d)/)||[])[1]||'';
 Promise.all([fetch('/assets/data/teams.json').then(r=>r.json()),fetch('/data/khl-'+date+'.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([D,DAY])=>{
  const M=deriveM(D,DAY);if(!M){done(false);return}
@@ -337,12 +337,15 @@ try{const s=localStorage.getItem(K);if(s)show(s)}catch(e){}
 $$('#pb button').forEach(b=>b.onclick=()=>{try{localStorage.setItem(K,b.dataset.v)}catch(e){}show(b.dataset.v)});
 
 /* ---------- навигация и появление ---------- */
-const nav=$('#m6nav'),links=$$('.m6-tabs a'),secs=links.map(a=>$(a.getAttribute('href')));
-const onS=()=>{nav.classList.toggle('j6-stuck',nav.getBoundingClientRect().top<=parseInt(nav.style.top||64)+1);let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<topOf()+nav.offsetHeight+40)cur=i});links.forEach((a,i)=>a.classList.toggle('j6-on',i===cur));if(onS.last!==cur){onS.last=cur;const a=links[cur],bx=a.parentElement;bx.scrollTo({left:a.offsetLeft-bx.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}};
-const topOf=()=>{const mb=document.querySelector('.mbar.on');const hd=document.querySelector('header');let t=hd?Math.max(0,hd.getBoundingClientRect().bottom):64;if(mb){const r=mb.getBoundingClientRect();if(r.bottom>0&&getComputedStyle(mb).visibility!=='hidden')t=Math.max(t,r.bottom)}return Math.round(t)};
-const place=()=>{nav.style.top=topOf()+'px'};
-links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();const t=secs[i];if(!t)return;const y=t.getBoundingClientRect().top+scrollY-topOf()-nav.offsetHeight-12;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});try{history.replaceState(null,'',location.pathname+location.search+a.getAttribute('href'))}catch(_){}}));
-addEventListener('scroll',()=>{place();onS()},{passive:true});addEventListener('resize',place);place();onS();
+const nav=$('#m6nav');
+const place=()=>{
+ const hd=$('header'), mb=$('.mbar.on');
+ const h=hd?Math.max(0,hd.getBoundingClientRect().bottom):64;
+ const top=mb&&getComputedStyle(mb).visibility!=='hidden'?Math.max(h,mb.getBoundingClientRect().bottom):h;
+ nav.style.top=Math.round(top)+'px';
+ nav.classList.toggle('j6-stuck',nav.getBoundingClientRect().top<=top+1);
+};
+addEventListener('scroll',place,{passive:true});addEventListener('resize',place);place();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('j6-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
 $$('.m6 .j6-rv').forEach(el=>io.observe(el));
 }
