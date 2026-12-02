@@ -129,7 +129,7 @@ function banner(){
  if(document.querySelector('.jvc'))return;
  const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
  const b=document.createElement('div');b.className='jvc';b.setAttribute('role','region');b.setAttribute('aria-label','Согласие на cookies');
- b.innerHTML=`<div class="t"><span class="k">Cookies</span><p>Мы используем cookies и Яндекс Метрику, чтобы считать посещения и делать сайт удобнее. Включим их только с вашего согласия. <a href="${U('privacy.html#p3')}">Подробнее</a></p></div><div class="b"><button type="button" class="n">Отказаться</button><button type="button" class="y">Принять</button></div>`;
+ b.innerHTML=`<div class="t"><span class="k">Cookies</span><p>С вашего согласия Яндекс Метрика использует cookies для статистики посещений. Вебвизор записывает действия на странице, включая прокрутку и нажатия. Вы можете отказаться или изменить выбор в настройках cookies. <a href="${U('privacy.html#p3')}">Подробнее</a></p></div><div class="b"><button type="button" class="n">Отказаться</button><button type="button" class="y">Разрешить аналитику</button></div>`;
  b.querySelector('.y').onclick=()=>{set('y');b.remove();loadYM()};
  b.querySelector('.n').onclick=()=>{set('n');b.remove();pending.length=0;log('отказ: Метрика не загружается')};
  document.body.appendChild(b);
