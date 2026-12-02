@@ -74,10 +74,11 @@
     if (T.n < 60) kpi.append(el('li', 'st-warn', 'Пока мало прогнозов (' + T.n + ') — процент может заметно меняться.'));
     line(done.slice().reverse());
     months(done);
-    bars($('lg'), group(done, function (x) { return LG[x.lg] || x.lg; }));
+    var LGC = {}; done.forEach(function (x) { LGC[LG[x.lg] || x.lg] = x.lg; });
+    bars($('lg'), group(done, function (x) { return LG[x.lg] || x.lg; }), null, function (name) { return LGC[name]; });
     bars($('kef'), group(done.filter(function (x) { return x.kef; }), function (x) { return x.kef < 1.6 ? 'до 1,60' : x.kef < 1.8 ? '1,60–1,79' : x.kef < 2 ? '1,80–1,99' : '2,00 и выше'; },
       ['до 1,60', '1,60–1,79', '1,80–1,99', '2,00 и выше']));
-    bars($('kind'), group(done, function (x) { return kindOf(x) === 'double' ? 'Двойники' : kindOf(x) === 'express' ? 'Экспрессы' : x.src === 'model' ? 'Одиночные · выбор модели' : x.src === 'author' ? 'Одиночные · выбор автора' : 'Одиночные · ранние посты'; }));
+    bars($('kind'), group(done, function (x) { return kindOf(x) === 'double' ? 'Двойники (выбор автора)' : kindOf(x) === 'express' ? 'Экспрессы (выбор автора)' : x.src === 'model' ? 'Одиночные · выбор модели' : x.src === 'author' ? 'Одиночные · выбор автора' : 'Одиночные · ранние посты'; }));
     list(all);
   }
 
@@ -86,9 +87,17 @@
     var ks = order ? order.filter(function (k) { return g[k]; }) : Object.keys(g).sort(function (a, b) { return g[b].length - g[a].length; });
     return ks.map(function (k) { return [k, agg(g[k])]; });
   }
-  function bars(ul, rows) {
+  /* 02.12: эмблема лиги крупно и полупрозрачно на фоне карточки + мягкий цвет лиги */
+  var LOGO = {khl: 'khl', nhl: 'nhl', ucl: 'ucl', uel: 'uel', epl: 'epl', laliga: 'laliga', seriea: 'seriea', bundesliga: 'bundesliga', ligue1: 'ligue1', rpl: 'rpl'};
+  var LCOL = {khl: '#2a6fdb', nhl: '#9aa6b8', ucl: '#3b5bdb', uel: '#f08c00', uecl: '#2fb344', epl: '#8e44ad', laliga: '#ff4b44', seriea: '#1c7ed6', bundesliga: '#e03131', ligue1: '#d6e03a', rpl: '#e8590c', foot: '#868e96'};
+  function bars(ul, rows, order, codeOf) {
     rows.forEach(function (r) {
       var a = r[1], li = el('li'), top = el('p', 'st-bt'), bar = el('i', 'st-bar'), u = el('u');
+      var code = codeOf && codeOf(r[0]);
+      if (code) {
+        li.className = 'st-lgc'; li.style.setProperty('--lc', LCOL[code] || '#868e96');
+        if (LOGO[code]) { var im = el('img', 'st-lgbg'); im.src = '/assets/lg/' + LOGO[code] + '.webp'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.loading = 'lazy'; im.onerror = function () { im.remove(); }; li.append(im); }
+      }
       top.append(el('span', '', r[0]), el('b', '', dec(a.rate) + ' %'));
       u.style.width = a.rate.toFixed(1) + '%'; bar.append(u); bar.setAttribute('aria-hidden', 'true');
       li.append(top, bar, el('small', '', a.w + ' из ' + (a.w + a.l) + ' зашло · итог ' + sgn(a.u) + ' ед.' + (a.n < 20 ? ' · мало данных' : '')));
@@ -210,7 +219,7 @@
       var mid = el('div', 'st-mid');
       if (x.kind === 'express') {
         var det = el('details', 'st-exp'); det.open = true; var sm = el('summary', '', x.bet || (kindOf(x) === 'double' ? 'Двойник' : 'Экспресс'));
-        det.append(sm); var ul = el('ul');
+        if (x.src === 'author') sm.append(el('small', 'st-auth', ' (выбор автора)')); det.append(sm); var ul = el('ul');
         (x.legs || []).forEach(function (g) { var l = el('li'), b = el('b', 'st-lt'), he = g.he || EM[g.h], ae = g.ae || EM[g.a];   /* 02.12: эмблемы и у событий экспресса */
           if (he) b.append(crest(he, 20)); b.append(el('span', '', g.h), el('i', '', '—'));
           if (ae) b.append(crest(ae, 20)); b.append(el('span', '', g.a)); if (g.sc) b.append(el('em', '', '· ' + g.sc));

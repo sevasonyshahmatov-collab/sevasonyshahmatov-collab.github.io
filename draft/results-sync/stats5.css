@@ -197,3 +197,13 @@ nav.gnav .s5-navst.on{background:#fff;color:#0a0a0a!important;border-radius:8px}
 .st-filt .st-ms-h{text-align:left}
 .st-filt .st-ms-note{grid-column:2;flex-basis:auto}
 @media (max-width:620px){.st-filt .st-month-sums{grid-template-columns:1fr}.st-filt .st-ms-note{grid-column:1}}
+
+/* 02.12: карточки лиг — эмблема лиги на фоне под текстом */
+.st-bars li.st-lgc{position:relative;overflow:hidden;isolation:isolate;
+  background:radial-gradient(120% 140% at 100% 50%,color-mix(in srgb,var(--lc) 22%,transparent) 0,transparent 60%),var(--k2)}
+.st-bars li.st-lgc::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--lc);opacity:.85}
+.st-lgbg{position:absolute;right:-14px;top:50%;width:132px;height:132px;object-fit:contain;transform:translateY(-50%) rotate(-8deg);opacity:.16;z-index:-1;pointer-events:none;filter:saturate(1.1)}
+.st-bars li.st-lgc .st-bt,.st-bars li.st-lgc .st-bar,.st-bars li.st-lgc small{position:relative}
+@media (max-width:620px){.st-lgbg{width:110px;height:110px;right:-10px}}
+
+.st-exp summary .st-auth{font-weight:500;font-size:13px;color:var(--g2)}
