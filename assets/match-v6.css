@@ -290,3 +290,17 @@ html.mv6 .m6-draft{display:none}
 .j6-ushade.j6-open{opacity:1;pointer-events:auto}
 @media (max-width:640px){.j6-uc{min-width:230px}.j6-utab{padding:12px 8px;font-size:12px}}
 @media (min-width:1100px){.j6-uc{min-width:290px;padding:14px 16px}.j6-ur{font-size:17px}.j6-ur .j6-cr{width:24px;height:24px}.j6-ut b,.j6-up b{font-size:21px}}
+/* ===== футбол (match-v6f.js) ===== */
+.m6 .j6-heat.j6-heat6{grid-template-columns:30px repeat(6,1fr)}
+.m6 .j6-cards{gap:3px!important;min-width:0!important}
+.m6 .j6-cards i{width:9px;height:13px;border-radius:2px;display:inline-block}
+.m6 .j6-cards .j6-yc{background:#f5c84c}.m6 .j6-cards .j6-rc{background:#e30613}
+.m6 .j6-cards b{margin-left:6px}
+.m6 .j6-vr .j6-l .j6-tn{display:inline-flex;align-items:center;gap:6px}
+.m6 .j6-tlr .j6-t .j6-tn{display:inline-flex;align-items:center;gap:6px}
+/* перенесённые со страницы блоки (составы, потери) */
+.m6 #p-xi>section.j6-moved{padding:0!important;margin:0 0 20px!important;background:none!important}
+.m6 #p-xi>section.j6-moved>.wrap{max-width:none!important;padding:0!important}
+.m6 #p-xi>section.j6-moved h2{display:none}
+.m6 .j6-pa{color:inherit!important;text-decoration:none!important;border-bottom:1px solid rgba(255,255,255,.18)}
+.m6 .j6-pa:hover{border-color:#fff}

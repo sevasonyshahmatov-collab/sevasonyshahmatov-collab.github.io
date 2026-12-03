@@ -1,9 +1,15 @@
-/* JARVIS · страница матча v6: рендер поверх сгенерированной страницы КХЛ (подключается из assets/nav.js) */
+/* JARVIS · страница матча v6 (хоккей: КХЛ и НХЛ): рендер поверх сгенерированной страницы матча (подключается из assets/nav.js) */
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const nf=(x,d=1)=>(Math.round(x*10**d)/10**d).toFixed(d).replace('.',',').replace(/,0+$/,'');
 const pc=x=>Math.round(x*100)+'%';
-const em=s=>`/assets/em/${s}.webp`;
+const em=s=>`/assets/em/s/${s}.webp`;
+/* эмблемы: уменьшенные 128 px (assets/em/s, assets/fc/s), если файла нет — полная */
+document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&/\/(em|fc)\/s\//.test(i.src)&&!i.dataset.fb){i.dataset.fb=1;i.src=i.src.replace(/\/(em|fc)\/s\//,'/$1/')}},true);
+const LG={khl:{n:'КХЛ',fc:'/hockey/forecast-khl.html'},nhl:{n:'НХЛ',fc:'/hockey/forecast-nhl.html'}};
+const PM=(location.pathname.match(/\/(khl|nhl)\/(\d{4}-\d\d-\d\d)-[^/]+\/?(?:index\.html)?$/)||[]);
+/* ссылка на страницу матча: из data/matchlinks.js (генерирует бот), иначе по слагам */
+const mlink=(lg,date,h,a)=>{const L=window.JV_MATCHLINKS||{},v=L[`${lg}|${date}|${h}|${a}`];if(v)return '/'+v.replace(/index\.html$/,'');const ps=s=>s.replace(/^nhl_/,'').replace(/_/g,'-');return `/${lg}/${date}-${ps(h)}-${ps(a)}/`};
 const MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const dd=s=>{const [y,m,d]=s.slice(0,10).split('-');return `${+d} ${MON[m-1]}`};
 const ddy=s=>{const [y,m,d]=s.slice(0,10).split('-');return `${d}.${m}.${y.slice(2)}`};
@@ -12,11 +18,12 @@ const ddy=s=>{const [y,m,d]=s.slice(0,10).split('-');return `${d}.${m}.${y.slice
 const num=t=>parseFloat(String(t).replace(/\s/g,'').replace(',','.'));
 function deriveM(D,DAY){
  const T=D.teams,N=D.names;
- const mm=location.pathname.match(/^\/(khl)\/(\d{4}-\d\d-\d\d)-/);if(!mm)return null;
+ const mm=PM;if(!mm.length)return null;
  const lg=mm[1],date=mm[2];
  const key=s=>{if(!s)return null;s=s.replace(/-/g,'_');return T[s]?s:(T[s.replace(/_/g,'')]?s.replace(/_/g,''):null)};
- const slugOf=el=>{const m=el&&(el.getAttribute('href')||'').match(/\/(?:khl|nhl)\/([^/]+)\/?$/);return m?key(m[1]):null};
- const h=slugOf($('main>.mx-hero .mx-team.mx-h')),a=slugOf($('main>.mx-hero .mx-team.mx-a'));
+ const slugOf=el=>{if(!el)return null;const im=(el.querySelector('img')||{}).getAttribute?.('src')||'',mi=im.match(/\/em\/([^/.]+)\.webp/);if(mi&&key(mi[1]))return key(mi[1]);const m=(el.getAttribute('href')||'').match(/\/(?:khl|nhl)\/([^/]+)\/?$/);return m?key(m[1]):null};
+ const lv=$('main>.mx-hero [data-lv-h]');
+ const h=(lv&&key(lv.dataset.lvH))||slugOf($('main>.mx-hero .mx-team.mx-h')),a=(lv&&key(lv.dataset.lvA))||slugOf($('main>.mx-hero .mx-team.mx-a'));
  if(!h||!a)return null;
  const g=(T[h].games||[]).find(x=>x.d.slice(0,10)===date&&x.o===a)||{};
  const time=(($('main>.mx-hero .mx-time')||{}).textContent||g.d?.slice(11,16)||'').trim();
@@ -36,19 +43,17 @@ function deriveM(D,DAY){
  let travel=null;
  for(const sec of $$('main>section.fc-sec')){const hh=sec.querySelector('h2');if(hh&&/Отдых и дорога/i.test(hh.textContent)){const t=sec.textContent.replace(/\s+/g,' ');const km=[...t.matchAll(/(\d[\d\s]*)\s*км\s*перел/gi)].map(x=>num(x[1]));const tz=t.match(/разница во времени\s*([+−-]?\s*\d+)/i);if(km.length)travel={h:km[0]||0,a:km[1]||0,tz:tz?num(tz[1].replace('−','-')):0}}}
  const rev={};for(const k in N)rev[N[k]]=k;
- const pslug=s=>s.replace(/_/g,'-');
- let day=((DAY&&DAY.all)||[]).map(x=>[rev[x.h],rev[x.a],(x.d||'').slice(11,16)]).filter(x=>x[0]&&x[1]&&!(x[0]===h&&x[1]===a)).map(x=>[x[0],x[1],x[2],`/${lg}/${date}-${pslug(x[0])}-${pslug(x[1])}/`]);
- if(!day.length){const seen=new Set();for(const k in T){if(T[k].lg!==lg)continue;for(const x of (T[k].games||[])){if(x.h&&x.d.slice(0,10)===date&&!(k===h&&x.o===a)&&!seen.has(k)){seen.add(k);day.push([k,x.o,x.d.slice(11,16),`/${lg}/${date}-${pslug(k)}-${pslug(x.o)}/`])}}}day.sort((x,y)=>x[2].localeCompare(y[2]))}
+ let day=((DAY&&DAY.all)||[]).filter(x=>(x.d||'').slice(0,10)===date||!x.d).map(x=>[rev[x.h],rev[x.a],(x.d||'').slice(11,16)]).filter(x=>x[0]&&x[1]&&!(x[0]===h&&x[1]===a)).map(x=>[x[0],x[1],x[2],mlink(lg,date,x[0],x[1])]);
+ if(!day.length){const seen=new Set();for(const k in T){if(T[k].lg!==lg)continue;for(const x of (T[k].games||[])){if(x.h&&x.d.slice(0,10)===date&&!(k===h&&x.o===a)&&!seen.has(k)){seen.add(k);day.push([k,x.o,x.d.slice(11,16),mlink(lg,date,k,x.o)])}}}day.sort((x,y)=>x[2].localeCompare(y[2]))}
  return{lg,h,a,date,time,p,xg,xgEst,odds,tot,arena,travel,day};
 }
 /* ---------- ближайшие матчи лиги (для блока сверху) ---------- */
 function upcomingList(D,M,limit=14){
  const T=D.teams,out=[],seen=new Set(),now=Date.now();
- const pslug=s=>s.replace(/_/g,'-');
  for(const k in T){const t=T[k];if(t.lg!==M.lg)continue;for(const g of (t.games||[])){if(!g.h||g.gf!=null)continue;
   const ts=new Date(g.d.replace(' ','T')+':00+03:00').getTime();if(isNaN(ts)||ts<now-2.5*36e5||ts>now+5*864e5)continue;
   const id=g.d.slice(0,10)+k+g.o;if(seen.has(id))continue;seen.add(id);
-  out.push({d:g.d,ts,h:k,a:g.o,k:g.k,pm:g.pm,href:`/${M.lg}/${g.d.slice(0,10)}-${pslug(k)}-${pslug(g.o)}/`,cur:k===M.h&&g.o===M.a&&g.d.slice(0,10)===M.date})}}
+  out.push({d:g.d,ts,h:k,a:g.o,k:g.k,pm:g.pm,href:mlink(M.lg,g.d.slice(0,10),k,g.o),cur:k===M.h&&g.o===M.a&&g.d.slice(0,10)===M.date})}}
  return out.sort((x,y)=>x.ts-y.ts).slice(0,limit);
 }
 function upItem(x,nm,em,cls){
@@ -67,10 +72,10 @@ function upcoming(D,M,nm){
  const q=new URLSearchParams(location.search).get('up');
  const mode=q||window.JV_V6_UP||'c';
  const cards=cls=>L.map(x=>upItem(x,nm,em,cls)).join('');
- const lgName='КХЛ';
+ const lgName=LG[M.lg].n;
  if(mode==='a'||mode==='all'){
   const box=document.createElement('div');box.className='m6 j6-upwrap';
-  box.innerHTML=`<div class="j6-w j6-upa"><div class="j6-uh"><h4>Ближайшие матчи ${lgName}</h4><a href="/hockey/forecast-khl.html">Все прогнозы →</a></div><div class="j6-ustrip">${cards('j6-uc')}</div></div>`;
+  box.innerHTML=`<div class="j6-w j6-upa"><div class="j6-uh"><h4>Ближайшие матчи ${lgName}</h4><a href="${LG[M.lg].fc}">Все прогнозы →</a></div><div class="j6-ustrip">${cards('j6-uc')}</div></div>`;
   const hd=$('main .mx-head')||$('#m6');hd.before(box);
   const cur=box.querySelector('.j6-cur');if(cur){const s=box.querySelector('.j6-ustrip');s.scrollLeft=Math.max(0,cur.offsetLeft-s.offsetLeft-12)}
  }
@@ -93,8 +98,9 @@ function upcoming(D,M,nm){
 
 const ROOT_HTML='<div class="m6" id="m6">\n<nav class="m6-nav" id="m6nav" aria-label="Разделы матча"><div class="j6-w">\n <div class="m6-mini" id="m6mini"></div>\n <div class="m6-tabs">\n  <a href="#s-verdict" class="j6-on">Прогноз</a><a href="#s-line">Модель и линия</a><a href="#s-facts">Факторы</a><a href="#s-cmp">Сравнение</a><a href="#s-form">Форма</a><a href="#s-players">Игроки</a><a href="#s-h2h">Личные встречи</a><a href="#s-cal">Календарь</a><a href="#s-poll">Ваш прогноз</a>\n </div>\n</div></nav>\n<div class="j6-w" id="m6root"><div class="j6-card j6-skel" style="margin-top:28px">Загружаем статистику…</div></div>\n</div>';
 const done=ok=>{if(!ok)document.documentElement.classList.remove('mv6');dispatchEvent(new Event('jv-match-rendered'))};
-const date=(location.pathname.match(/(\d{4}-\d\d-\d\d)/)||[])[1]||'';
-Promise.all([fetch('/assets/data/teams.json').then(r=>r.json()),fetch('/data/khl-'+date+'.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([D,DAY])=>{
+const date=PM[2]||'';
+const ML=window.JV_MATCHLINKS?Promise.resolve():new Promise(r=>{const s=document.createElement('script');s.src='/data/matchlinks.js';s.onload=s.onerror=()=>r();document.head.appendChild(s)});
+Promise.all([fetch('/assets/data/teams.json').then(r=>r.json()),fetch('/data/'+PM[1]+'-'+date+'.json').then(r=>r.ok?r.json():null).catch(()=>null),ML]).then(([D,DAY])=>{
  const M=deriveM(D,DAY);if(!M){done(false);return}
  const head=$('main>.wrap.mx-head')||$('main>.mx-hero');if(!head){done(false);return}
  head.insertAdjacentHTML('afterend',ROOT_HTML);
@@ -228,9 +234,9 @@ $('#m6root').innerHTML=`
 
 <section class="j6-sec">
  <div class="j6-kick">Этим вечером</div>
- <h2>${M.day.length?'Другие матчи КХЛ':'Прогнозы КХЛ'}</h2>
+ <h2>${M.day.length?'Другие матчи '+LG[M.lg].n:'Прогнозы '+LG[M.lg].n}</h2>
  <p class="j6-sub">${+M.date.slice(8)} ${['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][+M.date.slice(5,7)-1]}, время московское.</p>
- <div class="j6-day">${M.day.map(x=>`<a class="j6-dm" href="${x[3]}"><span class="j6-dmt">${tn(x[0])}${tn(x[1])}</span><span>${x[2]}</span></a>`).join('')}<a class="j6-dm" href="/hockey/forecast-khl.html"><b>Все прогнозы КХЛ</b><span>→</span></a></div>
+ <div class="j6-day">${M.day.map(x=>`<a class="j6-dm" href="${x[3]}"><span class="j6-dmt">${tn(x[0])}${tn(x[1])}</span><span>${x[2]}</span></a>`).join('')}<a class="j6-dm" href="${LG[M.lg].fc}"><b>Все прогнозы ${LG[M.lg].n}</b><span>→</span></a></div>
  <div class="j6-cta"><div><b>Прогноз на этот матч выйдет в Telegram</b>Бесплатно, до начала игры, итоги каждое утро.</div><a href="https://t.me/jarvibet">Открыть канал</a></div>
  <p class="m6-note">Цифры считает модель по данным сайта, а не эксперт. Это вероятности, а не гарантия исхода. 18+. Аналитика, не призыв делать ставки. ${M.arena?'Арена: '+M.arena+'.':''}</p>
 </section>`;

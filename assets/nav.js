@@ -269,13 +269,13 @@ const ro=new ResizeObserver(go);ro.observe(document.documentElement);if(document
 addEventListener('load',()=>{go();setTimeout(go,400);setTimeout(go,1500)});
 addEventListener('hashchange',()=>{id=decodeURIComponent(location.hash.slice(1));stop=false;t0=Date.now();go()})})();
 
-/* страница матча v6 (assets/match-v6.js + .css): с 01.12 на всех матчах КХЛ. ?v6=0 — показать старую страницу. Если скрипт не смог собрать страницу, класс mv6 снимается и видна старая */
-(function(){var P=location.pathname,q=new URLSearchParams(location.search).get('v6');if(!document.querySelector('main>.mx-hero')||!/^\/khl\/\d{4}-\d\d-\d\d-/.test(P))return;
+/* страница матча v6 (assets/match-v6.js — КХЛ и НХЛ, assets/match-v6f.js — футбол; стили общие assets/match-v6.css): КХЛ с 01.12, НХЛ и все футбольные турниры с 03.12. ?v6=0 — показать старую страницу. Если скрипт не смог собрать страницу, класс mv6 снимается и видна старая */
+(function(){var P=location.pathname,q=new URLSearchParams(location.search).get('v6'),m=P.match(/^\/(khl|nhl|epl|laliga|seriea|bundesliga|ligue1|rpl|ucl|uel)\/\d{4}-\d\d-\d\d-/);if(!document.querySelector('main>.mx-hero')||!m)return;
 if(q==='0')return;
 document.documentElement.classList.add('mv6');window.JV_V6=1;
-var b=(document.currentScript&&document.currentScript.src)||new URL('/assets/nav.js',location.href).href,V='?v=20261202a';
+var hk=m[1]==='khl'||m[1]==='nhl',b=(document.currentScript&&document.currentScript.src)||new URL('/assets/nav.js',location.href).href,V='?v=20261203a';
 var l=document.createElement('link');l.rel='stylesheet';l.href=new URL('match-v6.css'+V,b).href;document.head.appendChild(l);
-var s=document.createElement('script');s.src=new URL('match-v6.js'+V,b).href;s.onerror=()=>{document.documentElement.classList.remove('mv6');dispatchEvent(new Event('jv-match-rendered'))};document.head.appendChild(s)})();
+var s=document.createElement('script');s.src=new URL((hk?'match-v6.js':'match-v6f.js')+V,b).href;s.onerror=()=>{document.documentElement.classList.remove('mv6');dispatchEvent(new Event('jv-match-rendered'))};document.head.appendChild(s)})();
 
 /* единые вкладки разделов production-страниц матчей: футбол и хоккей */
 (function(){if(!document.querySelector('main>.mx-hero')||!/^\/(epl|laliga|seriea|bundesliga|ligue1|rpl|ucl|uel|nhl|khl)\//.test(location.pathname))return;const b=(document.currentScript&&document.currentScript.src)||new URL('assets/nav.js',location.href).href;const s=document.createElement('script');s.src=new URL('match-tabs.js?v=20261202a',b).href;document.head.appendChild(s)})();
