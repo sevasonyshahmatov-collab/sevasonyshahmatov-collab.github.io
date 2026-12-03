@@ -3,7 +3,9 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const nf=(x,d=1)=>(Math.round(x*10**d)/10**d).toFixed(d).replace('.',',').replace(/,0+$/,'');
 const pc=x=>Math.round(x*100)+'%';
-const em=s=>`/assets/em/${s}.webp`;
+const em=s=>`/assets/em/s/${s}.webp`;
+/* эмблемы: уменьшенные 128 px (assets/em/s, assets/fc/s), если файла нет — полная */
+document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&/\/(em|fc)\/s\//.test(i.src)&&!i.dataset.fb){i.dataset.fb=1;i.src=i.src.replace(/\/(em|fc)\/s\//,'/$1/')}},true);
 const LG={khl:{n:'КХЛ',fc:'/hockey/forecast-khl.html'},nhl:{n:'НХЛ',fc:'/hockey/forecast-nhl.html'}};
 const PM=(location.pathname.match(/\/(khl|nhl)\/(\d{4}-\d\d-\d\d)-[^/]+\/?(?:index\.html)?$/)||[]);
 /* ссылка на страницу матча: из data/matchlinks.js (генерирует бот), иначе по слагам */

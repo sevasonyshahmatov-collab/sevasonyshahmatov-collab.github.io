@@ -4,7 +4,9 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const nf=(x,d=1)=>(Math.round(x*10**d)/10**d).toFixed(d).replace('.',',').replace(/,0+$/,'');
 const pc=x=>Math.round(x*100)+'%';
-const em=s=>`/assets/fc/${s}.webp`;
+const em=s=>`/assets/fc/s/${s}.webp`;
+/* эмблемы: уменьшенные 128 px (assets/em/s, assets/fc/s), если файла нет — полная */
+document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&/\/(em|fc)\/s\//.test(i.src)&&!i.dataset.fb){i.dataset.fb=1;i.src=i.src.replace(/\/(em|fc)\/s\//,'/$1/')}},true);
 const MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const MONG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const dd=s=>{const [y,m,d]=s.slice(0,10).split('-');return `${+d} ${MON[m-1]}`};
