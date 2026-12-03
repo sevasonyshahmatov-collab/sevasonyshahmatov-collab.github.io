@@ -1,0 +1,36 @@
+name: SEO — досборка после обновлений бота
+# Бот перегенерирует страницы, robots.txt и sitemap.xml и затирает SEO-правки.
+# После каждого его коммита tools/seo_sync.py возвращает их по правилам из tools/seo-config.json
+# (открыт ли сайт для поиска — "index_open" там же).
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', robots.txt, sitemap.xml, tools/seo_sync.py, tools/seo-config.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: seo-sync
+  cancel-in-progress: false
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: SEO-правки и коммит
+        run: |
+          git config user.name "jarvis-seo-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # если бот успел запушить новое — берём свежий main и пересчитываем заново
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/seo_sync.py
+            if git diff --quiet; then echo "без изменений"; exit 0; fi
+            git add -A -- '*.html' robots.txt sitemap.xml tools/seo-lastmod.json
+            git commit -q -m "SEO: robots, sitemap, описания и заголовки после обновления"
+            git push origin HEAD:main && exit 0
+            sleep $((i*10))
+          done
+          exit 1

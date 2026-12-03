@@ -74,8 +74,8 @@ const hasPage = m => !!(window.JV_MATCHLINKS || {})[m.key];
 const linkOf = m => { const p = (window.JV_MATCHLINKS || {})[m.key]; return p ? U('../../' + p) : '#matches'; };
 const crest = id => U(SP.em + id + '.webp');
 const crestImg = (id, alt, cls, size) => {
-  const im = el('img', cls); im.src = crest(id); im.alt = alt || ''; im.width = size; im.height = size; im.decoding = 'async';
-  im.onerror = () => { im.style.visibility = 'hidden'; };
+  const im = el('img', cls); im.src = size <= 48 ? U(SP.em + 's/' + id + '.webp') : crest(id); /* 03.12 скорость: мелкие эмблемы из s/ (128 px) */ im.alt = alt || ''; im.width = size; im.height = size; im.decoding = 'async';
+  im.onerror = () => { if (/\/s\/[^/]+\.webp$/.test(im.src)) { im.src = crest(id); return; } im.style.visibility = 'hidden'; };
   return im;
 };
 const pairOf = (m, cls) => { const s = el('span', (cls || 'hs-mini') + (FACE_LEFT[m.a] ? ' aw' : '')); s.setAttribute('aria-hidden', 'true'); s.append(crestImg(m.a, '', 'a', 96), crestImg(m.h, '', 'h', 96)); return s; };

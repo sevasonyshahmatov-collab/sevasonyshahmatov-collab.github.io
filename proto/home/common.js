@@ -28,8 +28,8 @@ function all(){
    hm:m.t.slice(11,16),
    day:d===today?(m.t.slice(11,13)<'06'?'ночью':'сегодня'):d===tm?'завтра':J.ddmm(m.t),
    lgn:LG[m.lg]||m.lg,
-   hc:`${R}assets/${hockey?'em':'fc'}/${encodeURIComponent(m.h)}.webp`,
-   ac:`${R}assets/${hockey?'em':'fc'}/${encodeURIComponent(m.a)}.webp`,
+   hc:`${R}assets/${hockey?'em':'fc'}/s/${encodeURIComponent(m.h)}.webp`, /* 03.12: на главной эмблемы 28 px — берём лёгкие из s/ */
+   ac:`${R}assets/${hockey?'em':'fc'}/s/${encodeURIComponent(m.a)}.webp`,
    page:pageOf(m),
    href:`${R}${hockey?'hockey':'football'}/index.html#matches`});
  }).sort((a,b)=>atMs(a.t)-atMs(b.t));
