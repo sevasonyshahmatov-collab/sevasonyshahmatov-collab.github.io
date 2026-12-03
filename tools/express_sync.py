@@ -67,6 +67,9 @@ TEAM = r'([A-ZА-ЯЁ][^—–\n,()·]*?)'
 LEG_HEAD = re.compile(r'^\s*(?:\d️⃣|\d[.)])?\s*' + TEAM + r'\s+[—–-]\s+' + TEAM +
                       r'\s*(?:\([^)]*\))?\s*[,·]\s*(?:(\d{1,2}) ([а-я]+),\s*)?(\d{1,2}:\d{2})(?:\s*МСК)?\s*(.*)$')
 BET_KEF = re.compile(r'^\s*[.]?\s*(.+?)\s*[·—–-]\s*(\d+[,.]\d+)\s*\.?\s*$')
+# ставка и кэф внутри строки, после них может идти пояснение: «… — 1,34. «Металлург» лидирует…»,
+# а у кэфа — отметка ✅/❌ («· 1,30✅»)
+BET_KEF_IN = re.compile(r'^[\s.]*(.+?)\s+[·—–]\s*(\d+[,.]\d+)(?=[\s.,;✅❌↩]|$)')
 
 
 def _month(w):
@@ -79,9 +82,13 @@ def _month(w):
 
 def parse_express(pid, when, txt):
     lines = [l.strip() for l in txt.split('\n')]
-    if not lines or 'экспресс' not in lines[0].lower():
+    if not lines:
         return None
     head = lines[0]
+    hl = head.lower()
+    double = 'двойник' in hl   # «Двойник» — отдельный тип: ставка на два матча (не «экспресс дня»)
+    if ('экспресс' not in hl and not double) or hl.startswith('итог'):
+        return None
     low = txt.lower()
     if '🏒' in txt or 'нхл' in low or 'кхл' in low:
         sport = 'hockey'
@@ -91,9 +98,13 @@ def parse_express(pid, when, txt):
     else:
         return None
     hd = re.search(r'(\d{1,2})\s+([а-я]+)', head)
-    if not hd or not _month(hd.group(2)):
+    hn = re.search(r'(\d{1,2})\.(\d{2})(?!\d)', head)   # «· 26.11»
+    if hd and _month(hd.group(2)):
+        base = (int(hd.group(1)), _month(hd.group(2)))
+    elif hn and 1 <= int(hn.group(2)) <= 12:
+        base = (int(hn.group(1)), int(hn.group(2)))
+    else:
         return None
-    base = (int(hd.group(1)), _month(hd.group(2)))
     tk = re.search(r'Общий кэф:?\s*(\d+[,.]\d+)', txt) or re.search(r'·\s*(\d+[,.]\d+)\s*$', head)
     if not tk:
         return None
@@ -104,14 +115,12 @@ def parse_express(pid, when, txt):
             continue
         h, a, dd, mm, hm, rest = m.groups()
         bet = kef = None
-        r2 = BET_KEF.match(rest) if rest else None
-        if r2:
-            bet, kef = r2.group(1), r2.group(2)
-        else:
-            nxt = next((x for x in lines[i + 1:] if x), '')
-            r2 = BET_KEF.match(nxt)
+        nxt = next((x for x in lines[i + 1:] if x), '')
+        for src in (rest, nxt):
+            r2 = src and (BET_KEF.match(src) or BET_KEF_IN.match(src))
             if r2:
                 bet, kef = r2.group(1), r2.group(2)
+                break
         if not bet:
             continue
         day, mon = (int(dd), _month(mm)) if dd and _month(mm) else base
@@ -122,13 +131,16 @@ def parse_express(pid, when, txt):
                      'd': '%04d-%02d-%02d %s' % (year, mon, day, hm.zfill(5))})
     if len(legs) < 2:
         return None
-    return {'id': pid, 'url': 'https://t.me/jarvibet/%d' % pid, 'sport': sport, 'lg': lg,
+    e = {'id': pid, 'url': 'https://t.me/jarvibet/%d' % pid, 'sport': sport, 'lg': lg,
             'kind': 'express', 'src': 'author', 'd': min(l['d'] for l in legs),
             'posted': when.strftime('%Y-%m-%d %H:%M'), 'h': '', 'a': '',
-            'bet': 'Ставка на два матча' if len(legs) == 2 else
+            'bet': 'Двойник' if double else 'Ставка на два матча' if len(legs) == 2 else
                    'Экспресс из %d событий' % len(legs),
             'kef': float(tk.group(1).replace(',', '.')), 'pm': None, 'r': None, 'sc': '',
             'u': None, 'rid': None, 'legs': legs}
+    if double:
+        e['type'] = 'double'
+    return e
 
 
 # ───────────── счета ─────────────
@@ -286,9 +298,9 @@ def settle_leg(sport, leg, sc):
         else:
             reg_h, reg_a = fin_h, fin_a
         xh = xa = {}
-    reg = 'основн' in bet or sport == 'football'
+    reg = 'основн' in bet or 'осн.' in bet or sport == 'football'
     H, A = (reg_h, reg_a) if reg else (fin_h, fin_a)
-    num = re.search(r'([+−-]?\d+(?:[,.]\d+)?)\s*\)?\s*(?:в основное время)?\s*$', bet)
+    num = re.search(r'([+−-]?\d+(?:[,.]\d+)?)\s*\)?\s*,?\s*(?:в основное время|осн\. время)?\s*$', bet)
     line = float(num.group(1).replace(',', '.').replace('−', '-')) if num else None
     over = 'больше' in bet or ' тб' in bet
     under = 'меньше' in bet
@@ -312,6 +324,10 @@ def settle_leg(sport, leg, sc):
     if 'фора' in bet and side and line is not None:
         d = (H - A) if side == 'h' else (A - H)
         return _cmp(d + line, 0, True), score
+    p12 = re.match(r'^(п1|п2|х)\b', bet)   # «П1, осн. время»
+    if p12:
+        d = H - A
+        return ('w' if (d > 0 if p12.group(1) == 'п1' else d < 0 if p12.group(1) == 'п2' else d == 0) else 'l'), score
     if 'не проиграет' in bet and side:
         d = (H - A) if side == 'h' else (A - H)
         return ('w' if d >= 0 else 'l'), score
