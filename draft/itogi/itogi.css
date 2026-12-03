@@ -1,0 +1,48 @@
+/* Итоги по месяцам: слева закреплено «За всё время», справа лента месяцев (видно три, ранние — прокруткой). Черновик 03.12 */
+#results .months{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px;align-items:stretch}
+#results .mrail-w{position:relative;min-width:0;display:flex;flex-direction:column}
+#results .mrail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/3);gap:14px;flex:1;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;outline:none;border-radius:20px}
+#results .mrail::-webkit-scrollbar{display:none}
+#results .mrail>.mo{scroll-snap-align:start}
+#results .mrail:focus-visible{box-shadow:0 0 0 2px var(--gold,#d9b25f)}
+
+/* подсветка: «За всё время» — первая карточка, а не последняя */
+html:root #results .mrail .mo:last-child{border-color:rgba(255,255,255,.1)!important;background:var(--bc0,var(--card))!important}
+html:root #results .mrail .mo:hover{border-color:var(--gold)!important}
+html:root #results .months>.mo.total{border-color:rgba(217,178,95,.55)!important;background:linear-gradient(165deg,rgba(217,178,95,.1),var(--bc0,var(--card)))!important}
+
+/* затемнение края: показывает, что дальше есть ещё месяцы */
+#results .mrail-w::before,#results .mrail-w::after{content:"";position:absolute;top:0;bottom:0;width:56px;pointer-events:none;z-index:1;opacity:0;transition:opacity .25s;border-radius:20px}
+#results .mrail-w::before{left:0;background:linear-gradient(90deg,var(--bg,#0a0a0a),transparent)}
+#results .mrail-w::after{right:0;background:linear-gradient(270deg,var(--bg,#0a0a0a),transparent)}
+#results .mrail-w.more-l::before,#results .mrail-w.more-r::after{opacity:.85}
+
+/* стрелки */
+#results .mnav{position:absolute;top:50%;z-index:2;width:48px;height:48px;margin-top:-24px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(217,178,95,.55);background:rgba(10,10,10,.82);color:#fff;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+#results .mnav[hidden]{display:none}
+#results .mnav:hover{background:var(--gold,#d9b25f);color:#0a0a0a}
+#results .mnav.prev{left:-12px}
+#results .mnav.next{right:-12px}
+#results .mnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* точки — сколько месяцев и какие видны */
+#results .mdots{display:none;justify-content:center;gap:8px;margin-top:14px}
+#results .mdots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .2s,width .2s}
+#results .mdots i.on{background:var(--gold,#d9b25f);width:22px;border-radius:99px}
+#results .mrail-w.nodots .mdots{display:none}
+
+/* планшет: справа два месяца */
+@media (max-width:1180px){
+  #results .months{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+  #results .mrail{grid-auto-columns:calc((100% - 14px)/2)}
+}
+/* телефон: «За всё время» сверху на всю ширину, месяцы — свайпом, край следующего виден */
+@media (max-width:809px){
+  #results .months{grid-template-columns:minmax(0,1fr);gap:12px}
+  #results .mrail-w{margin:0 calc(-1*var(--gut,16px))}
+  #results .mrail{grid-auto-columns:82%;gap:12px;padding:0 var(--gut,16px);scroll-padding:0 var(--gut,16px);border-radius:0}
+  #results .mrail-w::before,#results .mrail-w::after{display:none}
+  #results .mnav{display:none}
+  #results .mdots{display:flex}
+}
+@media (prefers-reduced-motion:reduce){#results .mrail{scroll-behavior:auto}}
