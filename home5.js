@@ -99,10 +99,36 @@
       '<polyline fill="none" stroke="#e4ff3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="' + pts.map(function (p, i) { return x(i).toFixed(1) + ',' + y(p.v).toFixed(1); }).join(' ') + '"/>' +
       '<circle cx="' + x(pts.length - 1) + '" cy="' + y(e.v) + '" r="6" fill="#e4ff3a"/><text class="end" x="' + (x(pts.length - 1) + 10) + '" y="' + (y(e.v) + 5) + '" style="fill:#f4f6ef;font-weight:800;font-size:16px">' + sign(e.v) + '</text></svg>';
   }
+  function rail() {
+    var r = $('#mrail'); if (!r) return;
+    var w = r.parentNode, pv = $('.mnav.prev', w), nx = $('.mnav.next', w), dots = $$('.mdots i', w), cs = $$('.mo', r);
+    var step = function () { return cs.length > 1 ? cs[1].offsetLeft - cs[0].offsetLeft : r.clientWidth; };
+    var upd = function () {
+      var max = r.scrollWidth - r.clientWidth, x = r.scrollLeft;
+      pv.hidden = x <= 4; nx.hidden = x >= max - 4;
+      w.classList.toggle('more-r', x < max - 4); w.classList.toggle('more-l', x > 4);
+      var k = Math.round(x / step()), vis = Math.max(1, Math.floor((r.clientWidth + 20) / step()));
+      dots.forEach(function (d, i) { d.className = i >= k && i < k + vis ? 'on' : ''; });
+      w.classList.toggle('nodots', vis >= cs.length);
+    };
+    pv.onclick = function () { r.scrollBy({ left: -step(), behavior: RM ? 'auto' : 'smooth' }); };
+    nx.onclick = function () { r.scrollBy({ left: step(), behavior: RM ? 'auto' : 'smooth' }); };
+    r.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { nx.onclick(); e.preventDefault(); } if (e.key === 'ArrowLeft') { pv.onclick(); e.preventDefault(); } });
+    r.addEventListener('scroll', function () { requestAnimationFrame(upd); }, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  }
   function results(D) {
     if (window.jvFixSum) jvFixSum(D);
     var s = D.sum;
-    $('#months').innerHTML = s.months.map(function (m) { return card(m.name, m, m.live); }).join('') + card('За всё время', s.total, false, true);
+    // слева закреплено «За всё время», справа лента месяцев с актуального: видно три, более ранние — прокруткой или стрелками
+    $('#months').innerHTML = card('За всё время', s.total, false, true) +
+      '<div class="mrail-w"><div class="mrail" id="mrail" tabindex="0" aria-label="Итоги по месяцам, листаются в сторону">' +
+      s.months.map(function (m) { return card(m.name, m, m.live); }).join('') + '</div>' +
+      '<button class="mnav prev" type="button" aria-label="Более новые месяцы" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<button class="mnav next" type="button" aria-label="Более ранние месяцы" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
+      '<div class="mdots" aria-hidden="true">' + s.months.map(function () { return '<i></i>'; }).join('') + '</div></div>';
+    rail();
     chart(D);
     var b = D.built || '', l = s.last_day || '';
     if (b && l) $('#rupd').textContent = 'Данные по ' + l.slice(8, 10) + '.' + l.slice(5, 7) + ', обновлено ' + b.slice(8, 10) + '.' + b.slice(5, 7) + ' в ' + b.slice(11, 16) + ' МСК.';
