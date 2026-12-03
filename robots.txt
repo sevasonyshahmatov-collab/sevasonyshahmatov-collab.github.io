@@ -1,32 +1,4 @@
 User-agent: *
 Disallow: /draft/
-Disallow: /dev/
-Disallow: /new/
-Disallow: /old/
-Disallow: /proto/
-Disallow: /app/
-Disallow: /me/
-Disallow: /search/
-Disallow: /live/
-Disallow: /offline.html
-Disallow: /404.html
-Disallow: /sw.js.bak-2711
 Allow: /
-
-User-agent: Yandex
-Disallow: /draft/
-Disallow: /dev/
-Disallow: /new/
-Disallow: /old/
-Disallow: /proto/
-Disallow: /app/
-Disallow: /me/
-Disallow: /search/
-Disallow: /live/
-Disallow: /offline.html
-Disallow: /404.html
-Disallow: /sw.js.bak-2711
-Allow: /
-Clean-param: theme&ymdebug&ymdemo&v6&bg&bgv&hero&utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&fbclid&gclid
-
 Sitemap: https://jarvisbet.ru/sitemap.xml
