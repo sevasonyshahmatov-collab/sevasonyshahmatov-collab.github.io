@@ -9,14 +9,14 @@
    "d": "2026-12-04 03:00",
    "arena": "",
    "x1x2": [
-    3.0,
-    4.22,
-    2.05
+    3.03,
+    4.23,
+    2.04
    ],
    "p3": [
     0.33,
-    0.219,
-    0.451
+    0.217,
+    0.453
    ],
    "form": {
     "Торонто": {
@@ -76,11 +76,11 @@
      ],
      "points": 35,
      "games": 28,
-     "place": "4 на Востоке",
+     "place": "5 на Востоке",
      "gd": 10
     }
    },
-   "_z": "cv7Ja4u+Z6ED7e1VH8qXEnWZddh28c5yypi7lPz/99tgcXAHAwNTPvjYXGt1xEqcuh4BhOJxrSlXxjyyITRadBehv1Gaa9mWjroa0xoJbBXCy89S8xFNdCyWv1CFVTQDDXOHMIzQatGHOrfIuhviA9bMYaDFHe51GakBRBIME1X+deD8svOdc/fqklhVBsOHAKE41xCEzSfIRbB/7EoHFYp+zTJW88EatvZOuADM2V6SlKOXT8eeb9/AP24gLf7jOgw7AFGMvKDdwtOzO89x2JY9iA+nOvuaxq7IAZh+IoB+w+h4YTm16tqQB1qquGnYdTV7wo8N16icGQlw"
+   "_z": "uS9kLk7V5r6tIjPAM6QE3WP3fM6IoIKehMob2KbEgOPdqnAT0Wi9PFxLOIGRe4qlmaHoCMRuPOmxzQYmZbyQUKgNh5vjaMHtvWW18MxLBquyrgbvEumup3/ym1Sv6Rc0vspSvGe/ZNiRgavx779NRUbhWoj2UVzquD360UssdI8gh9bddTEnlV832lbDhAp1K1vQmWDmA0VdWssHYddUxTL5vAKr+MJ8fMrLpKa/988VFRq8y6dMs6qUAaf7wfSFMhRh7KA+YjDmJqDMW86h76Esj3RDh8sMkJ9GnFAljLwgWna37ddkLEYDwTAJfI+k+h8beNy21+df75D3"
   },
   {
    "h": "Оттава",
@@ -88,14 +88,14 @@
    "d": "2026-12-04 03:00",
    "arena": "",
    "x1x2": [
-    2.18,
+    2.17,
     4.16,
-    2.79
+    2.8
    ],
    "p3": [
     0.381,
-    0.219,
-    0.4
+    0.218,
+    0.401
    ],
    "form": {
     "Оттава": {
@@ -159,7 +159,7 @@
      "gd": 23
     }
    },
-   "_z": "Eq3T5UXqO1/yMo1sc5VEIXlVLadkLv/kzrIpLDZ3OZwKA9Gzwlw87tZGAGGGvodaApZyx0I2Fo6kDyvgC7/oUdcMbhHz0wGhsrbWq8bgZFfCnshkaEg3GPePrbeIOhaSvLFoVXJh9h1mFRSa5G5VXez8HjdHRX6tjl2KycG5/4nEGJpvHaA/52ix8zzQ1k1n7eXIZoaqpsNlVA9Y/SNf2pKYx90qs9D6r5/CN+a7UKnkiDmfbZthnwjbYDEAB5WWUGnTD4Y6WkE5zVBBWzJj1GdysUUls+AUlUyrckTU6QS0bRn423mdMmm9XM6cDjbxxa52gkEz21GdCsPfPZOPf7KA0FPXxPukuWXfy+mgfDmWwUNyEZc5dNqRHyhc5lc="
+   "_z": "a5IFJExXYJpccfF2RgNNku8PwNwgxr8wwlVDclDOWd69f1FQZoufc0U7xrZmWRS5HlO5GqoZ6ABUL+UmTZKJGtJ2Fsoicjf4fxpKihyl5XyJVf5P0Z3UPMMfrLbHHUwcsL7Dkq6zbmQfDnrPe8g+f2x+zqiqe/a5ppDe7O6B+PGJba4Ok4Cg0T9ZLGqAnYcuRA42uHRlXU4AxCu5H6CLlsGvmSORbCDAZOFg4qyhBtG16h9w5BCQQyRri76fHDM6QOEeRqQPwVhEP2GySp5NJy/BKWhURdBYECpWAksKa29U1T0uyomc4Q9n/VSG/rq/FbG4lBZq12Zx8IrVRunbEAISRNKrc91ViCW4TcpCV3XjkZN/apb/M5HL15ICGYg="
   },
   {
    "h": "Детройт",
@@ -173,8 +173,8 @@
    ],
    "p3": [
     0.229,
-    0.203,
-    0.568
+    0.201,
+    0.57
    ],
    "form": {
     "Детройт": {
@@ -238,7 +238,7 @@
      "gd": 35
     }
    },
-   "_z": "Wyg+rVI/ubeMVBMbyxrMoTSlC3y8b8FofWrTkf7SCUsVq7hDvr+BiM8duZ0ihcRXWKRqYFeLZRsaoCA/rTr4yKZHBsUpVRKlRV1dtS3OeBXSCQGFnwvGmMU5h3dvb92B+2vEw/r+umo3dr/yo4MQcIEFv0P7Tew6MM7q+01iWioDozgn043DV7Hhzo7fWNGeMnU4ZLF71AyjiOoCg94tQspYo3KPbZiPoiPAcjWjiRSpn72DrlOco5AIDUnVnR/DgYUMa1ys8Gips/bYwWoydT5DQ1MiCJaZrzQpIzYSCxb+s0WA61DTw0SqoZj0NqWLRgDRfRJENR0AAjf5ypQ="
+   "_z": "6GWN2314GboVy3JSN1yAU4PcINj6s1sD473BO+5Pg4HTHlD3G2n/Nk0s8/2b1b0dGhf/kh/+Wm0YPtBphM2fYTxwELsMipWOXDzYjBSUZzCAzKBZgIhs6c2asm5vDt88bXLEaz5pWvnWHMUsjHR413nk6h5/Vwd64H36f1BdnFGUKbLWoJHydetarDFvAzw2kLB2j5dtUjYt3y/LyGQ0f08mNulOW1ezjX6JH3Y5D23iOR7M1r6zOW2ozhb8M/OIEFc5OYFkDV7oFQo/n8SpIv6uiloqc/IO6pQWf0vS9CMd9eb/di3wOR9gsoA3ZJBhjML3LuF8xZzbE6kpTCc="
   },
   {
    "h": "Рейнджерс",
@@ -246,14 +246,14 @@
    "d": "2026-12-04 03:00",
    "arena": "",
    "x1x2": [
-    1.935,
-    4.3,
-    3.25
+    1.952,
+    4.28,
+    3.21
    ],
    "p3": [
-    0.534,
-    0.217,
-    0.248
+    0.535,
+    0.216,
+    0.249
    ],
    "form": {
     "Рейнджерс": {
@@ -317,7 +317,7 @@
      "gd": -33
     }
    },
-   "_z": "7QJoD0li3t0u/XfI2Vg2/W+fddRD8t/ZdXfNqo4uJti91VXGe6/qrjd87KlM9MTRLQw7cu9hxbpdrKTJ16hdiyIbA3lqz9U3sB4BhRPsR2+is7becMYfQS4HC3znCA1dIE24u/abtMyvj85tWXy8Tmqqab96Kial8JPgYHktlU6YBiqj09kIlHV+wigOhDl75CWlbdHpgcWPsTsOQg/WVjHcdi6N/7gOgx2TwyrnUTndjrYpAN6lzJFSGbd94iiWg8Dx/QzXEKyKmKadBQ4zi95tJ63WrXkVHthd5LfgUps2goCIezhTltCkpRzVV64EmEkCoOKiKrOuPMXH7fbrbEsuGkTAitZrwJtlzsIUyXNDtwQ/HhkTkM/jW1H9dQ=="
+   "_z": "WzulGi/ThQejm4EKAIcwDYubA6/T+4EOsdkOaCRBT6FxA0hiqy9700RXQuqeIa1UFDyW5VjLkqyeQpAJuYGgYtFSTSEMVWqRkoi464zeCM9fg9lX50ohJAZHehzuamSMuFR2RHmiww8atOaG/55ktxlxLoPZMp1RhFW0EDqxGxCylpYzaSzsXfhlCnBbhjxK4Qx8A9/eGDuclsb12OAdZZG2t6tfRPRTFs4qi92K3usA2h4UYcWS46H+YwKHSeYirVHUi1S7sAVZssLFDOBId2sLUseyLm7ElP0jQVXIZ9Z66XXMisEKSG857YlR4vxkjjcwhw6MJdcd0Rz9KON60unzx9wVH4VEK3PfH7D+lSfXYpCAGa49UjZxuVt6kg=="
   },
   {
    "h": "Каролина",
@@ -330,9 +330,9 @@
     4.72
    ],
    "p3": [
-    0.727,
-    0.157,
-    0.116
+    0.728,
+    0.156,
+    0.117
    ],
    "form": {
     "Каролина": {
@@ -392,11 +392,11 @@
      ],
      "points": 21,
      "games": 25,
-     "place": "15 на Востоке",
+     "place": "16 на Востоке",
      "gd": -16
     }
    },
-   "_z": "4KIaCAkGuI3HFF5q4M+fXOL1erJEplzqV04VYoEVNCTWctX3JNQ9LKcY8mPki+ZKapJ/hkKOl7imtoZU+ALPjIbvXExCSGT8wyVDfJPFsXzkLc0BDNjKz53hLpzBDbvj7yvG2CJm1uhXIkOfirVzuhkk5zP8AW6GWNya4JUFmNTYDhW389rIHdy6g1HglRtudgg0MG2PR7sCx1cGVNXRFxtCVOH26gVNGh3puioT/qK9EPZuSYUoPVu4FNx49SkV7AAjua9lGX/AraOnpHh+f4HwRfy9aBQob7kYYjqhcN+ueimn9DfNDoQidtgcbv/FyU2l+aoC3H5PQFZxAFksHpQn5FurdDEcu8G3MeofwgLfx8cmKtvyCmRQr7jbEAg="
+   "_z": "VxgwuUlcffyvIZr8H8zwzHj2W0I73+NotbvCLsX8rQyybw6MuRKS0j2QQZ2VQeJUN4f+KsDe98zzkpGs/SwTqfPG0R2URYj4H4X387MrlHpWksJLAF20aeU+d4frCwe+BX8u0E1r8WkDqCsA4D2GgXiKvmGVOLs+GZ27qarLkAYNfRz54Stp7BCG+6AX/CMicZIkmULbRSlhRyMrbpDvqzqT3sRBC9B514MqkxaHGprKwHTnH5v+BqxXN/TgcG0QJqwZxGoYL6zjb4BwDjGAHk6MfED1evZCFpoC4zmOw7PhWZx4r2tUNPC1Tqz4gozh9wQZEIbqsS3iLIY0MaY9dSjZgri6cwE2fvZn5iNsx66sRFX/Il0WthIpcMGujSY="
   },
   {
    "h": "Филадельфия",
@@ -404,14 +404,14 @@
    "d": "2026-12-04 03:30",
    "arena": "",
    "x1x2": [
-    2.48,
-    4.1,
-    2.43
+    2.44,
+    4.11,
+    2.47
    ],
    "p3": [
     0.296,
-    0.228,
-    0.476
+    0.227,
+    0.478
    ],
    "form": {
     "Филадельфия": {
@@ -475,7 +475,7 @@
      "gd": 3
     }
    },
-   "_z": "kT+qUiuR01E5C4jyt4c8X8ibhKF6/slSKmbfL6MOEZqp7Plaw4W1bDezNi0iPdashxCWwO/awrsE0RdYDhrGxZfrbjGr+Efgf4qhmUmWsb9caKIhtwxWDkpHKmXjaRqRc/i6dQEoOJcvk3YSle8dDz465ynSok5zUrdJbZzc+555w5X6RlOxiFyYURAsw5VnLxKwtbS+xQE++iWqNmEe/8RqBPgdT+9BAV6Fw+Ke/4s3B/2gLOlb2gMwGoOQW3jcXfoLcHpHi5qK+h1+DO3UIoPS0vE8nBee7PdSfJgYHtFHRCLgGYwh5j9c2TAnHJfmk1xS4AKaRhLANxXz5s1k8a3fl3OyOCMHmGjf0l7O8kXiuxSXaa8vdfgJ1G+UkQ0="
+   "_z": "wdn/paf6oeNUhVZDcQ4KvlW03viAfHi6kfoE7DreB4vqRSBGEEKdS/9E9qDVkzft3Z/GhW0DEVIJ+ZXYKcov9TJ6KF0aHIKtmXMP/s1Pw689irSwhZJ8Us7nfDajwBwLF8xt/cHeUmIgFzJaITzEhfzxbXez6Ybjk0Okk8g0M7NAwwNFzitRcWyaTt0AqkjxJbdOYV2pFa7aAKEGKHyMZyQxetRMQszyapwxSyfuiSoyBIsssDG3qeZC8CrowW6DSNCsFck+GT7RqYk8lsz6XEyC9NDBKs9vWVM86JgWDcK4o64tZdOXF3Nm7gi3wYFuuPN7JuqkqVrg+TQTJGTIfkmA3isnLP0MUXJqP2VIID27cEeGsUt937s1r9Y2khi9GQ=="
   },
   {
    "h": "Нэшвилл",
@@ -489,8 +489,8 @@
    ],
    "p3": [
     0.546,
-    0.209,
-    0.245
+    0.208,
+    0.246
    ],
    "form": {
     "Нэшвилл": {
@@ -554,7 +554,7 @@
      "gd": -27
     }
    },
-   "_z": "gf6YAgItZxoRvV6GGUMbvbDv1nPXe3Zu0XLjW+B5fkw5U3zHOHc76f1uVonsPudpL/hVg2lvqsolijnAH1G5ea9mJ/lmDe9u7XAZIe5X17YdeYpVu8aL36vkiDciI968sdvBQBTXi14rQRM45wTObZesUHb9FnmVIYXqsMo18L71agUn8qsMCzySNfVsv/hNTMeJ8rZHeE1sTx5EEiWPXJnC0UmHghKvaeaIp7Bt8anLlGMF+qM7uad7kZk9uKHbwtsYrI91C1wAq3rsb6w90ldgrdJLTnIvP93VSKw0b674ORae7bzz7g8F"
+   "_z": "7uuC9ekCYaBzERfaxv0/gaJDTjEjlAfH88XTnSQYkQUKhd2F4zubbHsLZhTpHb+iHHLwaMmRSdS2Nm7ZfgwlSPkdIAooPRTkoyqvmwIIbmFQ16weqCz5KuaeDrMbVESuiM2OKHJXqp+3fXpajrwJl/kqxssg0ebE0Y8YU03wRFqKpbJw/jGDjPNWKwkiG8U+uymTEZk0Fu/zDONPkNLMc16XuGk3OLLzxZGDIgIjw0KEiSYlxkjI+3b3d7NGodYM2+FFWAhVEgp9nzG7Q0/yrddRZeNZfFnAqWBh0BOaxGy72S9gg27/9gyU"
   },
   {
    "h": "Калгари",
@@ -562,14 +562,14 @@
    "d": "2026-12-04 04:00",
    "arena": "",
    "x1x2": [
-    2.95,
+    2.99,
     4.23,
-    2.08
+    2.06
    ],
    "p3": [
     0.331,
-    0.224,
-    0.445
+    0.223,
+    0.447
    ],
    "form": {
     "Калгари": {
@@ -633,7 +633,7 @@
      "gd": -10
     }
    },
-   "_z": "MQSavccG4QFsaAIs/1ZwfK7a1hgQBkHwtrwu+UKfcMUwWja7v+iF55hr0NpMkJSKP5/MDdakcmoCCz0uiUh9rSEo7BsgC0uuwtzwLuPMZOnzApgcE8pJiFGWsT3KslAOPk0u9HOcLR2vg/GZyz5eughibRdcAdDLIH65SOVWK930Rh7LDZ063y0sRfwvD6Bu0tHgqGC2zBS9N5m48PTq3lScsKn2ZSTIA2TnRcOxwrmfknFaTzZqAVcq7E94Kit84kxjkcn0JbYmhbZOkuhuUgsOsRuNvYT6bO/skA68s9x2le0kDOS9wYbLf5qjEW6cfEgQw9IK"
+   "_z": "TwQUq7/t+/ftE01IEdf8wKdU3ZUKfJE0fcbkfP/sRXDSQhMz+ilx+jJFYg0/A4/woPzkg3OjWCuMi/2E5scxsgjpgCe17pFM9IzB5i9I0lnvgiCNo69Sx6W4RVrxQlrxuWDO3LZoWBNYkdK47NxG7m3jB4dfPf+eGD0vvKoBAf9FupoakS+EZB9U/WeSZU0FLXiUM+/Bmv9FHrqkeNtjfOvsxIv9gxoilACa16iDc9GOmbgs7ksexIyO+ehPqA0rs3mZT+rR0qoVc3pQl9FO7Kts/D6dzcHayjOckuohBBq7m0w8xOLWNz3sHS9wqkL8NNCVmana"
   },
   {
    "h": "Эдмонтон",
@@ -647,8 +647,8 @@
    ],
    "p3": [
     0.518,
-    0.196,
-    0.286
+    0.195,
+    0.287
    ],
    "form": {
     "Эдмонтон": {
@@ -712,7 +712,7 @@
      "gd": -2
     }
    },
-   "_z": "/h4WZDtdB47WnJdL7dRbeeWjsteBWeBMMrT387LHlmcZk0+fYFyF/cdkEgdH1fUsBcSiQfcSLk+QI9tM1dB0VJmqxb+oCTiJFlgy58+VAuPWY863zTwiWCx7mSWMMqPqFdZ8Q09OPxh9bBhz2BdgdEREyZlFlNWe6coHRhNueLAwCyE+OdEMpKUNRZc4OF0UaQ9m2xMBKpN82cN2tbF5LoXdgLcgoE53OsxIHASnUxpKGjPAv32KktamAT3ahvmhIWOB06nUuROeXpFRo1CKNyrdUWx8V/oxyX4BzHEDAdgtxA7pVZyrL1eRYPbcYBvYF/on6qoqNKOS54WvObuczzL/5bikuMp3MxWifkW9xMv49/H3ABdMt0b+dBz0+Q2IQBRX"
+   "_z": "saPnZaP3/Ax+dc6691HWjSGI5zx6PFbmXxUIozJkVhHp/OaRueR6BqmPVmjPjBxx7fTBwsWqUZSz310Hrlxi0EwPvYTkoYTZ90n0Z3iqDxJROnV0Q1RdIbA8kXiiliXi8yLODnrGiypd0nP3HZApu3tin9pVEF55B9FdxAaapq1zlZLMScxQsIj4djUd/J3WBdtA9THZtQGXsJtTlT/4p4G07M/In9ErqqYfB0VU6HmBacIRnsErZ+JzvvizcNY20Fgu9kSSQe6h+V6HS26Z2XPEzRldBIutPOmeIpiJ0ZmEosqtbCiK08hqDytP6MvwgpW5aXx8EM5jqa/97JMIn7Elj1wWG7etx3z2dOvclbEDOQcQOAoXjqs7t/MGmzZ5uaR0"
   },
   {
    "h": "Сиэтл",
@@ -720,14 +720,14 @@
    "d": "2026-12-04 06:00",
    "arena": "",
    "x1x2": [
-    3.37,
-    4.26,
-    1.901
+    3.43,
+    4.3,
+    1.877
    ],
    "p3": [
     0.334,
-    0.23,
-    0.436
+    0.229,
+    0.438
    ],
    "form": {
     "Сиэтл": {
@@ -791,18 +791,22 @@
      "gd": 10
     }
    },
-   "_z": "hsCayqlYyVKQU8/ty2arkgNnSMYy08I/yl0458dxhLZlxxQDLrarQYqiNETkFcSwHxq0xtkeoOfehkqqcq+42YmIbzNMqhN9w2HMlKQKZ9SjoQQv4FFZwG6ed54cFt9lCBESLWq2Tkj9za4CNB9miPQTCC8FzZhlslZUWFFgrAdXNRKRngHQzNtMP+0xOPS8gM88Vpyz+OX/zdFIbfVTArtqZHncr5CCEeCaC/tqQcQuwJEGP6U5W+ykGO6rQyFtYOPROKsyOwZwBwn0MMwZKsfdk4/ordNoqNtuCIdjNGQ+BT4BtICBww=="
+   "_z": "bpos96/1WH1SfWuEbxp3ibiYWaOwC/v6NawMNLSdK0/uTFSQW2i5aEdJFCJTO8XLprXHIA7ojhJeigB3Qi6EnCVgj6SkdHtyMQ+hyr4kNrrs+JqK13Vddp+mlYRbscqN9I6iJx62VWm0igONfVQhQ5fyftNWuFzLaeQK/T1EMwn9KD3ldoYSvq/Tn28nMo44gjL3Tc/1z6uC0kE0MtWk1Yety5Zx1HVBr0siM4EWAWVzWf2SMTGA1i9OEQXvt0DBL2FsH+hwNPQ++VdsWr3rT3zc8XVlGJXgNsot2//UZeWEJCxqtNC5Kg=="
   },
   {
    "h": "Вегас",
    "a": "Юта",
    "d": "2026-12-04 06:00",
    "arena": "",
-   "x1x2": null,
+   "x1x2": [
+    1.901,
+    4.36,
+    3.32
+   ],
    "p3": [
     0.485,
-    0.209,
-    0.306
+    0.208,
+    0.307
    ],
    "form": {
     "Вегас": {
@@ -866,7 +870,7 @@
      "gd": -3
     }
    },
-   "_z": "HLr7/gMw7hJTf9BkTtA9Rv42UterF/XKzsSSh5SSatz3rpAEHIMMgu/gWxj4FZ047FdQ2gKHxpPm+NUlNFNvH/uC2r2mr9gRNftmXxdz1YM87cT0VrRFBuChnY0PBBJ2aGhpZ5MppmR56sgZ8MoAq3HtsuU3mU48zKY6c9Adbie55s2fOZuVK4etyp4yDhYf9zP8a0ZeZlLvALuqqjeeZB6lxUw5/kw41p2dsO+5k5ayHLfaxOE4rpFYgzPdmRVzQxuYXcGwy+owxDJSAlVgpy+J/G82afwiDHLk46fA5zg="
+   "_z": "j0ghbNkRIX7hpuY64SakBIXHBVoBaEhASP8lE/pUKMXkjwXkPuQXTrBOnBxLXWJP5fWtPwb0mD9j1YAw1ZMbPuICSbrJ9lFREbpAma0uas+4scye7Adyt1MgYigBzU7/Z+ENwo5VHI1IzD8pm/mHSGAqVyCmpkDz3T/YxkRiGmVpabMlkk+XC4K0X4kEfcxFxuc36nZaT9dogF2sHlw2GeE/N4GdCXUfbwZMb7EIrLWtXz0c23GgbAC7zS8LruWXvx1xEkUFaTfYoqcACkA90c4e/MwggoSrwpg4vsBkeQCMUtiPTQeUIj9CJwb2"
   },
   {
    "h": "Лос-Анджелес",
@@ -874,14 +878,14 @@
    "d": "2026-12-04 06:00",
    "arena": "",
    "x1x2": [
-    2.88,
-    4.12,
-    2.14
+    2.78,
+    4.14,
+    2.19
    ],
    "p3": [
-    0.211,
-    0.202,
-    0.587
+    0.21,
+    0.201,
+    0.589
    ],
    "form": {
     "Лос-Анджелес": {
@@ -945,7 +949,7 @@
      "gd": 35
     }
    },
-   "_z": "FkYQnjRvmX4uUbikmve5qrzO1KPUvk5zcE18JeGH3h9RSOop+VH8R5ScZPuor0BIBV+pGVEJcTiltMXluphnwtFKl5roqHSnohi486pNfXV813wy1JyTCFFD8XSAPYDZ7Dsyja7h3tn8fgQxO42/XxmVuODQAJFlim9dbqGgRG+KFnT+V2zzdj1sJz5ofei8R5LM8BqZys3AA/huUe1apPV4/AOvRHSpX0G7/xf6JPCqBiWa6bwtsk+CbqGzykUijjRx/PdwJTKHfbp5COisZYzfN6pS9/m/J4LVZdKpRDK5l4FRyWLEUqDLoRDgUG5dOs1p5BLRo1NrgBpz+WOmdCwxBzRGANds4vXrAXjiCijncSbE4ozD2+5/T2A4hYNGHxP19sq2h1c="
+   "_z": "UsGn+edEpviLloY1cCJC2NeskMSOwjDO698pBShGWaDPn5Kw9Cm6QdJh4uUbNlaUPv9f8x2yRPCnbq+mDM/JEcI5P+p3ADFfoZfw02bav+ZajtRS2nX9Qz/DauZ9hrHtFvwXhesPhHOcmV2FNOMIjc1efegGBGCGMAM8hns3D2lHCt05X1F4cC9pF0R9Rv1sK79FnkwrgNYBkEN9ik3lBxuvmYOD3LwxtiFVCQ2aaoRezR2SRS4UHl/XUcfAZUCausrDUjqg7GI5RiLkrEunRhojXyKt4aB8+HOOXlIMzuvW7ltAGsNuwKUnC4PNUI+5kSxFmq8CF/ieAjaRLavKalTKYXlPb8qWmBonHOUP5nGveAX6kYWw5DcYBYkauxcRpw=="
   }
  ],
  "all": [
