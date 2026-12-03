@@ -115,7 +115,12 @@
     ['gsap-3.15.1.min.js', 'ScrollTrigger-3.15.1.min.js', 'SplitText-3.15.1.min.js', 'lenis-1.3.28.min.js'].forEach(function (f) { p = p.then(function () { return load(f); }); });
     p.then(function () {
       gsap.registerPlugin(ScrollTrigger);
-      var lenis = new Lenis(); window.jvLenis = lenis;
+      /* колесо над купоном (и другими блоками со своей прокруткой) крутит только их: Lenis не перехватывает,
+         работает родная прокрутка + overscroll-behavior:contain — страница под купоном не двигается */
+      var lenis = new Lenis({ prevent: function (n) {
+        var s = n && n.closest && n.closest('.kp-slip,[data-own-scroll]');
+        return !!s && s.scrollHeight > s.clientHeight + 1;
+      } }); window.jvLenis = lenis;
       lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(function (t) { lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0);
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a) return;
