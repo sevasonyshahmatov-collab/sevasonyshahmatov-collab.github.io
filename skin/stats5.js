@@ -55,7 +55,9 @@
     $('cap').textContent = 'нет данных';
   });
 
+  var EM = {};
   function draw(J) {
+    (J.picks || []).forEach(function (x) { [x].concat(x.legs || []).forEach(function (g) { if (g.h && g.he) EM[g.h] = EM[g.h] || g.he; if (g.a && g.ae) EM[g.a] = EM[g.a] || g.ae; }); });
     var all = (J.picks || []).filter(function (x) { return SPORT === 'all' || x.sport === SPORT; }).sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : b.id - a.id; });
     var done = all.filter(function (x) { return x.r === 'w' || x.r === 'l' || x.r === 'p'; });
     var T = agg(done);
@@ -72,10 +74,11 @@
     if (T.n < 60) kpi.append(el('li', 'st-warn', 'Пока мало прогнозов (' + T.n + ') — процент может заметно меняться.'));
     line(done.slice().reverse());
     months(done);
-    bars($('lg'), group(done, function (x) { return LG[x.lg] || x.lg; }));
+    var LGC = {}; done.forEach(function (x) { LGC[LG[x.lg] || x.lg] = x.lg; });
+    bars($('lg'), group(done, function (x) { return LG[x.lg] || x.lg; }), null, function (name) { return LGC[name]; });
     bars($('kef'), group(done.filter(function (x) { return x.kef; }), function (x) { return x.kef < 1.6 ? 'до 1,60' : x.kef < 1.8 ? '1,60–1,79' : x.kef < 2 ? '1,80–1,99' : '2,00 и выше'; },
       ['до 1,60', '1,60–1,79', '1,80–1,99', '2,00 и выше']));
-    bars($('kind'), group(done, function (x) { return kindOf(x) === 'double' ? 'Двойники' : kindOf(x) === 'express' ? 'Экспрессы' : x.src === 'model' ? 'Одиночные · выбор модели' : x.src === 'author' ? 'Одиночные · выбор автора' : 'Одиночные · ранние посты'; }));
+    bars($('kind'), group(done, function (x) { return kindOf(x) === 'double' ? 'Двойники (выбор автора)' : kindOf(x) === 'express' ? 'Экспрессы (выбор автора)' : x.src === 'model' ? 'Одиночные · выбор модели' : x.src === 'author' ? 'Одиночные · выбор автора' : 'Одиночные · ранние посты'; }));
     list(all);
   }
 
@@ -84,9 +87,17 @@
     var ks = order ? order.filter(function (k) { return g[k]; }) : Object.keys(g).sort(function (a, b) { return g[b].length - g[a].length; });
     return ks.map(function (k) { return [k, agg(g[k])]; });
   }
-  function bars(ul, rows) {
+  /* 02.12: эмблема лиги крупно и полупрозрачно на фоне карточки + мягкий цвет лиги */
+  var LOGO = {khl: 'khl', nhl: 'nhl', ucl: 'ucl', uel: 'uel', epl: 'epl', laliga: 'laliga', seriea: 'seriea', bundesliga: 'bundesliga', ligue1: 'ligue1', rpl: 'rpl'};
+  var LCOL = {khl: '#2a6fdb', nhl: '#9aa6b8', ucl: '#3b5bdb', uel: '#f08c00', uecl: '#2fb344', epl: '#8e44ad', laliga: '#ff4b44', seriea: '#1c7ed6', bundesliga: '#e03131', ligue1: '#d6e03a', rpl: '#e8590c', foot: '#868e96'};
+  function bars(ul, rows, order, codeOf) {
     rows.forEach(function (r) {
       var a = r[1], li = el('li'), top = el('p', 'st-bt'), bar = el('i', 'st-bar'), u = el('u');
+      var code = codeOf && codeOf(r[0]);
+      if (code) {
+        li.className = 'st-lgc'; li.style.setProperty('--lc', LCOL[code] || '#868e96');
+        if (LOGO[code]) { var im = el('img', 'st-lgbg'); im.src = '/assets/lg/' + LOGO[code] + '.webp'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.loading = 'lazy'; im.onerror = function () { im.remove(); }; li.append(im); }
+      }
       top.append(el('span', '', r[0]), el('b', '', dec(a.rate) + ' %'));
       u.style.width = a.rate.toFixed(1) + '%'; bar.append(u); bar.setAttribute('aria-hidden', 'true');
       li.append(top, bar, el('small', '', a.w + ' из ' + (a.w + a.l) + ' зашло · итог ' + sgn(a.u) + ' ед.' + (a.n < 20 ? ' · мало данных' : '')));
@@ -146,44 +157,73 @@
 
   /* все прогнозы: фильтры по лиге и исходу, порциями по 30 */
   function list(all) {
-    var ol = $('list'), more = $('more'), filt = $('filt'), F = {lg: '', r: '', m: '', kind: ''}, shown = 30;
-    var lgs = []; all.forEach(function (x) { if (lgs.indexOf(x.lg) < 0) lgs.push(x.lg); });
+    var ol = $('list'), more = $('more'), filt = $('filt'), F = {sp: '', lg: '', r: '', m: '', kind: ''}, shown = 30;
+    /* 02.12: фильтры по строкам — вид спорта → его лиги, месяцы из данных (новые сами), итоги месяцев под выбор */
+    var MN = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+    var mName = function (m) { return MN[+m.slice(5, 7) - 1]; };
+    var months = []; all.forEach(function (x) { var m = x.d.slice(0, 7); if (months.indexOf(m) < 0) months.push(m); });
+    months.sort().reverse();
+    var sports = []; all.forEach(function (x) { if (sports.indexOf(x.sport) < 0) sports.push(x.sport); });
+    var ORD = ['khl', 'nhl', 'epl', 'laliga', 'seriea', 'bundesliga', 'ligue1', 'rpl', 'ucl', 'uel', 'uecl'];
+    var lgsOf = function (sp) {
+      var o = []; all.forEach(function (x) { if ((!sp || x.sport === sp) && o.indexOf(x.lg) < 0) o.push(x.lg); });
+      return o.sort(function (p, q) { var i = ORD.indexOf(p), j = ORD.indexOf(q); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
+    };
     var mk = function (k, v, t) {
       var b = el('button', 'st-chip', t); b.type = 'button'; b.dataset.k = k; b.dataset.v = v; b.setAttribute('aria-pressed', String(F[k] === v));
-      b.onclick = function () { F[k] = v; shown = 30; filt.querySelectorAll('[data-k="' + k + '"]').forEach(function (n) { n.setAttribute('aria-pressed', String(n.dataset.v === v)); }); paint(); };
+      b.onclick = function () {
+        F[k] = v; shown = 30;
+        if (k === 'sp') { F.lg = ''; fillLg(); }
+        filt.querySelectorAll('[data-k="' + k + '"]').forEach(function (n) { n.setAttribute('aria-pressed', String(n.dataset.v === v)); });
+        paint();
+      };
       return b;
     };
-    var g1 = el('span', 'st-fg'); g1.append(mk('lg', '', 'Все лиги')); if (lgs.length > 1) lgs.forEach(function (l) { g1.append(mk('lg', l, LG[l] || l)); });
-    var g2 = el('span', 'st-fg');
-    [['', 'Все исходы'], ['w', 'Зашло'], ['l', 'Не зашло'], ['p', 'Возврат']].forEach(function (x) { g2.append(mk('r', x[0], x[1])); });
-    var g3 = el('span', 'st-fg');
-    [['', 'Все месяцы'], ['2026-10', 'Октябрь'], ['2026-11', 'Ноябрь']].forEach(function (x) { g3.append(mk('m', x[0], x[1])); });
-    var g4 = el('span', 'st-fg');
-    [['', 'Все ставки'], ['single', 'Ординары'], ['double', 'Двойники'], ['express', 'Экспрессы']].forEach(function (x) { g4.append(mk('kind', x[0], x[1])); });
-    [[g1, 'Лига'], [g2, 'Исход'], [g3, 'Месяц'], [g4, 'Тип ставки']].forEach(function (g) {
-      g[0].setAttribute('role', 'group'); g[0].setAttribute('aria-label', g[1]);
-    });
-    var sums = el('span', 'st-month-sums'); sums.append(el('b', '', 'Итого за месяц'));
-    var omitted = [];
-    [['2026-10', 'Октябрь'], ['2026-11', 'Ноябрь']].forEach(function (m) {
-      var result = cashResult(all.filter(function (x) { return x.d.slice(0, 7) === m[0]; }));
-      sums.append(el('span', '', m[1] + ' ' + rub(result.total) + (result.missingOdds ? '*' : '')));
-      if (result.missingOdds) omitted.push(m[1].toLowerCase() + ' (' + result.missingOdds + ')');
-    });
-    if (omitted.length) sums.append(el('small', '', '* Выигрыши без коэффициента исключены из суммы: ' + omitted.join(', ') + '.'));
+    var rowOf = function (label, g) { var r = el('div', 'st-frow'); r.append(el('span', 'st-flab', label), g); g.setAttribute('role', 'group'); g.setAttribute('aria-label', label); return r; };
+    var gSp = el('span', 'st-fg st-seg'), gLg = el('span', 'st-fg'), gM = el('span', 'st-fg'), gR = el('span', 'st-fg'), gK = el('span', 'st-fg');
+    gSp.append(mk('sp', '', 'Все'));
+    [['hockey', '🏒 Хоккей'], ['football', '⚽ Футбол']].forEach(function (s) { if (sports.indexOf(s[0]) >= 0) gSp.append(mk('sp', s[0], s[1])); });
+    function fillLg() {
+      var l = lgsOf(F.sp); gLg.replaceChildren(mk('lg', '', 'Все лиги'));
+      l.forEach(function (x) { gLg.append(mk('lg', x, LG[x] || x)); });
+      rLg.hidden = l.length < 2;
+    }
+    gM.append(mk('m', '', 'Все месяцы')); months.forEach(function (m) { gM.append(mk('m', m, mName(m))); });
+    [['', 'Все'], ['w', 'Зашло'], ['l', 'Не зашло'], ['p', 'Возврат']].forEach(function (x) { gR.append(mk('r', x[0], x[1])); });
+    [['', 'Все'], ['single', 'Ординары'], ['double', 'Двойники'], ['express', 'Экспрессы']].forEach(function (x) { gK.append(mk('kind', x[0], x[1])); });
+    var rSp = rowOf('Спорт', gSp), rLg = rowOf('Лига', gLg);
+    rSp.hidden = SPORT !== 'all' || sports.length < 2;
+    fillLg();
+    var sums = el('div', 'st-month-sums');
     var selection = el('p', 'st-selection'); selection.setAttribute('role', 'status');
-    filt.append(g1, g2, g3, g4, sums);
+    filt.append(rSp, rLg, rowOf('Месяц', gM), rowOf('Исход', gR), rowOf('Тип ставки', gK), sums);
     filt.after(selection);
+    function paintSums(base) {
+      var omitted = [], row = el('span', 'st-ms-row');
+      months.forEach(function (m) {
+        var R = base.filter(function (x) { return x.d.slice(0, 7) === m; });
+        if (!R.length) return;
+        var res = cashResult(R), c = el('span', 'st-ms' + (F.m === m ? ' on' : ''));
+        c.append(el('small', '', mName(m)), el('b', res.total > 0 ? 'up' : res.total < 0 ? 'dn' : '', rub(res.total) + (res.missingOdds ? '*' : '')));
+        row.append(c);
+        if (res.missingOdds) omitted.push(mName(m).toLowerCase() + ' (' + res.missingOdds + ')');
+      });
+      sums.replaceChildren(el('b', 'st-ms-h', 'Итого за месяц'), row);
+      if (omitted.length) sums.append(el('small', 'st-ms-note', '* Выигрыши без коэффициента исключены из суммы: ' + omitted.join(', ') + '.'));
+    }
     var RES = {w: ['Зашло', '✓'], l: ['Не зашло', '✕'], p: ['Возврат', '↺']};
-    var crest = function (src) { var i = el('img'); i.src = '/' + src; i.alt = ''; i.width = i.height = 24; i.loading = 'lazy'; i.onerror = function () { i.style.visibility = 'hidden'; }; return i; };
+    var crest = function (src, px) { var i = el('img'); i.src = '/' + src; i.alt = ''; i.width = i.height = px || 24; i.loading = 'lazy'; i.onerror = function () { i.style.visibility = 'hidden'; }; return i; };
     function row(x) {
       var li = el('li', 'st-row r-' + (x.r || 'n'));
       var when = el('p', 'st-when'); when.append(el('b', '', dday(x.d)), el('span', '', LG[x.lg] || ''));
       var mid = el('div', 'st-mid');
       if (x.kind === 'express') {
-        var det = el('details', 'st-exp'), sm = el('summary', '', x.bet || (kindOf(x) === 'double' ? 'Двойник' : 'Экспресс'));
-        det.append(sm); var ul = el('ul');
-        (x.legs || []).forEach(function (g) { var l = el('li'); l.append(el('b', '', g.h + ' — ' + g.a + (g.sc ? ' · ' + g.sc : '')), el('span', '', g.bet + (g.kef ? ' · ' + dec(g.kef, 2) : '') + (g.r === 'w' ? ' ✓' : g.r === 'l' ? ' ✕' : g.r === 'p' ? ' ↺ возврат' : ''))); ul.append(l); });
+        var det = el('details', 'st-exp'); det.open = true; var sm = el('summary', '', x.bet || (kindOf(x) === 'double' ? 'Двойник' : 'Экспресс'));
+        if (x.src === 'author') sm.append(el('small', 'st-auth', ' (выбор автора)')); det.append(sm); var ul = el('ul');
+        (x.legs || []).forEach(function (g) { var l = el('li'), b = el('b', 'st-lt'), he = g.he || EM[g.h], ae = g.ae || EM[g.a];   /* 02.12: эмблемы и у событий экспресса */
+          if (he) b.append(crest(he, 20)); b.append(el('span', '', g.h), el('i', '', '—'));
+          if (ae) b.append(crest(ae, 20)); b.append(el('span', '', g.a)); if (g.sc) b.append(el('em', '', '· ' + g.sc));
+          l.append(b, el('span', '', g.bet + (g.kef ? ' · ' + dec(g.kef, 2) : '') + (g.r === 'w' ? ' ✓' : g.r === 'l' ? ' ✕' : g.r === 'p' ? ' ↺ возврат' : ''))); ul.append(l); });
         det.append(ul); mid.append(det);
       } else {
         var tm = el('p', 'st-tm');
@@ -202,7 +242,9 @@
       return li;
     }
     function paint() {
-      var L = all.filter(function (x) { return (!F.lg || x.lg === F.lg) && (!F.r || x.r === F.r) && (!F.m || x.d.slice(0, 7) === F.m) && (!F.kind || kindOf(x) === F.kind); });
+      var B = all.filter(function (x) { return (!F.sp || x.sport === F.sp) && (!F.lg || x.lg === F.lg) && (!F.r || x.r === F.r) && (!F.kind || kindOf(x) === F.kind); });
+      paintSums(B);
+      var L = B.filter(function (x) { return !F.m || x.d.slice(0, 7) === F.m; });
       var totals = agg(L), cash = cashResult(L);
       var rate = totals.w + totals.l ? ' · ' + dec(totals.rate) + ' % зашло' : '';
       selection.textContent = 'По фильтрам: ' + L.length + ' · зашло ' + totals.w + ' · не зашло ' + totals.l +
