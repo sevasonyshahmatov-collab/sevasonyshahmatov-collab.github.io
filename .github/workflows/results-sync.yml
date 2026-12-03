@@ -5,7 +5,9 @@ name: Итоги — догрузка из stats/published.json
 on:
   push:
     branches: [main]
-    paths: [stats/published.json]
+    # счета матчей бот кладёт в эти файлы — после их обновления досчитываем экспрессы
+    # (расписание cron на GitHub не срабатывало, поэтому опираемся на коммиты бота)
+    paths: [stats/published.json, football/data/football.json, 'data/khl-*.json', 'data/nhl-*.json']
   schedule:
     - cron: '20 */3 * * *'
   workflow_dispatch:
