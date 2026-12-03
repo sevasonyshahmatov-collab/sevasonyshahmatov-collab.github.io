@@ -304,3 +304,9 @@ html.mv6 .m6-draft{display:none}
 .m6 #p-xi>section.j6-moved h2{display:none}
 .m6 .j6-pa{color:inherit!important;text-decoration:none!important;border-bottom:1px solid rgba(255,255,255,.18)}
 .m6 .j6-pa:hover{border-color:#fff}
+/* 03.12: полоса вкладок во всю ширину, все блоки одной лентой */
+.m6 .m6-nav .j6-w{max-width:none;padding:0 clamp(16px,3vw,44px)}
+.m6-nav:not(.j6-stuck) .m6-mini{display:none}
+.m6-tabs{justify-content:flex-start;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+@media (min-width:1500px){.m6-tabs{justify-content:center;-webkit-mask-image:none;mask-image:none}}
+.m6-scroll .m6 #m6root>section{scroll-margin-top:140px}
