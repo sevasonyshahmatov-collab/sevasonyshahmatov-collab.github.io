@@ -58,11 +58,11 @@ function ratio(games,home,M){
       const n=list.length;if(n<(m.minN||5))continue;
       const seq=list.map(g=>m.pred(g)?1:0),k=sum(seq);
       if(k/n<(m.minPct||.7))continue;
-      const c={k,n,seq,sc:sc==='a'?'all':(home?'home':'away'),score:(m.w||1)*wilson(k,n)+(sc==='v'?.0001:0)};
+      const c={k,n,seq,gl:list,sc:sc==='a'?'all':(home?'home':'away'),score:(m.w||1)*wilson(k,n)+(sc==='v'?.0001:0)};
       if(!best||c.score>best.score)best=c;
     }
     if(!best)continue;
-    out.push({type:m.id,tag:m.tag,html:m.f(best.k,best.n,SC[best.sc]),big:best.k+'<small>/'+best.n+'</small>',seq:best.seq,score:best.score,
+    out.push({type:m.id,tag:m.tag,k:best.k,n:best.n,gl:best.gl,html:m.f(best.k,best.n,SC[best.sc]),big:best.k+'<small>/'+best.n+'</small>',seq:best.seq,score:best.score,
       strong:(m.strong||strongDef)(best.k,best.n)});
   }
   return out;
@@ -73,7 +73,7 @@ function runs(games,res,home){
   const len=f=>{let i=0;while(i<r.length&&f(r[i]))i++;return i};
   const seq=games.slice(-8).map(g=>({w:1,d:2,l:0})[res(g)]);
   const o=[],W=len(x=>x==='w'),U=len(x=>x!=='l'),N=len(x=>x!=='w'),L=len(x=>x==='l');
-  const mk=(L,html,score,strong)=>o.push({type:'streak',tag:'Серия',html,big:L+'<small> подряд</small>',seq,score,strong});
+  const mk=(L,html,score,strong)=>o.push({type:'streak',tag:'Серия',run:L,gl:games.slice(-8),html,big:L+'<small> подряд</small>',seq,score,strong});
   if(W>=4)mk(W,`<b>${W}</b> ${plural(W,'победа','победы','побед')} подряд`,.5+.05*(W-3),W>=5);
   if(U>=4&&U>W&&!(U===W))mk(U,`<b>${U}</b> ${plural(U,'матч','матча','матчей')} без поражений`,.45+.04*(U-3),U>=7);
   if(L>=4)mk(L,`<b>${L}</b> ${plural(L,'поражение','поражения','поражений')} подряд`,.5+.05*(L-3),L>=5);
@@ -110,6 +110,9 @@ function loadFootball(){
   CFG.lgs.forEach(id=>{const l=D.leagues[id];S.lgInfo[id]={id,name:l?l.s:id,full:l?l.n:id}});
   for(const s in D.teams)S.teams[s]={slug:s,name:D.teams[s].n,lg:D.teams[s].lg,g:D.teams[s].g};
   S.all=D.up.map(u=>({lg:u[0],d:u[1],h:u[2],a:u[3]}));
+  /* соперник в g[7]: в данных его нет, находим по дате и счёту (матч один и тот же у обеих команд); берём только однозначные пары */
+  {const K={};for(const sl in S.teams)for(const g of S.teams[sl].g){const k=g[0]+'|'+(g[1]?g[2]+':'+g[3]:g[3]+':'+g[2]);(K[k]=K[k]||[]).push([sl,g])}
+   for(const k in K){const L=K[k],H=L.filter(x=>x[1][1]),A=L.filter(x=>!x[1][1]);if(H.length===1&&A.length===1){H[0][1][7]=A[0][0];A[0][1][7]=H[0][0]}}}
   S.built=D.built;return true;
 }
 function loadHockey(){
@@ -117,7 +120,7 @@ function loadHockey(){
   CFG.lgs.forEach(id=>{S.lgInfo[id]={id,name:CFG.lgName[id],full:CFG.lgName[id]}});
   const seen=new Set();S.all=[];
   for(const s in D.teams){const t=D.teams[s],gs=t.games||[];
-    S.teams[s]={slug:s,name:t.name,lg:t.lg,g:gs.filter(g=>g.gf!=null).map(g=>[g.d,g.h,g.gf,g.ga,g.x||''])};
+    S.teams[s]={slug:s,name:t.name,lg:t.lg,g:gs.filter(g=>g.gf!=null).map(g=>[g.d,g.h,g.gf,g.ga,g.x||'',g.o])};
     for(const g of gs)if(g.gf==null&&g.h===1){const k=g.d+s+g.o;if(!seen.has(k)){seen.add(k);S.all.push({lg:t.lg,d:g.d,h:s,a:g.o})}}}
   S.built=D.built;return true;
 }
@@ -152,7 +155,7 @@ function playerTrends(){
     let best=null;
     for(const c of cands){if(c.n<5||c.k/c.n<.7)continue;c.score=wilson(c.k,c.n);if(!best||c.score>best.score)best=c}
     if(!best)return;
-    out.push({type:'pl',tag:best.tag,html:best.f,big:best.k+'<small>/'+best.n+'</small>',seq:best.seq,score:best.score,
+    out.push({type:'pl',tag:best.tag,k:best.k,n:best.n,html:best.f,big:best.k+'<small>/'+best.n+'</small>',seq:best.seq,score:best.score,
       strong:best.k/best.n>=.8,m:ms[0],slug,who:name,pl:true,img:img||'',pg:pg||'',teamName:S.teams[slug]&&S.teams[slug].name});
   };
   if(FB&&window.JV_PLAYERS){
@@ -220,34 +223,44 @@ function pass(t,skip){
   if(ST.strong&&!t.strong)return false;
   return true;
 }
+/* ── v7 (03.12): оформление как у трендов на страницах команд — ч/б, кольцо с процентом, полоса, лента матчей с эмблемами соперников ── */
+const pct=t=>t.n?Math.round(t.k/t.n*100):100;
+const ce=s=>`<span class="t7-ce">${crest(s)}</span>`;
+const teamsLine=m=>{const H=S.teams[m.h],A=S.teams[m.a];return `${ce(m.h)}${link(m.h,H.name)}<span class="t7-dash">—</span>${ce(m.a)}${link(m.a,A.name)}`};
+const ring=t=>{const p=pct(t),R=34,L=2*Math.PI*R;
+  return `<span class="t7-ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="${R}" class="t7-rb"/><circle cx="42" cy="42" r="${R}" class="t7-rf" stroke-dasharray="${(L*p/100).toFixed(1)} ${L.toFixed(1)}"/></svg>
+<b${t.n?' class="pc"':''}>${t.n?`${p}<small>%</small>`:`${t.run}<small>подряд</small>`}</b></span>`};
+const tiles=t=>{
+  if(!t.gl)return `<ol class="t7-gm t7-dots" aria-hidden="true">${t.seq.slice().reverse().map(x=>`<li class="${x===1?'y':x===2?'d':'n'}"></li>`).join('')}</ol>`;
+  const L=t.gl.map((g,i)=>[g,t.seq[t.seq.length-t.gl.length+i]]).reverse();
+  return `<ol class="t7-gm" aria-hidden="true">${L.map(([g,v])=>{const o=FB?(g[7]||''):(typeof g[5]==='string'?g[5]:''),x=!FB&&g[4]?g[4]:'',d=g[0];
+    const on=o&&S.teams[o]?S.teams[o].name:'';
+    return `<li class="${v===1?'y':v===2?'d':'n'}" title="${esc(+d.slice(8,10)+'.'+d.slice(5,7)+' · '+(g[1]?'дома':'в гостях')+(on?' · '+on:'')+' · '+g[2]+':'+g[3]+(x?' '+x:''))}">${o?crest(o):''}<b>${g[2]}:${g[3]}${x?`<sup>${esc(x)}</sup>`:''}</b><small>${+d.slice(8,10)}.${d.slice(5,7)} · ${g[1]?'д':'г'}</small></li>`}).join('')}</ol>`};
+const whoH=t=>{const pname=t.pg?`<a href="${esc(t.pg)}">${esc(t.who)}</a>`:esc(t.who);
+  return t.pl?`${pname}<small>${ce(t.slug)}${link(t.slug,t.teamName||'')}</small>`:link(t.slug,t.who)};
 function row(t,ctx){
-  const m=t.m,H=S.teams[m.h],A=S.teams[m.a];
-  const em=emb(t);
-  const pname=t=>t.pg?`<a href="${esc(t.pg)}">${esc(t.who)}</a>`:esc(t.who);
-  const who=t.pl?`${pname(t)} (${link(t.slug,t.teamName||'')})`:link(t.slug,t.who);
-  const meta=ctx?'':`<span>${lgp(m.lg)} ${link(m.h,H.name)} — ${link(m.a,A.name)}</span><span>${when(m.d)}</span>`;
-  return `<li class="tr c-${t.cat}${t.strong?' strong':''}">${em}<div class="tr-b"><p class="tr-t">${who}: ${t.html}</p>
-<p class="tr-m"><span class="tg${t.strong?' s':''}">${esc(t.tag)}${t.strong?' · сильный':''}</span>${meta}</p></div>
-<div class="tr-s">${dots(t.seq)}<b class="tr-n num">${t.big}</b></div></li>`;
+  const m=t.m,p=pct(t);
+  const meta=ctx?'':`<p class="t7-meta">${lgp(m.lg)}${teamsLine(m)}<span class="t7-when">${when(m.d)}</span></p>`;
+  return `<li class="t7-row c-${t.cat}${t.strong?' strong':''}">
+<div class="t7-h">${emb(t)}<div class="t7-who"><p class="t7-name">${whoH(t)}</p><p class="t7-txt">${t.html}</p></div></div>
+<div class="t7-m"><span class="t7-tag">${esc(t.tag)}${t.strong?' · сильный':''}</span><span class="t7-bar"><i style="width:${p}%"></i></span><b class="t7-pc">${t.n?p+'<small>%</small>':t.run+'<small> подряд</small>'}</b><span class="t7-nn">${t.n?t.k+' из '+t.n:''}</span></div>
+${tiles(t)}${meta}</li>`;
 }
 /* эмблема строки: игрок — фото и значок клуба (нет фото — эмблема клуба), команда — эмблема */
 function emb(t){
-  if(!t.pl)return `<a class="tr-em" href="${CFG.team(t.slug)}" tabindex="-1" aria-hidden="true">${crest(t.slug)}</a>`;
-  if(!t.img)return `<a class="tr-em" href="${CFG.team(t.slug)}" tabindex="-1" aria-hidden="true">${crest(t.slug)}</a>`;
+  if(!t.pl||!t.img)return `<a class="tr-em" href="${CFG.team(t.slug)}" tabindex="-1" aria-hidden="true">${crest(t.slug)}</a>`;
   const tag=t.pg?'a':'span',hr=t.pg?` href="${esc(t.pg)}" tabindex="-1"`:'';
   return `<${tag} class="tr-em ph"${hr} aria-hidden="true"><img class="pf" src="${esc(JV_KPH(t.img))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('nof');this.remove()"><i>${crest(t.slug)}</i></${tag}>`;
 }
 function card(t){
-  const m=t.m,H=S.teams[m.h],A=S.teams[m.a];
-  return `<li class="tc c-${t.cat}${t.strong?' strong':''}"><div class="tc-h">${emb(t)}<span class="tg${t.strong?' s':''}">${esc(t.tag)}</span></div>
-<p class="tc-w">${t.pl?(t.pg?`<a href="${esc(t.pg)}">${esc(t.who)}</a>`:esc(t.who))+`<small>${link(t.slug,t.teamName||'')}</small>`:link(t.slug,t.who)}</p><p class="tc-t">${t.html}</p>
-<div class="tc-s">${dots(t.seq)}<b class="tr-n num">${t.big}</b></div>
-<p class="tr-m">${lgp(m.lg)} ${link(m.h,H.name)} — ${link(m.a,A.name)} · ${when(m.d)}</p></li>`;
+  const m=t.m;
+  return `<li class="t7-card c-${t.cat}${t.strong?' strong':''}">${ring(t)}
+<div class="t7-ct"><span class="t7-tag">${esc(t.tag)}${t.strong?' · сильный':''}</span><div class="t7-cw">${emb(t)}<p class="t7-name">${whoH(t)}</p></div><p class="t7-txt">${t.html}</p></div>
+${tiles(t)}<p class="t7-meta">${lgp(m.lg)}${teamsLine(m)}<span class="t7-when">${when(m.d)}</span></p></li>`;
 }
 function matchHead(m){
-  const H=S.teams[m.h],A=S.teams[m.a];
-  return `<li class="tg-match" aria-hidden="false" style="list-style:none"><div class="tms">${crest(m.h)}${crest(m.a)}</div>
-<h3>${link(m.h,H.name)} — ${link(m.a,A.name)}</h3><p>${lgp(m.lg)} ${esc(S.lgInfo[m.lg].full)} · ${when(m.d)}</p></li>`;
+  return `<li class="t7-match" style="list-style:none"><div class="tms">${crest(m.h)}${crest(m.a)}</div>
+<h3>${teamsLine(m)}</h3><p>${lgp(m.lg)} ${esc(S.lgInfo[m.lg].full)} · ${when(m.d)}</p></li>`;
 }
 function chip(cls,pressed,label,count,attrs){
   return `<button type="button" class="tab ${cls}" aria-pressed="${pressed}" ${attrs}>${label}<span class="c num">${count}</span></button>`;
@@ -290,7 +303,7 @@ function render(){
     const top=[],seen=new Set();
     if(ST.type==='all')for(const t of list){if(top.length===3)break;if(!seen.has(t.slug)){seen.add(t.slug);top.push(t)}}
     const used=new Set(top.map(t=>t.id));
-    if(top.length===3)html+=`<li class="tsec tsec-top"><h2>Сильнее всего сегодня</h2><ul class="tcards">${top.map(card).join('')}</ul></li>`;
+    if(top.length===3)html+=`<li class="tsec tsec-top"><h2>Сильнее всего сегодня</h2><ul class="t7-cards">${top.map(card).join('')}</ul></li>`;
     for(const c of CFG.cats){
       if(ST.type!=='all'&&ST.type!==c[0])continue;
       const L=list.filter(t=>t.cat===c[0]&&!used.has(t.id));if(!L.length)continue;
