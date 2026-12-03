@@ -138,8 +138,8 @@ def parse_express(pid, when, txt):
                    'Экспресс из %d событий' % len(legs),
             'kef': float(tk.group(1).replace(',', '.')), 'pm': None, 'r': None, 'sc': '',
             'u': None, 'rid': None, 'legs': legs}
-    if double:
-        e['type'] = 'double'
+    if double:   # «Двойник» — ставка 10 000 ₽ (VSM 03.12), а не 20 000 ₽, как у прочих ставок на два матча
+        e['type'], e['stake'] = 'double', 10000
     return e
 
 

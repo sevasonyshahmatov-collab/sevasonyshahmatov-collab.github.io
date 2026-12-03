@@ -101,7 +101,7 @@ def parse_multi(pid, when, txt):
         w = why.get((l['h'], l['a']))
         if w: x['why'] = (w[:217].rsplit(' ', 1)[0] + '…') if len(w) > 220 else w
         legs.append(x)
-    return {'id': pid, 'url': e['url'], 'type': e.get('type', 'express'), 'kind': 'express',
+    return {'id': pid, 'url': e['url'], 'type': e.get('type', 'express'), 'kind': 'express', 'stake': e.get('stake'),
             'sport': e['sport'], 'lg': e['lg'], 'd': e['d'], 'posted': e['posted'],
             'h': '', 'a': '', 'bet': e['bet'], 'kef': e['kef'],
             'legs': legs, 'note': ''}

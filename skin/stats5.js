@@ -36,7 +36,7 @@
     o.u = o.units; return o;
   }
   var kindOf = function (x) { return x.kind === 'express' ? (x.legs && x.legs.length === 2 ? 'double' : 'express') : 'single'; };
-  var stakeOf = function (x) { return {single: 10000, double: 20000, express: 30000}[kindOf(x)]; };
+  var stakeOf = function (x) { return x.stake || {single: 10000, double: 20000, express: 30000}[kindOf(x)]; };   /* stake в данных — точная сумма (у «Двойника» 10 000 ₽) */
   var netOf = function (x) { var s = stakeOf(x); return x.r === 'w' ? (x.kef ? Math.round((x.kef - 1) * s) : null) : x.r === 'l' ? -s : x.r === 'p' ? 0 : null; };
   var rub = function (n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString('ru-RU') + ' ₽'; };
 
