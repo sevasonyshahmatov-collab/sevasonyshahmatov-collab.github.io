@@ -337,4 +337,29 @@ addEventListener('scroll',place,{passive:true});addEventListener('resize',place)
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('j6-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
 $$('.m6 .j6-rv').forEach(el=>io.observe(el));
 }
+
+/* ---------- 03.12: все блоки одной лентой. Вкладки не прячут разделы, а прокручивают к ним; активная вкладка — по прокрутке ---------- */
+(()=>{let on=false;
+const go=()=>{const root=document.getElementById('m6root'),navW=document.getElementById('m6nav');if(!root||!navW||on)return;on=true;
+ document.documentElement.classList.add('m6-scroll');
+ const tabs=()=>[...navW.querySelectorAll('.m6-tabs a[href^="#"]')];
+ const secOf=a=>document.getElementById(decodeURIComponent(a.hash.slice(1)));
+ const unhide=s=>{if(s&&s.hidden)s.hidden=false};
+ const sweep=()=>root.querySelectorAll(':scope>section').forEach(unhide);
+ sweep();new MutationObserver(sweep).observe(root,{subtree:true,attributes:true,attributeFilter:['hidden'],childList:true});
+ const off=()=>navW.getBoundingClientRect().bottom+12;
+ const mark=a=>{tabs().forEach(x=>{const y=x===a;x.classList.toggle('j6-on',y);x.setAttribute('aria-selected',String(y))});
+  if(a){const t=a.parentNode,b=a.getBoundingClientRect(),n=t.getBoundingClientRect();if(b.left<n.left||b.right>n.right)t.scrollTo({left:t.scrollLeft+(b.left-n.left)-(n.width-b.width)/2,behavior:'smooth'})}};
+ let lock=0;
+ const jump=(a,smooth)=>{const s=secOf(a);if(!s)return;unhide(s);lock=Date.now()+3000;mark(a);
+  const tgt=()=>Math.max(0,s.getBoundingClientRect().top+scrollY-off()+4);scrollTo({top:tgt(),behavior:smooth?'smooth':'auto'});
+  /* догоняем цель: высота блоков меняется при прокрутке (появление, картинки), плавная прокрутка может остановиться раньше */
+  let last=-1,n=0;clearInterval(jump.t);jump.t=setInterval(()=>{const d=tgt()-scrollY;if(Math.abs(d)<6||++n>12){clearInterval(jump.t);lock=Date.now()+250;return}if(Math.abs(scrollY-last)<2)scrollTo({top:tgt(),behavior:'auto'});last=scrollY},180)};
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#m6nav .m6-tabs a[href^="#"]');if(!a)return;
+  e.preventDefault();e.stopImmediatePropagation();jump(a,true);try{history.replaceState(null,'',a.hash)}catch(_){}},true);
+ const spy=()=>{if(Date.now()<lock)return;const y=off();let cur=null;for(const a of tabs()){const s=secOf(a);if(s&&s.getBoundingClientRect().top<=y+40)cur=a}
+  if(!cur)cur=tabs()[0];if(cur&&!cur.classList.contains('j6-on'))mark(cur)};
+ let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;spy()})},{passive:true});
+ const h=location.hash&&tabs().find(a=>a.hash===location.hash);setTimeout(()=>{sweep();if(h)jump(h,false);else spy()},60)};
+addEventListener('jv-match-rendered',()=>setTimeout(go,0));if(document.getElementById('m6root'))setTimeout(go,0)})();
 })();
