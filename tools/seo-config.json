@@ -1,6 +1,6 @@
 {
   "site": "https://jarvisbet.ru",
-  "index_open": false,
+  "index_open": true,
   "service_dirs": [
     "dev",
     "new",
