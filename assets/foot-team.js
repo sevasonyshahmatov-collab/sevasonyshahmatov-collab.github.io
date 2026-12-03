@@ -218,36 +218,9 @@ if(nextG){
  tick();setInterval(tick,30000);
 }
 
-/* ── 2б. тренды: «n из N» по сыгранным матчам, последние 10 / весь сезон, все / дома / в гостях ── */
-{const box=$('trendsBox'),st={per:'l10',ven:'all'};
- const DEF=[
-  {id:'ov',t:'Тотал больше 2,5',ok:g=>g.gf+g.ga>2.5},
-  {id:'un',t:'Тотал меньше 2,5',ok:g=>g.gf+g.ga<2.5},
-  {id:'bt',t:'Обе команды забили',ok:g=>g.gf>0&&g.ga>0},
-  {id:'win',t:'Победа',ok:g=>g.gf>g.ga},
-  {id:'dr',t:'Ничья',ok:g=>g.gf===g.ga},
-  {id:'nl',t:'Не проиграла',ok:g=>g.gf>=g.ga},
-  {id:'sc2',t:'Забила 2 и больше',ok:g=>g.gf>=2},
-  {id:'cs',t:'Сухой матч (не пропустила)',ok:g=>g.ga===0}];
- const calc=()=>{let a=real.filter(g=>st.ven==='all'||(st.ven==='home'?g.h:!g.h));if(st.per==='l10')a=a.slice(-10);
-  const r=DEF.map(d=>({...d,N:a.length,n:a.filter(d.ok).length,seq:a.map(d.ok)})).filter(x=>x.N>=1);
-  return r.sort((x,y)=>Math.abs(y.n/y.N-.5)-Math.abs(x.n/x.N-.5))};
- const unit={all:'',home:' домашних',away:' гостевых'};
- const draw=()=>{const r=calc(),scope=st.per==='l10'?`последних${unit[st.ven]}`:`${unit[st.ven]?unit[st.ven].trim()+' ':''}матчей сезона`;
-  $('trList').innerHTML=r.length?r.map(x=>{const txt=`${x.t} — ${x.n} из ${x.N} ${scope}`;
-   return `<li class="tr" aria-label="${esc(txt)}"><span class="trt">${esc(x.t)}</span><span class="trd" aria-hidden="true">${x.seq.map(v=>`<i class="${v?'y':'n'}"></i>`).join('')}</span>
-   <span class="trn"><b class="num">${x.n} из ${x.N}</b><small>${esc(scope)}${x.N<5?' · мало матчей':''}</small></span></li>`}).join('')
-   :`<li class="tr none">В таком срезе пока нет сыгранных матчей.</li>`};
- if(real.length>=1){
-  box.innerHTML=`<div class="sec-head" data-rv><h2>Тренды${real.length<5?'<span class="fewn">мало матчей</span>':''}</h2></div>
-   <div class="trctl" data-rv><div class="gfilter"><div class="seg" id="trPer" role="group" aria-label="Период"><button type="button" aria-pressed="true" data-v="l10">Последние 10</button><button type="button" aria-pressed="false" data-v="all">Весь сезон</button></div></div>
-    <div class="gfilter"><div class="seg" id="trVen" role="group" aria-label="Где играли"><button type="button" aria-pressed="true" data-v="all">Все</button><button type="button" aria-pressed="false" data-v="home">Дома</button><button type="button" aria-pressed="false" data-v="away">В гостях</button></div></div></div>
-   <ol class="trs" id="trList" data-rv></ol>`;
-  $('trends').hidden=false;
-  for(const [id,key] of [['trPer','per'],['trVen','ven']])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-   st[key]=b.dataset.v;document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
-  draw()}}
-
+/* ── 2б. тренды v6 (как у КХЛ/НХЛ): горячие серии + строки с процентом и лентой матчей с эмблемами соперников. Код — assets/trends6.js ── */
+{const box=$('trendsBox'),go=()=>window.JVT6&&JVT6.render(box,{name:T.n,sport:'football',games:real.map(g=>({d:g.d,h:g.h?1:0,gf:g.gf,ga:g.ga,x:'',on:nm(g.o),ol:crest(g.o).replace('/fc/','/fc/s/'),ol2:crest(g.o),cor:g.x&&g.y&&g.x.cor!=null&&g.y.cor!=null?g.x.cor+g.y.cor:null}))})&&window.JV&&JV.reveal&&JV.reveal(box);
+ if(box){if(window.JVT6)go();else{const sc=document.createElement('script');sc.src='/assets/trends6.js?v=1';sc.onload=go;document.head.appendChild(sc)}}}
 /* ── 2б². тоталы и дом/выезд: гистограммы мячей ── */
 {const box=$('totalsBox'),sec=$('totals'),st={per:'all',ven:'all'};
  if(box&&sec&&real.length>=1){

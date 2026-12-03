@@ -1,5 +1,5 @@
 (()=>{'use strict';
- const parts=location.pathname.split('/').filter(Boolean),slug=parts[1],id=new URLSearchParams(location.search).get('id')||(document.querySelector('meta[name=league-team-id]')||{}).content||((parts[2]||'').match(/-(\d+)$/)||[])[1];if(!['ahl','vhl','portugal'].includes(slug)||!/^\d{1,12}$/.test(id||''))return;
+ const parts=location.pathname.split('/').filter(Boolean),slug=new URLSearchParams(location.search).get('lg')||parts[1],id=new URLSearchParams(location.search).get('id')||(document.querySelector('meta[name=league-team-id]')||{}).content||((parts[2]||'').match(/-(\d+)$/)||[])[1];if(!['ahl','vhl','portugal'].includes(slug)||!/^\d{1,12}$/.test(id||''))return;
  const $=s=>document.getElementById(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]),slugify=n=>{const m={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};return [...String(n).toLowerCase()].map(c=>m[c]??c).join('').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')};
  let teamNames={};const clubUrl=k=>`/${slug==='portugal'?'football':'hockey'}/${slug}/${slugify(teamNames[String(k)]||'team')}-${encodeURIComponent(k)}/`;
  const now=()=>new Date().toLocaleString('sv-SE',{timeZone:'Europe/Moscow'}).slice(0,16),em=t=>t?.logo?`<img class="em" src="${esc(t.logo)}" alt="" width="64" height="64" loading="lazy">`:'';
@@ -27,6 +27,13 @@
  $('nextBox').innerHTML=`<div class="sec-head"><h2>Ближайшие матчи</h2></div><ul class="lgml">${future.slice(0,8).map(line).join('')||'<li class="lgempty">Ближайшие матчи в загруженных данных отсутствуют.</li>'}</ul>`;
  $('gamesBox').innerHTML=`<div class="sec-head"><h2>Матчи сезона</h2></div><ul class="lgml">${played.slice(0,12).map(line).join('')||'<li class="lgempty">Результаты пока недоступны.</li>'}</ul>`;
  $('playersBox').innerHTML=`<div class="sec-head"><h2>Состав команды</h2></div><ul class="new-roster">${t.players?.map(p=>`<li><b>${esc(p.number||'—')} · ${esc(p.name)}</b><small>${esc(p.position||p.role||'')}</small></li>`).join('')||'<li>Состав пока недоступен.</li>'}</ul><p class="team-source">Данные на 1 декабря 2026 года. <a href="${esc(d.source)}" target="_blank" rel="noopener">Источник данных</a>.</p>`;
+
+ /* тренды v6 — как у КХЛ/НХЛ (код в trends6.js); секцию вставляем после «Ближайших матчей» */
+ {let sec=$('trends');if(!sec){sec=document.createElement('section');sec.className='sec tmsec';sec.id='trends';sec.hidden=true;sec.innerHTML='<div class="wrap" id="trendsBox"></div>';const nx=$('next');nx.parentNode.insertBefore(sec,nx.nextSibling)}
+  const ot=slug==='ahl',games=played.slice().reverse().map(g=>{const [h,a]=g.score.split(':').map(Number),home=String(g.home)===id,op=T[String(home?g.away:g.home)]||{},stt=String(g.status||'');
+   return {d:g.date,h:home?1:0,gf:home?h:a,ga:home?a:h,x:ot?(/SO/.test(stt)?'Б':/OT/.test(stt)?'ОТ':''):'',on:op.name||'Соперник',ol:op.logo||''}}).filter(g=>Number.isFinite(g.gf)&&Number.isFinite(g.ga));
+  const go=()=>window.JVT6&&JVT6.render($('trendsBox'),{name:t.name,sport:d.sport==='football'?'football':'hockey',ot,games});
+  if(window.JVT6)go();else{const sc=document.createElement('script');sc.src='/assets/trends6.js?v=1';sc.onload=()=>{go();if(window.JV?.reveal)JV.reveal()};document.head.appendChild(sc)}}
  if(window.JV?.reveal)JV.reveal();
  }).catch(()=>{$('hero').innerHTML='<p class="lgempty">Не удалось загрузить карточку команды. Проверьте адрес или обновите страницу.</p>'});
 })();
