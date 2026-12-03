@@ -348,6 +348,116 @@ def settle_express(e, scores):
     return e
 
 
+# ───────────── футбольные ординары ─────────────
+# Ординары КХЛ/НХЛ приходят из stats/published.json, а футбольные бот туда не пишет —
+# поэтому берём их из ленты: пост-прогноз «Лига · 2 декабря · 23:30 МСК / Хозяева — Гости /
+# Прогноз: … / Кэф: 1,61» и пост-итог «✅ Хозяева — Гости 2:1 / 🎯 Ставка: … / 📈 Кэф: 1,61 — зашла».
+FLG = [('лига чемпионов', 'ucl'), ('лига европы', 'uel'), ('лига конференций', 'uecl'),
+       ('апл', 'epl'), ('премьер-лига', 'epl'), ('ла лига', 'laliga'), ('серия а', 'seriea'),
+       ('бундеслига', 'bundesliga'), ('лига 1', 'ligue1'), ('рпл', 'rpl')]
+FTAG = ('#футбол', '#лалига', '#апл', '#лигачемпионов', '#лигаевропы', '#лигаконференций',
+        '#бундеслига', '#сериеа', '#сериа', '#лига1', '#рпл')
+MATCH = re.compile(r'^\s*([^\n—–]+?)\s+[—–]\s+([^\n]+?)\s*$')
+
+
+def _football(txt):
+    low = txt.lower()
+    return any(t in low for t in FTAG) or '⚽' in txt
+
+
+def parse_football_single(pid, when, txt):
+    low = txt.lower()
+    lines = [l.strip() for l in txt.split('\n') if l.strip()]
+    if not _football(txt) or '#итог' in low or len(lines) < 4 or 'экспресс' in lines[0].lower():
+        return None
+    hd = re.match(r'^(.+?)\s*·\s*(\d{1,2})\s+([а-яё]+)\s*·\s*(\d{1,2}:\d{2})', lines[0])
+    m = MATCH.match(lines[1])
+    pr = next((l for l in lines[2:5] if l.lower().startswith('прогноз')), None)
+    kf = next((l for l in lines[2:6] if l.lower().startswith('кэф')), None)
+    if not hd or not m or not pr or not kf or not _month(hd.group(3)):
+        return None
+    lg = next((c for k, c in FLG if k in hd.group(1).lower()), 'foot')
+    mon = _month(hd.group(3))
+    year = when.year + (1 if mon < when.month - 6 else 0)
+    k = re.search(r'(\d+[,.]\d+)', kf)
+    if not k:
+        return None
+    bet = re.sub(r'^прогноз:?\s*', '', pr, flags=re.I).rstrip('✅❌ ').strip()
+    return {'id': pid, 'url': 'https://t.me/jarvibet/%d' % pid, 'sport': 'football', 'lg': lg,
+            'kind': 'single', 'src': 'author',
+            'd': '%04d-%02d-%02d %s' % (year, mon, int(hd.group(2)), hd.group(4).zfill(5)),
+            'posted': when.strftime('%Y-%m-%d %H:%M'), 'h': m.group(1).strip(), 'a': m.group(2).strip(),
+            'bet': bet[0].upper() + bet[1:], 'kef': float(k.group(1).replace(',', '.')),
+            'pm': None, 'r': None, 'sc': '', 'u': None, 'rid': None}
+
+
+def parse_football_result(pid, when, txt):
+    """Пост-итог: → (хозяева, гости, r, счёт)."""
+    low = txt.lower()
+    if '#итог' not in low or not _football(txt):
+        return None
+    first = txt.strip().split('\n')[0]
+    m = re.match(r'^\s*([✅❌↩️🔄]+)\s*(.+?)\s+[—–]\s+(.+?)\s+(\d+:\d+)', first)
+    if not m:
+        return None
+    r = 'w' if '✅' in m.group(1) else 'l' if '❌' in m.group(1) else 'p'
+    if 'возврат' in low:
+        r = 'p'
+    elif 'не зашла' in low:
+        r = 'l'
+    elif 'зашла' in low:
+        r = 'w'
+    return m.group(2).strip(), m.group(3).strip(), r, m.group(4), pid
+
+
+def sync_football_singles(picks, posts, scores, log=print):
+    singles, results = {}, {}
+    for pid in sorted(posts):
+        when, txt = posts[pid]
+        s = parse_football_single(pid, when, txt)
+        if s:
+            singles.setdefault((s['h'], s['a'], s['d'][:10]), s)   # утренний повтор — берём исходный
+            continue
+        r = parse_football_result(pid, when, txt)
+        if r:
+            results[(r[0], r[1])] = r
+    ids = {str(p.get('id')) for p in picks if p.get('id')}
+    have = {(p.get('h'), p.get('a'), p['d'][:10]): p for p in picks if p.get('kind') == 'single'}
+    changed = 0
+    for key, s in singles.items():
+        old = have.get(key)
+        if old is None and str(s['id']) in ids:
+            continue
+        p = old or s
+        was = p.get('r')
+        if p.get('r') not in ('w', 'l', 'p'):
+            res = results.get((s['h'], s['a']))
+            if res:
+                p['r'], p['sc'], p['rid'] = res[2], res[3], res[4]
+            else:   # итога в ленте нет — считаем по счёту/статистике матча, если умеем
+                sc = scores.find('football', s)
+                if sc is not None:
+                    rr, sc2 = settle_leg('football', s, sc)
+                    if rr: p['r'], p['sc'] = rr, sc2
+            if p.get('r'):
+                p['u'] = round(p['kef'] - 1, 2) if p['r'] == 'w' else -1.0 if p['r'] == 'l' else 0.0
+        if old is None:
+            s['he'], s['ae'] = scores.em.get(s['h'], ''), scores.em.get(s['a'], '')
+            picks.append(s); changed += 1
+            log('+ футбол #%s %s %s — %s: %s %s → %s %s' % (s['id'], s['d'], s['h'], s['a'], s['bet'], s['kef'], s['r'] or 'без итога', s['sc']))
+        elif p.get('r') and not was:
+            changed += 1; log('= футбол #%s рассчитан: %s %s' % (p.get('id'), p['r'], p['sc']))
+    # уже записанные футбольные ординары без итога
+    for p in picks:
+        if p.get('kind') == 'single' and p.get('sport') == 'football' and p.get('r') not in ('w', 'l', 'p'):
+            res = results.get((p['h'], p['a']))
+            if res:
+                p['r'], p['sc'], p['rid'] = res[2], res[3], res[4]
+                p['u'] = round(p['kef'] - 1, 2) if p['r'] == 'w' else -1.0 if p['r'] == 'l' else 0.0
+                changed += 1; log('= футбол #%s рассчитан: %s %s' % (p.get('id'), p['r'], p['sc']))
+    return changed
+
+
 def _sig(legs):
     return frozenset((l['h'], l['a']) for l in legs)
 
@@ -386,6 +496,10 @@ def sync(picks, log=print):
         log('+ экспресс #%s %s %s кэф %s → %s  [%s]' % (
             e['id'], e['d'], e['lg'], e['kef'], e['r'] or 'без итога',
             '; '.join('%s—%s: %s %s %s' % (l['h'], l['a'], l['bet'], l.get('sc') or '', l.get('r') or '?') for l in e['legs'])))
+    try:
+        changed += sync_football_singles(picks, posts, scores, log)
+    except Exception as err:   # ординары футбола не должны ломать экспрессы
+        log('футбольные ординары: ошибка %s' % err)
     # уже записанные, но ещё не рассчитанные экспрессы (на случай, если лента не открылась)
     for old in ex:
         if old.get('r') not in ('w', 'l', 'p') and old.get('legs'):
