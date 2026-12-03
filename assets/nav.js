@@ -273,7 +273,7 @@ addEventListener('hashchange',()=>{id=decodeURIComponent(location.hash.slice(1))
 (function(){var P=location.pathname,q=new URLSearchParams(location.search).get('v6'),m=P.match(/^\/(khl|nhl|epl|laliga|seriea|bundesliga|ligue1|rpl|ucl|uel)\/\d{4}-\d\d-\d\d-/);if(!document.querySelector('main>.mx-hero')||!m)return;
 if(q==='0')return;
 document.documentElement.classList.add('mv6');window.JV_V6=1;
-var hk=m[1]==='khl'||m[1]==='nhl',b=(document.currentScript&&document.currentScript.src)||new URL('/assets/nav.js',location.href).href,V='?v=20261203a';
+var hk=m[1]==='khl'||m[1]==='nhl',b=(document.currentScript&&document.currentScript.src)||new URL('/assets/nav.js',location.href).href,V='?v=20261203b';
 var l=document.createElement('link');l.rel='stylesheet';l.href=new URL('match-v6.css'+V,b).href;document.head.appendChild(l);
 var s=document.createElement('script');s.src=new URL((hk?'match-v6.js':'match-v6f.js')+V,b).href;s.onerror=()=>{document.documentElement.classList.remove('mv6');dispatchEvent(new Event('jv-match-rendered'))};document.head.appendChild(s)})();
 
