@@ -212,7 +212,7 @@
       if (omitted.length) sums.append(el('small', 'st-ms-note', '* Выигрыши без коэффициента исключены из суммы: ' + omitted.join(', ') + '.'));
     }
     var RES = {w: ['Зашло', '✓'], l: ['Не зашло', '✕'], p: ['Возврат', '↺']};
-    var crest = function (src, px) { var i = el('img'); i.src = '/' + src; i.alt = ''; i.width = i.height = px || 24; i.loading = 'lazy'; i.onerror = function () { i.style.visibility = 'hidden'; }; return i; };
+    var crest = function (src, px) { var i = el('img'), sm = '/' + String(src).replace(/assets\/(em|fc)\/(?![sl]\/)/, 'assets/$1/s/'); i.src = sm; i.alt = ''; i.width = i.height = px || 24; i.loading = 'lazy'; /* 03.12 скорость: эмблемы 20–24 px из s/ (128 px), при ошибке — полная */ i.onerror = function () { if (i.src.indexOf('/s/') > 0 && sm !== '/' + src) { sm = '/' + src; i.src = sm; return; } i.style.visibility = 'hidden'; }; return i; };
     function row(x) {
       var li = el('li', 'st-row r-' + (x.r || 'n'));
       var when = el('p', 'st-when'); when.append(el('b', '', dday(x.d)), el('span', '', LG[x.lg] || ''));
