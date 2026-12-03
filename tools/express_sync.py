@@ -354,9 +354,7 @@ def _sig(legs):
 
 def sync(picks, log=print):
     """Добавляет/досчитывает экспрессы в picks (на месте). → число изменений."""
-    posts = fetch_posts()
-    if not posts:
-        return 0
+    posts = fetch_posts()   # лента может быть недоступна — тогда только досчитываем
     found = {}
     for pid in sorted(posts):
         when, txt = posts[pid]
@@ -388,4 +386,10 @@ def sync(picks, log=print):
         log('+ экспресс #%s %s %s кэф %s → %s  [%s]' % (
             e['id'], e['d'], e['lg'], e['kef'], e['r'] or 'без итога',
             '; '.join('%s—%s: %s %s %s' % (l['h'], l['a'], l['bet'], l.get('sc') or '', l.get('r') or '?') for l in e['legs'])))
+    # уже записанные, но ещё не рассчитанные экспрессы (на случай, если лента не открылась)
+    for old in ex:
+        if old.get('r') not in ('w', 'l', 'p') and old.get('legs'):
+            settle_express(old, scores)
+            if old.get('r'):
+                changed += 1; log('= экспресс #%s рассчитан: %s' % (old.get('id'), old['r']))
     return changed
