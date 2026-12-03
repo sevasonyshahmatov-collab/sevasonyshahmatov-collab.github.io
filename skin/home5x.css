@@ -375,3 +375,6 @@ html:root #results .months>.mo.total{border-color:rgba(217,178,95,.55)!important
   #results .mdots{display:flex}
 }
 @media (prefers-reduced-motion:reduce){#results .mrail{scroll-behavior:auto}}
+
+/* видео первого экрана: на ПК фон = первый кадр видео (тот же постер), чтобы старт видео был незаметным (03.12) */
+html.vid .hero .hero-bg{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url(/media/skate2.webp) 50% 50%/cover}html.vid.lenis .hero .hero-bg[data-scroll]{background-position:50% 72%}

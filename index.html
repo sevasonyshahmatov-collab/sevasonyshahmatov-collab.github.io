@@ -14,7 +14,7 @@ if(!m("(prefers-reduced-motion: reduce)"))d.classList.add("anim");if(m("(min-wid
 <link rel="stylesheet" href="/assets/locomotive/locomotive-scroll.css">
 <link rel="stylesheet" href="/skin/home-base.css?v=202611290740">
 <link rel="stylesheet" href="/skin/skin5.css?v=202611290917"><script src="/skin/money5.js?v=202611290917"></script><script defer src="/skin/contrast5.js?v=202611290917"></script><link rel="stylesheet" href="/skin/hdr5.css?v=202611302200"><script defer src="/skin/hdr5.js?v=202611302200"></script><style>html:root{--bg:var(--v5-bg);--bg-2:var(--v5-bg2);--card:var(--v5-card);--card-2:var(--v5-card2);--ink:var(--v5-ink);--ink-2:var(--v5-ink2);--ink-3:var(--v5-ink3);--acc:var(--v5-acc);--acc-2:var(--v5-acc);--acc-ink:var(--v5-acc-ink);--line:var(--v5-rule)}.mega,.hero-score>b,.tag,.more{color:var(--v5-acc)!important}.ticker:not(.dark),.foot{background:var(--v5-acc)!important;color:var(--v5-acc-ink)!important}.foot .mega{color:var(--v5-acc-ink)!important}main h1.mega{font-size:calc((min(100vw,1280px) - 2*var(--gut)) / 2.62)!important;line-height:.8!important}html[data-v5t="bw"] .mcd{filter:grayscale(1)}</style><style>.doors{grid-template-columns:repeat(3,1fr)!important}.doors .door h3{font-size:clamp(30px,4.4vw,64px)!important}.door.bb{background:#141414!important;cursor:default;color:#8a8a8a}.door.bb::before{background:linear-gradient(160deg,#1c1c1c,#0e0e0e)!important}.door.bb::after{background:linear-gradient(180deg,transparent 40%,rgba(8,8,8,.9))!important}.door.bb img.bb-ph,.door.bb:hover img.bb-ph{transform:none;filter:none;opacity:.9;right:-6%}.door.bb::after{background:linear-gradient(180deg,rgba(8,8,8,.2),rgba(8,8,8,.35) 45%,rgba(8,8,8,.9))!important}.door.bb .bb-art{position:absolute;z-index:-1;right:-12%;bottom:-6%;width:88%;height:auto;color:#fff;opacity:.06}.door.bb h3,.door.bb:hover h3{color:#7a7a7a!important}.door.bb .num{color:#6b6b6b}.door.bb .go.soon,.door.bb:hover .go.soon{background:#2a2a2a!important;color:#9a9a9a!important;gap:8px;letter-spacing:.12em;text-transform:uppercase;cursor:default}@media (max-width:809px){.doors{grid-template-columns:1fr!important}.doors .door h3{font-size:64px!important}.doors .door.bb h3{font-size:min(64px,calc((100vw - 96px) / 4.9))!important}}</style><link rel="stylesheet" href="/skin/island5.css?v=202611290917">
-<script>(function(){var d=document.documentElement,h;try{h=new URLSearchParams(location.search).get("hero");if(/^[abc]$/.test(h||""))localStorage.setItem("jv5hero",h);h=localStorage.getItem("jv5hero")}catch(e){}d.dataset.hero=/^[abc]$/.test(h||"")?h:"a"})()</script><link rel="stylesheet" href="/skin/home5x.css?v=202612031810">
+<script>(function(){var d=document.documentElement,h;try{h=new URLSearchParams(location.search).get("hero");if(/^[abc]$/.test(h||""))localStorage.setItem("jv5hero",h);h=localStorage.getItem("jv5hero")}catch(e){}d.dataset.hero=/^[abc]$/.test(h||"")?h:"a"})()</script><link rel="stylesheet" href="/skin/home5x.css?v=202612031820">
 <link rel="stylesheet" href="/skin/bg5.css?v=202611290917"><script>document.documentElement.classList.add("bgH")</script>
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48"><link rel="icon" href="/icon-32.png?v=4" sizes="32x32" type="image/png"><link rel="icon" href="/icon-16.png?v=4" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180"><link rel="manifest" href="/site.webmanifest?v=4">
 
@@ -38,7 +38,7 @@ if(!m("(prefers-reduced-motion: reduce)"))d.classList.add("anim");if(m("(min-wid
 <meta name="twitter:description" content="Прогнозы на КХЛ, НХЛ и топ-лиги Европы по собственной модели: вероятности исходов, ожидаемые голы, таблицы и клубы. Обновляется дважды в день.">
 <meta name="twitter:image" content="https://jarvisbet.ru/assets/og/og-home.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jarvisbet.ru/#org","name":"JARVIS","url":"https://jarvisbet.ru/","logo":"https://jarvisbet.ru/icon-512.png","sameAs":["https://t.me/jarvibet"]},{"@type":"WebSite","@id":"https://jarvisbet.ru/#site","name":"JARVIS","url":"https://jarvisbet.ru/","inLanguage":"ru","publisher":{"@id":"https://jarvisbet.ru/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://jarvisbet.ru/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
-<link rel="stylesheet" href="/assets/search.css"><script defer src="/assets/search.js"></script>
+<link rel="preload" as="image" href="/media/skate2.webp" fetchpriority="high" media="(min-width: 810px)"><link rel="stylesheet" href="/assets/search.css"><script defer src="/assets/search.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -60,7 +60,8 @@ if(!m("(prefers-reduced-motion: reduce)"))d.classList.add("anim");if(m("(min-wid
 <!-- 1. Первый экран -->
 <section class="hero" aria-labelledby="hh">
   <div class="hero-bg">
-    <video class="hv" muted loop playsinline preload="none" poster="/media/skate.webp" data-src="/media/skate.mp4" aria-hidden="true"></video>
+    <video class="hv" muted loop playsinline preload="none" poster="/media/skate2.webp" data-src="/media/skate2.mp4" aria-hidden="true"></video>
+    <script>/* видео первого экрана стартует сразу, не дожидаясь home5.js; постер = первый кадр */(function(){var d=document.documentElement,v=document.querySelector(".hero video.hv");if(!v||!d.classList.contains("vid")||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)return;v.preload="auto";v.src=v.canPlayType('video/webm; codecs="vp9"')?v.dataset.src.replace(/\.mp4$/,".webm"):v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})})()</script>
   </div>
 
   <div class="wrap">
@@ -104,7 +105,7 @@ if(!m("(prefers-reduced-motion: reduce)"))d.classList.add("anim");if(m("(min-wid
   </div>
 </section>
 
-<section class="full rot" aria-hidden="true"><video class="fv on" data-sport="hk" muted loop playsinline preload="none" poster="/media/puck.webp" data-src="/media/puck.mp4"></video><video class="fv" data-sport="fb" muted loop playsinline preload="none" poster="/media/football.webp" data-src="/media/football.mp4"></video><img class="fp on" data-sport="hk" src="/media/puck.webp" alt="" loading="lazy"><img class="fp" data-sport="fb" src="/media/football.webp" alt="" loading="lazy"><p class="rot-tag"><span data-sport="hk" class="on">Хоккей</span><span data-sport="fb">Футбол</span></p></section>
+<section class="full rot" aria-hidden="true"><video class="fv on" data-sport="hk" muted loop playsinline preload="none" poster="/media/puck2.webp" data-src="/media/puck2.mp4"></video><video class="fv" data-sport="fb" muted loop playsinline preload="none" poster="/media/football2.webp" data-src="/media/football2.mp4"></video><img class="fp on" data-sport="hk" src="/media/puck.webp" alt="" loading="lazy"><img class="fp" data-sport="fb" src="/media/football.webp" alt="" loading="lazy"><p class="rot-tag"><span data-sport="hk" class="on">Хоккей</span><span data-sport="fb">Футбол</span></p></section>
 
 <!-- 4. Результаты канала -->
 <section class="sec" id="results" aria-labelledby="rh">
@@ -179,7 +180,7 @@ if(!m("(prefers-reduced-motion: reduce)"))d.classList.add("anim");if(m("(min-wid
   </div>
 </section>
 
-<section class="full" aria-hidden="true"><video class="fv" muted loop playsinline preload="none" poster="/media/net.webp" data-src="/media/net.mp4"></video><img class="fp" src="/media/net.webp" alt="" loading="lazy"><p class="over">Сначала расчёт — <em>потом решение</em></p></section>
+<section class="full" aria-hidden="true"><video class="fv" muted loop playsinline preload="none" poster="/media/net2.webp" data-src="/media/net2.mp4"></video><img class="fp" src="/media/net.webp" alt="" loading="lazy"><p class="over">Сначала расчёт — <em>потом решение</em></p></section>
 </main>
 
 <footer class="foot">
@@ -208,7 +209,7 @@ if(!m("(prefers-reduced-motion: reduce)"))d.classList.add("anim");if(m("(min-wid
 <script src="/proto/home/common.js"></script>
 <script src="/data/results-lite.js"></script>
 <script defer src="/assets/live.js"></script>
-<script defer src="/home5.js?v=202612031810"></script>
+<script defer src="/home5.js?v=202612031820"></script>
 <script defer src="/skin/clubcolors.js?v=202611290917"></script><script defer src="/skin/cc.js?v=202611290917" data-scope="#mlist"></script>
 <script defer src="/skin/bs5.js?v=2811b"></script>
 <script defer src="/skin/home5x.js?v=202611290917"></script>

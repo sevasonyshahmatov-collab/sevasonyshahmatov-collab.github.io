@@ -202,7 +202,7 @@
         es.forEach(function (e) {
           if (e.isIntersecting) { if (!v.src) v.src = v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.src.replace(/\.mp4$/, '.webm') : v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
         });
-      }, { rootMargin: '200px' });
+      }, { rootMargin: '800px' });
       io.observe(v);
     });
   }
