@@ -29,15 +29,22 @@ var D1865={id:1865,title:'Двойник',lg:'khl',date:'3 декабря · К�
   {t:'17:00',h:['metallurg','Металлург'],a:['ska','СКА'],bet:'Тотал больше 4,5 в основное время',k:1.34,bg:'khl_2026-12-03_metallurg_ska'},
   {t:'17:00',h:['avtomobilist','Автомобилист'],a:['traktor','Трактор'],bet:'Инд. тотал Трактора больше 1,5 в основное время',k:1.38,bg:'khl_2026-12-03_avtomobilist_traktor'}]};
 
-function emOf(x,fc){return fc?F(x):E(x)}
+function emOf(x,fc){return String(x).indexOf('/')>=0?x:fc?F(x):E(x)}
 
 /* ---------- матчи дня ---------- */
+/* o: {lg, date, title, rows:[{t,hn,he,an,ae,lgl,hot}], note} — до 12 матчей */
+function mdAgen(o){
+  var n=o.rows.length, cls=n>10?' d2':n>8?' d1':'';
+  var r=o.rows.map(function(m){return '<div class="tgA-row"><div class="tgA-t">'+m.t+(m.hot?'<i class="tgA-hot">★</i>':'')+'</div>'+
+    '<div class="tgA-tm">'+(m.lgl?'<img class="tgA-lg" src="'+L(m.lgl)+'" alt="">':'')+'<img class="tg-em" src="'+m.he+'" alt="">'+esc(m.hn)+'</div><div class="tgA-v">—</div>'+
+    '<div class="tgA-tm r">'+esc(m.an)+'<img class="tg-em" src="'+m.ae+'" alt=""></div></div>'}).join('');
+  var hot=o.rows.some(function(m){return m.hot});
+  return '<div class="tg'+cls+'">'+top(o.lg||'',o.date)+'<h1 class="tg-h" style="font-size:'+(n>8?110:132)+'px"><small>'+esc(o.title)+' · '+n+' '+plural(n,'матч','матча','матчей')+'</small>Матчи дня</h1><div class="tg-line"></div>'+
+    '<div class="tgA-list">'+r+'</div>'+'<div class="tg-sub" style="margin-top:6px">Время московское'+(hot?' · <span style="color:var(--gold)">★</span> — прогноз уже в канале':'')+'</div>'+foot()+'</div>';
+}
+function plural(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<10||h>=20)?b:c}
 function mdA(){
-  var r=KHL4.map(function(m){return '<div class="tgA-row"><div class="tgA-t">'+m[0]+'</div>'+
-    '<div class="tgA-tm"><img class="tg-em" src="'+E(m[1])+'" alt="">'+esc(m[2])+'</div><div class="tgA-v">—</div>'+
-    '<div class="tgA-tm r">'+esc(m[4])+'<img class="tg-em" src="'+E(m[3])+'" alt=""></div></div>'}).join('');
-  return '<div class="tg">'+top('khl','4 декабря · чт')+'<h1 class="tg-h" style="font-size:132px"><small>КХЛ · 7 матчей</small>Матчи дня</h1><div class="tg-line"></div>'+
-    '<div class="tgA-list">'+r+'</div>'+'<div class="tg-sub" style="margin-top:6px">Время московское</div>'+foot()+'</div>';
+  return mdAgen({lg:'khl',date:'4 декабря · пт',title:'КХЛ',rows:KHL4.map(function(m){return {t:m[0],he:E(m[1]),hn:m[2],ae:E(m[3]),an:m[4]}})});
 }
 function mdB(){
   var r=NHL4.map(function(m){return '<div class="tgB-c'+(m[7]?' hot':'')+'" style="--c1:'+m[5]+';--c2:'+m[6]+'">'+
@@ -67,19 +74,23 @@ function cpA(x,withRes){
     var right=withRes?'<div class="rs"><span class="tg-r '+l.r+'">'+({w:'✓ зашло',l:'✕ не зашло',p:'↺ возврат'})[l.r]+'</span><span class="sc">'+l.sc+' · '+k2(l.k)+'</span></div>':'<div class="tgE1-k">'+k2(l.k)+'</div>';
     return '<div class="tgE1-leg"><div class="tgE1-n">'+(i+1)+'</div><div><div class="tgE1-m"><img class="tg-em" src="'+emOf(l.h[0],x.fc)+'" alt="">'+esc(l.h[1])+'<i>—</i>'+esc(l.a[1])+'<img class="tg-em" src="'+emOf(l.a[0],x.fc)+'" alt=""></div>'+
       '<div class="tgE1-b"><span>'+l.t+'</span>'+esc(l.bet)+'</div></div>'+right+'</div>'}).join('');
-  var tot=withRes?'<div class="tgE1-tot"><span>Итоговый кэф<br>с учётом возврата</span><b>'+k2(x.res.tot)+'</b></div>':'<div class="tgE1-tot"><span>Общий кэф</span><b>'+k2(x.tot)+'</b></div>';
+  var tot=withRes?'<div class="tgE1-tot"><span>'+(x.res.r==='l'?'Кэф купона':x.res.tot<x.tot-0.001?'Итоговый кэф<br>с учётом возврата':'Итоговый кэф')+'</span><b>'+k2(x.res.r==='l'?x.tot:x.res.tot)+'</b></div>':'<div class="tgE1-tot"><span>Общий кэф</span><b>'+k2(x.tot)+'</b></div>';
   var stamp=withRes?'<div class="tgE1-stamp'+(x.res.r==='l'?' l':'')+'">'+(x.res.r==='l'?'НЕ ЗАШЁЛ':'ЗАШЁЛ')+'</div>':'';
-  var cut=withRes?'1000px':'1000px';
-  return '<div class="tg">'+head(x,130).replace(' · кэф '+k2(x.tot)+'</small>',withRes?' · итог</small>':' · кэф '+k2(x.tot)+'</small>')+
+    return '<div class="tg'+(x.legs.length>4?' d2':x.legs.length>3?' d1':'')+'">'+head(x,130).replace(' · кэф '+k2(x.tot)+'</small>',withRes?' · итог</small>':' · кэф '+k2(x.tot)+'</small>')+
     '<div class="tgE1-tk" style="--cut:calc(100% - 200px)"><div class="tgE1-legs">'+legs+'</div>'+tot+'</div>'+stamp+foot()+'</div>';
 }
-function cpB(x){
+function cpB(x,withRes){
   var acc=1;
   var legs=x.legs.map(function(l,i){acc*=l.k;
+    var right=withRes?'<div class="tgE2-x"><span class="tg-r '+l.r+'">'+({w:'✓ зашло',l:'✕ мимо',p:'↺ возврат'})[l.r]+'</span><b style="font-size:34px">'+esc(l.sc||'')+'</b></div>':
+      '<div class="tgE2-x">'+(i?'итого':'старт')+'<b>×'+k2(Math.round(acc*100)/100)+'</b></div>';
     return '<div class="tgE2-leg"><div class="tgE2-dot">'+(i+1)+'</div><div class="tgE2-c"><div class="tgE2-m"><img class="tg-em" src="'+emOf(l.h[0],x.fc)+'" alt="">'+esc(l.h[1])+'<i>—</i>'+esc(l.a[1])+'<img class="tg-em" src="'+emOf(l.a[0],x.fc)+'" alt=""></div>'+
-      '<div class="tgE2-b"><div><small>'+(l.lg?l.lg+' · ':'')+l.t+' МСК</small>'+esc(l.bet)+'</div><b>'+k2(l.k)+'</b></div></div>'+
-      '<div class="tgE2-x">'+(i?'итого':'старт')+'<b>×'+k2(Math.round(acc*100)/100)+'</b></div></div>'}).join('');
-  return '<div class="tg">'+head(x)+'<div class="tgE2-st">'+legs+'<div class="tgE2-tot"><span>Общий кэф<br>экспресса</span><b>'+k2(x.tot)+'</b></div></div>'+foot()+'</div>';
+      '<div class="tgE2-b"><div><small>'+(l.lg?l.lg+' · ':'')+l.t+' МСК</small>'+esc(l.bet)+'</div><b>'+k2(l.k)+'</b></div></div>'+right+'</div>'}).join('');
+  var lost=withRes&&x.res.r==='l';
+  var tot=withRes?'<div class="tgE2-tot'+(lost?' l':'')+'"><span>'+(lost?'Не зашёл':x.res.tot<x.tot-0.001?'Зашёл · кэф<br>с учётом возврата':'Зашёл · итоговый кэф')+'</span><b>'+k2(lost?x.tot:x.res.tot)+'</b></div>':
+    '<div class="tgE2-tot"><span>Общий кэф<br>'+(x.title==='Двойник'?'двойника':'экспресса')+'</span><b>'+k2(x.tot)+'</b></div>';
+  var h=head(x); if(withRes)h=h.replace(' · кэф '+k2(x.tot)+'</small>',' · итог</small>');
+  return '<div class="tg'+(x.legs.length>4?' d2':x.legs.length>3?' d1':'')+'">'+h+'<div class="tgE2-st">'+legs+tot+'</div>'+foot()+'</div>';
 }
 function cpC(x){
   var legs=x.legs.map(function(l){
@@ -99,5 +110,5 @@ var CARDS={
   'cp-c':{f:function(){return cpC(D1865)},t:'Двойник · C «Полосы клубов»',d:'Каждое событие — полоса на фоне цветов двух клубов (те же фоны, что у баннеров матчей на сайте). Лучше всего для 2–3 событий. Пример — двойник #1865 (КХЛ).'},
   'cp-c3':{f:function(){var x=JSON.parse(JSON.stringify(D1865));x.title='Двойник';return cpA(x)},t:'Двойник · A «Купон-чек»',d:'Двойник в оформлении купона-чека — для сравнения с вариантом C.'}
 };
-window.JVTG={cards:CARDS};
+window.JVTG={cards:CARDS,mdA:mdAgen,cpA:cpA,cpB:cpB,E:E,F:F,L:L,k2:k2,esc:esc,plural:plural};
 })();

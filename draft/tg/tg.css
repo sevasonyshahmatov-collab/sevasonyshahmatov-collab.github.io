@@ -81,10 +81,10 @@
 /* итог */
 .tgE1-leg .rs{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .tgE1-leg .sc{font:600 26px/1 var(--hd);color:#5c5c58}
-.tg-r{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;font:700 22px/1 var(--hd);letter-spacing:.06em;text-transform:uppercase}
+.tg-r{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;font:700 22px/1 var(--hd);letter-spacing:.06em;text-transform:uppercase}
 .tg-r.w{background:#e3f6ea;color:#127a3e}.tg-r.l{background:#fde6e8;color:#b11f2c}.tg-r.p{background:#ececea;color:#55554f}
 .tgE1-stamp{position:absolute;z-index:3;right:72px;top:200px;transform:rotate(-8deg);border:6px solid var(--ok);color:var(--ok);border-radius:18px;padding:10px 26px;font:700 64px/1 var(--hd);letter-spacing:.06em;background:var(--k);box-shadow:0 10px 40px rgba(0,0,0,.4)}
-.tgE1-stamp.l{border-color:var(--bad);color:var(--bad)}
+.tgE1-stamp.l{border-color:var(--bad);color:var(--bad);font-size:50px;top:214px}
 /* --- E2: лесенка --- */
 .tgE2-st{margin-top:40px;flex:1;display:flex;flex-direction:column;position:relative}
 .tgE2-st::before{content:"";position:absolute;left:43px;top:30px;bottom:150px;width:4px;background:linear-gradient(var(--gold),rgba(217,178,95,.15))}
@@ -147,3 +147,16 @@ body.tgp{margin:0;background:var(--k);color:var(--w);font-family:var(--tx)}
 .tgp-cmp th{color:var(--g1);font:500 15px var(--hd);letter-spacing:.08em;text-transform:uppercase}
 .tgp-scroll{overflow-x:auto}
 @media (max-width:560px){.tgp-w{padding:24px 16px 60px}.tgp-tx{grid-template-columns:1fr}}
+/* плотные варианты (много матчей / событий) */
+.tgA-hot{font-style:normal;margin-left:8px;font-size:30px;vertical-align:4px}
+.tgA-lg{width:44px!important;height:44px!important;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
+.tg.d1 .tgA-row{padding:13px 0}.tg.d1 .tgA-tm img.tg-em{width:58px;height:58px}.tg.d1 .tgA-tm{font-size:31px}.tg.d1 .tgA-t{font-size:38px}
+.tg.d2 .tgA-row{padding:8px 0}.tg.d2 .tgA-tm img.tg-em{width:50px;height:50px}.tg.d2 .tgA-tm{font-size:28px}.tg.d2 .tgA-t{font-size:34px}.tg.d2 .tg-h{margin-top:40px}
+.tg.d1 .tgE1-leg{padding:20px 0}.tg.d1 .tgE1-m{font-size:30px}.tg.d1 .tgE1-m img{width:54px;height:54px}.tg.d1 .tgE1-b{font-size:26px;margin-top:8px}.tg.d1 .tgE1-k{font-size:50px}
+.tg.d2 .tgE1-leg{padding:12px 0}.tg.d2 .tgE1-m{font-size:27px}.tg.d2 .tgE1-m img{width:46px;height:46px}.tg.d2 .tgE1-b{font-size:23px;margin-top:6px}.tg.d2 .tgE1-k{font-size:44px}.tg.d2 .tgE1-n{width:44px;height:44px;font-size:24px}
+.tg.d1 .tgE2-leg{padding:8px 0}.tg.d1 .tgE2-c{padding:16px 22px}.tg.d1 .tgE2-dot{width:76px;height:76px;font-size:34px}
+.tg.d2 .tgE2-leg{padding:5px 0}.tg.d2 .tgE2-c{padding:12px 20px}.tg.d2 .tgE2-m{font-size:25px}.tg.d2 .tgE2-m img{width:42px;height:42px}.tg.d2 .tgE2-b{font-size:23px;margin-top:6px}.tg.d2 .tgE2-b b{font-size:34px}.tg.d2 .tgE2-dot{width:66px;height:66px;font-size:30px}
+.tg.d1 .tgE2-st::before,.tg.d2 .tgE2-st::before{left:36px}
+.tgE2-x .tg-r{margin-bottom:6px}
+.tgE2-x .tg-r.w{background:rgba(61,220,132,.15);color:var(--ok)}.tgE2-x .tg-r.l{background:rgba(255,107,116,.15);color:var(--bad)}.tgE2-x .tg-r.p{background:#262626;color:var(--g1)}
+.tgE2-tot.l{background:#2a1416;color:var(--bad)}
