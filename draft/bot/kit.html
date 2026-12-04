@@ -29,7 +29,7 @@
 .kt-steps .v,.kt-steps li{overflow-wrap:anywhere}
 </style>
 </head><body><div class="bt-wrap">
-<div class="bt-kick">Пакет для внедрения · 04.12.2026 · @JarvisTablePayBot · <a href="v3d.html">Объёмные картинки →</a></div>
+<div class="bt-kick">Пакет для внедрения · 04.12.2026 · @JarvisTablePayBot · <a href="v3d.html">Объёмные картинки →</a> · <a href="#anim">Анимации →</a></div>
 <h1 class="bt-h1" style="margin-top:14px">Бот <i>JARVIS</i>:<br>тексты, картинки, код</h1>
 <div class="bt-line"></div>
 <p class="bt-lead">Всё, чтобы бот выглядел как jarvisbet.ru: оформление в @BotFather, 10 сообщений с картинками и кнопками и готовые куски кода. Функции бота не меняются, меняется только оформление. В фигурных скобках <code>{ЦЕНА}</code>, <code>{ДАТА}</code> и т. п. — то, что бот уже подставляет сам.</p>
@@ -552,6 +552,26 @@ await message.answer_photo(IMG + &quot;p-help.jpg&quot;, caption=TEXT_HELP,
  }
 }</pre><button class="kt-copy">Скопировать</button></div></section>
 
+
+<h2 class="bt-h2" id="anim"><small>02½ · Анимации</small>Картинки, которые двигаются</h2>
+<p class="bt-lead">Четыре главные картинки сделаны и в движении: мягкий поворот, парение и блик по золоту, петля 4 секунды без рывка. Формат MP4 (H.264, без звука, 1280×720, около 0,5 МБ) — Telegram показывает такой файл как GIF: сам играет по кругу, без звука и кнопки «плей». GIF 640×360 (около 2 МБ) — запасной вариант, он весит больше и выглядит хуже, лучше MP4.</p>
+<div class="kt-ban">
+<a href="anim3d/welcome.mp4" download><video src="anim3d/welcome.mp4" autoplay muted loop playsinline style="display:block;width:100%;border-radius:10px;border:1px solid var(--ln);margin-bottom:4px"></video>welcome.mp4 · <span>приветствие</span></a>
+<a href="anim3d/menu.mp4" download><video src="anim3d/menu.mp4" autoplay muted loop playsinline style="display:block;width:100%;border-radius:10px;border:1px solid var(--ln);margin-bottom:4px"></video>menu.mp4 · <span>меню</span></a>
+<a href="anim3d/tariff.mp4" download><video src="anim3d/tariff.mp4" autoplay muted loop playsinline style="display:block;width:100%;border-radius:10px;border:1px solid var(--ln);margin-bottom:4px"></video>tariff.mp4 · <span>подписка</span></a>
+<a href="anim3d/desc.mp4" download><video src="anim3d/desc.mp4" autoplay muted loop playsinline style="display:block;width:100%;border-radius:10px;border:1px solid var(--ln);margin-bottom:4px"></video>desc.mp4 · <span>описание бота</span></a>
+</div>
+<p style="color:var(--g1)">GIF: <a href="anim3d/welcome.gif" download>welcome.gif</a> · <a href="anim3d/menu.gif" download>menu.gif</a> · <a href="anim3d/tariff.gif" download>tariff.gif</a> · <a href="anim3d/desc.gif" download>desc.gif</a></p>
+<ol class="kt-steps">
+<li><b>В сообщениях</b> — метод <code>sendAnimation</code> вместо <code>sendPhoto</code>: тот же текст (подпись до 1024 знаков), те же кнопки. Telegram принимает GIF или H.264/MPEG-4 без звука, до 50 МБ при загрузке файлом и до 20 МБ по ссылке. После первой отправки сохраните <code>file_id</code> из ответа и дальше шлите его — так быстрее.<span class="v">await message.answer_animation(
+    animation="https://jarvisbet.ru/draft/bot/anim3d/welcome.mp4",
+    caption=TEXT_START, parse_mode="HTML", reply_markup=KB_START)</span><span class="v">POST /bot&lt;TOKEN&gt;/sendAnimation
+{"chat_id": "{CHAT_ID}", "animation": "https://jarvisbet.ru/draft/bot/anim3d/welcome.mp4",
+ "caption": "…", "parse_mode": "HTML", "reply_markup": {…}}</span></li>
+<li><b>Окно «Что умеет этот бот?»</b> — @BotFather → <b>Edit Bot</b> → <b>Edit Description Picture</b>: по справке Telegram сюда можно поставить фото или видео. Загрузите <a href="anim3d/desc.mp4" download>desc.mp4</a>; если не примет — <a href="img3d/p-desc.jpg" download>p-desc.jpg</a>.</li>
+<li><b>Фото профиля бота</b> — в @BotFather только картинка. Анимированное фото можно поставить из кода методом <code>setMyProfilePhoto</code> (тип <code>animated</code>, файл MPEG4) — сделаю отдельный ролик, если захотите.</li>
+<li><b>Остальные разделы</b> (демо, после оплаты, конструктор, таблица, составы, поддержка) пока картинками — анимирую так же, если понравится.</li>
+</ol>
 
 <h2 class="bt-h2"><small>03 · С Premium</small>Золотые эмодзи</h2>
 <p class="bt-lead">Если у владельца бота есть Telegram Premium: загрузите <a href="./#emo">14 иконок</a> через @Stickers → <code>/newemojipack</code>, затем в тексте замените «▸» на <code>&lt;tg-emoji emoji-id="ID"&gt;▸&lt;/tg-emoji&gt;</code>, а в кнопки добавьте <code>icon_custom_emoji_id="ID"</code>. ID каждой иконки бот получит через <code>getStickerSet</code>.</p>

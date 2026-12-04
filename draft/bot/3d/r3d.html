@@ -78,6 +78,9 @@ if(STAGE){G.position.x+=sz.x*(+Q.get('xf')||.9);var ped=mesh(new THREE.CylinderG
   var fl=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshPhysicalMaterial({color:0x030303,roughness:.28,metalness:.3,clearcoat:.6,envMapIntensity:.12}));fl.rotation.x=-Math.PI/2;fl.position.y=-sz.y/2-.82;fl.receiveShadow=true;S.add(fl);
   var sp=new THREE.SpotLight(0xffe2a8,3.2,60,.42,.8,1.2);sp.position.set(G.position.x-1,14,6);sp.target.position.set(G.position.x,0,0);sp.castShadow=true;sp.shadow.mapSize.set(2048,2048);S.add(sp,sp.target);
   S.fog=new THREE.Fog(0x050505,40,90);cam.position.y=1.6;cam.lookAt(-sz.x*.05,-.2,0)}
+var g0={ry:G.rotation.y,py:G.position.y},glint=new THREE.PointLight(0xfff4d6,0,14,2);S.add(glint);
+window.frame=function(t){var a=Math.PI*2*t;G.rotation.y=g0.ry+.42*Math.sin(a);G.position.y=g0.py+.12*Math.sin(a*2)*Math.max(sz.y,1)*.06;
+  glint.intensity=2.4;glint.position.set(G.position.x+Math.cos(a)*sz.x*1.1,G.position.y+sz.y*.4,6+Math.sin(a)*2);rim.position.set(7*Math.cos(a+1),7,-8*Math.sin(a+1)+0);R.render(S,cam)};
 function draw(){R.render(S,cam);document.title='done'}
 if(O==='tiles'){var k=setInterval(function(){if((window.__n||0)>=G.children.length){clearInterval(k);draw()}},100)}else draw();
 </script></body></html>
