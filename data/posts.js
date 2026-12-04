@@ -1,1 +1,1 @@
-window.JV_POSTS={"nhl|2026-12-04|nhl_det|nhl_col":{"id":1869,"url":"https://t.me/jarvibet/1869","src":"model","bet":"Итоговая победа Колорадо","kef":1.68,"r":null},"nhl|2026-12-04|nhl_car|nhl_cbj":{"id":1868,"url":"https://t.me/jarvibet/1868","src":"model","bet":"Победа Каролины в основное время","kef":1.6,"r":null}};
+window.JV_POSTS={};
