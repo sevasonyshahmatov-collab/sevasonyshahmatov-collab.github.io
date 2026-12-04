@@ -25,7 +25,7 @@ body{margin:0;background:#000}
 <script>
 var Q=new URLSearchParams(location.search),v=Q.get('v')||'a',ob=Q.get('o')||'crown';
 var body='<div class="tx"><div class="k">'+(Q.get('k')||'')+'</div><h1>'+(Q.get('t')||'')+'</h1><div class="ln"></div><p>'+(Q.get('s')||'')+'</p></div><div class="f">18+ · <b>@jarvibet</b></div>';
-var art=v==='b'?'<img class="st" src="3d/stage-'+ob+'.png"><div class="sh"></div>':v==='c'?'<div class="bg"></div><img class="tl" src="3d/tiles.png">':'<div class="bg"></div><div class="fl"></div><img class="ob" src="3d/'+ob+'.png">';
+var art=v==='b'?'<img class="st" src="3d/stage-'+ob+'.png"><div class="sh"></div>':v==='c'?'<div class="bg"></div><img class="tl" src="3d/'+(Q.get('img')||'tiles')+'.png">':'<div class="bg"></div><div class="fl"></div><img class="ob" src="3d/'+ob+'.png">';
 document.getElementById('o').innerHTML='<div class="x">'+art+body+'</div>';
 var h=document.querySelector('.x h1');document.fonts.ready.then(function(){setTimeout(function(){document.title='done'},300)});
 </script></body></html>

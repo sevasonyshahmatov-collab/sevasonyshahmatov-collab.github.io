@@ -38,7 +38,7 @@
 <h2 class="bt-h2"><small>01 · @BotFather</small>Профиль бота за 5 минут</h2>
 <ol class="kt-steps">
 <li><code>/setname</code> — имя бота<span class="v">JARVIS · Аналитика</span></li>
-<li><code>/setuserpic</code> — фото: <a href="img/avatar.png" download>avatar.png</a> (640×640)</li>
+<li><code>/setuserpic</code> — фото: <a href="img3d/p-avatar.jpg" download>p-avatar.jpg</a> (1280×1280)</li>
 <li><code>/setabouttext</code> — строка в профиле (до 120 знаков)<span class="v">Хоккей и футбол: прогнозы, расчёт модели, составы. Демо 3 дня бесплатно. 18+ · jarvisbet.ru</span></li>
 <li><code>/setdescription</code> — окно «Что умеет этот бот?» до первого /start<span class="v">JARVIS — аналитика матча.
 
@@ -48,7 +48,7 @@
 
 Демо 3 дня и 1 расчёт — бесплатно.
 Канал с прогнозами: @jarvibet · 18+</span></li>
-<li><code>/mybots</code> → бот → <b>Edit Bot</b> → <b>Edit Description Picture</b> — <a href="img/desc.png" download>desc.png</a> (640×360)</li>
+<li><code>/mybots</code> → бот → <b>Edit Bot</b> → <b>Edit Description Picture</b> — <a href="img3d/p-desc.jpg" download>p-desc.jpg</a> (1280×720)</li>
 <li><code>/mybots</code> → <b>Bot Settings</b> → <b>Menu Button</b> → адрес приложения и надпись<span class="v">https://jarvisbet.ru/draft/bot/app.html
 JARVIS</span></li>
 <li><code>/mybots</code> → <b>Bot Settings</b> → <b>Configure Mini App</b> → тот же адрес: в профиле бота появится кнопка «Открыть».</li>
@@ -79,6 +79,6 @@ document.querySelectorAll('.kt-code').forEach(function(c){
   c.querySelector('.kt-copy').addEventListener('click',function(){var p=[].filter.call(c.querySelectorAll('pre'),function(x){return !x.hidden})[0];
     var b=this;navigator.clipboard.writeText(p.textContent).then(function(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать'},1500)})});
 });
-document.getElementById('ban').innerHTML=['avatar','desc','welcome','match','b-menu','b-demo','b-tariff','b-paid','b-calc','b-table','b-lineup','b-help'].map(function(n){return '<a href="img/'+n+'.png" download><img src="img/'+n+'.png" alt="" loading="lazy">'+n+'.png</a>'}).join('');
+document.getElementById('ban').innerHTML=['avatar','desc','welcome','menu','demo','tariff','paid','calc','match','table','lineup','help'].map(function(n){return '<a href="img3d/p-'+n+'.jpg" download><img src="img3d/p-'+n+'.jpg" alt="" loading="lazy">p-'+n+'.jpg</a>'}).join('');
 </script>
 </body></html>

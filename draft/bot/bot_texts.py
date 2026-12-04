@@ -1,7 +1,7 @@
 # Тексты и кнопки бота JARVIS в стиле jarvisbet.ru (черновик, draft/bot/kit.html)
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 
-IMG = "https://jarvisbet.ru/draft/bot/img/"
+IMG = "https://jarvisbet.ru/draft/bot/img3d/"
 
 # --- Приветствие · /start ---
 TEXT_START = """<b>JARVIS — аналитика матча</b>
