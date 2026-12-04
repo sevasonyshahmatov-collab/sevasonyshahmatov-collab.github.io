@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Пакет оформления бота</title>
+<!-- Собирается из kit.tpl.html скриптом (тексты и кнопки — в одном месте). -->
+<link rel="stylesheet" href="bot.css?v=2">
+<style>
+.kt-m{display:grid;grid-template-columns:390px 1fr;gap:28px;align-items:start;padding:34px 0;border-top:1px solid var(--ln)}
+.kt-prev .bt-ph{width:100%}
+.kt-prev .bt-chat{min-height:0}
+.kt-code{min-width:0}
+.kt-code h3{margin:0;font:700 30px/1.05 var(--hd);text-transform:uppercase}
+.kt-f{color:var(--g1);margin:6px 0 14px}
+.kt-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.kt-tabs button,.kt-copy{font:600 13px/1 var(--hd);letter-spacing:.08em;text-transform:uppercase;color:var(--g1);background:var(--k2);border:1px solid var(--ln);border-radius:99px;padding:9px 12px;cursor:pointer}
+.kt-tabs button.on{background:var(--gold);color:#000;border-color:var(--gold)}
+.kt-code pre{background:var(--k2);border:1px solid var(--ln);border-radius:12px;padding:14px;max-height:420px;overflow:auto;font:13px/1.5 ui-monospace,monospace;color:#ddd;white-space:pre-wrap;word-break:break-word;margin:0}
+.kt-copy{margin-top:8px;border-color:var(--gold);color:var(--gold2)}
+.kt-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.kt-steps li{background:var(--k2);border:1px solid var(--ln);border-radius:14px;padding:14px 16px 14px 56px;position:relative}
+.kt-steps li:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:12px;font:700 26px/1 var(--hd);color:var(--gold)}
+.kt-steps code,.bt-lead code{background:#000;border:1px solid var(--ln);border-radius:6px;padding:1px 6px;color:var(--gold2);font-size:.92em}
+.kt-steps .v{display:block;margin-top:8px;background:#000;border:1px dashed var(--ln);border-radius:8px;padding:8px 10px;color:#ddd;white-space:pre-wrap;font-size:15px}
+.kt-ban{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.kt-ban a{color:var(--g1);text-decoration:none;font-size:13px}
+.kt-ban img{display:block;width:100%;border-radius:10px;border:1px solid var(--ln);margin-bottom:4px}
+@media (max-width:860px){.kt-m{grid-template-columns:minmax(0,1fr)}}
+.kt-steps .v,.kt-steps li{overflow-wrap:anywhere}
+</style>
+</head><body><div class="bt-wrap">
+<div class="bt-kick">Пакет для внедрения · 04.12.2026 · @JarvisTablePayBot</div>
+<h1 class="bt-h1" style="margin-top:14px">Бот <i>JARVIS</i>:<br>тексты, картинки, код</h1>
+<div class="bt-line"></div>
+<p class="bt-lead">Всё, чтобы бот выглядел как jarvisbet.ru: оформление в @BotFather, 10 сообщений с картинками и кнопками и готовые куски кода. Функции бота не меняются, меняется только оформление. В фигурных скобках <code>{ЦЕНА}</code>, <code>{ДАТА}</code> и т. п. — то, что бот уже подставляет сам.</p>
+<p class="bt-lead">Правила текста: коротко, без капса и восклицаний, без гарантий и обещаний выигрыша; жирным только заголовок и названия разделов; маркер «▸» вместо разноцветных эмодзи; внизу 18+.</p>
+
+<h2 class="bt-h2"><small>01 · @BotFather</small>Профиль бота за 5 минут</h2>
+<ol class="kt-steps">
+<li><code>/setname</code> — имя бота<span class="v">JARVIS · Аналитика</span></li>
+<li><code>/setuserpic</code> — фото: <a href="img/avatar.png" download>avatar.png</a> (640×640)</li>
+<li><code>/setabouttext</code> — строка в профиле (до 120 знаков)<span class="v">Хоккей и футбол: прогнозы, расчёт модели, составы. Демо 3 дня бесплатно. 18+ · jarvisbet.ru</span></li>
+<li><code>/setdescription</code> — окно «Что умеет этот бот?» до первого /start<span class="v">JARVIS — аналитика матча.
+
+▸ Конструктор матча — почти 60 событий на любой матч
+▸ Аналитика НХЛ и КХЛ в Google-таблицах
+▸ Составы и травмы перед игрой
+
+Демо 3 дня и 1 расчёт — бесплатно.
+Канал с прогнозами: @jarvibet · 18+</span></li>
+<li><code>/mybots</code> → бот → <b>Edit Bot</b> → <b>Edit Description Picture</b> — <a href="img/desc.png" download>desc.png</a> (640×360)</li>
+<li><code>/mybots</code> → <b>Bot Settings</b> → <b>Menu Button</b> → адрес приложения и надпись<span class="v">https://jarvisbet.ru/draft/bot/app.html
+JARVIS</span></li>
+<li><code>/mybots</code> → <b>Bot Settings</b> → <b>Configure Mini App</b> → тот же адрес: в профиле бота появится кнопка «Открыть».</li>
+<li><code>/setcommands</code> — меню команд. Оставьте только те, что уже есть в боте, с короткими описаниями:<span class="v">start - Главное меню
+terms - Условия подписки и оплаты</span></li>
+</ol>
+<p style="color:var(--g1)">Адрес приложения — черновик. Когда утвердим, перенесём на постоянный адрес (например, jarvisbet.ru/app/) и поменяем в шагах 6–7.</p>
+
+<h2 class="bt-h2"><small>02 · Сообщения</small>Тексты, кнопки и картинки</h2>
+<p class="bt-lead">Всё одним файлом: <a href="bot_texts.py" download>bot_texts.py</a> (тексты и кнопки для aiogram 3). Слева — как сообщение выглядит в Telegram, справа — текст и код. <code>callback_data</code> в примерах условные: поставьте те, что уже обрабатывает ваш бот. Поле <code>style</code> (цвет кнопки) работает с Bot API 9.4; если библиотека его не знает — уберите, кнопка станет серой.</p>
+{{CARDS}}
+
+<h2 class="bt-h2"><small>03 · С Premium</small>Золотые эмодзи</h2>
+<p class="bt-lead">Если у владельца бота есть Telegram Premium: загрузите <a href="./#emo">14 иконок</a> через @Stickers → <code>/newemojipack</code>, затем в тексте замените «▸» на <code>&lt;tg-emoji emoji-id="ID"&gt;▸&lt;/tg-emoji&gt;</code>, а в кнопки добавьте <code>icon_custom_emoji_id="ID"</code>. ID каждой иконки бот получит через <code>getStickerSet</code>.</p>
+
+<h2 class="bt-h2"><small>04 · Все картинки</small>Скачать</h2>
+<div class="kt-ban" id="ban"></div>
+
+<h2 class="bt-h2"><small>05 · Что нужно от вас</small>Чтобы подогнать точно</h2>
+<p class="bt-lead">Код бота лежит на вашем сервере. Пришлите файлы, где бот отвечает на /start и на кнопки (обычно <code>bot.py</code> или папка <code>handlers/</code>), файл с кнопками (<code>keyboards.py</code>), файл с текстами, если он отдельный, и <code>requirements.txt</code> (видно библиотеку и её версию). Токен и пароли из файлов уберите. Тогда я верну эти же файлы с новыми текстами и кнопками, ничего не меняя в логике.</p>
+<p><a class="bt-cta" href="./">Черновик оформления</a><a class="bt-cta l" href="app.html">Мини-приложение</a></p>
+</div>
+<script>
+document.querySelectorAll('.kt-code').forEach(function(c){
+  c.querySelector('.kt-tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    c.querySelectorAll('.kt-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+    c.querySelectorAll('pre').forEach(function(p){p.hidden=p.dataset.c!==b.dataset.t})});
+  c.querySelector('.kt-copy').addEventListener('click',function(){var p=[].filter.call(c.querySelectorAll('pre'),function(x){return !x.hidden})[0];
+    var b=this;navigator.clipboard.writeText(p.textContent).then(function(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать'},1500)})});
+});
+document.getElementById('ban').innerHTML=['avatar','desc','welcome','match','b-menu','b-demo','b-tariff','b-paid','b-calc','b-table','b-lineup','b-help'].map(function(n){return '<a href="img/'+n+'.png" download><img src="img/'+n+'.png" alt="" loading="lazy">'+n+'.png</a>'}).join('');
+</script>
+</body></html>
