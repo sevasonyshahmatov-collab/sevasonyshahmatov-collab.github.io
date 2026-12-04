@@ -92,7 +92,7 @@ function cpCards(fc){
 /* ---------- вывод ---------- */
 function item(c){
   return '<div class="tgp-it" data-id="'+c.id+'"><div class="tgp-fr">'+c.html+'</div><h3>'+esc(c.title)+'</h3>'+
-    '<p><button class="tgm-b" data-act="png">Скачать PNG</button> <button class="tgm-b" data-act="txt">Копировать текст</button>'+(c.post?' <a href="'+c.post+'" target="_blank" rel="noopener">пост</a>':'')+'</p>'+
+    '<p><button class="tgm-b" data-act="png">Скачать PNG</button> <button class="tgm-b" data-act="gif">Скачать GIF</button> <button class="tgm-b" data-act="txt">Копировать текст</button>'+(c.post?' <a href="'+c.post+'" target="_blank" rel="noopener">пост</a>':'')+'</p>'+
     '<details><summary>Текст поста</summary><div class="tgp-post">'+c.text.replace(/\n/g,'<br>')+'</div></details></div>';
 }
 var ALL={};
@@ -103,6 +103,36 @@ function png(c,btn){
   var node=box.firstChild;btn.textContent='Готовлю…';
   wait(node).then(function(){[].forEach.call(node.querySelectorAll('img'),function(i){if(!i.naturalWidth){i.src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';i.style.visibility='hidden'}});return htmlToImage.toPng(node,{width:1080,height:1350,pixelRatio:1,cacheBust:true})}).then(function(u){
     var a=document.createElement('a');a.href=u;a.download='jarvis-'+c.id+'.png';a.click();btn.textContent='Скачать PNG';box.remove();
+  }).catch(function(e){btn.textContent='Ошибка: '+e.message;box.remove()});
+}
+/* GIF: шапка сразу, затем строки/события по одному, в конце итог (и штамп); пауза и повтор */
+var SEQ=['.tgA-row','.tg-sub','.tgE1-leg','.tgE1-tot','.tgE1-stamp','.tgE2-leg','.tgE2-tot'];
+function gif(c,btn){
+  var box=document.createElement('div');box.style.cssText='position:fixed;left:-20000px;top:0;width:1080px;height:1350px';box.innerHTML=c.html;document.body.appendChild(box);
+  var node=box.firstChild, W=720, H=900, lab=btn.textContent;btn.textContent='Готовлю…';
+  var els=[];SEQ.forEach(function(s){[].forEach.call(node.querySelectorAll(s),function(e){els.push(e)})});
+  var plan=[[-1,0,700]];
+  els.forEach(function(e,i){[.25,.5,.75,1].forEach(function(t){plan.push([i,t,t<1?50:(i===els.length-1?2800:260)])})});
+  wait(node).then(function(){
+    [].forEach.call(node.querySelectorAll('img'),function(i){if(!i.naturalWidth){i.src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';i.style.visibility='hidden'}});
+    var base={};els.forEach(function(e,i){base[i]=getComputedStyle(e).transform;e.style.opacity=0});
+    var frames=[], k=0;
+    function set(i,t){var e=els[i],ea=1-Math.pow(1-t,3);e.style.opacity=ea;
+      e.style.transform=e.classList.contains('tgE1-stamp')?'rotate(-8deg) scale('+(1.6-.6*ea)+')':'translateY('+(24*(1-ea))+'px)';}
+    function next(){
+      if(k>=plan.length)return Promise.resolve();
+      var s=plan[k++];if(s[0]>=0)set(s[0],s[1]);
+      btn.textContent='Кадр '+k+' из '+plan.length;
+      return htmlToImage.toCanvas(node,{width:1080,height:1350,pixelRatio:1,canvasWidth:W,canvasHeight:H}).then(function(cv){
+        frames.push([cv.getContext('2d').getImageData(0,0,W,H).data,s[2]]);return next()});
+    }
+    return next().then(function(){
+      var G=window.gifenc, enc=G.GIFEncoder(), pal=G.quantize(frames[frames.length-1][0],160);
+      frames.forEach(function(f){enc.writeFrame(G.applyPalette(f[0],pal),W,H,{palette:pal,delay:f[1]})});
+      enc.finish();
+      var u=URL.createObjectURL(new Blob([enc.bytes()],{type:'image/gif'}));
+      var a=document.createElement('a');a.href=u;a.download='jarvis-'+c.id+'.gif';a.click();btn.textContent=lab;box.remove();
+    });
   }).catch(function(e){btn.textContent='Ошибка: '+e.message;box.remove()});
 }
 function copy(c,btn){
@@ -124,5 +154,5 @@ Promise.all([get('/data/today.json'),get('/data/forecasts.json')]).then(function
   fit();
 }).catch(function(e){document.getElementById('upd').textContent='Не удалось загрузить данные: '+e.message});
 addEventListener('resize',fit);
-document.addEventListener('click',function(e){var b=e.target.closest('.tgm-b');if(!b)return;var c=ALL[b.closest('.tgp-it').dataset.id];if(!c)return;b.dataset.act==='png'?png(c,b):copy(c,b)});
+document.addEventListener('click',function(e){var b=e.target.closest('.tgm-b');if(!b)return;var c=ALL[b.closest('.tgp-it').dataset.id];if(!c)return;b.dataset.act==='png'?png(c,b):b.dataset.act==='gif'?gif(c,b):copy(c,b)});
 })();
