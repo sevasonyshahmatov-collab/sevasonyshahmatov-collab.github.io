@@ -124,5 +124,11 @@
       "title": "Лига Европы: прогнозы на матчи, турнирная таблица и статистика | JARVIS",
       "desc": "Лига Европы (Лига Европы УЕФА): прогнозы на матчи по модели JARVIS, турнирная таблица, расписание и результаты, лучшие бомбардиры и ассистенты сезона."
     }
+  },
+  "head_meta": {
+    "index.html": [
+      "<meta name=\"yandex-verification\" content=\"f7ec6beb1fcfb04b\">",
+      "<meta name=\"google-site-verification\" content=\"MRqS_HBuUenzneTQOcSdqTBlL2qaAGEO1tgseFvQlZk\">"
+    ]
   }
 }

@@ -137,6 +137,15 @@ def process(rel, t, index_open):
         return t, fixes, False, None
     head = t[:head_end]
 
+    # 0. метатеги подтверждения (Яндекс Вебмастер, Google) — бот их затирает, возвращаем
+    for tag in CFG.get('head_meta', {}).get(rel.replace(os.sep, '/'), []):
+        mname = re.search(r'name="([^"]+)"', tag).group(1)
+        if not re.search(r'<meta\s+name=["\']' + re.escape(mname) + r'["\']', head, re.I):
+            t = RE_HEAD.sub(lambda m: m.group(0) + '\n' + tag, t, count=1)
+            fixes.append('verify+')
+    head_end = t.lower().find('</head>')
+    head = t[:head_end]
+
     # 1. meta robots
     has_noindex = bool(RE_ROBOTS.search(head))
     if service:
