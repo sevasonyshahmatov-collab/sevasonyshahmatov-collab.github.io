@@ -1,0 +1,73 @@
+/* Черновик: оформление Telegram-бота @JarvisTablePayBot в стиле jarvisbet.ru. Префикс bt- */
+@font-face{font-family:"Oswald";font-weight:300 700;font-display:block;src:url(/skin/fonts/oswald-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Oswald";font-weight:300 700;font-display:block;src:url(/skin/fonts/oswald-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212}
+@font-face{font-family:"JV Text";font-weight:400 900;font-display:block;src:url(/assets/vendor/fonts/golos-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"JV Text";font-weight:400 900;font-display:block;src:url(/assets/vendor/fonts/golos-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+:root{--k:#0a0a0a;--k2:#141414;--k3:#1c1c1c;--ln:#262626;--w:#fff;--g1:#a3a3a3;--g2:#5c5c5c;--gold:#d9b25f;--gold2:#f3d98f;--ok:#3ddc84;--bad:#ff6b74;--hd:"Oswald","Arial Narrow",sans-serif;--tx:"JV Text",system-ui,sans-serif;
+  --tgbg:#0f0f0f;--tgbub:#212121;--tgb:#2b5278;--tgblue:#3e88f7;--tggreen:#31b545;--tgred:#e5484d}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--k);color:var(--w);font:400 17px/1.5 var(--tx)}
+a{color:var(--gold2)}
+.bt-wrap{max-width:1500px;margin:0 auto;padding:40px 16px 80px}
+.bt-h1{font:700 clamp(40px,6vw,84px)/.95 var(--hd);text-transform:uppercase;margin:0}
+.bt-h1 i{font-style:normal;color:var(--gold)}
+.bt-kick{font:500 15px/1 var(--hd);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.bt-lead{color:var(--g1);font-size:20px;max-width:900px}
+.bt-line{height:3px;background:linear-gradient(90deg,var(--gold),transparent 70%);margin:26px 0}
+.bt-h2{font:700 38px/1 var(--hd);text-transform:uppercase;margin:56px 0 18px}
+.bt-h2 small{display:block;font:500 15px/1.2 var(--hd);letter-spacing:.14em;color:var(--gold);margin-bottom:10px}
+.bt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.bt-card{background:var(--k2);border:1px solid var(--ln);border-radius:18px;padding:22px}
+.bt-card h3{margin:0 0 8px;font:600 22px/1.15 var(--hd);text-transform:uppercase;letter-spacing:.02em}
+.bt-card p{margin:0;color:var(--g1)}
+.bt-tag{display:inline-block;border-radius:99px;padding:3px 10px;font:600 13px/1.3 var(--hd);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.bt-tag.p{background:var(--gold);color:#000}.bt-tag.f{background:#16351f;color:var(--ok)}.bt-tag.n{background:#3a1a1d;color:var(--bad)}
+table.bt-t{width:100%;border-collapse:collapse;font-size:16px}
+.bt-t th,.bt-t td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+.bt-t th{font:500 14px/1 var(--hd);letter-spacing:.1em;text-transform:uppercase;color:var(--g1)}
+.bt-t td:first-child{font-weight:700;white-space:nowrap}
+.bt-scroll{overflow-x:auto}
+.yes{color:var(--ok)}.no{color:var(--bad)}.pr{color:var(--gold2)}
+/* ===== телефоны ===== */
+.bt-phones{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.bt-ph{width:390px;max-width:100%;background:var(--tgbg);border:1px solid var(--ln);border-radius:34px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.bt-cap{text-align:center;font:600 18px/1.2 var(--hd);letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
+.bt-cap small{display:block;color:var(--g1);font:400 14px/1.4 var(--tx);text-transform:none;letter-spacing:0;margin-top:4px}
+.bt-bar{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#1b1b1b;border-bottom:1px solid #000}
+.bt-ava{width:42px;height:42px;border-radius:50%;flex:none;display:block}
+.bt-bar b{display:block;font:600 16px/1.2 var(--tx)}
+.bt-bar span{font-size:13px;color:var(--g1)}
+.bt-chat{padding:12px 10px 8px;display:flex;flex-direction:column;gap:6px;background:#0b0b0b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 40L40 0' stroke='%23161616' stroke-width='1'/%3E%3C/svg%3E")}
+.bt-msg{background:var(--tgbub);border-radius:14px 14px 14px 4px;max-width:94%;overflow:hidden;font-size:15px;line-height:1.42}
+.bt-msg.me{align-self:flex-end;background:var(--tgb);border-radius:14px 14px 4px 14px;padding:7px 11px}
+.bt-msg img.bt-pic{display:block;width:100%}
+.bt-msg .tx{padding:8px 11px 9px}
+.bt-msg .tm{float:right;font-size:11px;color:#8a8a8a;margin:6px 0 0 8px}
+.bt-msg b{font-weight:700}
+.bt-q{border-left:3px solid var(--gold);background:rgba(217,178,95,.10);border-radius:4px;padding:5px 8px;margin:6px 0;font-size:14px}
+.bt-ce{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.15em}
+.bt-kb{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:94%}
+.bt-kb.one{grid-template-columns:1fr}
+.bt-btn{background:rgba(40,40,40,.92);border-radius:10px;padding:10px 6px;text-align:center;font:500 14px/1.2 var(--tx);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px}
+.bt-btn.full{grid-column:1/-1}
+.bt-btn.primary{background:var(--tgblue)}.bt-btn.success{background:var(--tggreen)}.bt-btn.danger{background:var(--tgred)}
+.bt-btn .bt-ce{width:18px;height:18px;margin:0}
+.bt-in{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#1b1b1b;border-top:1px solid #000}
+.bt-menu{background:var(--tgblue);border-radius:10px;padding:8px 12px;font:600 14px/1 var(--tx);white-space:nowrap}
+.bt-menu.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000}
+.bt-in span{flex:1;color:#777;font-size:15px}
+/* интро «Что умеет этот бот?» */
+.bt-intro{margin:10px auto;width:88%;background:var(--tgbub);border-radius:14px;overflow:hidden;font-size:14px}
+.bt-intro .tx{padding:10px 12px}
+.bt-intro b{display:block;margin-bottom:4px}
+.bt-old{filter:none}
+.bt-dl{display:flex;flex-wrap:wrap;gap:16px}
+.bt-dl a{display:block;background:var(--k2);border:1px solid var(--ln);border-radius:14px;padding:10px;text-decoration:none;color:var(--w);font:500 15px/1.3 var(--tx);width:260px}
+.bt-dl img{display:block;width:100%;border-radius:8px;margin-bottom:8px;background:#000}
+.bt-dl small{color:var(--g1)}
+.bt-emo{display:flex;flex-wrap:wrap;gap:12px}
+.bt-emo figure{margin:0;text-align:center;width:92px;font-size:13px;color:var(--g1)}
+.bt-emo img{width:64px;height:64px;display:block;margin:0 auto 6px;background:var(--k3);border-radius:12px;padding:6px}
+pre.bt-code{background:var(--k2);border:1px solid var(--ln);border-radius:12px;padding:16px;overflow:auto;font:14px/1.5 ui-monospace,monospace;color:#ddd;white-space:pre-wrap}
+.bt-cta{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;text-decoration:none;font:700 18px/1 var(--hd);letter-spacing:.06em;text-transform:uppercase;padding:16px 22px;border-radius:12px;margin:8px 8px 0 0}
+.bt-cta.l{background:none;border:1px solid var(--gold);color:var(--gold2)}

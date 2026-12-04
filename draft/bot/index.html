@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Бот в стиле сайта</title>
+<link rel="stylesheet" href="bot.css?v=1">
+</head><body><div class="bt-wrap">
+
+<div class="bt-kick">Черновик · 04.12.2026 · @JarvisTablePayBot</div>
+<h1 class="bt-h1" style="margin-top:14px">Бот <i>JARVIS</i><br>в стиле сайта</h1>
+<div class="bt-line"></div>
+<p class="bt-lead">Что сейчас с ботом, что реально даёт Telegram Premium и как бот может выглядеть в чёрно-золотом стиле jarvisbet.ru. Все картинки ниже можно скачать и загрузить в бота уже сегодня.</p>
+
+<h2 class="bt-h2"><small>01 · Как сейчас</small>Что видит человек</h2>
+<div class="bt-grid">
+  <div class="bt-card"><span class="bt-tag n">Имя</span><h3>«JarvisPay_bot»</h3><p>Техническое имя с «Pay» — читается как платёжный бот, а не как JARVIS. Лучше просто <b style="color:#fff">JARVIS</b> или «JARVIS · Аналитика».</p></div>
+  <div class="bt-card"><span class="bt-tag n">Описание</span><h3>Одна строка</h3><p>«Аналитика НХЛ и КХЛ в Google-таблицах + конструктор матча. Демо и 1 расчёт — бесплатно 👇». Нет картинки в окне «Что умеет этот бот?», нет футбола, хотя на сайте он есть.</p></div>
+  <div class="bt-card"><span class="bt-tag n">Стиль</span><h3>Не как у сайта</h3><p>Мини-приложение в репо (app/) — синий прототип от 25.10 с примерами данных, не в чёрно-золотом стиле. Код самого бота (тексты, кнопки, баннеры) лежит на вашем сервере, в репозитории его нет.</p></div>
+</div>
+
+<h2 class="bt-h2"><small>02 · Telegram Premium</small>Поможет ли покупка</h2>
+<p class="bt-lead">Да, с февраля 2026 года — поможет, но точечно. Bot API 9.4: бот может ставить <b style="color:#fff">премиум-эмодзи в сообщениях и на кнопках</b>, если у владельца бота есть Premium. Раньше для этого нужно было покупать имя на Fragment. Остальное оформление бесплатное.</p>
+<div class="bt-scroll"><table class="bt-t">
+<tr><th>Что</th><th>Нужен Premium?</th><th>Что даёт</th></tr>
+<tr><td>Свои золотые эмодзи в тексте</td><td class="pr">Да, у владельца</td><td>Вместо обычных 🏒⚽️📊 — свои иконки в стиле сайта (набор ниже). Работает в личке, группах и супергруппах.</td></tr>
+<tr><td>Эмодзи-иконка на кнопке</td><td class="pr">Да, у владельца</td><td>Золотая иконка слева от текста кнопки (поле icon_custom_emoji_id).</td></tr>
+<tr><td>Цвет кнопок</td><td class="yes">Нет</td><td>Синяя, зелёная, красная или обычная серая (поле style). Золотой цвет кнопкам задать нельзя.</td></tr>
+<tr><td>Мини-приложение</td><td class="yes">Нет</td><td>Полностью свой дизайн: чёрный, золото, логотипы, любые шрифты. Кнопка «Открыть» рядом с полем ввода.</td></tr>
+<tr><td>Фото, имя, описание, картинка «Что умеет бот»</td><td class="yes">Нет</td><td>Через @BotFather или из кода бота (с 2026 есть setMyProfilePhoto).</td></tr>
+<tr><td>Баннеры и карточки матчей</td><td class="yes">Нет</td><td>Картинки к сообщениям — как в канале, с логотипами команд.</td></tr>
+<tr><td>Цитаты, жирный, спойлеры, «Rich Messages»</td><td class="yes">Нет</td><td>Структурный текст: цитаты, жирный, спойлеры, аккуратные блоки.</td></tr>
+</table></div>
+<p style="color:var(--g1)">Вывод: Premium стоит купить, если хотите фирменные золотые иконки в текстах и на кнопках. Главный эффект всё же дают бесплатные вещи: новое фото и описание, баннеры и мини-приложение.</p>
+
+<h2 class="bt-h2"><small>03 · Как будет</small>Чат с ботом: без Premium и с Premium</h2>
+<div class="bt-phones">
+ <div><p class="bt-cap">До /start<small>окно «Что умеет этот бот?»</small></p>
+  <div class="bt-ph"><div class="bt-bar"><img class="bt-ava" src="img/avatar.png" alt=""><div><b>JARVIS</b><span>бот</span></div></div>
+   <div class="bt-chat" style="min-height:560px;justify-content:center">
+    <div class="bt-intro"><img class="bt-pic" src="img/desc.png" alt="" style="width:100%;display:block"><div class="tx"><b>Что умеет этот бот?</b>Расчёт любого матча НХЛ, КХЛ и футбола, аналитика в Google-таблицах, составы и травмы. Демо и 1 расчёт — бесплатно. Канал: @jarvibet. 18+</div></div>
+   </div>
+   <div class="bt-in"><div class="bt-menu" style="width:100%;text-align:center;padding:12px">ЗАПУСТИТЬ</div></div></div></div>
+
+ <div><p class="bt-cap">Без Premium<small>обычные эмодзи, цветные кнопки</small></p>
+  <div class="bt-ph"><div class="bt-bar"><img class="bt-ava" src="img/avatar.png" alt=""><div><b>JARVIS</b><span>бот</span></div></div>
+   <div class="bt-chat">
+    <div class="bt-msg me">/start<span class="tm">10:02</span></div>
+    <div class="bt-msg"><img class="bt-pic" src="img/welcome.png" alt=""><div class="tx"><b>JARVIS — аналитика матча</b><br>
+     🎯 Расчёт любого матча — почти 60 событий<br>📊 Аналитика НХЛ и КХЛ в Google-таблицах<br>👥 Составы и травмы перед игрой
+     <div class="bt-q">Демо — 3 дня и 1 расчёт бесплатно. Цена и срок — перед оплатой.</div>18+ · прогнозы не гарантируют результат<span class="tm">10:02</span></div></div>
+    <div class="bt-kb">
+     <div class="bt-btn primary full">Открыть JARVIS</div>
+     <div class="bt-btn">🎯 Расчёт матча</div><div class="bt-btn">📊 Таблица</div>
+     <div class="bt-btn success">Демо 3 дня</div><div class="bt-btn">💬 Написать нам</div>
+    </div>
+   </div>
+   <div class="bt-in"><div class="bt-menu">Матчи</div><span>Сообщение</span></div></div></div>
+
+ <div><p class="bt-cap">С Premium<small>свои золотые эмодзи в тексте и на кнопках</small></p>
+  <div class="bt-ph"><div class="bt-bar"><img class="bt-ava" src="img/avatar.png" alt=""><div><b>JARVIS</b><span>бот</span></div></div>
+   <div class="bt-chat">
+    <div class="bt-msg me">/start<span class="tm">10:02</span></div>
+    <div class="bt-msg"><img class="bt-pic" src="img/welcome.png" alt=""><div class="tx"><b>JARVIS — аналитика матча</b><br>
+     <img class="bt-ce" src="emoji/target.png" alt="">Расчёт любого матча — почти 60 событий<br><img class="bt-ce" src="emoji/table.png" alt="">Аналитика НХЛ и КХЛ в Google-таблицах<br><img class="bt-ce" src="emoji/lineup.png" alt="">Составы и травмы перед игрой
+     <div class="bt-q"><img class="bt-ce" src="emoji/key.png" alt="">Демо — 3 дня и 1 расчёт бесплатно. Цена и срок — перед оплатой.</div>18+ · прогнозы не гарантируют результат<span class="tm">10:02</span></div></div>
+    <div class="bt-kb">
+     <div class="bt-btn primary full"><img class="bt-ce" src="emoji/bolt.png" alt="">Открыть JARVIS</div>
+     <div class="bt-btn"><img class="bt-ce" src="emoji/target.png" alt="">Расчёт матча</div><div class="bt-btn"><img class="bt-ce" src="emoji/table.png" alt="">Таблица</div>
+     <div class="bt-btn success"><img class="bt-ce" src="emoji/crown.png" alt="">Демо 3 дня</div><div class="bt-btn"><img class="bt-ce" src="emoji/chat.png" alt="">Написать нам</div>
+    </div>
+   </div>
+   <div class="bt-in"><div class="bt-menu">Матчи</div><span>Сообщение</span></div></div></div>
+
+ <div><p class="bt-cap">Карточка матча<small>ответ бота с логотипами команд</small></p>
+  <div class="bt-ph"><div class="bt-bar"><img class="bt-ava" src="img/avatar.png" alt=""><div><b>JARVIS</b><span>бот</span></div></div>
+   <div class="bt-chat">
+    <div class="bt-msg me">Расчёт матча<span class="tm">10:05</span></div>
+    <div class="bt-msg"><img class="bt-pic" src="img/match.png" alt=""><div class="tx" id="mtx"><b>Матч дня</b><br>Выберите, что посчитать: исход, тоталы, форы — почти 60 событий.<span class="tm">10:05</span></div></div>
+    <div class="bt-kb"><div class="bt-btn"><img class="bt-ce" src="emoji/target.png" alt="">Исход</div><div class="bt-btn"><img class="bt-ce" src="emoji/chart.png" alt="">Тоталы</div><div class="bt-btn"><img class="bt-ce" src="emoji/lineup.png" alt="">Составы</div><div class="bt-btn"><img class="bt-ce" src="emoji/calendar.png" alt="">Другой матч</div></div>
+   </div>
+   <div class="bt-in"><div class="bt-menu">Матчи</div><span>Сообщение</span></div></div></div>
+</div>
+<p style="color:var(--g1);text-align:center">Тексты взяты с сайта и из нынешнего описания бота, ничего нового не обещаем. Синяя и зелёная кнопки — это цвета Telegram (primary, success); золотой цвет кнопке задать нельзя, золото даёт только иконка-эмодзи.</p>
+
+<h2 class="bt-h2"><small>04 · Мини-приложение</small>«Матчи» по кнопке рядом с полем ввода</h2>
+<p class="bt-lead">Живые матчи из данных сайта, логотипы, лиги, вкладки по дням; тап по матчу открывает его страницу на jarvisbet.ru. Внутри Telegram шапка и низ становятся чёрными, внизу золотая кнопка на канал.</p>
+<a class="bt-cta" href="app.html">Открыть мини-приложение</a>
+<a class="bt-cta l" href="/app/">Сравнить со старым (app/)</a>
+
+<h2 class="bt-h2"><small>05 · Готовые файлы</small>Скачать и загрузить в бота</h2>
+<div class="bt-dl">
+ <a href="img/avatar.png" download><img src="img/avatar.png" alt=""><b>Фото бота</b><br><small>640×640 · @BotFather → Edit Botpic</small></a>
+ <a href="img/desc.png" download><img src="img/desc.png" alt=""><b>Картинка «Что умеет бот»</b><br><small>640×360 · Edit Description Picture</small></a>
+ <a href="img/welcome.png" download><img src="img/welcome.png" alt=""><b>Баннер приветствия</b><br><small>1280×720 · к ответу на /start</small></a>
+ <a href="img/match.png" download><img src="img/match.png" alt=""><b>Карточка матча (пример)</b><br><small>1280×720 · шаблон art.html?id=match</small></a>
+</div>
+<h3 class="bt-h2" style="font-size:28px;margin-top:40px"><small>Набор эмодзи (для Premium)</small>14 золотых иконок 100×100</h3>
+<div class="bt-emo" id="emo"></div>
+<p style="color:var(--g1)">Загрузить: @Stickers → /newemojipack → «Static emoji» → по одной PNG. Потом id каждой эмодзи бот ставит в текст (тег &lt;tg-emoji emoji-id="…"&gt;) и в кнопки (icon_custom_emoji_id).</p>
+
+<h2 class="bt-h2"><small>06 · Что сделать</small>Порядок подключения</h2>
+<pre class="bt-code">1. @BotFather → /setname → JARVIS
+   /setuserpic → img/avatar.png
+   /setdescription → «Расчёт любого матча НХЛ, КХЛ и футбола, аналитика в Google-таблицах,
+     составы и травмы. Демо и 1 расчёт — бесплатно. Канал: @jarvibet. 18+»
+   Edit Bot → Edit Description Picture → img/desc.png
+   /setabouttext → «Аналитика матчей НХЛ, КХЛ и футбола · jarvisbet.ru»
+2. Мини-приложение: /mybots → Bot Settings → Menu Button → https://jarvisbet.ru/draft/bot/app.html
+   (после одобрения — перенесём на постоянный адрес, например /app/)
+3. В коде бота (на сервере): ответ на /start — sendPhoto(welcome.png) + текст с parse_mode HTML,
+   кнопки с "style": "primary" / "success"; с Premium — &lt;tg-emoji&gt; и "icon_custom_emoji_id".
+4. Карточки матчей: шаблон art.html?id=match — по образцу генератора постов draft/tg/make.html.</pre>
+
+</div>
+<script>
+document.getElementById('emo').innerHTML=['puck','ball','target','chart','table','lineup','bolt','crown','key','chat','calendar','star','check','cross'].map(function(n){return '<figure><a href="emoji/'+n+'.png" download><img src="emoji/'+n+'.png" alt=""></a>'+n+'</figure>'}).join('');
+</script>
+</body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Картинки бота</title>
+<link rel="stylesheet" href="bot.css?v=1">
+<style>
+body{background:#000}
+.ar{position:relative;overflow:hidden;background:var(--k);color:var(--w);font-family:var(--tx)}
+.ar .gl{position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 10%,rgba(217,178,95,.22),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(217,178,95,.10),transparent 70%)}
+.ar .gr{position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.018) 22px 23px)}
+.mono{font:700 1px/1 var(--hd);letter-spacing:.02em;background:linear-gradient(160deg,#f6e3a6,#d9b25f 55%,#9c7428);-webkit-background-clip:text;background-clip:text;color:transparent}
+#avatar{width:640px;height:640px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#avatar .mono{font-size:380px;line-height:.8;margin-top:-10px}
+#avatar .w{font:700 62px/1 var(--hd);letter-spacing:.32em;margin:26px 0 0 .32em}
+#avatar .ring{position:absolute;inset:26px;border:6px solid rgba(217,178,95,.55);border-radius:50%}
+#desc{width:640px;height:360px;padding:34px 38px}
+#desc .k,#wel .k,#mt .k{font:500 18px/1 var(--hd);letter-spacing:.18em;color:var(--gold);text-transform:uppercase;position:relative}
+#desc h1{position:relative;margin:14px 0 0;font:700 64px/.95 var(--hd);text-transform:uppercase}
+#desc h1 i,#wel h1 i{font-style:normal;color:var(--gold)}
+#desc .ln,#wel .ln,#mt .ln{position:relative;height:3px;margin:18px 0;background:linear-gradient(90deg,var(--gold),transparent 75%)}
+#desc ul{position:relative;list-style:none;margin:0;padding:0;font:500 19px/1.55 var(--tx);color:#ddd}
+#desc li img{width:22px;height:22px;vertical-align:-4px;margin-right:8px}
+#desc .lg,#wel .lg{position:absolute;right:30px;bottom:28px;display:flex;gap:10px}
+#desc .lg img{width:46px;height:46px;object-fit:contain}
+#wel{width:1280px;height:720px;padding:70px 80px}
+#wel h1{position:relative;margin:22px 0 0;font:700 128px/.92 var(--hd);text-transform:uppercase}
+#wel p{position:relative;font:500 30px/1.35 var(--tx);color:var(--g1);margin:0;max-width:760px}
+#wel .lg{right:70px;bottom:64px;display:grid;grid-template-columns:repeat(4,92px);gap:18px}
+#wel .lg img{width:92px;height:92px;object-fit:contain}
+#wel .f{position:absolute;left:80px;bottom:60px;font:600 26px/1 var(--hd);letter-spacing:.12em;color:var(--g1)}
+#wel .f b{color:var(--gold)}
+#mt{width:1280px;height:720px;padding:60px 80px}
+#mt .top{position:relative;display:flex;justify-content:space-between;align-items:center}
+#mt .top img{height:52px}
+#mt .vs{position:relative;display:grid;grid-template-columns:1fr 160px 1fr;align-items:center;margin-top:50px;text-align:center}
+#mt .vs img{width:200px;height:200px;object-fit:contain;display:block;margin:0 auto 18px}
+#mt .vs b{font:700 52px/1 var(--hd);text-transform:uppercase}
+#mt .vs .c{font:600 70px/1 var(--hd);color:var(--gold)}
+#mt .vs .c small{display:block;font:500 24px/1.4 var(--tx);color:var(--g1);margin-top:8px}
+#mt .f{position:absolute;left:80px;right:80px;bottom:52px;display:flex;justify-content:space-between;font:500 24px/1 var(--tx);color:var(--g1);border-top:2px solid var(--ln);padding-top:22px}
+#mt .f b{color:var(--w)}
+</style></head><body>
+<div id="out"></div>
+<script>
+var id=(location.search.match(/id=(\w+)/)||[])[1]||'avatar', o=document.getElementById('out');
+var BG='<div class="gl"></div><div class="gr"></div>';
+var E=function(s){return '/assets/em/'+s+'.webp'},F=function(s){return '/assets/fc/'+s+'.webp'};
+var LG={khl:'КХЛ',nhl:'НХЛ',epl:'АПЛ',laliga:'Ла Лига',seriea:'Серия А',bundesliga:'Бундеслига',ligue1:'Лига 1',rpl:'РПЛ'};
+var MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+if(id==='avatar') o.innerHTML='<div id="avatar" class="ar">'+BG+'<div class="ring"></div><div class="mono" style="position:relative">J</div><div class="w" style="position:relative">JARVIS</div></div>';
+if(id==='desc') o.innerHTML='<div id="desc" class="ar">'+BG+'<div class="k">JARVIS · бот</div><h1>Хоккей <i>и</i> футбол<br>в одном боте</h1><div class="ln"></div><ul>'+
+  '<li><img src="emoji/target.svg">Расчёт любого матча — почти 60 событий</li><li><img src="emoji/table.svg">Аналитика НХЛ и КХЛ в Google-таблицах</li><li><img src="emoji/lineup.svg">Составы и травмы перед игрой</li><li><img src="emoji/key.svg">Демо и 1 расчёт — бесплатно</li></ul>'+
+  '<div class="lg"><img src="/assets/lg/khl.webp"><img src="/assets/lg/nhl.webp"><img src="/assets/lg/epl.webp"></div></div>';
+if(id==='welcome') o.innerHTML='<div id="wel" class="ar">'+BG+'<div class="k">jarvisbet.ru · Telegram</div><h1>JARVIS<br><i>Аналитика</i> матча</h1><div class="ln" style="width:620px"></div><p>Расчёт модели, составы и прогнозы на хоккей и футбол — прямо в Telegram.</p>'+
+  '<div class="f">18+ · <b>@jarvibet</b></div><div class="lg">'+['cska','ska','akbars','lokomotiv','nhl_edm','nhl_col','nhl_bos','nhl_tor'].map(function(s){return '<img src="'+E(s)+'" onerror="this.style.visibility=\'hidden\'">'}).join('')+'</div></div>';
+if(id==='match') fetch('/data/today.json').then(function(r){return r.json()}).then(function(d){
+  var m=d.matches.filter(function(x){return x.lg==='khl'})[0]||d.matches[0], hk=m.lg==='khl'||m.lg==='nhl', I=hk?E:F;
+  var p=m.t.split(/[- :]/);
+  o.innerHTML='<div id="mt" class="ar">'+BG+'<div class="top"><div class="k">Матч дня · '+(LG[m.lg]||m.lg)+'</div><img src="/assets/lg/'+m.lg+'.webp"></div>'+
+   '<div class="vs"><div><img src="'+I(m.h)+'"><b>'+m.hn+'</b></div><div class="c">'+p[3]+':'+p[4]+'<small>'+(+p[2])+' '+MON[p[1]-1]+'<br>МСК</small></div><div><img src="'+I(m.a)+'"><b>'+m.an+'</b></div></div>'+
+   '<div class="f"><span>'+(m.arena?m.arena.name+', '+m.arena.city:'')+'</span><span>Расчёт модели — <b>в боте JARVIS</b></span></div></div>';
+});
+</script></body></html>
