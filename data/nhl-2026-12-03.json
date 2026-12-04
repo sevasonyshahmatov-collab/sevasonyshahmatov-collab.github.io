@@ -80,7 +80,7 @@
      "gd": 10
     }
    },
-   "_z": "uS9kLk7V5r6tIjPAM6QE3WP3fM6IoIKehMob2KbEgOPdqnAT0Wi9PFxLOIGRe4qlmaHoCMRuPOmxzQYmZbyQUKgNh5vjaMHtvWW18MxLBquyrgbvEumup3/ym1Sv6Rc0vspSvGe/ZNiRgavx779NRUbhWoj2UVzquD360UssdI8gh9bddTEnlV832lbDhAp1K1vQmWDmA0VdWssHYddUxTL5vAKr+MJ8fMrLpKa/988VFRq8y6dMs6qUAaf7wfSFMhRh7KA+YjDmJqDMW86h76Esj3RDh8sMkJ9GnFAljLwgWna37ddkLEYDwTAJfI+k+h8beNy21+df75D3"
+   "_z": "hH297D+0tambR8Pt0HK7oCYzRzSrvrH63yvl+sybbM6vT4oy9lJdmNuQj4ywzzofXkfuo3j/MCcIUfOyMeHaxb6mwXvZ3jPgvJpgfUMvJuztMST5qk7KJqd6We1HpZ+uXXC/EIir7OCw9ex34yT1UXMdcxzxGIy+nyX4nEuoltAeXhuOhzrXL4cZfkWce0VdDnKW4MhBz2jKXELW76bAVtRyLtSuBvDL9sI9JRHE6RJbyqW4kQy22aWGLTHaPyBL1fqaFZ0bU75Qc4Z3FUtf8V73TSsILDv8GyJPJpIADaGMujmXFDYZHLxA2NtZa4EyUzel3IDCZUxkML7aezFe4wU1WpJT2yuG6sJlO0k+yNbhgM1a3HB73khl"
   },
   {
    "h": "Оттава",
@@ -159,7 +159,7 @@
      "gd": 23
     }
    },
-   "_z": "a5IFJExXYJpccfF2RgNNku8PwNwgxr8wwlVDclDOWd69f1FQZoufc0U7xrZmWRS5HlO5GqoZ6ABUL+UmTZKJGtJ2Fsoicjf4fxpKihyl5XyJVf5P0Z3UPMMfrLbHHUwcsL7Dkq6zbmQfDnrPe8g+f2x+zqiqe/a5ppDe7O6B+PGJba4Ok4Cg0T9ZLGqAnYcuRA42uHRlXU4AxCu5H6CLlsGvmSORbCDAZOFg4qyhBtG16h9w5BCQQyRri76fHDM6QOEeRqQPwVhEP2GySp5NJy/BKWhURdBYECpWAksKa29U1T0uyomc4Q9n/VSG/rq/FbG4lBZq12Zx8IrVRunbEAISRNKrc91ViCW4TcpCV3XjkZN/apb/M5HL15ICGYg="
+   "_z": "7+DOJqpmOTZKMis/euFP9AxQcoIUDx8n+4PYhU/Gnj3tGJSr4yZfsGtJN4H89EWmCQM5a1hERXX35/zRx4a9APgbeIVa61vHQPDT93lqCuCouIjrfJwvnJPXZmbQZnZOEGpMmaeoIgAvmbO4UcNM4xul03SuOxz8Jo94IT7jOSCAQgFiDrnomW39Kc+dYK/XBInVLzJbQvxY1Y8sizLthjABaV9D6Z/3OHfJoJSLY/ZzmwiWJodIL1pln0BCKqkRBmvm1OvomF0CVWPiHgrWQJItugWobzZMD5Rzcm1X8/KTeoTiNbjOmuUhzP/UvXIp+jsnOocYG98WHry02PQQw3/icMemxN1VW0/NM2ONkOWs9pdxdBeI8hW0nZcEue8gLMaSYQEpR+Aev1rBCq6CV17p5EVDzZvrK6lU2NE="
   },
   {
    "h": "Детройт",
@@ -238,7 +238,37 @@
      "gd": 35
     }
    },
-   "_z": "6GWN2314GboVy3JSN1yAU4PcINj6s1sD473BO+5Pg4HTHlD3G2n/Nk0s8/2b1b0dGhf/kh/+Wm0YPtBphM2fYTxwELsMipWOXDzYjBSUZzCAzKBZgIhs6c2asm5vDt88bXLEaz5pWvnWHMUsjHR413nk6h5/Vwd64H36f1BdnFGUKbLWoJHydetarDFvAzw2kLB2j5dtUjYt3y/LyGQ0f08mNulOW1ezjX6JH3Y5D23iOR7M1r6zOW2ozhb8M/OIEFc5OYFkDV7oFQo/n8SpIv6uiloqc/IO6pQWf0vS9CMd9eb/di3wOR9gsoA3ZJBhjML3LuF8xZzbE6kpTCc="
+   "fact": {
+    "k": 17,
+    "n": 27,
+    "team": "Детройт"
+   },
+   "odds": 1.67,
+   "p": 0.6302,
+   "pick": "Итоговая победа Колорадо",
+   "sim": {
+    "hits": 6620,
+    "n": 10000,
+    "top": [
+     [
+      2,
+      2,
+      664
+     ],
+     [
+      3,
+      3,
+      605
+     ],
+     [
+      2,
+      3,
+      570
+     ]
+    ]
+   },
+   "res": "win",
+   "score": "0:4"
   },
   {
    "h": "Рейнджерс",
@@ -317,7 +347,7 @@
      "gd": -33
     }
    },
-   "_z": "WzulGi/ThQejm4EKAIcwDYubA6/T+4EOsdkOaCRBT6FxA0hiqy9700RXQuqeIa1UFDyW5VjLkqyeQpAJuYGgYtFSTSEMVWqRkoi464zeCM9fg9lX50ohJAZHehzuamSMuFR2RHmiww8atOaG/55ktxlxLoPZMp1RhFW0EDqxGxCylpYzaSzsXfhlCnBbhjxK4Qx8A9/eGDuclsb12OAdZZG2t6tfRPRTFs4qi92K3usA2h4UYcWS46H+YwKHSeYirVHUi1S7sAVZssLFDOBId2sLUseyLm7ElP0jQVXIZ9Z66XXMisEKSG857YlR4vxkjjcwhw6MJdcd0Rz9KON60unzx9wVH4VEK3PfH7D+lSfXYpCAGa49UjZxuVt6kg=="
+   "_z": "4Plu72y6RXr5q6x4BidQ/XcM+vs9NItBQMlkJkteaEXUaXFAsvXsTfNeF8sxIzB4Caqw6PSCbnHY5uqxKY8s88rGpMBFZpCq/O/6KLMyYSsOKHdVWTEfd8vIRBdt3GGpjWntwC5H6snroALgYRJEhKPOcEI1kuoMn+Mhc9Em48uGFAbBANB6k31kA8d38isys16fYt2KhDDy2GviVZTtNe3xpcAmnERADlXdSXRzyXFsXbgBjlvb2BlKX5ARRrMqVhuuJKRnYfGYQ/GU0PPl5PcqGJpDEDmmpXTduHTLIWHRWtbg09xc+VLlYscoXAqXeX4m5ct/uutnduLY7HloUo/1nHNt+vRhF/aELcJkml8c5sw6ot37lbY7WVNxC7t6TAeQhPnnWgLToGEls8Z7EnIZqv05Lk2xcMKo9XVg"
   },
   {
    "h": "Каролина",
@@ -396,7 +426,7 @@
      "gd": -16
     }
    },
-   "_z": "VxgwuUlcffyvIZr8H8zwzHj2W0I73+NotbvCLsX8rQyybw6MuRKS0j2QQZ2VQeJUN4f+KsDe98zzkpGs/SwTqfPG0R2URYj4H4X387MrlHpWksJLAF20aeU+d4frCwe+BX8u0E1r8WkDqCsA4D2GgXiKvmGVOLs+GZ27qarLkAYNfRz54Stp7BCG+6AX/CMicZIkmULbRSlhRyMrbpDvqzqT3sRBC9B514MqkxaHGprKwHTnH5v+BqxXN/TgcG0QJqwZxGoYL6zjb4BwDjGAHk6MfED1evZCFpoC4zmOw7PhWZx4r2tUNPC1Tqz4gozh9wQZEIbqsS3iLIY0MaY9dSjZgri6cwE2fvZn5iNsx66sRFX/Il0WthIpcMGujSY="
+   "_z": "90HVpdmZX+mA45wSrXfsNlzglPEwmqgJX0l6hB0425yHWXo1hWV2atkRHNVGeBN8PFIN72FlJcbMb0nB0qXdJnSqljHsD7VDx5nXySg7AnHUiqy3cxA8m7nilIboH+q+c3AiAGPvf4I1E3jh6+RoL0RO9dmAP8a/dJXz9lLLeZv2JFyepxbWjmgjmrbLg2zokeUBcODWKW9XsQoo16fZvrcS6mYJoSEZ6//USfPcWcKICJpB2lYvz5rpH4ygD+IoMfEzPknmPMNhSF4xYI4fhcQFNAc/WQWJYYX2m6AOjV62mzVaIGxHsW4OPXkSVTJOoUCk2jzKfp2oo7eVeRsVBZuo2IBvdcRcmVfDeUE7SBcQGnmUKucpoI0GA1nVAVkheo9X88OMzmfW/TYn1LMER3J0VXonT8z5I4AtzUtl"
   },
   {
    "h": "Филадельфия",
@@ -475,7 +505,7 @@
      "gd": 3
     }
    },
-   "_z": "wdn/paf6oeNUhVZDcQ4KvlW03viAfHi6kfoE7DreB4vqRSBGEEKdS/9E9qDVkzft3Z/GhW0DEVIJ+ZXYKcov9TJ6KF0aHIKtmXMP/s1Pw689irSwhZJ8Us7nfDajwBwLF8xt/cHeUmIgFzJaITzEhfzxbXez6Ybjk0Okk8g0M7NAwwNFzitRcWyaTt0AqkjxJbdOYV2pFa7aAKEGKHyMZyQxetRMQszyapwxSyfuiSoyBIsssDG3qeZC8CrowW6DSNCsFck+GT7RqYk8lsz6XEyC9NDBKs9vWVM86JgWDcK4o64tZdOXF3Nm7gi3wYFuuPN7JuqkqVrg+TQTJGTIfkmA3isnLP0MUXJqP2VIID27cEeGsUt937s1r9Y2khi9GQ=="
+   "_z": "970hjE8fKRYE18iWceS/h+lgd7iVGQYulKs30/rsbXNOsEVR10YrDkzMUp+ax4H4eaKn73Q1HKILjiZ+P8DViVnq7pfVvsZQkOTSRJ6fY6iW/4shsAGBzw04t9Ru/5oayhEdLfLxw2bswbaW2PYXUctcSwi7oBIfrp19qz2rY9uSwAxc9Er1v0eDwZGLqnL/jskMkrTv2LxxPPupaTKEMC7KjG8NYlMDdnB1ycqle6TOlZ3RgCaUxBRDZFhx7wStUZ4dS5eLpyXayPCJ2VWDJPyLqxH2lb4lpE+1DYz76xbnpvFckiFupie0vATytcVA558P0G9q6X/gFAxP+MW+e75k6uCkUuCpRmBPc3fhq86oVMVukQflQMao7RveTtOpYeS0ZDbCFyDaQRVvYbN+Tq8l9ro2o5WUdz4cnYHaAw=="
   },
   {
    "h": "Нэшвилл",
@@ -554,7 +584,7 @@
      "gd": -27
     }
    },
-   "_z": "7uuC9ekCYaBzERfaxv0/gaJDTjEjlAfH88XTnSQYkQUKhd2F4zubbHsLZhTpHb+iHHLwaMmRSdS2Nm7ZfgwlSPkdIAooPRTkoyqvmwIIbmFQ16weqCz5KuaeDrMbVESuiM2OKHJXqp+3fXpajrwJl/kqxssg0ebE0Y8YU03wRFqKpbJw/jGDjPNWKwkiG8U+uymTEZk0Fu/zDONPkNLMc16XuGk3OLLzxZGDIgIjw0KEiSYlxkjI+3b3d7NGodYM2+FFWAhVEgp9nzG7Q0/yrddRZeNZfFnAqWBh0BOaxGy72S9gg27/9gyU"
+   "_z": "aRIgvpOTvAVgz2KGaLAi2Q3Dj5b86QTUh6RqBv/rIjuZNCPmE3iNw1xUcvOH/Z+gt1NSP16Gl4lsryuMvZcEBa4pam/DJa47yVP2lBrPcjun2SBRAB19Zg9OJqUtNoDIahbIC7Gndjrfkuse5bSKEs7PGvVYSb0sd49QhdxMAdSntDCLK/5pqUz4OEz0jRMgnbRul6ssE53hLtiTy4UHGQJLy3lyKNf5zNb3mSsTnlWZ6Fa6dDeZOljKK8pzb+168XOELa36PqhHUPh9RDZ9kKnnV66C43sFRc1Xux358tAugzvlB3kNZBxPi6dv0x0/I3wJm+hXNYmKS7+edzSa5x/vsmey0trZWw=="
   },
   {
    "h": "Калгари",
@@ -633,7 +663,7 @@
      "gd": -10
     }
    },
-   "_z": "TwQUq7/t+/ftE01IEdf8wKdU3ZUKfJE0fcbkfP/sRXDSQhMz+ilx+jJFYg0/A4/woPzkg3OjWCuMi/2E5scxsgjpgCe17pFM9IzB5i9I0lnvgiCNo69Sx6W4RVrxQlrxuWDO3LZoWBNYkdK47NxG7m3jB4dfPf+eGD0vvKoBAf9FupoakS+EZB9U/WeSZU0FLXiUM+/Bmv9FHrqkeNtjfOvsxIv9gxoilACa16iDc9GOmbgs7ksexIyO+ehPqA0rs3mZT+rR0qoVc3pQl9FO7Kts/D6dzcHayjOckuohBBq7m0w8xOLWNz3sHS9wqkL8NNCVmana"
+   "_z": "tOOc7VzOHzjesACA2oTGeWv5JF8rta6C1leUfwWXDzfM+joPlQeOFMP4NHQkmykO+6qnBX21NHAV7lzcjk2SW4Ck228TnRHgZfu7DiPaG9/syC8Wa51p2b//aDwORqlo2+vQOI4Q/+ja/6nAv/nMrJ79xA9qdpOIMAMSUHm6GMj94Gh4G85cEU3Pr2hxQ3fRXA6s+KOma1xJXstwi9wN7sC8cHDNiowNoxR8848blDb44V/BU2FCaKfVtCOvVO8nBmsH03MK7StX0nZX9xzg1AAHwQnURtC1I5qv7b2dEdnHrvD05jfZ+Dde8ySdcqpxMAnG5TrD9PS6bQCSZmukjKnzxYq5M9uyNbgZGK5N7GWNlXudBg=="
   },
   {
    "h": "Эдмонтон",
@@ -712,7 +742,7 @@
      "gd": -2
     }
    },
-   "_z": "saPnZaP3/Ax+dc6691HWjSGI5zx6PFbmXxUIozJkVhHp/OaRueR6BqmPVmjPjBxx7fTBwsWqUZSz310Hrlxi0EwPvYTkoYTZ90n0Z3iqDxJROnV0Q1RdIbA8kXiiliXi8yLODnrGiypd0nP3HZApu3tin9pVEF55B9FdxAaapq1zlZLMScxQsIj4djUd/J3WBdtA9THZtQGXsJtTlT/4p4G07M/In9ErqqYfB0VU6HmBacIRnsErZ+JzvvizcNY20Fgu9kSSQe6h+V6HS26Z2XPEzRldBIutPOmeIpiJ0ZmEosqtbCiK08hqDytP6MvwgpW5aXx8EM5jqa/97JMIn7Elj1wWG7etx3z2dOvclbEDOQcQOAoXjqs7t/MGmzZ5uaR0"
+   "_z": "oc4xCXkobkMZMQFKsJvkwdcsNfgm8lMOXi4T5gQh6GD/haYzVa2tbJwntr19fR3q03imafYaMm4v6gMjA5ft/n7JUnr+Yr+18VbWH/jqwQ5jbUcSXZGmFc3w9Vxt7C3hw1UjNCv+pw6qUi+jScNreV56muU6UWB+kgiiCftrr1urmKgL0X7CWZK32luX1H65Fpi2imqdy13sm1WriY5+F242Sal3UWSqrxMvyYwG0ua5gQQ9oPAW5XQrOUhQNquR92fZVIudB7GRJWLbjpyBDfDO3IeEiLw9xANTiR7tdETVkoQVeCQQY6YaLk3V9VxeAqgxthqncuaH0FCRX/Ylb8VuZob/LP95LuB1f85iKOz7epc1EVjIOH/izvTbknKIyc0oIALZHMYW8y04lVOTbirxKvYY+Rv/R/iK+N4HXYdwaw=="
   },
   {
    "h": "Сиэтл",
@@ -791,7 +821,7 @@
      "gd": 10
     }
    },
-   "_z": "bpos96/1WH1SfWuEbxp3ibiYWaOwC/v6NawMNLSdK0/uTFSQW2i5aEdJFCJTO8XLprXHIA7ojhJeigB3Qi6EnCVgj6SkdHtyMQ+hyr4kNrrs+JqK13Vddp+mlYRbscqN9I6iJx62VWm0igONfVQhQ5fyftNWuFzLaeQK/T1EMwn9KD3ldoYSvq/Tn28nMo44gjL3Tc/1z6uC0kE0MtWk1Yety5Zx1HVBr0siM4EWAWVzWf2SMTGA1i9OEQXvt0DBL2FsH+hwNPQ++VdsWr3rT3zc8XVlGJXgNsot2//UZeWEJCxqtNC5Kg=="
+   "_z": "1sWAeV/E6WDhK8jOYV+cuybe7PuVYDUXdJMLEb1VdyB9m9IEcHpeRTnAMLsPeoQqu/0SuSAyc8Fl/ioGYESCqL2FrNxnGwYvnAQk1y1DNCpnZrfnAI9bkNWf9PKjOF5CIebR99fWLWP1OVm2e/jIRu2pY8bmuutUTohYEJAjBNbXEp/vrhEoHaJN0h31+/E8q1eEIiL/jNO9g4o+4osbLpwNgfy2AQ+d8IAqWmDteBl75dIeL0je2s81Wm3zrk9K2di3Qz+l4IjDQ9SZF1ivDMeDvEU/+ZqwQFDmt36+GwU5ROKQlwLhWFSw8220PvusVpPClScTK9ZvW6PO2gmFKDLpOdxlnQ=="
   },
   {
    "h": "Вегас",
@@ -870,7 +900,7 @@
      "gd": -3
     }
    },
-   "_z": "j0ghbNkRIX7hpuY64SakBIXHBVoBaEhASP8lE/pUKMXkjwXkPuQXTrBOnBxLXWJP5fWtPwb0mD9j1YAw1ZMbPuICSbrJ9lFREbpAma0uas+4scye7Adyt1MgYigBzU7/Z+ENwo5VHI1IzD8pm/mHSGAqVyCmpkDz3T/YxkRiGmVpabMlkk+XC4K0X4kEfcxFxuc36nZaT9dogF2sHlw2GeE/N4GdCXUfbwZMb7EIrLWtXz0c23GgbAC7zS8LruWXvx1xEkUFaTfYoqcACkA90c4e/MwggoSrwpg4vsBkeQCMUtiPTQeUIj9CJwb2"
+   "_z": "+ECF3iUcRtZ3wQ73tBNtqdITjd1Pu1pon/wTYYjPq3O+lr21fwDvt2MlJKcATbil+4sNRPlCg8kc4lrr+mqeo+7meH7M2lzrq1IbYCvE2SquLH9cFikl26AePTnKz3EIX+g9stxTMrBtf68kFQn6MatYTElE627e/HV5XRTKNAOrUw1xayRrFdZAHq9cxFzJhqzeJAZF8wJvphS4IGwKD/oNhLiKGuOZi3FihWcqpInuzJpke4v8rIW5ZfWaF0fHDBR0rI/2c9VbGwYoA074ACv3xtFlT1sGaRhzOYUR+JYnPBRo3d5koikKmmbk73cw98SfWzC0ACoIxusTFUgjBJKzdSdndpD8OIam"
   },
   {
    "h": "Лос-Анджелес",
@@ -949,7 +979,7 @@
      "gd": 35
     }
    },
-   "_z": "UsGn+edEpviLloY1cCJC2NeskMSOwjDO698pBShGWaDPn5Kw9Cm6QdJh4uUbNlaUPv9f8x2yRPCnbq+mDM/JEcI5P+p3ADFfoZfw02bav+ZajtRS2nX9Qz/DauZ9hrHtFvwXhesPhHOcmV2FNOMIjc1efegGBGCGMAM8hns3D2lHCt05X1F4cC9pF0R9Rv1sK79FnkwrgNYBkEN9ik3lBxuvmYOD3LwxtiFVCQ2aaoRezR2SRS4UHl/XUcfAZUCausrDUjqg7GI5RiLkrEunRhojXyKt4aB8+HOOXlIMzuvW7ltAGsNuwKUnC4PNUI+5kSxFmq8CF/ieAjaRLavKalTKYXlPb8qWmBonHOUP5nGveAX6kYWw5DcYBYkauxcRpw=="
+   "_z": "JjyWsTpTOP8YTx449oNi/TxBAtLO+BzEGTD5XDVF34IcEj0Qda6SB8xNSArB5W5Adsjj3BSb1y+s2wgS0U1qFleZkeJC4y4nMdNfieI+k4BsvUqXMXMAA/T/k8qzX4v9Avf2j4qgttBg1TbPTfiK3MkUDQDHSJYFkMuJ2fb5CKDvaj2eBu5LWszd5wjGVmqx91Ul8d3+Blsl1Zr6doU98I8drCyaVNZsHQKgntcJrtjM+wNiHO7LggNKjr9hXOogri0U7KKii7z5QvCM8rPTSGNglL5GNMiQGpLLF79rCU1N3XF7GXUM8psT7Hv+vw4r30hpXC4qqPfazYyE/yjw64B7iEL/yPAvJuYWz8awHo88iMV4wyNuveO1BxyAlNpEeNP3xv7TooIsjZ9B4mwoat7vMgoaSa5AXO1sYcvtLA=="
   }
  ],
  "all": [
