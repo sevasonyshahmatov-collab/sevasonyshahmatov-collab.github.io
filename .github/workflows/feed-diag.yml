@@ -9,31 +9,17 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
-      - name: Снять ленту и показать посты
+      - name: Снять ленту (8 страниц)
         run: |
-          python3 - <<'PY'
-          import re, html, urllib.request
-          url, before, seen = 'https://t.me/s/jarvibet', None, {}
-          for _ in range(3):
-              u = url + ('?before=%d' % before if before else '')
-              t = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30).read().decode('utf-8', 'replace')
-              ids = [int(x) for x in re.findall(r'data-post="jarvibet/(\d+)"', t)]
-              if not ids: break
-              for m in re.finditer(r'data-post="jarvibet/(\d+)"(.*?)(?=data-post="jarvibet/|\Z)', t, re.S):
-                  seen[int(m.group(1))] = m.group(2)
-              before = min(ids)
-          for pid in sorted(seen):
-              if pid < 1860: continue
-              ch = seen[pid]
-              b = re.search(r'<div class="tgme_widget_message_text[^>]*>(.*?)</div>', ch, re.S)
-              txt = html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<br\s*/?>', '\n', b.group(1)))) if b else ''
-              dt = re.search(r'datetime="([^"]+)"', ch)
-              media = []
-              if 'message_photo' in ch: media.append('PHOTO')
-              if 'message_video' in ch: media.append('VIDEO')
-              if 'message_document' in ch: media.append('DOC')
-              if 'message_grouped' in ch: media.append('ALBUM')
-              if '>GIF<' in ch or 'message_video_gif' in ch or 'is_gif' in ch: media.append('GIF')
-              print('=====', pid, dt.group(1) if dt else '?', ','.join(media) or 'TEXT', 'len', len(txt))
-              print(txt[:1500])
-          PY
+          mkdir feed; before=""
+          for i in 1 2 3 4 5 6 7 8; do
+            curl -s -A 'Mozilla/5.0' "https://t.me/s/jarvibet${before:+?before=$before}" -o feed/p$i.html
+            before=$(grep -o 'data-post="jarvibet/[0-9]*"' feed/p$i.html | grep -o '[0-9]*' | sort -n | head -1)
+            [ -z "$before" ] && break
+          done
+          ls -la feed
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feed
+          path: feed
+          retention-days: 3
