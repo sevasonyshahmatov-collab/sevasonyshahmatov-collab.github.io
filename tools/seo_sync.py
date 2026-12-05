@@ -146,6 +146,29 @@ def process(rel, t, index_open):
     head_end = t.lower().find('</head>')
     head = t[:head_end]
 
+    # 0б. бренд «JarvisBet» в заголовке, метатегах и JSON-LD (бот пишет «JARVIS») + значок 120 px для Яндекса
+    brand = CFG.get('brand')
+    if brand and not service:
+        def rb(x):
+            x = re.sub(r'JARVIS[ _]?BET', brand, x)
+            return re.sub(r'\bJARVIS\b', brand, x)
+        h0 = head
+        head = re.sub(r'<title>.*?</title>', lambda m: rb(m.group(0)), head, flags=re.S | re.I)
+        head = re.sub(r'(<meta\s[^>]*content=")([^"]*)(")', lambda m: m.group(1) + rb(m.group(2)) + m.group(3), head)
+        head = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', lambda m: m.group(1) + rb(m.group(2)) + m.group(3), head, flags=re.S)
+        alt = CFG.get('brand_alt')
+        if alt and '"alternateName"' not in head:
+            head = head.replace('"@type":"WebSite","@id":"https://jarvisbet.ru/#site","name":"' + brand + '"',
+                                '"@type":"WebSite","@id":"https://jarvisbet.ru/#site","name":"' + brand + '","alternateName":' + json.dumps(alt, ensure_ascii=False), 1)
+        icon = CFG.get('icon_link')
+        if icon and icon not in head and 'rel="icon"' in head:
+            head = head.replace('<link rel="icon"', icon + '<link rel="icon"', 1)
+        if head != h0:
+            t = head + t[head_end:]
+            fixes.append('brand')
+    head_end = t.lower().find('</head>')
+    head = t[:head_end]
+
     # 1. meta robots
     has_noindex = bool(RE_ROBOTS.search(head))
     if service:

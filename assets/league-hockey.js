@@ -22,13 +22,13 @@ const day=d=>{const [y,m,dd]=d.slice(0,10).split('-').map(Number),x=new Date(Dat
 const dd=t=>`${t.slice(8,10)}.${t.slice(5,7)}`;
 
 if(!L){
- document.title='Лига не найдена · JARVIS';
+ document.title='Лига не найдена · JarvisBet';
  $('hero').innerHTML=`<a class="crumb" href="index.html#leagues"><span aria-hidden="true">←</span> Хоккей · Лиги</a>
   <div class="lgname" data-rv><h1>Такой лиги нет</h1><p class="lead">Выберите турнир:</p></div>
   <ul class="chips"><li><a href="league.html?lg=khl${tq}">${lgp('khl')}КХЛ</a></li><li><a href="league.html?lg=nhl${tq}">${lgp('nhl')}НХЛ</a></li></ul>`;
  document.querySelectorAll('.lgsec').forEach(e=>{e.hidden=true;e.removeAttribute('data-zone')});document.querySelector('.nav').hidden=true;return;
 }
-document.title=`${L.name} — таблица, матчи, бомбардиры · JARVIS`;
+document.title=`${L.name} — таблица, матчи, бомбардиры · JarvisBet`;
 document.documentElement.dataset.lg=LG; /* 17.11: свой фон шапки у каждой лиги (league.css) */
 const TM=Object.entries(D.teams).filter(([,t])=>t.lg===LG).map(([id,t])=>({id,...t}));
 const byName=Object.fromEntries(TM.map(t=>[t.name,t.id])),nm=s=>(D.teams[s]||{}).name||s;
