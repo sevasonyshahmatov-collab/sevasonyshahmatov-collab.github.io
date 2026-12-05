@@ -61,14 +61,14 @@
 <ol class="sh-steps">
 <li>On the project server, a video is rendered on a schedule from the website's own materials: model predictions, line-ups, daily results.</li>
 <li>The channel owner granted the app access to their Google account once, through the standard Google sign-in window (OAuth 2.0).</li>
-<li>The app calls the YouTube Data API v3 (<span class="sh-scope">videos.insert</span>) and uploads the video with its title, description and tags to the owner's channel.</li>
+<li>The app calls the YouTube Data API v3 (<span class="sh-scope">videos.insert</span>) and uploads the video with its title, description and tags to the owner's channel. The video is uploaded as private with a scheduled publish time, and YouTube makes it public at that time. Then the app sets its own thumbnail (<span class="sh-scope">thumbnails.set</span>).</li>
 <li>Videos are published several times a day, so viewers see a preview before a match and the result after it.</li>
 </ol>
 <h2 id="a3">YouTube data the app uses</h2>
 <ul>
-<li>One permission only: <span class="sh-scope">https://www.googleapis.com/auth/youtube.upload</span> — uploading videos to the owner's channel.</li>
-<li>The app does not read subscribers, comments, analytics, watch history or any personal data of viewers.</li>
-<li>Only the channel owner's access token and the IDs of uploaded videos with the upload status are stored. Details are in the <a href="/draft/shorts/en/privacy.html">Privacy Policy</a>.</li>
+<li>Two permissions: <span class="sh-scope">https://www.googleapis.com/auth/youtube.upload</span> — uploading videos and thumbnails to the owner's channel; <span class="sh-scope">https://www.googleapis.com/auth/yt-analytics.readonly</span> — once a week, aggregate statistics of the owner's own channel (views, watch time, subscribers gained and lost) for a report to the owner.</li>
+<li>The app does not read comments, subscriber lists, watch history or any personal data of viewers. Channel statistics come from YouTube in aggregate form only.</li>
+<li>Only the channel owner's access token, the IDs of uploaded videos with the upload status and weekly channel reports are stored. Details are in the <a href="/draft/shorts/en/privacy.html">Privacy Policy</a>.</li>
 <li>Access can be revoked at any time at <a href="https://security.google.com/settings/security/permissions" rel="noopener" target="_blank">security.google.com/settings/security/permissions</a>.</li>
 </ul>
 <p>This app uses YouTube API Services. By using it, you agree to be bound by the <a href="https://www.youtube.com/t/terms" rel="noopener" target="_blank">YouTube Terms of Service</a>. Google's handling of data is described in the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>.</p>

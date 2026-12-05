@@ -89,14 +89,14 @@ home = f"""
 <ol class="sh-steps">
 <li>На сервере проекта по расписанию собирается ролик из материалов сайта: прогноз модели, составы, итоги дня.</li>
 <li>Владелец канала один раз дал приложению доступ к своему аккаунту Google через стандартное окно входа Google (OAuth 2.0).</li>
-<li>Приложение вызывает YouTube Data API v3 (метод <span class="sh-scope">videos.insert</span>) и загружает ролик с названием, описанием и тегами в канал владельца.</li>
+<li>Приложение вызывает YouTube Data API v3 (метод <span class="sh-scope">videos.insert</span>) и загружает ролик с названием, описанием и тегами в канал владельца. Ролик загружается закрытым с датой публикации, и YouTube сам открывает его в назначенное время. Затем приложение ставит свою обложку (метод <span class="sh-scope">thumbnails.set</span>).</li>
 <li>Ролики выходят несколько раз в день, чтобы зрители видели прогноз до начала матча и итог после него.</li>
 </ol>
 <h2 id="a3">Какие данные YouTube использует</h2>
 <ul>
-<li>Единственное разрешение: <span class="sh-scope">https://www.googleapis.com/auth/youtube.upload</span> — загрузка видео в канал владельца.</li>
-<li>Приложение не читает подписчиков, комментарии, статистику, историю просмотров и личные данные зрителей.</li>
-<li>Хранится только ключ доступа (токен) владельца канала и номер загруженного ролика с отметкой о результате загрузки. Подробно — в <a href="{base}privacy.html">политике конфиденциальности</a>.</li>
+<li>Два разрешения: <span class="sh-scope">https://www.googleapis.com/auth/youtube.upload</span> — загрузка видео и обложек в канал владельца; <span class="sh-scope">https://www.googleapis.com/auth/yt-analytics.readonly</span> — раз в неделю общая статистика собственного канала (просмотры, время просмотра, подписки за неделю) для отчёта владельцу.</li>
+<li>Приложение не читает комментарии, список подписчиков, историю просмотров и личные данные зрителей. Статистика канала приходит от YouTube только в обобщённом виде.</li>
+<li>Хранятся ключ доступа (токен) владельца канала, номера загруженных роликов с отметкой о результате и недельные отчёты по каналу. Подробно — в <a href="{base}privacy.html">политике конфиденциальности</a>.</li>
 <li>Доступ можно отозвать в любой момент на странице {G_PERM}.</li>
 </ul>
 <p>Приложение использует сервисы YouTube API (YouTube API Services). Пользуясь им, вы соглашаетесь с {YT_TOS}. Обработка данных Google описана в документе {G_PP}.</p>
@@ -106,7 +106,7 @@ home = f"""
 <div class="sh-en" lang="en">
 <h2 id="en">In English</h2>
 <p><b>JARVIS Shorts</b> is an internal application of the JarvisBet website (jarvisbet.ru). It automatically uploads short sports videos (YouTube Shorts with hockey and football match previews, predictions and results) to the project's <b>own YouTube channel</b>: {chan_en}.</p>
-<p>It is not a public service: there is no sign-up and the only user is the channel owner. The app requests a single OAuth scope, <span class="sh-scope">youtube.upload</span>, and calls <span class="sh-scope">videos.insert</span> of the YouTube Data API v3. It does not read subscribers, comments, analytics or any data of other YouTube users. Only the owner's OAuth token and the IDs of uploaded videos are stored.</p>
+<p>It is not a public service: there is no sign-up and the only user is the channel owner. The app requests two OAuth scopes: <span class="sh-scope">youtube.upload</span> (calls <span class="sh-scope">videos.insert</span> and <span class="sh-scope">thumbnails.set</span> of the YouTube Data API v3) and <span class="sh-scope">yt-analytics.readonly</span> (a weekly aggregate report on the owner's own channel). It does not read comments, subscriber lists or any data of other YouTube users. Only the owner's OAuth token, the IDs of uploaded videos and weekly channel reports are stored.</p>
 <p>This app uses YouTube API Services. By using it you agree to be bound by the {YT_TOS_EN}. See the {G_PP_EN}. Access can be revoked at any time at {G_PERM}.</p>
 <p>Developer: Vsevolod Shakhmatov (individual, owner of jarvisbet.ru). Contact: {mail_en}.</p>
 <p><a href="{base}privacy.html#en">Privacy Policy</a> · <a href="{base}terms.html#en">Terms of Service</a></p>
@@ -130,13 +130,14 @@ priv = f"""
 <p>Приложением пользуется только владелец YouTube-канала проекта JarvisBet. Регистрации и входа для других людей нет. Зрители канала с приложением не взаимодействуют, и их данные приложение не получает.</p>
 <h2 id="p4">4. Какие данные приложение получает и хранит</h2>
 <ul>
-<li><b>Разрешение одно</b>: <span class="sh-scope">youtube.upload</span> — загружать видео в канал того, кто дал доступ.</li>
-<li><b>Токены доступа Google</b> (access token и refresh token) владельца канала. Нужны, чтобы загружать ролики без повторного входа. Хранятся на сервере проекта в закрытом файле, доступном только программе загрузки.</li>
+<li><b>Разрешения</b>: <span class="sh-scope">youtube.upload</span> — загружать видео и обложки в канал того, кто дал доступ; <span class="sh-scope">yt-analytics.readonly</span> — читать обобщённую статистику этого же канала.</li>
+<li><b>Токены доступа Google</b> (access token и refresh token) владельца канала. Нужны, чтобы загружать ролики без повторного входа. Хранятся на сервере проекта в закрытом файле настроек, доступном только администратору сервера.</li>
 <li><b>Ответ YouTube на загрузку</b>: номер ролика (video ID), время и результат загрузки. Ведётся в журнале, чтобы не загрузить ролик дважды и найти ошибки. Хранится не дольше 30 дней.</li>
+<li><b>Недельный отчёт по каналу</b> (YouTube Analytics API, раз в неделю): просмотры, время просмотра, подписки и отписки за неделю по каналу и по роликам, в обобщённом виде. Отчёт получает только владелец канала. Хранится не дольше 30 дней; разрешение на чтение статистики подтверждается не реже раза в 30 дней.</li>
 </ul>
-<p>Приложение <b>не получает и не хранит</b>: имя, почту или телефон, список подписчиков, комментарии, статистику канала, историю просмотров, данные зрителей. Сами ролики создаёт проект из своих материалов, это не данные пользователей.</p>
+<p>Приложение <b>не получает и не хранит</b>: имя, почту или телефон, список подписчиков, комментарии, историю просмотров, данные отдельных зрителей. Сами ролики создаёт проект из своих материалов, это не данные пользователей.</p>
 <h2 id="p5">5. Как используются данные</h2>
-<p>Только для одной цели: загрузить подготовленный ролик в YouTube-канал владельца. Данные не продаются, не передаются третьим лицам, не используются для рекламы и для обучения моделей. Приложение не показывает рекламу и не размещает сторонний контент.</p>
+<p>Только для двух целей: загрузить подготовленный ролик в YouTube-канал владельца и показать владельцу недельную статистику его канала. Данные не продаются, не передаются третьим лицам, не используются для рекламы и для обучения моделей. Приложение не показывает рекламу и не размещает сторонний контент.</p>
 <h2 id="p6">6. Кому передаются</h2>
 <ul>
 <li>Google / YouTube — сами ролики и их описания при загрузке;</li>
@@ -160,8 +161,8 @@ priv = f"""
 <ul>
 <li><b>YouTube API Services.</b> The app uses YouTube API Services. By using it you agree to the {YT_TOS_EN}. Google's processing of data is described in the {G_PP_EN}.</li>
 <li><b>Users.</b> The only user is the owner of the JarvisBet YouTube channel. There is no sign-up for other people.</li>
-<li><b>Data accessed.</b> A single OAuth scope, <span class="sh-scope">youtube.upload</span>. The app stores the owner's OAuth access and refresh tokens on the project server and a log of uploads (video ID, time, status) for up to 30 days. It does not access subscribers, comments, analytics, watch history or any viewer data.</li>
-<li><b>Use and sharing.</b> Data is used only to upload the project's own videos to the owner's channel. It is not sold, not shared with third parties (except Google/YouTube as part of the upload and the server hosting provider), not used for advertising. The app serves no ads and no third-party content and sets no cookies on user devices.</li>
+<li><b>Data accessed.</b> Two OAuth scopes: <span class="sh-scope">youtube.upload</span> (upload videos and thumbnails) and <span class="sh-scope">yt-analytics.readonly</span> (weekly aggregate statistics of the owner's own channel). The app stores the owner's OAuth tokens on the project server, a log of uploads (video ID, time, status) and weekly channel reports, each for up to 30 days. It does not access comments, subscriber lists, watch history or data of individual viewers.</li>
+<li><b>Use and sharing.</b> Data is used only to upload the project's own videos to the owner's channel and to give the owner a weekly report on their own channel. It is not sold, not shared with third parties (except Google/YouTube as part of the upload and the server hosting provider), not used for advertising. The app serves no ads and no third-party content and sets no cookies on user devices.</li>
 <li><b>Revoking access and deletion.</b> Access can be revoked at any time at {G_PERM}. After revocation, stored tokens and logs are deleted within 30 days; on request by e-mail they are deleted within 7 days.</li>
 <li>The app's use of information received from Google APIs adheres to the {G_UDP_EN}, including the Limited Use requirements.</li>
 </ul>
@@ -232,14 +233,14 @@ home_en = f"""
 <ol class="sh-steps">
 <li>On the project server, a video is rendered on a schedule from the website's own materials: model predictions, line-ups, daily results.</li>
 <li>The channel owner granted the app access to their Google account once, through the standard Google sign-in window (OAuth 2.0).</li>
-<li>The app calls the YouTube Data API v3 (<span class="sh-scope">videos.insert</span>) and uploads the video with its title, description and tags to the owner's channel.</li>
+<li>The app calls the YouTube Data API v3 (<span class="sh-scope">videos.insert</span>) and uploads the video with its title, description and tags to the owner's channel. The video is uploaded as private with a scheduled publish time, and YouTube makes it public at that time. Then the app sets its own thumbnail (<span class="sh-scope">thumbnails.set</span>).</li>
 <li>Videos are published several times a day, so viewers see a preview before a match and the result after it.</li>
 </ol>
 <h2 id="a3">YouTube data the app uses</h2>
 <ul>
-<li>One permission only: <span class="sh-scope">https://www.googleapis.com/auth/youtube.upload</span> — uploading videos to the owner's channel.</li>
-<li>The app does not read subscribers, comments, analytics, watch history or any personal data of viewers.</li>
-<li>Only the channel owner's access token and the IDs of uploaded videos with the upload status are stored. Details are in the <a href="{eb}privacy.html">Privacy Policy</a>.</li>
+<li>Two permissions: <span class="sh-scope">https://www.googleapis.com/auth/youtube.upload</span> — uploading videos and thumbnails to the owner's channel; <span class="sh-scope">https://www.googleapis.com/auth/yt-analytics.readonly</span> — once a week, aggregate statistics of the owner's own channel (views, watch time, subscribers gained and lost) for a report to the owner.</li>
+<li>The app does not read comments, subscriber lists, watch history or any personal data of viewers. Channel statistics come from YouTube in aggregate form only.</li>
+<li>Only the channel owner's access token, the IDs of uploaded videos with the upload status and weekly channel reports are stored. Details are in the <a href="{eb}privacy.html">Privacy Policy</a>.</li>
 <li>Access can be revoked at any time at {G_PERM}.</li>
 </ul>
 <p>This app uses YouTube API Services. By using it, you agree to be bound by the {YT_TOS_EN}. Google's handling of data is described in the {G_PP_E}.</p>
@@ -264,13 +265,14 @@ priv_en = f"""
 <p>The app is used only by the owner of the JarvisBet YouTube channel. There is no sign-up or login for anyone else. Viewers of the channel do not interact with the app, and the app does not receive their data.</p>
 <h2 id="p4">4. What data the app accesses and stores</h2>
 <ul>
-<li><b>One permission</b>: <span class="sh-scope">youtube.upload</span> — upload videos to the channel of the person who granted access.</li>
-<li><b>Google OAuth tokens</b> (access token and refresh token) of the channel owner. They let the app upload videos without signing in again. They are stored on the project server in a private file that only the upload program can read.</li>
+<li><b>Permissions</b>: <span class="sh-scope">youtube.upload</span> — upload videos and thumbnails to the channel of the person who granted access; <span class="sh-scope">yt-analytics.readonly</span> — read aggregate statistics of that same channel.</li>
+<li><b>Google OAuth tokens</b> (access token and refresh token) of the channel owner. They let the app upload videos without signing in again. They are stored on the project server in a private configuration file that only the server administrator can read.</li>
 <li><b>YouTube's response to an upload</b>: the video ID, the time and the result of the upload. Kept in a log to avoid duplicate uploads and to find errors. Stored for no more than 30 days.</li>
+<li><b>Weekly channel report</b> (YouTube Analytics API, once a week): views, watch time, subscribers gained and lost for the week, per channel and per video, in aggregate form. Only the channel owner receives the report. Stored for no more than 30 days; authorization to read statistics is reconfirmed at least every 30 days.</li>
 </ul>
-<p>The app <b>does not access or store</b>: names, e-mail addresses or phone numbers, subscriber lists, comments, channel analytics, watch history, or any viewer data. The videos themselves are made by the project from its own materials and are not user data.</p>
+<p>The app <b>does not access or store</b>: names, e-mail addresses or phone numbers, subscriber lists, comments, watch history, or data of individual viewers. The videos themselves are made by the project from its own materials and are not user data.</p>
 <h2 id="p5">5. How the data is used</h2>
-<p>For one purpose only: to upload a prepared video to the owner's YouTube channel. The data is not sold, not shared with third parties, not used for advertising and not used to train models. The app shows no ads and serves no third-party content.</p>
+<p>For two purposes only: to upload a prepared video to the owner's YouTube channel and to give the owner a weekly report on their own channel. The data is not sold, not shared with third parties, not used for advertising and not used to train models. The app shows no ads and serves no third-party content.</p>
 <h2 id="p6">6. Who receives the data</h2>
 <ul>
 <li>Google / YouTube — the videos and their descriptions, at upload time;</li>
