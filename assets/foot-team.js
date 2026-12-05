@@ -8,7 +8,7 @@ const T=TM[ID];
 const $=id=>document.getElementById(id);
 const AX=D.axes;
 if(!T){
- document.title='Клуб не найден · JARVIS';
+ document.title='Клуб не найден · Jarvis Bet';
  document.querySelector('.tmhero').classList.add('none');
  $('hero').innerHTML=`<header class="tmid tmnone" data-rv><a class="crumb" href="index.html#leagues"><span aria-hidden="true">←</span> Лиги и клубы</a><h1>Такого клуба нет</h1>
   <p class="lead">Такого клуба нет. Выберите клуб на странице «Футбол»: там все ${Object.keys(TM).length} клубов шести лиг.</p>
@@ -33,7 +33,7 @@ const CX=CUP?(T.cx||{})[CUP]:null;
 const AXS=CUP?D.axesCup:D.axes;
 const PAL=document.documentElement.dataset.pal,pv=k=>{const v=getComputedStyle(document.documentElement).getPropertyValue(k).trim();return /^#[0-9a-f]{3,6}$/i.test(v)?v:null};
 const CP=CUP?(CUP==='ucl'?{stops:['#0b1a4a','#081340','#06102e'],text:'#ffffff',acc:'#5fd8ff',accL:'#5fd8ff',base:'#0b1a4a'}:{stops:['#2a1608','#150d06','#0a0704'],text:'#ffffff',acc:'#ffa04a',accL:'#ffa04a',base:'#2a1608'}):palette(clubColors(T)),acc=PAL&&pv('--ink')||(!CUP&&CP.text==='#ffffff'?'#ffffff':CP.acc);
-document.title=`${T.n}${CUP?' · '+EN:''} — матчи сезона, место в таблице, сила команды · JARVIS`;
+document.title=`${T.n}${CUP?' · '+EN:''} — матчи сезона, место в таблице, сила команды · Jarvis Bet`;
 if(!CUP&&CP.text==='#ffffff')CP.acc='#ffffff';   /* владелец 21.11: акценты шапки (место, «Шестиугольник») — белые, цвет клуба только местами */
 {const st=document.body.style;[['--c1',CP.stops[0]],['--c2',CP.stops[1]],['--c3',CP.stops[2]],['--con',CP.text],['--cacc',CP.acc],['--team',CP.accL],['--cbase',CP.base]].forEach(([k,v])=>st.setProperty(k,v));
  document.body.classList.toggle('on-light',CP.text!=='#ffffff');

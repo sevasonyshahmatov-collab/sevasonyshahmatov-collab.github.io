@@ -35,7 +35,7 @@ fetch((window.JVD||(u=>u))(`data/pp/${ID}.json`)).then(r=>{if(!r.ok)throw 0;retu
  const G=sum(7),A=sum(8),S=sum(9),SoT=sum(10),Y=sum(11),R=sum(12),ST=sum(5),MIN=sum(6);
  const parts=P.n.split(/\s+/),big=parts.length>1?parts.slice(1).join(' '):P.n,small=parts.length>1?parts[0]:'';
  const ini=parts.map(w=>w[0]).slice(0,2).join('').toUpperCase();
- document.title=`${P.n} — профиль футболиста · JARVIS`;
+ document.title=`${P.n} — профиль футболиста · Jarvis Bet`;
  const pos=POS[P.pos]||'';
  const hit=(arr,m)=>[arr.filter(m.f).length,arr.length];
  const cell=h=>h[1]?`<td><b>${h[0]}</b> из ${h[1]}<small>${Math.round(100*h[0]/h[1])}%</small><span class="mb"><i style="width:${Math.round(100*h[0]/h[1])}%"></i></span></td>`:'<td class="na">—</td>';

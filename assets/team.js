@@ -49,7 +49,7 @@ function radar(series,ax){
 /* ── нет такой команды ── */
 if(!ID&&!/[?&]id=/.test(location.search)){location.replace('../hockey/index.html');}   /* страница без клуба была пустой (12.11) */
 if(!T){
- document.title='Команда не найдена · JARVIS';
+ document.title='Команда не найдена · Jarvis Bet';
  document.querySelector('.tmhero').classList.add('none');
  document.getElementById('hero').innerHTML=`<header class="tmid tmnone" data-rv>
    <a class="crumb" href="${BACK('khl')}"><span aria-hidden="true">←</span> Лиги и клубы</a>
@@ -83,7 +83,7 @@ function palette(c){
 }
 const CP=palette((window.JV_CLUBS||{})[ID]||[T.colors?.[0]||'#1b2a44',T.colors?.[1]||'#0b1220',bright(T.colors?.[2])]);
 const acc=CP.acc;
-document.title=`${T.name} — матчи сезона, место в таблице, сила команды · JARVIS`;
+document.title=`${T.name} — матчи сезона, место в таблице, сила команды · Jarvis Bet`;
 {const st=document.body.style;[['--c1',CP.stops[0]],['--c2',CP.stops[1]],['--c3',CP.stops[2]],['--con',CP.text],['--cacc',CP.acc],['--team',CP.accL],['--cbase',CP.base]].forEach(([k,v])=>st.setProperty(k,v));
  document.body.classList.toggle('on-light',CP.text!=='#ffffff');
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=CP.stops[0];

@@ -10,7 +10,7 @@ const KEYS=Object.keys(D.leagues);
 
 /* ── нет такой лиги ── */
 if(!L){
- document.title='Лига не найдена · JARVIS';
+ document.title='Лига не найдена · Jarvis Bet';
  $('hero').innerHTML=`<a class="crumb" href="index.html#leagues"><span aria-hidden="true">←</span> Футбол · Лиги</a>
   <div class="lgname" data-rv><h1>Такой лиги нет</h1><p class="lead">Адрес страницы неверный. Выберите турнир:</p></div>
   <ul class="chips">${KEYS.map(k=>`<li><a href="league.html?lg=${esc(k)}">${LGP(k)}${esc(D.leagues[k].name)}</a></li>`).join('')}</ul>`;
@@ -22,7 +22,7 @@ if(!L){
 const CUP=!!L.cup,LN=L.name,ids=L.ids;
 const sel=g=>CUP?g.c===LG:!g.c;                     // матч этого турнира (в таблице клуба вперемешку лига и еврокубки)
 const tref=s=>teamHref(s,CUP?LG:'');
-document.title=`${LN} — таблица, матчи, бомбардиры · JARVIS`;
+document.title=`${LN} — таблица, матчи, бомбардиры · Jarvis Bet`;
 
 /* все сыгранные матчи турнира: берём по одной записи (с точки зрения хозяев) */
 const M=[];ids.forEach(i=>(T[i]?T[i].games:[]).forEach(g=>{if(g.h===1&&sel(g)&&played(g))M.push({d:g.d,h:i,a:g.o,gf:g.gf,ga:g.ga})}));

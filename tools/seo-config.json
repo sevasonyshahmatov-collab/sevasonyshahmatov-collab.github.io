@@ -130,5 +130,12 @@
       "<meta name=\"yandex-verification\" content=\"f7ec6beb1fcfb04b\">",
       "<meta name=\"google-site-verification\" content=\"MRqS_HBuUenzneTQOcSdqTBlL2qaAGEO1tgseFvQlZk\">"
     ]
-  }
+  },
+  "brand": "Jarvis Bet",
+  "brand_alt": [
+    "JarvisBet",
+    "jarvisbet",
+    "Джарвис Бет"
+  ],
+  "icon_link": "<link rel=\"icon\" href=\"/icon-120.png?v=5\" sizes=\"120x120\" type=\"image/png\">"
 }
