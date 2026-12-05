@@ -1,0 +1,47 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>JARVIS — логотип для Telegram и Instagram (черновик)</title>
+<style>
+@font-face{font-family:"Oswald";font-weight:300 700;src:url(/skin/fonts/oswald-latin.woff2) format("woff2"),url(/skin/fonts/oswald-cyrillic.woff2) format("woff2")}
+@font-face{font-family:"JV Text";font-weight:400 900;src:url(/assets/vendor/fonts/golos-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F}
+@font-face{font-family:"JV Text";font-weight:400 900;src:url(/assets/vendor/fonts/golos-latin.woff2) format("woff2");unicode-range:U+0000-00FF}
+:root{--bg:#0a0a0a;--card:#141414;--card2:#1c1b19;--gold:#d9b25f;--gold2:#f3d98f;--ink:#f5f5f5;--ink2:#a3a3a3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "JV Text",system-ui,sans-serif}
+.w{max-width:1600px;margin:0 auto;padding:40px 24px 80px}
+h1{font:700 56px/1 Oswald,sans-serif;letter-spacing:.04em;margin:0 0 10px}h1 i{font-style:normal;color:var(--gold)}
+h2{font:600 34px/1.1 Oswald,sans-serif;margin:0 0 6px}h2 b{color:var(--gold2);font-weight:600}
+.sub{color:var(--ink2);max-width:900px}
+.v{background:var(--card);border:1px solid #26241f;border-radius:24px;padding:28px;margin-top:32px}
+.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;margin-top:18px}
+.big{width:min(420px,100%)}.big img{width:100%;display:block;border-radius:14px}
+.big.c img{border-radius:0}.big p{margin:8px 0 0;color:var(--ink2);font-size:15px}
+.big a{color:var(--gold2)}
+.small{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.small figure{margin:0;text-align:center;color:var(--ink2);font-size:13px}
+.small img{border-radius:50%;display:block;margin:0 auto 6px}
+.mock{display:flex;flex-direction:column;gap:14px;min-width:300px}
+.tg{display:flex;align-items:center;gap:12px;background:#17212b;border-radius:12px;padding:10px 14px;width:340px;font-family:system-ui,sans-serif}
+.tg img{width:54px;height:54px;border-radius:50%}.tg b{display:block;font-size:16px}.tg span{font-size:14px;color:#8a9aa9}
+.tgl{background:#fff;color:#000}.tgl span{color:#707579}
+.ig{display:flex;align-items:center;gap:22px;background:#000;border-radius:12px;padding:16px;width:340px;font-family:system-ui,sans-serif}
+.ig .ring{padding:3px;border-radius:50%;background:linear-gradient(45deg,#f3d98f,#d9b25f)}
+.ig img{width:86px;height:86px;border-radius:50%;border:3px solid #000;display:block}
+.ig b{font-size:15px}.ig p{margin:2px 0 0;font-size:13px;color:#a8a8a8}
+.safe{position:relative}.safe:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px #3ddc84;opacity:.0}
+.note{margin-top:30px;color:var(--ink2);font-size:15px}
+</style></head><body><div class="w">
+<h1>JAR<i>V</i>IS · логотип</h1>
+<p class="sub">Три варианта аватарки для канала @jarvibet и Instagram. Палитра сайта: чёрный #0a0a0a, золото #d9b25f / #f3d98f, белый, шрифт Oswald. Каждый вариант — квадрат и круглая обрезка 2048×2048 PNG (нажмите, чтобы скачать), рядом — как он выглядит в маленьком размере в Телеграме и Инстаграме.</p>
+<div id="list"></div>
+<p class="note">В Телеграм загружайте квадрат (он сам обрежет в круг), в Instagram — тоже квадрат. Круглые PNG с прозрачными углами — для сайта, сторис и превью.</p>
+</div>
+<script>
+const V=[['a','A «Монограмма»','крупная золотая V в двойном кольце, подпись JARVIS'],['b','B «Надпись»','JARVIS белым, золотая V, ниже BET — как шапка сайта'],['c','C «Медаль»','золотая монета: V в центре, JARVIS и «аналитика матчей» по кругу']];
+document.getElementById('list').innerHTML=V.map(([k,t,d])=>{const sq=`img/jarvis-${k}-sq.png`,ci=`img/jarvis-${k}-circle.png`;return `<section class="v"><h2>Вариант <b>${t}</b></h2><p class="sub">${d}</p><div class="row">
+<div class="big"><a href="${sq}" download><img src="${sq}" alt="Вариант ${t}, квадрат"></a><p>Квадрат · <a href="${sq}" download>скачать PNG</a></p></div>
+<div class="big c"><a href="${ci}" download><img src="${ci}" alt="Вариант ${t}, круг"></a><p>Круг · <a href="${ci}" download>скачать PNG</a></p></div>
+<div class="mock"><div class="small">${[160,110,56,40].map(s=>`<figure><img src="${ci}" width="${s}" height="${s}" alt=""><figcaption>${s} px</figcaption></figure>`).join('')}</div>
+<div class="tg"><img src="${ci}" alt=""><div><b>JARVIS · прогнозы</b><span>канал · 12:40</span></div></div>
+<div class="tg tgl"><img src="${ci}" alt=""><div><b>JARVIS · прогнозы</b><span>светлая тема</span></div></div>
+<div class="ig"><span class="ring"><img src="${ci}" alt=""></span><div><b>jarvisbet</b><p>Прогнозы на хоккей и футбол</p></div></div></div>
+</div></section>`}).join('');
+</script></body></html>
