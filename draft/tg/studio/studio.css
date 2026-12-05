@@ -1,0 +1,45 @@
+/* Студия: генератор картинок канала вручную, работает без интернета. Префикс st- */
+.st-w{max-width:1500px;margin:0 auto;padding:26px 20px 80px}
+.st-sub{font:500 18px var(--hd);letter-spacing:.12em;color:var(--g1);margin-left:8px;vertical-align:middle}
+.st-net{font-size:14px;color:var(--g1);border:1px solid var(--ln);border-radius:999px;padding:6px 12px}
+.st-net.ok{color:var(--ok);border-color:rgba(61,220,132,.4)}
+.st-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,520px);gap:32px;margin-top:22px;align-items:start}
+.st-pv{position:sticky;top:16px}
+@media (max-width:900px){.st-grid{grid-template-columns:1fr}.st-pv{position:static;order:-1;max-width:460px;width:100%;margin:0 auto}}
+.st-form{display:flex;flex-direction:column;gap:14px}
+#legs{display:flex;flex-direction:column;gap:18px;margin-top:6px}
+.st-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--g1);text-transform:uppercase;letter-spacing:.06em;font-family:var(--hd)}
+.st input,.st select{width:100%;background:var(--k2);border:1px solid var(--ln);color:var(--w);border-radius:10px;padding:10px 12px;font:16px var(--tx);min-width:0}
+.st input:focus,.st select:focus{outline:2px solid var(--gold);outline-offset:-1px}
+.st-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.st-seg{display:flex;flex-wrap:wrap;background:var(--k2);border:1px solid var(--ln);border-radius:12px;padding:4px;gap:4px}
+.st-seg button{flex:1;background:none;border:0;color:var(--g1);font:600 15px var(--tx);padding:10px 8px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.st-seg.sm button{font-size:14px;padding:8px 6px}
+.st-seg button.on{background:var(--gold);color:#171106}
+.st-leg{background:var(--k2);border:1px solid var(--ln);border-radius:14px;padding:12px;display:grid;grid-template-columns:76px 1fr 1fr;gap:8px;position:relative}
+.st-leg .n{position:absolute;left:-10px;top:-10px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#171106;font:700 14px/26px var(--hd);text-align:center}
+.st-leg .tm{position:relative}
+.st-leg .tm img,.st-leg .tm i{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;object-fit:contain;pointer-events:none}
+.st-leg .tm i{width:9px;height:9px;border-radius:50%;background:var(--bad);right:12px}
+.st-leg .tm input{padding-right:40px}
+.st-leg .bet{grid-column:1/-1;display:grid;grid-template-columns:1fr 90px;gap:8px}
+.st-leg .rs{grid-column:1/-1;display:grid;grid-template-columns:1fr 110px;gap:8px}
+.st-leg .lgx{grid-column:1/-1}
+.st-leg .tools{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end}
+.st-leg .tools button{background:none;border:1px solid var(--ln);color:var(--g1);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:14px}
+.st-leg.md{grid-template-columns:76px 1fr 1fr 44px}
+.st-leg.md .hot{display:flex;align-items:center;justify-content:center;border:1px solid var(--ln);border-radius:10px;cursor:pointer;color:var(--g2);font-size:22px;background:none}
+.st-leg.md .hot.on{color:var(--gold);border-color:var(--gold)}
+.st-add{background:none;border:1px dashed var(--g2);color:var(--w);border-radius:12px;padding:12px;font:600 15px var(--tx);cursor:pointer}
+.st-hint{font-size:14px;color:var(--g1);padding-bottom:10px}
+.st-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.st-b{background:var(--gold);color:#171106;border:0;border-radius:999px;padding:12px 18px;font:700 15px var(--tx);cursor:pointer}
+.st-b.g{background:var(--k3);color:var(--w);border:1px solid var(--ln)}
+.st-b:disabled{opacity:.6;cursor:wait}
+.st-note{color:var(--g1);font-size:14px;line-height:1.5;margin:4px 0}
+.st-det{border-top:1px solid var(--ln);padding-top:12px}
+.st-det summary{cursor:pointer;color:var(--gold);font-weight:600}
+.st-rc{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--ln);padding:8px 0;font-size:15px}
+.st-rc button{background:var(--k3);color:var(--w);border:1px solid var(--ln);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.st-link{background:none;border:0;color:var(--g2);text-decoration:underline;cursor:pointer;align-self:flex-start;padding:0}
+.st .tgp-fr{border-radius:12px}
