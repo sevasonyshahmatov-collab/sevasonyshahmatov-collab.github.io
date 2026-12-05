@@ -107,6 +107,16 @@ def parse_multi(pid, when, txt):
             'legs': legs, 'note': ''}
 
 
+def parse_live(pid, when, txt):
+    """LIVE-ставка по ходу матча («LIVE. / Челси - Ливерпуль / Тотал угловых больше 12 / КЭФ 1.67»)."""
+    e = ex.parse_live(pid, when, txt)
+    if not e:
+        return None
+    return {'id': pid, 'url': e['url'], 'type': 'single', 'kind': 'single', 'live': 1, 'sport': e['sport'],
+            'lg': e['lg'], 'd': e['d'], 'posted': e['posted'], 'h': e['h'], 'a': e['a'], 'bet': e['bet'],
+            'kef': e['kef'], 'note': 'Ставка по ходу матча (LIVE).'}
+
+
 def parse_single_result(txt):
     """«✅ Хозяева — Гости 2:1 / 🎯 Ставка: … / 📈 Кэф: 1,61 — зашла» → (h, a, r, счёт)."""
     if '#итог' not in txt.lower():
@@ -288,7 +298,7 @@ def build(posts, old):
     added = []
     for pid in sorted(posts):   # по возрастанию: утренний повтор поста не перебивает исходный
         when, txt = posts[pid]
-        x = parse_single(pid, when, txt) or parse_multi(pid, when, txt)
+        x = parse_single(pid, when, txt) or parse_multi(pid, when, txt) or parse_live(pid, when, txt)
         if not x or str(pid) in items:
             continue
         if x['kind'] == 'single':

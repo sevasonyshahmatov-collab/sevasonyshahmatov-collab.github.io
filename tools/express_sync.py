@@ -81,6 +81,11 @@ def _month(w):
 
 
 def parse_express(pid, when, txt):
+    """Экспресс или «Двойник»: сначала старый формат поста, затем новый (подпись к картинке/GIF)."""
+    return _parse_express_classic(pid, when, txt) or parse_express_caption(pid, when, txt)
+
+
+def _parse_express_classic(pid, when, txt):
     lines = [l.strip() for l in txt.split('\n')]
     if not lines:
         return None
@@ -141,6 +146,201 @@ def parse_express(pid, when, txt):
     if double:   # «Двойник» — ставка 10 000 ₽ (VSM 03.12), а не 20 000 ₽, как у прочих ставок на два матча
         e['type'], e['stake'] = 'double', 10000
     return e
+
+
+# ───────────── расписание: дата и лига матча, если в посте их нет ─────────────
+def _norm(n):
+    return re.sub(r'[^a-zа-я0-9]', '', (n or '').lower().replace('ё', 'е'))
+
+
+def _same(x, y):
+    x, y = _norm(x), _norm(y)
+    return bool(x and y) and (x == y or (min(len(x), len(y)) >= 4 and (x.startswith(y) or y.startswith(x))))
+
+
+class Sched:
+    """Ближайшие и прошедшие матчи из данных бота: data/today.js, app/data.json, data/[kn]hl-*.json,
+    football/data/football.json, assets/data/teams.json → (sport, lg, хозяева, гости, 'ГГГГ-ММ-ДД ЧЧ:ММ')."""
+    _inst = None
+
+    @classmethod
+    def get(cls):
+        if cls._inst is None: cls._inst = cls()
+        return cls._inst
+
+    def __init__(self):
+        g = self.g = []
+        sp = lambda lg: 'hockey' if lg in ('khl', 'nhl') else 'football'
+        try:
+            t = open(P('data', 'today.js'), encoding='utf-8').read()
+            for m in json.loads(t[t.index('{'):t.rindex('}') + 1]).get('matches') or []:
+                if m.get('hn') and m.get('t'): g.append((sp(m.get('lg')), m.get('lg'), m['hn'], m['an'], m['t']))
+        except Exception:
+            pass
+        try:
+            for m in json.load(open(P('app', 'data.json'), encoding='utf-8')).get('schedule') or []:
+                g.append((sp(m.get('lg')), m.get('lg'), m['h'], m['a'], m['d']))
+        except Exception:
+            pass
+        for f in sorted(glob.glob(P('data', '[kn]hl-*.json')))[-6:]:
+            lg = os.path.basename(f)[:3]
+            try:
+                d = json.load(open(f, encoding='utf-8'))
+            except Exception:
+                continue
+            for m in (d.get('matches') or []) + (d.get('yday') or []):
+                if m.get('h') and m.get('d'): g.append(('hockey', lg, m['h'], m['a'], m['d']))
+        try:
+            ft = json.load(open(P('football', 'data', 'football.json'), encoding='utf-8'))['teams']
+            for v in ft.values():
+                for x in v.get('games') or []:
+                    if x.get('h') and x.get('o') in ft and x.get('d'):
+                        g.append(('football', x.get('c') or v.get('lg') or 'foot', v['n'], ft[x['o']]['n'], x['d']))
+        except Exception:
+            pass
+        try:
+            th = json.load(open(P('assets', 'data', 'teams.json'), encoding='utf-8'))['teams']
+            for v in th.values():
+                for x in v.get('games') or []:
+                    o = th.get(x.get('o')) or {}
+                    if x.get('h') and o.get('name') and x.get('d'):
+                        g.append(('hockey', v.get('lg') or '', v['name'], o['name'], x['d']))
+        except Exception:
+            pass
+
+    def find(self, h, a, when, sport=None):
+        """Матч h — a, ближайший к моменту поста (от −12 ч до +4 сут.). → (sport, lg, d) или None."""
+        lo = (when - datetime.timedelta(hours=12)).strftime('%Y-%m-%d %H:%M')
+        hi = (when + datetime.timedelta(days=4)).strftime('%Y-%m-%d %H:%M')
+        best = None
+        for s, lg, x, y, d in self.g:
+            if (sport and s != sport) or not (lo <= d[:16] <= hi) or not (_same(h, x) and _same(a, y)):
+                continue
+            k = abs((datetime.datetime.strptime(d[:16], '%Y-%m-%d %H:%M').replace(tzinfo=MSK) - when).total_seconds())
+            if best is None or k < best[0]:
+                best = (k, s, lg, d[:16])
+        return best and best[1:]
+
+
+# ───────────── новый формат: подпись к картинке/GIF ─────────────
+# «Экспресс НХЛ | Три матча — коэффициент 2,18 / 1️⃣ «Рейнджерс» — «Колорадо» / «Колорадо» забросит минимум 2 шайбы · 1,22 …»
+# «Двойник на Ла Лигу за 2,11 / 1️⃣ «Вильярреал» — «Реал Сосьедад» / Беру «Вильярреал» не проиграет (1Х) за 1,70. …»
+# Даты и времени матча в таком посте нет — берём их из расписания бота (Sched).
+Q = '«»"“”„'
+NAME = r'[«"“]?[A-ZА-ЯЁ][^—–\n,()·.!?:«»"“”]{0,32}?[»"”]?'
+LEG_LINE = re.compile(r'^\s*(?:\d️⃣|\d[.)])?\s*(' + NAME + r')\s+[—–-]\s+(' + NAME + r')'
+                      r'\s*(?:[·,]\s*(?:(\d{1,2}) ([а-я]+),?\s*)?(\d{1,2}:\d{2})(?:\s*МСК)?)?\s*(?:\([^)]*\))?\s*$')
+BET_ZA = re.compile(r'^\s*(?:беру|ставлю|играю|мой выбор|выбор|ставка)?\s*[—–:-]?\s*(.+?)\s+за\s+(\d+[,.]\d+)(?=[\s.,;✅❌↩]|$)', re.I)
+TOTAL_K = re.compile(r'(?:общий\s+)?(?:кэф|коэффициент)[^\d\n]{0,5}(\d+[,.]\d+)', re.I)
+FLG2 = [('лига чемпионов', 'ucl'), ('лиг[аеиу] европы', 'uel'), ('лиг[аеиу] конференций', 'uecl'), ('апл', 'epl'),
+        ('премьер-лиг', 'epl'), ('ла лиг', 'laliga'), ('сери[яюи] а', 'seriea'), ('бундеслиг', 'bundesliga'),
+        ('лиг[аеиу] 1', 'ligue1'), ('рпл', 'rpl')]
+WORDN = {'один': 1, 'одну': 1, 'одного': 1, 'два': 2, 'две': 2, 'двух': 2, 'три': 3, 'трёх': 3, 'трех': 3,
+         'четыре': 4, 'пять': 5, 'шесть': 6}
+
+
+def _unq(t):
+    return re.sub('[' + Q + ']', '', t).strip(' .')
+
+
+def parse_express_caption(pid, when, txt):
+    lines = [l.strip() for l in txt.split('\n')]
+    head = lines[0] if lines else ''
+    hl = head.lower()
+    double = 'двойник' in hl
+    if ('экспресс' not in hl and not double) or hl.startswith('итог') or '#итог' in txt.lower():
+        return None
+    tk = TOTAL_K.search(txt) or re.search(r'\bза\s+(\d+[,.]\d+)', head) or re.search(r'·\s*(\d+[,.]\d+)\s*$', head)
+    if not tk:
+        return None
+    hd = re.search(r'(\d{1,2})\s+([а-я]+)', head)
+    base = (int(hd.group(1)), _month(hd.group(2))) if hd and _month(hd.group(2)) else None
+    sched = Sched.get()
+    raw, first = [], None
+    for i, l in enumerate(lines[1:], 1):
+        m = LEG_LINE.match(l)
+        if not m:
+            continue
+        if first is None: first = i
+        h, a, dd, mm, hm = _unq(m.group(1)), _unq(m.group(2)), m.group(3), m.group(4), m.group(5)
+        nxt = next((x for x in lines[i + 1:] if x), '')
+        if LEG_LINE.match(nxt):
+            continue
+        r2 = BET_KEF.match(nxt) or BET_KEF_IN.match(nxt) or BET_ZA.match(nxt)
+        if not r2:
+            continue
+        bet = _unq(r2.group(1))
+        raw.append((h, a, dd, mm, hm, bet[0].upper() + bet[1:], float(r2.group(2).replace(',', '.'))))
+    if len(raw) < 2:
+        return None
+    pre = ' '.join(lines[:first]).lower()
+    low = txt.lower()
+    sport = lg = None
+    if '🏒' in txt or 'нхл' in pre or 'кхл' in pre:
+        sport = 'hockey'
+        lg = 'khl' if 'кхл' in pre and 'нхл' not in pre else 'nhl' if 'нхл' in pre else None
+    elif '⚽' in txt or '#футбол' in low or any(re.search(k, pre) for k, _ in FLG2):
+        sport = 'football'
+        lg = next((c for k, c in FLG2 if re.search(k, pre)), None)
+    reg = bool(re.search(r'60 минут|основное время|осн\. время', pre))
+    legs, lgs = [], set()
+    for h, a, dd, mm, hm, bet, kef in raw:
+        f = sched.find(h, a, when, sport)
+        if f:
+            sport = sport or f[0]; lgs.add(f[1])
+        if dd and _month(mm):
+            day, mon = int(dd), _month(mm)
+        elif base:
+            day, mon = base
+        else:
+            day = mon = None
+        if day:
+            year = when.year + (1 if mon < when.month - 6 else 0)
+            d = '%04d-%02d-%02d %s' % (year, mon, day, (hm or (f[2][11:] if f else '00:00')).zfill(5))
+        elif f:
+            d = f[2] if not hm else f[2][:11] + hm.zfill(5)
+        else:   # матча нет в расписании — день поста (досчитаем по счёту ±1 день)
+            d = when.strftime('%Y-%m-%d ') + (hm.zfill(5) if hm else when.strftime('%H:%M'))
+        if reg and sport == 'hockey' and 'основн' not in bet.lower() and 'осн.' not in bet.lower():
+            bet += ' в основное время'
+        legs.append({'h': h, 'a': a, 'bet': bet, 'kef': kef, 'd': d})
+    if not sport:
+        return None
+    if not lg:
+        lg = (lgs.pop() if len(lgs) == 1 else None) if sport == 'football' else ('khl' if lgs == {'khl'} else 'nhl')
+        lg = lg or 'foot'
+    e = {'id': pid, 'url': 'https://t.me/jarvibet/%d' % pid, 'sport': sport, 'lg': lg,
+         'kind': 'express', 'src': 'author', 'd': min(l['d'] for l in legs),
+         'posted': when.strftime('%Y-%m-%d %H:%M'), 'h': '', 'a': '',
+         'bet': 'Двойник' if double else 'Ставка на два матча' if len(legs) == 2 else
+                'Экспресс из %d событий' % len(legs),
+         'kef': float(tk.group(1).replace(',', '.')), 'pm': None, 'r': None, 'sc': '',
+         'u': None, 'rid': None, 'legs': legs}
+    if double:
+        e['type'], e['stake'] = 'double', 10000
+    return e
+
+
+# ───────────── LIVE-ставка: «LIVE. / Челси - Ливерпуль / Тотал угловых больше 12 / КЭФ 1.67» ─────────────
+def parse_live(pid, when, txt):
+    lines = [l.strip() for l in txt.strip().split('\n') if l.strip()]
+    if len(lines) < 4 or not re.match(r'^live\b', lines[0], re.I):
+        return None
+    m = re.match(r'^(.+?)\s+[—–-]\s+(.+?)$', lines[1])
+    k = next((re.search(r'(\d+[,.]\d+)', l) for l in lines[2:] if re.match(r'^(кэф|коэф)', l, re.I)), None)
+    if not m or not k:
+        return None
+    h, a = _unq(m.group(1)), _unq(m.group(2))
+    bet = next((l for l in lines[2:] if not re.match(r'^(кэф|коэф)', l, re.I)), '')
+    f = Sched.get().find(h, a, when)
+    if not f or not bet:
+        return None
+    sport, lg, d = f
+    return {'id': pid, 'url': 'https://t.me/jarvibet/%d' % pid, 'sport': sport, 'lg': lg,
+            'kind': 'single', 'src': 'author', 'live': 1, 'd': d,
+            'posted': when.strftime('%Y-%m-%d %H:%M'), 'h': h, 'a': a,
+            'bet': bet[0].upper() + bet[1:], 'kef': float(k.group(1).replace(',', '.')),
+            'pm': None, 'r': None, 'sc': '', 'u': None, 'rid': None}
 
 
 # ───────────── счета ─────────────
@@ -215,7 +415,8 @@ class Scores:
 
     def find(self, sport, leg):
         day = leg['d'][:10]
-        days = [day, (datetime.date.fromisoformat(day) - datetime.timedelta(days=1)).isoformat()]
+        days = [day, (datetime.date.fromisoformat(day) - datetime.timedelta(days=1)).isoformat(),
+                (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()]
         if sport == 'football':
             for d in days:
                 v = self.f.get((d, leg['h'], leg['a']))
@@ -305,14 +506,25 @@ def settle_leg(sport, leg, sc):
     over = 'больше' in bet or ' тб' in bet
     under = 'меньше' in bet
     side = _side(bet, leg['h'], leg['a'])
+    if 'обе забьют' in bet and line is not None and (over or under):   # «Обе забьют больше 1.5» — каждая команда
+        return ('w' if all((v > line) == over and v != line for v in (H, A)) else 'l'), score
     if re.search(r'(^|\s)(обе|[12]х|х2)(\s|$)| или ', bet):
         if 'обе забьют' in bet and 'больше' not in bet and 'меньше' not in bet:
             return ('w' if fin_h > 0 and fin_a > 0 else 'l'), score
         return None, ''
+    mn = re.search(r'(?:забь[её]т|забросит)\s+(?:как\s+)?минимум\s+(\d+|[а-яё]+)', bet)
+    if mn and side:   # «Колорадо забросит минимум 2 шайбы», «Барселона забьёт минимум два гола»
+        n = int(mn.group(1)) if mn.group(1).isdigit() else WORDN.get(mn.group(1))
+        if n:
+            return ('w' if (H if side == 'h' else A) >= n else 'l'), score
     if 'удар' in bet or 'углов' in bet:
-        key = 'sh' if 'удар' in bet else 'cor'
+        key = ('sot' if 'створ' in bet or 'в ворота' in bet else 'sh') if 'удар' in bet else 'cor'
+        if line is None or not (over or under): return None, ''
+        if side is None and 'тотал' in bet and 'индивид' not in bet:   # общий тотал угловых/ударов
+            if key not in xh or key not in xa: return None, ''
+            return _cmp(float(xh[key]) + float(xa[key]), line, over), score
         st = xh if side == 'h' else xa if side == 'a' else None
-        if st is None or key not in st or line is None or not (over or under): return None, ''
+        if st is None or key not in st: return None, ''
         return _cmp(float(st[key]), line, over), score
     if 'тотал' in bet and line is not None and (over or under):
         if 'индивид' in bet or side:
@@ -430,7 +642,7 @@ def sync_football_singles(picks, posts, scores, log=print):
     singles, results = {}, {}
     for pid in sorted(posts):
         when, txt = posts[pid]
-        s = parse_football_single(pid, when, txt)
+        s = parse_football_single(pid, when, txt) or parse_live(pid, when, txt)
         if s:
             singles.setdefault((s['h'], s['a'], s['d'][:10]), s)   # утренний повтор — берём исходный
             continue
@@ -451,16 +663,16 @@ def sync_football_singles(picks, posts, scores, log=print):
             if res:
                 p['r'], p['sc'], p['rid'] = res[2], res[3], res[4]
             else:   # итога в ленте нет — считаем по счёту/статистике матча, если умеем
-                sc = scores.find('football', s)
+                sc = scores.find(s['sport'], s)
                 if sc is not None:
-                    rr, sc2 = settle_leg('football', s, sc)
+                    rr, sc2 = settle_leg(s['sport'], s, sc)
                     if rr: p['r'], p['sc'] = rr, sc2
             if p.get('r'):
                 p['u'] = round(p['kef'] - 1, 2) if p['r'] == 'w' else -1.0 if p['r'] == 'l' else 0.0
         if old is None:
             s['he'], s['ae'] = scores.em.get(s['h'], ''), scores.em.get(s['a'], '')
             picks.append(s); changed += 1
-            log('+ футбол #%s %s %s — %s: %s %s → %s %s' % (s['id'], s['d'], s['h'], s['a'], s['bet'], s['kef'], s['r'] or 'без итога', s['sc']))
+            log('+ %s #%s %s %s — %s: %s %s → %s %s' % ('LIVE' if s.get('live') else 'футбол', s['id'], s['d'], s['h'], s['a'], s['bet'], s['kef'], s['r'] or 'без итога', s['sc']))
         elif p.get('r') and not was:
             changed += 1; log('= футбол #%s рассчитан: %s %s' % (p.get('id'), p['r'], p['sc']))
     # уже записанные футбольные ординары без итога
