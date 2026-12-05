@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jarvis Студия">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="/draft/icon-192.png">
+<title>Jarvis · генератор картинок</title>
+<link rel="stylesheet" href="../tg.css?v=4">
+<link rel="stylesheet" href="studio.css?v=1">
+</head>
+<body class="tgp st">
+<div class="st-w">
+  <div class="tgp-hd"><div class="tg-logo" style="font-size:30px">JAR<i>V</i>IS <span class="st-sub">студия</span></div><span id="net" class="st-net"></span></div>
+
+  <div class="st-grid">
+    <form class="st-form" id="f" autocomplete="off" onsubmit="return false">
+      <div class="st-seg" data-k="kind">
+        <button type="button" data-v="express">Экспресс</button><button type="button" data-v="double">Двойник</button><button type="button" data-v="md">Матчи дня</button>
+      </div>
+      <div class="st-row2">
+        <label>Спорт<div class="st-seg sm" data-k="sport"><button type="button" data-v="h">🏒 Хоккей</button><button type="button" data-v="f">⚽️ Футбол</button></div></label>
+        <label class="cp-only">Вид купона<div class="st-seg sm" data-k="tpl"><button type="button" data-v="A">Купон-чек</button><button type="button" data-v="B">Лесенка</button></div></label>
+      </div>
+      <div class="st-row2">
+        <label>Лига<select id="lg"></select></label>
+        <label>Дата<input id="date" placeholder="5 декабря"></label>
+      </div>
+      <div class="st-seg cp-only" data-k="mode"><button type="button" data-v="pre">До матчей</button><button type="button" data-v="res">Итог (зашло / не зашло)</button></div>
+
+      <div id="legs"></div>
+      <button type="button" class="st-add" id="add">+ добавить событие</button>
+
+      <div class="st-row2 cp-only">
+        <label>Общий кэф<input id="tot" inputmode="decimal" placeholder="считается сам"></label>
+        <div class="st-hint" id="totHint"></div>
+      </div>
+
+      <div class="st-act">
+        <button type="button" class="st-b" data-act="png2">Скачать PNG · высокое качество</button>
+        <button type="button" class="st-b" data-act="mp4">Скачать видео MP4</button>
+        <button type="button" class="st-b g" data-act="txt">Копировать текст поста</button>
+        <button type="button" class="st-b g" data-act="png1">PNG 1080×1350</button>
+        <button type="button" class="st-b g" data-act="gif">GIF</button>
+      </div>
+      <p class="st-note" id="msg"></p>
+
+      <details class="st-det" id="fromSite"><summary>Взять экспресс из канала</summary><div id="recent"><p class="st-note">Загружаю…</p></div></details>
+      <details class="st-det"><summary>Как пользоваться без интернета</summary>
+        <p class="st-note">Откройте эту страницу один раз с интернетом и дождитесь надписи «Работает без интернета» вверху: страница, шрифты и все логотипы клубов сохранятся в телефоне или на компьютере. Дальше страница открывается и делает картинки без сети. На iPhone удобнее добавить её на экран «Домой» (Поделиться → На экран «Домой») — так iOS не удалит сохранённое.</p>
+        <p class="st-note">«PNG · высокое качество» — 2160×2700, в два раза чётче прежних картинок: Телеграм ужимает фото, и из большой картинки остаётся чёткая. Анимацию лучше брать видео MP4, а не GIF: в GIF всего 256 цветов, поэтому GIF выглядит мутно, особенно на компьютере.</p>
+        <p class="st-note">Всё, что вы ввели, сохраняется в этом браузере. Команду можно написать любую: если логотипа нет в базе, рядом с полем будет красная точка, а на картинке команда будет без эмблемы.</p>
+      </details>
+      <button type="button" class="st-link" id="reset">Очистить всё</button>
+    </form>
+
+    <div class="st-pv"><div class="tgp-fr" id="pv"></div><p class="st-note" id="pvNote"></p></div>
+  </div>
+</div>
+<datalist id="dl-h"></datalist><datalist id="dl-f"></datalist>
+<script src="../vendor/html-to-image-1.11.11.js"></script>
+<script src="../vendor/gifenc-1.0.3.js"></script>
+<script src="vendor/mp4-muxer-5.1.3.js"></script>
+<script src="teams.js?v=1"></script>
+<script src="../tg.js?v=4"></script>
+<script src="studio.js?v=1"></script>
+</body></html>
