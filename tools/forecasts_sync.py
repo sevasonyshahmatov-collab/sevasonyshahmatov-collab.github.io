@@ -298,7 +298,7 @@ def build(posts, old):
     added = []
     for pid in sorted(posts):   # по возрастанию: утренний повтор поста не перебивает исходный
         when, txt = posts[pid]
-        x = parse_single(pid, when, txt) or parse_multi(pid, when, txt) or parse_live(pid, when, txt)
+        x = parse_single(pid, when, txt) or parse_multi(pid, when, txt)   # LIVE-посты не выкладываем (VSM 05.12)
         if not x or str(pid) in items:
             continue
         if x['kind'] == 'single':

@@ -642,7 +642,7 @@ def sync_football_singles(picks, posts, scores, log=print):
     singles, results = {}, {}
     for pid in sorted(posts):
         when, txt = posts[pid]
-        s = parse_football_single(pid, when, txt) or parse_live(pid, when, txt)
+        s = parse_football_single(pid, when, txt)   # LIVE-посты в статистику не идут (VSM 05.12)
         if s:
             singles.setdefault((s['h'], s['a'], s['d'][:10]), s)   # утренний повтор — берём исходный
             continue
