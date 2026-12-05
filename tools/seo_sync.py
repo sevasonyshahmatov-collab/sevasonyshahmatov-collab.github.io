@@ -163,6 +163,11 @@ def process(rel, t, index_open):
         icon = CFG.get('icon_link')
         if icon and icon not in head and 'rel="icon"' in head:
             head = head.replace('<link rel="icon"', icon + '<link rel="icon"', 1)
+        elif icon and 'rel="icon"' not in head:
+            # страницы без значка (АХЛ, ВХЛ, Португалия): полный набор, как на остальных
+            head += (icon + '<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">'
+                     '<link rel="icon" href="/icon-32.png?v=4" sizes="32x32" type="image/png">'
+                     '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180">\n')
         if head != h0:
             t = head + t[head_end:]
             fixes.append('brand')
