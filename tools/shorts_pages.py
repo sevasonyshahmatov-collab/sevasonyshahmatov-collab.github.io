@@ -54,10 +54,10 @@ CSS = """<style>
 BRAND = ('<div class="sh-brand"><img src="/icon-120.png" width="56" height="56" alt="Логотип JarvisBet">'
          '<div><b>JARVIS Shorts</b><span>приложение проекта JarvisBet · jarvisbet.ru</span></div></div>')
 NAV = (f'<nav class="sh-links" aria-label="Документы JARVIS Shorts"><a href="{base}">О приложении</a>'
-       f'<a href="{base}privacy.html">Политика конфиденциальности</a><a href="{base}terms.html">Условия использования</a></nav>')
+       f'<a href="{base}privacy.html">Политика конфиденциальности</a><a href="{base}terms.html">Условия использования</a><a href="{base}en/" hreflang="en" lang="en">English</a></nav>')
 ED = 'Редакция от 5 декабря 2026 года'
 
-def page(fname, title, desc, kicker, h1, lead, toc, content, canon):
+def page(fname, title, desc, kicker, h1, lead, toc, content, canon, lang='ru', sub='', skip='К содержанию', toc_label='Содержание'):
     meta = f'<meta name="description" content="{desc}">\n'
     if mode == 'draft':
         meta += '<meta name="robots" content="noindex, nofollow">\n'
@@ -65,16 +65,20 @@ def page(fname, title, desc, kicker, h1, lead, toc, content, canon):
         meta += f'<link rel="canonical" href="https://jarvisbet.ru{canon}">\n'
     toc_html = ''
     if toc:
-        toc_html = '<nav class="lgd-toc" aria-label="Содержание">' + ''.join(f'<a href="#{a}">{t}</a>' for a, t in toc) + '</nav>\n'
+        toc_html = f'<nav class="lgd-toc" aria-label="{toc_label}">' + ''.join(f'<a href="#{a}">{t}</a>' for a, t in toc) + '</nav>\n'
     h = head.replace('<title>Политика конфиденциальности | JarvisBet</title>', f'<title>{title}</title>')
     html = (h + '<!--seo:begin-->\n' + meta + '<!--seo:end-->' + tail_head + CSS + '\n</head>\n'
-            '<body class="md lgd">\n<a class="skip" href="#main">К содержанию</a>\n'
+            f'<body class="md lgd">\n<a class="skip" href="#main">{skip}</a>\n'
             '<header class="hd" id="hd"><div class="wrap"><a class="logo" href="/" aria-label="JARVIS, на главную">JARVIS</a></div></header>\n'
             '<main id="main">\n<section class="md-top"><div class="wrap">\n' + BRAND +
             f'<p class="md-kick">{kicker}</p>\n<h1>{h1}</h1>\n<p class="md-lead">{lead}</p>\n<p class="lgd-ed">{ED}</p>\n' + NAV +
             '\n</div></section>\n<section class="md-sec"><div class="wrap lgd-doc">\n' + toc_html + content +
             '\n</div></section>\n</main>' + body_end)
-    open(os.path.join(out_dir, fname), 'w', encoding='utf-8').write(html)
+    if lang != 'ru':
+        html = html.replace('<html lang="ru"', f'<html lang="{lang}"', 1)
+    d = os.path.join(out_dir, sub)
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, fname), 'w', encoding='utf-8').write(html)
 
 # ---------- app home ----------
 home = f"""
@@ -206,4 +210,115 @@ page('terms.html', 'Условия использования JARVIS Shorts | Ja
      [('t1', '1. О чём условия'), ('t2', '2. Условия YouTube'), ('t3', '3. Кто может пользоваться'), ('t4', '4. Содержание роликов'),
       ('t5', '5. Ограничения'), ('t6', '6. Прекращение'), ('t7', '7. Контакты'), ('en', 'Terms in English')],
      terms, '/shorts/terms.html')
+
+# ---------- English versions: /shorts/en/ ----------
+eb = base + 'en/'
+mail_e = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else mail_en
+BOT = '<a href="https://t.me/JarvisTablePayBot" rel="noopener" target="_blank">@JarvisTablePayBot</a>'
+G_PP_E = G_PP_EN
+BRAND = ('<div class="sh-brand"><img src="/icon-120.png" width="56" height="56" alt="JarvisBet logo">'
+         '<div><b>JARVIS Shorts</b><span>an application of JarvisBet · jarvisbet.ru</span></div></div>')
+NAV = (f'<nav class="sh-links" aria-label="JARVIS Shorts documents"><a href="{eb}">About the app</a>'
+       f'<a href="{eb}privacy.html">Privacy Policy</a><a href="{eb}terms.html">Terms of Service</a>'
+       f'<a href="{base}" hreflang="ru" lang="ru">Русский</a></nav>')
+ED = 'Last updated: December 5, 2026'
+KW = dict(lang='en', sub='en', skip='Skip to content', toc_label='Contents')
+
+home_en = f"""
+<h2 id="a1">What it is</h2>
+<p><b>JARVIS Shorts</b> is an internal application of the JarvisBet website (jarvisbet.ru). It automatically uploads short videos (YouTube Shorts) with hockey and football match previews, predictions and results to the project's <b>own YouTube channel</b>: {chan_en}.</p>
+<p>The app is not a service for other people: there is no sign-up, and its only user is the channel owner. It does not upload videos to other channels and does not read data of other YouTube users.</p>
+<h2 id="a2">How it works</h2>
+<ol class="sh-steps">
+<li>On the project server, a video is rendered on a schedule from the website's own materials: model predictions, line-ups, daily results.</li>
+<li>The channel owner granted the app access to their Google account once, through the standard Google sign-in window (OAuth 2.0).</li>
+<li>The app calls the YouTube Data API v3 (<span class="sh-scope">videos.insert</span>) and uploads the video with its title, description and tags to the owner's channel.</li>
+<li>Videos are published several times a day, so viewers see a preview before a match and the result after it.</li>
+</ol>
+<h2 id="a3">YouTube data the app uses</h2>
+<ul>
+<li>One permission only: <span class="sh-scope">https://www.googleapis.com/auth/youtube.upload</span> — uploading videos to the owner's channel.</li>
+<li>The app does not read subscribers, comments, analytics, watch history or any personal data of viewers.</li>
+<li>Only the channel owner's access token and the IDs of uploaded videos with the upload status are stored. Details are in the <a href="{eb}privacy.html">Privacy Policy</a>.</li>
+<li>Access can be revoked at any time at {G_PERM}.</li>
+</ul>
+<p>This app uses YouTube API Services. By using it, you agree to be bound by the {YT_TOS_EN}. Google's handling of data is described in the {G_PP_E}.</p>
+<h2 id="a4">Contact</h2>
+<p>Owner and developer: Vsevolod Shakhmatov, an individual, owner of jarvisbet.ru. E-mail: {mail_e}. Telegram: {BOT}.</p>
+"""
+page('index.html', 'JARVIS Shorts — automatic YouTube Shorts uploads | JarvisBet',
+     'JARVIS Shorts is an application of JarvisBet that automatically uploads short videos with match predictions and results to the project\'s own YouTube channel.',
+     'Application', 'JARVIS Shorts',
+     'Automatic uploads of short videos with match predictions and results to the JarvisBet YouTube channel. Uploads to the owner\'s own channel only, with no access to anyone else\'s data.',
+     [('a1', 'What it is'), ('a2', 'How it works'), ('a3', 'YouTube data the app uses'), ('a4', 'Contact')],
+     home_en, '/shorts/en/', **KW)
+
+priv_en = f"""
+<h2 id="p1">1. Who is responsible for the data</h2>
+<p>This policy covers the <b>JARVIS Shorts</b> application (<a href="{eb}">jarvisbet.ru/shorts/en/</a>). The operator and developer is an individual, Vsevolod Shakhmatov, owner of the jarvisbet.ru website.</p>
+<p>Privacy questions and complaints: e-mail {mail_e}, or Telegram {BOT} (the “✉️ Написать нам” / “Contact us” button). We reply within 7 days.</p>
+<p>The rest of the website is covered by the <a href="/privacy.html">general privacy policy of jarvisbet.ru</a> (in Russian).</p>
+<h2 id="p2">2. The app uses YouTube API Services</h2>
+<p>JARVIS Shorts uses YouTube API Services (YouTube Data API v3). By using the app, you agree to be bound by the {YT_TOS_EN}. Google processes data under its own rules: see the {G_PP_E}.</p>
+<h2 id="p3">3. Who uses the app</h2>
+<p>The app is used only by the owner of the JarvisBet YouTube channel. There is no sign-up or login for anyone else. Viewers of the channel do not interact with the app, and the app does not receive their data.</p>
+<h2 id="p4">4. What data the app accesses and stores</h2>
+<ul>
+<li><b>One permission</b>: <span class="sh-scope">youtube.upload</span> — upload videos to the channel of the person who granted access.</li>
+<li><b>Google OAuth tokens</b> (access token and refresh token) of the channel owner. They let the app upload videos without signing in again. They are stored on the project server in a private file that only the upload program can read.</li>
+<li><b>YouTube's response to an upload</b>: the video ID, the time and the result of the upload. Kept in a log to avoid duplicate uploads and to find errors. Stored for no more than 30 days.</li>
+</ul>
+<p>The app <b>does not access or store</b>: names, e-mail addresses or phone numbers, subscriber lists, comments, channel analytics, watch history, or any viewer data. The videos themselves are made by the project from its own materials and are not user data.</p>
+<h2 id="p5">5. How the data is used</h2>
+<p>For one purpose only: to upload a prepared video to the owner's YouTube channel. The data is not sold, not shared with third parties, not used for advertising and not used to train models. The app shows no ads and serves no third-party content.</p>
+<h2 id="p6">6. Who receives the data</h2>
+<ul>
+<li>Google / YouTube — the videos and their descriptions, at upload time;</li>
+<li>the hosting provider of the project server — technical storage of the tokens and the log.</li>
+</ul>
+<p>Nobody else, unless required by law.</p>
+<h2 id="p7">7. Cookies and devices</h2>
+<p>The app runs on a server and does not store cookies or other data on users' devices. The jarvisbet.ru web pages use Yandex Metrica cookies only with the visitor's consent — see the <a href="/privacy.html#p3">general privacy policy</a>.</p>
+<h2 id="p8">8. Revoking access and deleting data</h2>
+<ul>
+<li>You can revoke the app's access at any time on the Google security settings page: {G_PERM}. After that the app can no longer upload videos.</li>
+<li>If access is revoked in Google settings, the stored tokens and log are deleted within 30 days. The app regularly checks whether its token is still valid and deletes the data if the token cannot be refreshed.</li>
+<li>On request by e-mail or Telegram, we delete all app data within 7 days.</li>
+</ul>
+<p>The app's use of information received from Google APIs adheres to the {G_UDP_EN}, including the Limited Use requirements.</p>
+<h2 id="p9">9. Changes to this policy</h2>
+<p>A new version takes effect when it is published on this page; the date of the current version is shown at the top.</p>
+"""
+page('privacy.html', 'JARVIS Shorts Privacy Policy | JarvisBet',
+     'Privacy Policy of the JARVIS Shorts app: access limited to uploading videos to its own YouTube channel, what is stored, how to revoke access and delete data.',
+     'Documents · JARVIS Shorts', 'JARVIS Shorts Privacy Policy',
+     'In short: the app only uploads videos to the project\'s own YouTube channel. It stores the channel owner\'s access token and the IDs of uploaded videos. It does not receive anyone else\'s data and shares nothing.',
+     [('p1', '1. Who is responsible'), ('p2', '2. YouTube API Services'), ('p3', '3. Who uses the app'), ('p4', '4. Data stored'),
+      ('p5', '5. How it is used'), ('p6', '6. Who receives it'), ('p7', '7. Cookies'), ('p8', '8. Revoking access and deletion'), ('p9', '9. Changes')],
+     priv_en, '/shorts/en/privacy.html', **KW)
+
+terms_en = f"""
+<h2 id="t1">1. What these terms cover</h2>
+<p>These terms govern the use of <b>JARVIS Shorts</b> (<a href="{eb}">jarvisbet.ru/shorts/en/</a>), an internal application of the JarvisBet website that automatically uploads short videos to the project's YouTube channel. Owner and developer: Vsevolod Shakhmatov, an individual.</p>
+<h2 id="t2">2. YouTube Terms of Service</h2>
+<p>The app uses YouTube API Services. <b>By using JARVIS Shorts, you agree to be bound by the {YT_TOS_EN}.</b> Data received from Google is handled according to the {G_PP_E} and the <a href="{eb}privacy.html">JARVIS Shorts Privacy Policy</a>.</p>
+<h2 id="t3">3. Who may use the app</h2>
+<p>The app is not offered to the public. Its only user is the owner of the project's YouTube channel, who granted access to their own account through the Google sign-in window. The user must be 18 or older.</p>
+<h2 id="t4">4. Video content</h2>
+<p>The videos contain analytics, predictions and results of sports matches. They are not a call to place bets, and predictions do not guarantee results. The channel owner is responsible for making sure uploaded videos comply with the YouTube Community Guidelines and applicable law. The project uses only its own materials and materials it has the rights to.</p>
+<h2 id="t5">5. Limitations</h2>
+<p>The app is provided “as is”. Uploads depend on YouTube and its limits, so delays and errors are possible. The app must not be used to circumvent YouTube limits or to upload third-party, spam or misleading content.</p>
+<h2 id="t6">6. Termination</h2>
+<p>You can stop using the app at any time by revoking access at {G_PERM}. The data is then deleted as described in the <a href="{eb}privacy.html#p8">Privacy Policy</a>.</p>
+<h2 id="t7">7. Contact and changes</h2>
+<p>E-mail: {mail_e}, Telegram: {BOT}. A new version of these terms takes effect when it is published on this page.</p>
+"""
+page('terms.html', 'JARVIS Shorts Terms of Service | JarvisBet',
+     'Terms of Service of the JARVIS Shorts app: uploads to the JarvisBet YouTube channel only; by using the app you agree to the YouTube Terms of Service.',
+     'Documents · JARVIS Shorts', 'JARVIS Shorts Terms of Service',
+     'The app is for the owner of the JarvisBet YouTube channel only. By using it, you agree to be bound by the YouTube Terms of Service.',
+     [('t1', '1. What these terms cover'), ('t2', '2. YouTube Terms of Service'), ('t3', '3. Who may use the app'), ('t4', '4. Video content'),
+      ('t5', '5. Limitations'), ('t6', '6. Termination'), ('t7', '7. Contact and changes')],
+     terms_en, '/shorts/en/terms.html', **KW)
+
 print('ok', out_dir)
