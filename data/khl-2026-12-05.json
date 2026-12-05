@@ -1,0 +1,247 @@
+{
+ "day": "2026-12-05",
+ "league": "khl",
+ "skipped": 0,
+ "matches": [
+  {
+   "h": "Металлург",
+   "a": "Трактор",
+   "d": "2026-12-05 14:30",
+   "arena": {
+    "id": 287,
+    "capacity": 7700,
+    "phone": "+7 (3519) 49-83-10",
+    "website": "http://www.metallurg.ru/arena/",
+    "name": "УКРК «Арена Металлург»",
+    "address": "455000, Челябинская обл., г. Магнитогорск, пр-кт Ленина, д. 105",
+    "city": "Магнитогорск",
+    "image": "https://img.khl.ru/arenas/24/1/999.jpg",
+    "geo": {
+     "lat": 53.381589,
+     "long": 58.991538
+    }
+   },
+   "x1x2": [
+    1.775,
+    4.01,
+    3.87
+   ],
+   "p3": [
+    0.529,
+    0.199,
+    0.273
+   ],
+   "form": {
+    "Металлург": {
+     "league": "KHL",
+     "last3": [
+      {
+       "date": "03.12",
+       "opp": "СКА",
+       "home": true,
+       "score": "3:2",
+       "res": "В"
+      },
+      {
+       "date": "30.11",
+       "opp": "Сибирь",
+       "home": false,
+       "score": "2:5",
+       "res": "П"
+      },
+      {
+       "date": "28.11",
+       "opp": "Трактор",
+       "home": false,
+       "score": "3:4 Б",
+       "res": "П"
+      }
+     ],
+     "points": 48,
+     "games": 33,
+     "place": "1 на Востоке",
+     "gd": 32
+    },
+    "Трактор": {
+     "league": "KHL",
+     "last3": [
+      {
+       "date": "03.12",
+       "opp": "Автомобилист",
+       "home": false,
+       "score": "1:2",
+       "res": "П"
+      },
+      {
+       "date": "01.12",
+       "opp": "Лада",
+       "home": false,
+       "score": "4:0",
+       "res": "В"
+      },
+      {
+       "date": "28.11",
+       "opp": "Металлург",
+       "home": true,
+       "score": "4:3 Б",
+       "res": "В"
+      }
+     ],
+     "points": 38,
+     "games": 34,
+     "place": "4 на Востоке",
+     "gd": 2
+    }
+   },
+   "_z": "KKWpyXuUEi+QeQ7FuLCAGs6DImmSwj2OY8MkRSrGT524hAhwIZ5M/2n9swuoLBWnGluHjs/UqHCuZhDXoE2+bC3KSR13efZLpGkvbcCTDsG6yeK6ON4FjDplDbHtVN8I+48vfzRsfOfCiCxg4wzn+p1GuYAK9o90FuBfdypZOOLHIkXFoXMAAGT50u4HSKhN7+fYn6jLXEGgYjW9xGKIGRqXBYUL5knPTVxSsAnn2YpBcvoFKtbdLHsmSp7Cuy5uv8HDa1nt7XdpRgLVp12KlSvayqQkqVw0q0Ay890ci+XCj1OQd9ywViGSYyR+"
+  },
+  {
+   "h": "Автомобилист",
+   "a": "СКА",
+   "d": "2026-12-05 15:00",
+   "arena": {
+    "id": 783,
+    "capacity": 12499,
+    "phone": "",
+    "website": "",
+    "name": "«УГМК Арена»",
+    "address": "620063, Свердловская обл., г. Екатеринбург,  ул. Степан Разина, д. 15",
+    "city": "Екатеринбург",
+    "image": "https://img.khl.ru/arenas/237/1/999.jpg",
+    "geo": {
+     "lat": 56.825086,
+     "long": 60.609015
+    }
+   },
+   "x1x2": [
+    2.12,
+    3.68,
+    3.05
+   ],
+   "p3": [
+    0.475,
+    0.209,
+    0.317
+   ],
+   "form": {
+    "Автомобилист": {
+     "league": "KHL",
+     "last3": [
+      {
+       "date": "03.12",
+       "opp": "Трактор",
+       "home": true,
+       "score": "2:1",
+       "res": "В"
+      },
+      {
+       "date": "01.12",
+       "opp": "Барыс",
+       "home": true,
+       "score": "1:2",
+       "res": "П"
+      },
+      {
+       "date": "26.11",
+       "opp": "Трактор",
+       "home": false,
+       "score": "2:3 ОТ",
+       "res": "П"
+      }
+     ],
+     "points": 36,
+     "games": 32,
+     "place": "6 на Востоке",
+     "gd": 9
+    },
+    "СКА": {
+     "league": "KHL",
+     "last3": [
+      {
+       "date": "03.12",
+       "opp": "Металлург",
+       "home": false,
+       "score": "2:3",
+       "res": "П"
+      },
+      {
+       "date": "29.11",
+       "opp": "Салават Юлаев",
+       "home": true,
+       "score": "6:1",
+       "res": "В"
+      },
+      {
+       "date": "27.11",
+       "opp": "Барыс",
+       "home": true,
+       "score": "4:7",
+       "res": "П"
+      }
+     ],
+     "points": 32,
+     "games": 32,
+     "place": "9 на Западе",
+     "gd": 0
+    }
+   },
+   "_z": "0F8ljCgOi0M0YsFONFYZRNqsdYvc0zvmIXk4i7WBaX5otI7xuYp9yucwHmRrlOM+iCd7UfymxANmgzvCWWooSXF+hCzsVSvAurd6GSJdNpwd/Hoyd5bLTUj3BhhXevfciro0IJY+s8OD0h4gnQSJ9br4bd2As2BDHo0zZ2XT9/SBfxWpiwscBpC1X58ZslhesBlgAOAJzZirnKaIYK32IKmGN9kmg27KmY5z+Y1jA6FsZLfevWTIj+1lHnw7ac5VwdArMcOwFBCOj69qxlzDTTt0NW2Wgam+cMwMdLsRLTdYLgTCtmIqptU0IHUtDA=="
+  }
+ ],
+ "all": [
+  {
+   "d": "2026-12-05 14:30",
+   "h": "Металлург",
+   "a": "Трактор"
+  },
+  {
+   "d": "2026-12-05 15:00",
+   "h": "Автомобилист",
+   "a": "СКА"
+  }
+ ],
+ "yday": [
+  {
+   "d": "2026-12-04 15:30",
+   "h": "Сибирь",
+   "a": "Спартак",
+   "sc": "1:3"
+  },
+  {
+   "d": "2026-12-04 17:00",
+   "h": "Салават Юлаев",
+   "a": "Амур",
+   "sc": "3:2 Б"
+  },
+  {
+   "d": "2026-12-04 18:00",
+   "h": "Лада",
+   "a": "Сочи",
+   "sc": "1:3"
+  },
+  {
+   "d": "2026-12-04 19:00",
+   "h": "Нефтехимик",
+   "a": "ЦСКА",
+   "sc": "1:2 Б"
+  },
+  {
+   "d": "2026-12-04 19:00",
+   "h": "Локомотив",
+   "a": "Северсталь",
+   "sc": "3:5"
+  },
+  {
+   "d": "2026-12-04 19:30",
+   "h": "Торпедо",
+   "a": "Адмирал",
+   "sc": "2:1"
+  },
+  {
+   "d": "2026-12-04 19:30",
+   "h": "Динамо Минск",
+   "a": "Динамо Москва",
+   "sc": "0:3"
+  }
+ ]
+}
