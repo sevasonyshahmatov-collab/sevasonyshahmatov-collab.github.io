@@ -5,7 +5,7 @@
 <!--jv-pl--><link rel="preload" as="script" href="/assets/efir/efir-loader.js"><link rel="preload" as="script" href="/assets/palettes.js"><link rel="preload" as="script" href="/assets/nav.js"><link rel="preload" as="script" href="/assets/footer.js"><!--/jv-pl--><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><script>/*тема: «Ночная арена» по умолчанию; ?bg=0 — старая*/(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("bg");if(q!==null)sessionStorage.setItem("jv-bg",/^[abcn]$/.test(q)?q:"0");var b=sessionStorage.getItem("jv-bg");if(b===null)b="n";if(b&&b!=="0")d.dataset.bg=b}catch(e){d.dataset.bg="n"}})()</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Политика конфиденциальности JarvisBet Shorts | JarvisBet</title>
+<title>Политика конфиденциальности JARVIS Shorts | JarvisBet</title>
 
 <link rel="stylesheet" href="/assets/v3a.css">
 <link rel="stylesheet" href="/assets/nav.css">
@@ -18,7 +18,7 @@
 <script src="/assets/efir/efir-loader.js"></script>
 <script src="/assets/palettes.js"></script>
 <!--seo:begin-->
-<meta name="description" content="Политика конфиденциальности приложения JarvisBet Shorts: доступ только к загрузке видео в собственный YouTube-канал, что хранится и как отозвать доступ. Privacy Policy in English.">
+<meta name="description" content="Политика конфиденциальности приложения JARVIS Shorts: доступ только к загрузке видео в собственный YouTube-канал, что хранится и как отозвать доступ. Privacy Policy in English.">
 <link rel="canonical" href="https://jarvisbet.ru/shorts/privacy.html">
 <!--seo:end-->
 
@@ -64,13 +64,14 @@
 <p>Приложением пользуется только владелец YouTube-канала проекта JarvisBet. Регистрации и входа для других людей нет. Зрители канала с приложением не взаимодействуют, и их данные приложение не получает.</p>
 <h2 id="p4">4. Какие данные приложение получает и хранит</h2>
 <ul>
-<li><b>Разрешение одно</b>: <span class="sh-scope">youtube.upload</span> — загружать видео в канал того, кто дал доступ.</li>
-<li><b>Токены доступа Google</b> (access token и refresh token) владельца канала. Нужны, чтобы загружать ролики без повторного входа. Хранятся на сервере проекта в закрытом файле, доступном только программе загрузки.</li>
+<li><b>Разрешения</b>: <span class="sh-scope">youtube.upload</span> — загружать видео и обложки в канал того, кто дал доступ; <span class="sh-scope">yt-analytics.readonly</span> — читать обобщённую статистику этого же канала.</li>
+<li><b>Токены доступа Google</b> (access token и refresh token) владельца канала. Нужны, чтобы загружать ролики без повторного входа. Хранятся на сервере проекта в закрытом файле настроек, доступном только администратору сервера.</li>
 <li><b>Ответ YouTube на загрузку</b>: номер ролика (video ID), время и результат загрузки. Ведётся в журнале, чтобы не загрузить ролик дважды и найти ошибки. Хранится не дольше 30 дней.</li>
+<li><b>Недельный отчёт по каналу</b> (YouTube Analytics API, раз в неделю): просмотры, время просмотра, подписки и отписки за неделю по каналу и по роликам, в обобщённом виде. Отчёт получает только владелец канала. Хранится не дольше 30 дней; разрешение на чтение статистики подтверждается не реже раза в 30 дней.</li>
 </ul>
-<p>Приложение <b>не получает и не хранит</b>: имя, почту или телефон, список подписчиков, комментарии, статистику канала, историю просмотров, данные зрителей. Сами ролики создаёт проект из своих материалов, это не данные пользователей.</p>
+<p>Приложение <b>не получает и не хранит</b>: имя, почту или телефон, список подписчиков, комментарии, историю просмотров, данные отдельных зрителей. Сами ролики создаёт проект из своих материалов, это не данные пользователей.</p>
 <h2 id="p5">5. Как используются данные</h2>
-<p>Только для одной цели: загрузить подготовленный ролик в YouTube-канал владельца. Данные не продаются, не передаются третьим лицам, не используются для рекламы и для обучения моделей. Приложение не показывает рекламу и не размещает сторонний контент.</p>
+<p>Только для двух целей: загрузить подготовленный ролик в YouTube-канал владельца и показать владельцу недельную статистику его канала. Данные не продаются, не передаются третьим лицам, не используются для рекламы и для обучения моделей. Приложение не показывает рекламу и не размещает сторонний контент.</p>
 <h2 id="p6">6. Кому передаются</h2>
 <ul>
 <li>Google / YouTube — сами ролики и их описания при загрузке;</li>
@@ -94,8 +95,8 @@
 <ul>
 <li><b>YouTube API Services.</b> The app uses YouTube API Services. By using it you agree to the <a href="https://www.youtube.com/t/terms" rel="noopener" target="_blank">YouTube Terms of Service</a>. Google's processing of data is described in the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>.</li>
 <li><b>Users.</b> The only user is the owner of the JarvisBet YouTube channel. There is no sign-up for other people.</li>
-<li><b>Data accessed.</b> A single OAuth scope, <span class="sh-scope">youtube.upload</span>. The app stores the owner's OAuth access and refresh tokens on the project server and a log of uploads (video ID, time, status) for up to 30 days. It does not access subscribers, comments, analytics, watch history or any viewer data.</li>
-<li><b>Use and sharing.</b> Data is used only to upload the project's own videos to the owner's channel. It is not sold, not shared with third parties (except Google/YouTube as part of the upload and the server hosting provider), not used for advertising. The app serves no ads and no third-party content and sets no cookies on user devices.</li>
+<li><b>Data accessed.</b> Two OAuth scopes: <span class="sh-scope">youtube.upload</span> (upload videos and thumbnails) and <span class="sh-scope">yt-analytics.readonly</span> (weekly aggregate statistics of the owner's own channel). The app stores the owner's OAuth tokens on the project server, a log of uploads (video ID, time, status) and weekly channel reports, each for up to 30 days. It does not access comments, subscriber lists, watch history or data of individual viewers.</li>
+<li><b>Use and sharing.</b> Data is used only to upload the project's own videos to the owner's channel and to give the owner a weekly report on their own channel. It is not sold, not shared with third parties (except Google/YouTube as part of the upload and the server hosting provider), not used for advertising. The app serves no ads and no third-party content and sets no cookies on user devices.</li>
 <li><b>Revoking access and deletion.</b> Access can be revoked at any time at <a href="https://security.google.com/settings/security/permissions" rel="noopener" target="_blank">security.google.com/settings/security/permissions</a>. After revocation, stored tokens and logs are deleted within 30 days; on request by e-mail they are deleted within 7 days.</li>
 <li>The app's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener" target="_blank">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
 </ul>

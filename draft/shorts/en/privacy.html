@@ -64,13 +64,14 @@
 <p>The app is used only by the owner of the JarvisBet YouTube channel. There is no sign-up or login for anyone else. Viewers of the channel do not interact with the app, and the app does not receive their data.</p>
 <h2 id="p4">4. What data the app accesses and stores</h2>
 <ul>
-<li><b>One permission</b>: <span class="sh-scope">youtube.upload</span> — upload videos to the channel of the person who granted access.</li>
-<li><b>Google OAuth tokens</b> (access token and refresh token) of the channel owner. They let the app upload videos without signing in again. They are stored on the project server in a private file that only the upload program can read.</li>
+<li><b>Permissions</b>: <span class="sh-scope">youtube.upload</span> — upload videos and thumbnails to the channel of the person who granted access; <span class="sh-scope">yt-analytics.readonly</span> — read aggregate statistics of that same channel.</li>
+<li><b>Google OAuth tokens</b> (access token and refresh token) of the channel owner. They let the app upload videos without signing in again. They are stored on the project server in a private configuration file that only the server administrator can read.</li>
 <li><b>YouTube's response to an upload</b>: the video ID, the time and the result of the upload. Kept in a log to avoid duplicate uploads and to find errors. Stored for no more than 30 days.</li>
+<li><b>Weekly channel report</b> (YouTube Analytics API, once a week): views, watch time, subscribers gained and lost for the week, per channel and per video, in aggregate form. Only the channel owner receives the report. Stored for no more than 30 days; authorization to read statistics is reconfirmed at least every 30 days.</li>
 </ul>
-<p>The app <b>does not access or store</b>: names, e-mail addresses or phone numbers, subscriber lists, comments, channel analytics, watch history, or any viewer data. The videos themselves are made by the project from its own materials and are not user data.</p>
+<p>The app <b>does not access or store</b>: names, e-mail addresses or phone numbers, subscriber lists, comments, watch history, or data of individual viewers. The videos themselves are made by the project from its own materials and are not user data.</p>
 <h2 id="p5">5. How the data is used</h2>
-<p>For one purpose only: to upload a prepared video to the owner's YouTube channel. The data is not sold, not shared with third parties, not used for advertising and not used to train models. The app shows no ads and serves no third-party content.</p>
+<p>For two purposes only: to upload a prepared video to the owner's YouTube channel and to give the owner a weekly report on their own channel. The data is not sold, not shared with third parties, not used for advertising and not used to train models. The app shows no ads and serves no third-party content.</p>
 <h2 id="p6">6. Who receives the data</h2>
 <ul>
 <li>Google / YouTube — the videos and their descriptions, at upload time;</li>
