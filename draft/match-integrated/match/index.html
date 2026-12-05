@@ -152,8 +152,33 @@ tbody tr:last-child>*{border-bottom:0}
 .breadcrumbs{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;color:#625e54;font-size:13px}
 .breadcrumbs a:hover{text-decoration:underline}
 .breadcrumbs span{color:#7b5719}
+
+.variant-picker{position:static;overflow:visible;display:flex;flex-wrap:wrap;gap:6px;background:transparent;border:0;padding:0;box-shadow:none}
+.variant-picker a{padding:6px 9px;border:1px solid #dbd3c1;border-radius:20px;font-size:12px;line-height:1.2}
+.variant-picker a[aria-current="page"]{background:#201a11;color:#f3d98f;border-color:#201a11}
+:host([data-view="light"]) .hero{margin-top:14px;padding-block:20px 26px;background:#fff;color:#151515;border:1px solid #e4dcc9}
+:host([data-view="light"]) .league{color:#76551b}
+:host([data-view="light"]) .versus{margin-top:16px;align-items:center}
+:host([data-view="light"]) .versus h1,:host([data-view="light"]) .versus h2{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(19px,3vw,40px)}
+:host([data-view="light"]) .versus img{width:clamp(37px,5vw,68px);filter:none}
+:host([data-view="light"]) .time span{color:#625e54}
+:host([data-view="light"]) .model{background:#fff;color:#161616;border:1px solid #e4dcc9;border-top:none}
+:host([data-view="light"]) .model .heading p,:host([data-view="light"]) .kpis span{color:#625e54}
+:host([data-view="light"]) .kpis{border-color:#e4dcc9}
+:host([data-view="light"]) .kpis b{color:#79571a}
+:host([data-view="analysis"]) .hero{margin-top:14px;padding-block:20px 26px;background:linear-gradient(110deg,#161412,#292219 60%,#161412);border:1px solid #514227}
+:host([data-view="analysis"]) .versus{margin-top:16px}
+:host([data-view="analysis"]) .versus img{width:clamp(48px,6.5vw,90px)}
+:host([data-view="analysis"]) .model{background:#151412}
+:host([data-view="analysis"]) .kpis{border:0;gap:6px}
+:host([data-view="analysis"]) .kpis div{padding:9px 10px;background:#24201a;border-top:2px solid #9a7639;border-radius:6px}
+:host([data-view="analysis"]) .panel h3{border-left:3px solid #d9b25f;padding-left:9px}
+@media(max-width:700px){
+ .breadcrumbs{flex-wrap:wrap}
+ :host([data-view="light"]) .versus h1,:host([data-view="light"]) .versus h2{display:grid;gap:6px}
+}
 </style>
-<div class="wrap"><div class="breadcrumbs"><a href="/draft/match-integrated/football/">← Футбол · матчи РПЛ</a><span>Черновик</span></div>
+<div class="wrap"><div class="breadcrumbs"><a href="/draft/match-integrated/football/">← Футбол · матчи РПЛ</a><nav class="variant-picker" aria-label="Варианты оформления"><a href="/draft/match-integrated/match/?view=stadium">Стадион</a><a href="/draft/match-integrated/match/?view=light">Светлый</a><a href="/draft/match-integrated/match/?view=analysis">Графит и золото</a></nav></div>
 <section class="hero" aria-label="Ахмат — Локомотив"><p class="league">РПЛ <span>·</span> Сезон 2026/27</p><div class="versus"><h1><img src="/assets/fc/s/akhmat_grozny.webp" alt="">Ахмат</h1><div class="time"><b>19:45</b><span>5 декабря · МСК</span></div><h2><img src="/assets/fc/s/lokomotiv_moscow.webp" alt="">Локомотив</h2></div></section>
 <nav aria-label="Разделы матча"><a href="#model">Расчёт модели</a><a href="#numbers">Статистика</a><a href="#form">Форма</a><a href="#h2h">Личные встречи</a></nav>
 <section id="model" class="model"><div class="heading"><h2>Расчёт модели</h2><p>Предматчевые оценки JarvisBet</p></div><div class="kpis"><div><span>П1</span><b>36%</b></div><div><span>Ничья</span><b>27%</b></div><div><span>П2</span><b>36%</b></div><div><span>Тотал больше 2,5</span><b>46%</b></div><div><span>Обе забьют</span><b>51%</b></div><div><span>Ожидаемые голы</span><b>1,25 : 1,25</b></div></div></section>
@@ -164,23 +189,23 @@ tbody tr:last-child>*{border-bottom:0}
 </div>
 </template></div>
 </main>
-
-<footer><div class="wrap"><p id="foot">© JARVIS, @jarvibet</p></div></footer>
-
-<script src="../../assets/nav.js"></script>
-<script src="/skin/footer5.js?v=202611290917"></script>
-<script src="../../assets/live.js" defer></script>
-<script defer src="/skin/skin5.js?v=202611290917"></script>
 <script>
 (() => {
-  const shadow = document.querySelector('#integrated-match').shadowRoot;
+  const host = document.querySelector('#integrated-match');
+  const shadow = host.shadowRoot;
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('view');
+  host.dataset.view = ['light','analysis'].includes(requested) ? requested : 'stadium';
+  shadow.querySelectorAll('.variant-picker a').forEach(link => {
+    if (new URL(link.href).searchParams.get('view') === host.dataset.view) link.setAttribute('aria-current','page');
+  });
   const jump = hash => shadow.getElementById(hash.slice(1))?.scrollIntoView();
-  shadow.querySelector('nav').addEventListener('click', event => {
+  shadow.querySelector('nav:not(.variant-picker)').addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
     event.preventDefault();
     const hash = link.getAttribute('href');
-    history.pushState(null, '', location.pathname + hash);
+    history.pushState(null, '', location.pathname + location.search + hash);
     jump(hash);
   });
   window.addEventListener('popstate', () => jump(location.hash));
@@ -188,5 +213,13 @@ tbody tr:last-child>*{border-bottom:0}
   document.querySelectorAll('header a[href="/football/"]').forEach(link => link.href='/draft/match-integrated/football/');
 })();
 </script>
+
+<footer><div class="wrap"><p id="foot">© JARVIS, @jarvibet</p></div></footer>
+
+<script src="../../assets/nav.js"></script>
+<script src="/skin/footer5.js?v=202611290917"></script><script>document.querySelectorAll('script[type="speculationrules"]').forEach(node => node.remove());</script>
+<script src="../../assets/live.js" defer></script>
+<script defer src="/skin/skin5.js?v=202611290917"></script>
+
 </body>
 </html>
