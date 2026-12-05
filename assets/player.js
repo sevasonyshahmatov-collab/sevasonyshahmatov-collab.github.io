@@ -41,7 +41,7 @@ fetch((window.JVD||(u=>u))(`data/pp/${LG}/${ID}.json`)).then(r=>{if(!r.ok)throw 
  /* имена НХЛ и КХЛ — латиницей «Имя [И.] Фамилия» (09.11): крупно фамилия */
  const parts=P.n.split(/\s+/),k=parts.length>2&&/\.$/.test(parts[1])?2:1,big=parts.slice(k).join(' ')||P.n,small=parts.length>1?parts.slice(0,k).join(' '):'';
  const ini=parts.map(w=>w[0]).slice(0,2).join('').toUpperCase();
- document.title=`${P.n} — профиль хоккеиста · Jarvis Bet`;
+ document.title=`${P.n} — профиль хоккеиста · JarvisBet`;
  const mkList=MK.filter(m=>!m.nhl||nhl);
  /* «n из N»: КХЛ-приложение не отдаёт, кто играл в матче, — лог содержит все матчи клуба, N в сезоне берём по играм игрока */
  const hit=(arr,m,season)=>{const k=arr.filter(m.f).length;return[k,(season&&!nhl)?Math.max(gp,k):arr.length]};

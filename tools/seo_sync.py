@@ -146,7 +146,7 @@ def process(rel, t, index_open):
     head_end = t.lower().find('</head>')
     head = t[:head_end]
 
-    # 0б. бренд «Jarvis Bet» в заголовке, метатегах и JSON-LD (бот пишет «JARVIS») + значок 120 px для Яндекса
+    # 0б. бренд «JarvisBet» в заголовке, метатегах и JSON-LD (бот пишет «JARVIS») + значок 120 px для Яндекса
     brand = CFG.get('brand')
     if brand and not service:
         def rb(x):
