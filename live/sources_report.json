@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04 21:14 UTC",
+ "at": "2026-12-05 03:48 UTC",
  "origin": "https://raw.githack.com",
  "items": [
   {
@@ -7,11 +7,11 @@
    "name": "ESPN scoreboard",
    "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard",
    "code": 200,
-   "ms": 56,
-   "bytes": 85963,
+   "ms": 53,
+   "bytes": 100270,
    "acao": "*",
    "vary": "Accept-Encoding",
-   "cache": "max-age=2",
+   "cache": "max-age=3",
    "ctype": "application/json;charset=UTF-8",
    "preflight": {
     "code": 403,
@@ -31,13 +31,13 @@
        "SJ"
       ],
       "score": [
-       "0",
-       "0"
+       "2",
+       "3"
       ],
-      "period": 0,
+      "period": 3,
       "clock": "0:00",
-      "state": "pre",
-      "detail": "12/4 - 7:00 PM EST"
+      "state": "post",
+      "detail": "Final"
      },
      {
       "id": "401892856",
@@ -47,13 +47,13 @@
        "CHI"
       ],
       "score": [
-       "0",
+       "3",
        "0"
       ],
-      "period": 0,
+      "period": 3,
       "clock": "0:00",
-      "state": "pre",
-      "detail": "12/4 - 8:00 PM EST"
+      "state": "post",
+      "detail": "Final"
      },
      {
       "id": "401892857",
@@ -63,13 +63,13 @@
        "BUF"
       ],
       "score": [
-       "0",
-       "0"
+       "3",
+       "4"
       ],
-      "period": 0,
+      "period": 2,
       "clock": "0:00",
-      "state": "pre",
-      "detail": "12/4 - 9:00 PM EST"
+      "state": "in",
+      "detail": "End of 2nd"
      }
     ]
    }
@@ -80,10 +80,10 @@
    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
    "code": 200,
    "ms": 40,
-   "bytes": 90214,
+   "bytes": 90213,
    "acao": "*",
    "vary": "Accept-Encoding",
-   "cache": "max-age=6",
+   "cache": "max-age=9",
    "ctype": "application/json;charset=UTF-8",
    "preflight": {
     "code": 403,
@@ -151,11 +151,11 @@
    "name": "ESPN scoreboard",
    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
    "code": 200,
-   "ms": 46,
-   "bytes": 16768,
+   "ms": 55,
+   "bytes": 16432,
    "acao": "*",
    "vary": "Accept-Encoding",
-   "cache": "max-age=6",
+   "cache": "max-age=5",
    "ctype": "application/json;charset=UTF-8",
    "preflight": {
     "code": 403,
@@ -175,13 +175,13 @@
        "ESP"
       ],
       "score": [
-       "1",
-       "1"
+       "2",
+       "2"
       ],
       "period": 2,
-      "clock": "50'",
-      "state": "in",
-      "detail": "50'"
+      "clock": "90'+12'",
+      "state": "post",
+      "detail": "FT"
      }
     ]
    }
@@ -191,11 +191,11 @@
    "name": "ESPN scoreboard",
    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
    "code": 200,
-   "ms": 64,
-   "bytes": 17207,
+   "ms": 36,
+   "bytes": 13620,
    "acao": "*",
    "vary": "Accept-Encoding",
-   "cache": "max-age=6",
+   "cache": "max-age=4",
    "ctype": "application/json;charset=UTF-8",
    "preflight": {
     "code": 403,
@@ -219,9 +219,9 @@
        "0"
       ],
       "period": 2,
-      "clock": "72'",
-      "state": "in",
-      "detail": "72'"
+      "clock": "90'+5'",
+      "state": "post",
+      "detail": "FT"
      }
     ]
    }
@@ -231,11 +231,11 @@
    "name": "ESPN scoreboard",
    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
    "code": 200,
-   "ms": 39,
-   "bytes": 15744,
+   "ms": 42,
+   "bytes": 11742,
    "acao": "*",
    "vary": "Accept-Encoding",
-   "cache": "max-age=1",
+   "cache": "max-age=4",
    "ctype": "application/json;charset=UTF-8",
    "preflight": {
     "code": 403,
@@ -259,9 +259,9 @@
        "0"
       ],
       "period": 2,
-      "clock": "85'",
-      "state": "in",
-      "detail": "85'"
+      "clock": "90'+5'",
+      "state": "post",
+      "detail": "FT"
      }
     ]
    }
@@ -271,11 +271,11 @@
    "name": "ESPN scoreboard",
    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
    "code": 200,
-   "ms": 70,
-   "bytes": 17530,
+   "ms": 50,
+   "bytes": 13796,
    "acao": "*",
    "vary": "Accept-Encoding",
-   "cache": "max-age=7",
+   "cache": "max-age=2",
    "ctype": "application/json;charset=UTF-8",
    "preflight": {
     "code": 403,
@@ -299,9 +299,9 @@
        "2"
       ],
       "period": 2,
-      "clock": "71'",
-      "state": "in",
-      "detail": "71'"
+      "clock": "90'+5'",
+      "state": "post",
+      "detail": "FT"
      }
     ]
    }
@@ -311,11 +311,11 @@
    "name": "ESPN scoreboard",
    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/rus.1/scoreboard",
    "code": 200,
-   "ms": 49,
-   "bytes": 14602,
+   "ms": 123,
+   "bytes": 14603,
    "acao": "*",
    "vary": "Accept-Encoding",
-   "cache": "max-age=3",
+   "cache": "max-age=7",
    "ctype": "application/json;charset=UTF-8",
    "preflight": {
     "code": 403,
@@ -351,11 +351,11 @@
    "name": "ESPN scoreboard",
    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard",
    "code": 200,
-   "ms": 47,
+   "ms": 125,
    "bytes": 112780,
    "acao": "*",
    "vary": "Accept-Encoding",
-   "cache": "max-age=8",
+   "cache": "max-age=9",
    "ctype": "application/json;charset=UTF-8",
    "preflight": {
     "code": 403,
@@ -423,11 +423,11 @@
    "name": "ESPN scoreboard",
    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard",
    "code": 200,
-   "ms": 52,
+   "ms": 38,
    "bytes": 220869,
    "acao": "*",
    "vary": "Accept-Encoding",
-   "cache": "max-age=4",
+   "cache": "max-age=1",
    "ctype": "application/json;charset=UTF-8",
    "preflight": {
     "code": 403,
@@ -495,11 +495,11 @@
    "name": "api-web score/now",
    "url": "https://api-web.nhle.com/v1/score/now",
    "code": 200,
-   "ms": 352,
-   "bytes": 16251,
+   "ms": 313,
+   "bytes": 25751,
    "acao": null,
    "vary": "Accept-Encoding",
-   "cache": "no-transform, max-age=17, s-maxage=17",
+   "cache": "no-transform, max-age=13, s-maxage=13",
    "ctype": "application/json",
    "preflight": {
     "code": 200,
@@ -514,41 +514,56 @@
      {
       "id": 2026020460,
       "start": "2026-12-05T00:00:00Z",
-      "state": "FUT",
+      "state": "OFF",
       "home": "NYI",
       "away": "SJS",
       "score": [
-       null,
-       null
+       2,
+       3
       ],
-      "period": null,
-      "clock": null
+      "period": 3,
+      "clock": {
+       "timeRemaining": "00:00",
+       "secondsRemaining": 0,
+       "running": false,
+       "inIntermission": false
+      }
      },
      {
       "id": 2026020461,
       "start": "2026-12-05T01:00:00Z",
-      "state": "FUT",
+      "state": "FINAL",
       "home": "STL",
       "away": "CHI",
       "score": [
-       null,
-       null
+       3,
+       0
       ],
-      "period": null,
-      "clock": null
+      "period": 3,
+      "clock": {
+       "timeRemaining": "00:00",
+       "secondsRemaining": 0,
+       "running": false,
+       "inIntermission": false
+      }
      },
      {
       "id": 2026020462,
       "start": "2026-12-05T02:00:00Z",
-      "state": "FUT",
+      "state": "LIVE",
       "home": "VAN",
       "away": "BUF",
       "score": [
-       null,
-       null
+       3,
+       4
       ],
-      "period": null,
-      "clock": null
+      "period": 2,
+      "clock": {
+       "timeRemaining": "13:19",
+       "secondsRemaining": 799,
+       "running": false,
+       "inIntermission": true
+      }
      }
     ]
    }
@@ -558,11 +573,11 @@
    "name": "api-web gamecenter landing",
    "url": "https://api-web.nhle.com/v1/gamecenter/2026020460/landing",
    "code": 200,
-   "ms": 477,
-   "bytes": 22489,
+   "ms": 242,
+   "bytes": 12083,
    "acao": null,
    "vary": "Accept-Encoding",
-   "cache": "no-transform, max-age=17, s-maxage=17",
+   "cache": "no-transform, max-age=13, s-maxage=13",
    "ctype": "application/json",
    "preflight": {
     "code": 200,
@@ -573,11 +588,16 @@
    "cors_simple_get": false,
    "fields": {
     "id": 2026020460,
-    "state": "FUT",
-    "period": null,
-    "clock": null,
-    "home": null,
-    "away": null
+    "state": "OFF",
+    "period": 3,
+    "clock": {
+     "timeRemaining": "00:00",
+     "secondsRemaining": 0,
+     "running": false,
+     "inIntermission": false
+    },
+    "home": 2,
+    "away": 3
    }
   },
   {
@@ -585,11 +605,11 @@
    "name": "api-web schedule/now",
    "url": "https://api-web.nhle.com/v1/schedule/now",
    "code": 200,
-   "ms": 354,
-   "bytes": 99123,
+   "ms": 315,
+   "bytes": 96416,
    "acao": null,
    "vary": "Accept-Encoding",
-   "cache": "no-transform, max-age=6, s-maxage=6",
+   "cache": "no-transform, max-age=12, s-maxage=12",
    "ctype": "application/json",
    "preflight": {
     "code": 200,
@@ -616,7 +636,7 @@
    "name": "api.nhle.com stats team summary",
    "url": "https://api.nhle.com/stats/rest/en/team/summary?limit=2&cayenneExp=seasonId=20262027%20and%20gameTypeId=2",
    "code": 200,
-   "ms": 527,
+   "ms": 137,
    "bytes": 1070,
    "acao": null,
    "vary": "Accept-Encoding, Origin",
@@ -641,7 +661,7 @@
    "name": "khl.api.webcaster.pro data.json",
    "url": "https://khl.api.webcaster.pro/api/khl_mobile/data.json",
    "code": 403,
-   "ms": 354,
+   "ms": 277,
    "bytes": 1,
    "acao": null,
    "vary": "Accept-Encoding",
@@ -661,9 +681,9 @@
   {
    "league": "КХЛ",
    "name": "khl.api.webcaster.pro events_v2",
-   "url": "https://khl.api.webcaster.pro/api/khl_mobile/events_v2.json?order_direction=asc&page=1&q%5Bstart_at_gt_time_from_unixtime%5D=1796332460&q%5Bstart_at_lt_time_from_unixtime%5D=1796591660&stage_id=None",
+   "url": "https://khl.api.webcaster.pro/api/khl_mobile/events_v2.json?order_direction=asc&page=1&q%5Bstart_at_gt_time_from_unixtime%5D=1796356124&q%5Bstart_at_lt_time_from_unixtime%5D=1796615324&stage_id=None",
    "code": 200,
-   "ms": 430,
+   "ms": 195,
    "bytes": 170,
    "acao": "https://raw.githack.com",
    "vary": "Accept-Encoding, Accept-Encoding",
@@ -686,7 +706,7 @@
    "name": "khl.ru (сайт)",
    "url": "https://www.khl.ru/calendar/",
    "code": 200,
-   "ms": 326,
+   "ms": 322,
    "bytes": 101987,
    "acao": null,
    "vary": "Accept-Encoding",
@@ -707,14 +727,14 @@
    "variant": "UA Mozilla/5.0 без Origin",
    "code": 200,
    "acao": "*",
-   "bytes": 29950,
+   "bytes": 29951,
    "head": "{\"safe_live_shift\":0,\"stages_v2\":[{\"id\":407,\"khl_id\":1436,\"title\":\"Регулярный чемпионат\",\"type\":\"regular\",\"season\":\"2026"
   },
   {
    "variant": "UA Chrome без Origin",
    "code": 200,
    "acao": "*",
-   "bytes": 29950,
+   "bytes": 29951,
    "head": "{\"safe_live_shift\":0,\"stages_v2\":[{\"id\":407,\"khl_id\":1436,\"title\":\"Регулярный чемпионат\",\"type\":\"regular\",\"season\":\"2026"
   },
   {
@@ -745,7 +765,7 @@
    "origin": false,
    "code": 200,
    "acao": "*",
-   "ms": 434,
+   "ms": 425,
    "n": 16
   },
   {
@@ -753,7 +773,7 @@
    "origin": true,
    "code": 200,
    "acao": "https://raw.githack.com",
-   "ms": 266,
+   "ms": 263,
    "n": 16
   },
   {
@@ -761,7 +781,7 @@
    "origin": false,
    "code": 200,
    "acao": "*",
-   "ms": 365,
+   "ms": 297,
    "keys": [
     "announce",
     "arena",
@@ -837,7 +857,7 @@
    "origin": true,
    "code": 403,
    "acao": null,
-   "ms": 190,
+   "ms": 206,
    "keys": null,
    "state": null,
    "score": null
