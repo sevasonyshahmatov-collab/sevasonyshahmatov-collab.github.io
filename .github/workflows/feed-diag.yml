@@ -12,7 +12,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: claude/project-thread-qawa7e
-          sparse-checkout: .github
       - name: Снять ленту (8 страниц)
         run: |
           mkdir feed; before=""
