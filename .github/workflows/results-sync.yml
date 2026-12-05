@@ -8,9 +8,10 @@ on:
     # счета матчей бот кладёт в эти файлы — после их обновления досчитываем экспрессы
     # (расписание cron на GitHub не срабатывало, поэтому опираемся на коммиты бота)
     # app/data.json бот обновляет несколько раз в день — заодно подхватываем новые посты канала
-    paths: [stats/published.json, football/data/football.json, 'data/khl-*.json', 'data/nhl-*.json', app/data.json, data/today.js, .github/workflows/results-sync.yml, tools/forecasts_sync.py]
+    paths: [stats/published.json, football/data/football.json, 'data/khl-*.json', 'data/nhl-*.json', app/data.json, data/today.js, .github/workflows/results-sync.yml, tools/forecasts_sync.py, tools/results_sync.py, tools/express_sync.py]
   schedule:
-    - cron: '*/30 * * * *'   # новые прогнозы из канала — раз в полчаса
+    # не в :00 и :30 — в эти минуты GitHub чаще всего пропускает запуски по расписанию
+    - cron: '13,43 * * * *'   # новые прогнозы из канала — раз в полчаса
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,9 +27,11 @@ jobs:
           ref: main
       - name: Перенести итоги
         run: python3 tools/results_sync.py
-      - name: Прогнозы из канала (ординары, «Двойник», экспрессы)
+      - name: Прогнозы из канала (ординары, «Двойник», экспрессы, LIVE)
         run: |
           python3 tools/forecasts_sync.py || echo "прогнозы — ошибка, итоги не трогаем"
+      - name: Новые прогнозы — сразу в итоги со статусом «Ждём итог»
+        run: python3 tools/results_sync.py
       - name: Закоммитить
         run: |
           git diff --quiet -- data/ && { echo "без изменений"; exit 0; }

@@ -229,7 +229,7 @@
         var tm = el('p', 'st-tm');
         if (x.he) tm.append(crest(x.he)); tm.append(el('span', '', x.h));
         tm.append(el('i', '', '—')); if (x.ae) tm.append(crest(x.ae)); tm.append(el('span', '', x.a));
-        mid.append(tm, el('p', 'st-bet', x.bet));
+        mid.append(tm, el('p', 'st-bet', x.bet + (x.live ? ' · LIVE' : '')));   /* 05.12: ставка по ходу матча */
       }
       var k = el('p', 'st-k'); k.append(el('small', '', 'кэф'), el('b', '', x.kef ? dec(x.kef, 2) : '—'));
       var sc = el('p', 'st-sc', x.sc || (x.kind === 'express' ? '' : '—'));

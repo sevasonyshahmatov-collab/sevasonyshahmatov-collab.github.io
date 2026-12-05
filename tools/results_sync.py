@@ -56,7 +56,7 @@ def summary(picks, old, settled=0):
                            **block([p for p in done if p['d'][:7] == m])))
     return {'total': block(done), 'months': months, 'cal': old.get('cal'),
             'last_day': max(p['d'][:10] for p in done),
-            'pending': max(0, (old.get('pending') or 0) - settled)}
+            'pending': sum(1 for p in picks if p.get('r') not in ('w', 'l', 'p'))}
 
 
 def day(p):
@@ -78,15 +78,25 @@ def main():
     since = max(day(p) for p in picks if p.get('r'))  # не трогаем старую историю
     since = (datetime.date.fromisoformat(since) - datetime.timedelta(days=3)).isoformat()
     add, settle = [], []
+    # прогнозы канала, по которым ещё нет итога, тоже выкладываем сразу — со статусом «Ждём итог» (r = null)
+    try:
+        fc = json.load(open(P('data', 'forecasts.json'), encoding='utf-8')).get('items') or []
+    except Exception:
+        fc = []
+    known = {(q['h'], q['a'], q['d'][:10]) for q in pub}
+    for x in fc:
+        if x.get('kind') == 'single' and x.get('lg') in ('khl', 'nhl') and (x['h'], x['a'], x['d'][:10]) not in known:
+            pub.append({'lg': x['lg'], 'h': x['h'], 'a': x['a'], 'd': x['d'], 'bet': x['bet'], 'kef': x.get('kef'),
+                        'id': x['id'], 'he': x.get('he', ''), 'ae': x.get('ae', ''), 'live': x.get('live')})
     for q in pub:
         r = RMAP.get(q.get('r'))
-        if not r or q['d'][:10] < since:
+        if q['d'][:10] < since:
             continue
         pid = str(q.get('id') or '')
         old = next((p for p in picks if (pid and str(p.get('id')) == pid) or
                     (p.get('h'), p.get('a'), day(p)) == (q['h'], q['a'], q['d'][:10])), None)
         if old is not None:
-            if not old.get('r'):  # был без итога — рассчитываем
+            if not old.get('r') and r:  # был без итога — рассчитываем
                 old.update(r=r, sc=q.get('sc', ''), u=units(r, old.get('kef'))); settle.append(old)
             continue
         if (pid and pid in ids) or (q['h'], q['a'], q['d'][:10]) in keys:
@@ -96,17 +106,20 @@ def main():
                     'sport': 'hockey' if q['lg'] in ('khl', 'nhl') else 'football', 'lg': q['lg'],
                     'kind': 'single', 'src': None, 'd': q['d'], 'posted': q['d'][:10] + ' 00:00',
                     'h': q['h'], 'a': q['a'], 'bet': q['bet'], 'kef': q.get('kef'), 'pm': None,
-                    'r': r, 'sc': q.get('sc', ''), 'u': units(r, q.get('kef')), 'rid': None,
-                    'he': em.get(q['h'], ''), 'ae': em.get(q['a'], ''), 'site': 1})
+                    'r': r, 'sc': q.get('sc', '') if r else '', 'u': units(r, q.get('kef')) if r else None,
+                    'rid': None, 'he': em.get(q['h'], '') or q.get('he', ''), 'ae': em.get(q['a'], '') or q.get('ae', ''),
+                    'site': 1})
+        if q.get('live'): add[-1]['live'] = 1
     for p in add + settle:
         print(('+ ' if p in add else '= ') + '%s %s — %s: %s %s → %s %s' % (
-            p['d'], p['h'], p['a'], p['bet'], p['kef'], p['r'], p['sc']))
+            p['d'], p['h'], p['a'], p['bet'], p['kef'], p['r'] or 'ждём итог', p['sc']))
     picks.extend(add)
     try:
         exn = express_sync.sync(picks)
     except Exception as e:   # экспрессы не должны ломать догрузку ординаров
         print('экспрессы: ошибка', e); exn = 0
-    if not add and not settle and not exn:
+    old_pending = res['sum'].get('pending')
+    if not add and not settle and not exn and old_pending == sum(1 for p in picks if not p.get('r')):
         print('нечего добавлять'); return
     if check:
         return
