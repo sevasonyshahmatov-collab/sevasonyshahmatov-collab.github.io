@@ -93,6 +93,8 @@ def main():
         if q['d'][:10] < since:
             continue
         pid = str(q.get('id') or '')
+        if pid in express_sync.EXCLUDE_IDS:   # убрано по просьбе VSM
+            continue
         old = next((p for p in picks if (pid and str(p.get('id')) == pid) or
                     (p.get('h'), p.get('a'), day(p)) == (q['h'], q['a'], q['d'][:10])), None)
         if old is not None:
