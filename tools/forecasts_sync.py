@@ -292,14 +292,14 @@ def settle(items, posts):
 # ───────────── сборка ─────────────
 def build(posts, old):
     teams = Teams()
-    items = {str(x['id']): x for x in old}
+    items = {str(x['id']): x for x in old if str(x['id']) not in ex.EXCLUDE_IDS}
     seen_single = {(x['h'], x['a'], x['d'][:10]) for x in old if x['kind'] == 'single'}
     seen_multi = {ex._sig(x['legs']) for x in old if x.get('legs')}
     added = []
     for pid in sorted(posts):   # по возрастанию: утренний повтор поста не перебивает исходный
         when, txt = posts[pid]
         x = parse_single(pid, when, txt) or parse_multi(pid, when, txt)   # LIVE-посты не выкладываем (VSM 05.12)
-        if not x or str(pid) in items:
+        if not x or str(pid) in items or str(pid) in ex.EXCLUDE_IDS:   # убранные VSM посты не возвращаем
             continue
         if x['kind'] == 'single':
             k = (x['h'], x['a'], x['d'][:10])
