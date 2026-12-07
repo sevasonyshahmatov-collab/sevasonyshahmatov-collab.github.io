@@ -13,7 +13,7 @@
 Вызывается из tools/results_sync.py. Для проверки без сети:
 TG_HTML_DIR=папка_с_html python3 tools/results_sync.py --check
 """
-import glob, html, json, os, re, datetime, urllib.request
+import glob, html, json, os, re, datetime, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -27,6 +27,15 @@ DASH = '—–-'
 # Посты, которые VSM попросил убрать с сайта: автосинк их не возвращает
 # (06.12: #1899 Монреаль — Флорида, #1891 Металлург — Трактор).
 EXCLUDE_IDS = {'1899', '1891'}
+# Посты, удалённые из канала (их находит tools/channel_cleanup.py раз в 6 часов): тоже не возвращаем.
+DELETED_PATH = P('data', 'tg-deleted.json')
+try:
+    EXCLUDE_IDS |= {str(i) for i in json.load(open(DELETED_PATH, encoding='utf-8')).get('ids', [])}
+except Exception:
+    pass
+# Что увидела лента при последнем fetch_posts: все номера постов (и с текстом, и только с картинкой)
+# и прочитана ли она без ошибок — по этому channel_cleanup понимает, какие посты пропали.
+FEED = {'ids': set(), 'ok': False}
 
 
 def _parse_feed(t):
@@ -43,27 +52,43 @@ def _parse_feed(t):
     return out
 
 
-def fetch_posts(pages=8):
+def _feed_ids(t):
+    return {int(i) for i in re.findall(r'data-post="jarvibet/(\d+)"', t)}
+
+
+def fetch_posts(pages=8, down_to=0):
+    """Последние посты ленты: pages страниц по ~20 постов; с down_to — листает, пока не дойдёт до этого номера."""
     d = os.environ.get('TG_HTML_DIR')
     posts = {}
+    FEED['ids'], FEED['ok'] = set(), False
     if d:
         for f in glob.glob(os.path.join(d, '*.html')):
-            posts.update(_parse_feed(open(f, encoding='utf-8').read()))
+            t = open(f, encoding='utf-8').read()
+            posts.update(_parse_feed(t)); FEED['ids'] |= _feed_ids(t)
+        FEED['ok'] = bool(FEED['ids'])
         return posts
     url, before = 'https://t.me/s/jarvibet', None
     for _ in range(pages):
         u = url + ('?before=%d' % before if before else '')
         req = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'})
-        try:
-            t = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
-        except Exception as e:
-            print('лента канала недоступна:', e)
+        t = None
+        for i in range(3):
+            try:
+                t = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
+                break
+            except Exception as e:
+                print('лента канала недоступна:', e)
+                time.sleep(5 * (i + 1))
+        if t is None:
+            return posts   # FEED['ok'] = False: по неполной ленте ничего не удаляем
+        ids = _feed_ids(t)
+        if not ids:
             break
-        got = _parse_feed(t)
-        if not got:
+        posts.update(_parse_feed(t)); FEED['ids'] |= ids
+        before = min(ids)
+        if before <= down_to or before <= 1:
             break
-        posts.update(got)
-        before = min(got)
+    FEED['ok'] = bool(FEED['ids'])
     return posts
 
 
