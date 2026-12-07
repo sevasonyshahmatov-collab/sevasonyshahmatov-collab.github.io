@@ -74,7 +74,8 @@ LEG_HEAD = re.compile(r'^\s*(?:\d️⃣|\d[.)])?\s*' + TEAM + r'\s+[—–-]\s+'
 BET_KEF = re.compile(r'^\s*[.]?\s*(.+?)\s*[·—–-]\s*(\d+[,.]\d+)\s*\.?\s*$')
 # ставка и кэф внутри строки, после них может идти пояснение: «… — 1,34. «Металлург» лидирует…»,
 # а у кэфа — отметка ✅/❌ («· 1,30✅»)
-BET_KEF_IN = re.compile(r'^[\s.]*(.+?)\s+[·—–]\s*(\d+[,.]\d+)(?=[\s.,;✅❌↩]|$)')
+# после кэфа может стоять что угодно, кроме продолжения числа: ✅, эмодзи «1,41⭐️🐅» (06.12, #1912)
+BET_KEF_IN = re.compile(r'^[\s.]*(.+?)\s+[·—–]\s*(\d+[,.]\d+)(?!\d|[,.]\d)')
 
 
 def _month(w):
@@ -235,7 +236,9 @@ Q = '«»"“”„'
 NAME = r'[«"“]?[A-ZА-ЯЁ][^—–\n,()·.!?:«»"“”]{0,32}?[»"”]?'
 LEG_LINE = re.compile(r'^\s*(?:\d️⃣|\d[.)])?\s*(' + NAME + r')\s+[—–-]\s+(' + NAME + r')'
                       r'\s*(?:[·,]\s*(?:(\d{1,2}) ([а-я]+),?\s*)?(\d{1,2}:\d{2})(?:\s*МСК)?)?\s*(?:\([^)]*\))?\s*$')
-BET_ZA = re.compile(r'^\s*(?:беру|ставлю|играю|мой выбор|выбор|ставка)?\s*[—–:-]?\s*(.+?)\s+за\s+(\d+[,.]\d+)(?=[\s.,;✅❌↩]|$)', re.I)
+# матч и ставка в одной строке: «1️⃣ «Барыс» — «Спартак» Тотал больше 3.5 шайбы · 1,23» (06.12, #1912)
+LEG_INLINE = re.compile(r'^\s*(?:\d️⃣|\d[.)])?\s*[«"“]([^»"”\n]{1,32})[»"”]\s+[—–-]\s+[«"“]([^»"”\n]{1,32})[»"”]\s+(\S.*)$')
+BET_ZA = re.compile(r'^\s*(?:беру|ставлю|играю|мой выбор|выбор|ставка)?\s*[—–:-]?\s*(.+?)\s+за\s+(\d+[,.]\d+)(?!\d|[,.]\d)', re.I)
 TOTAL_K = re.compile(r'(?:общий\s+)?(?:кэф|коэффициент)[^\d\n]{0,5}(\d+[,.]\d+)', re.I)
 FLG2 = [('лига чемпионов', 'ucl'), ('лиг[аеиу] европы', 'uel'), ('лиг[аеиу] конференций', 'uecl'), ('апл', 'epl'),
         ('премьер-лиг', 'epl'), ('ла лиг', 'laliga'), ('сери[яюи] а', 'seriea'), ('бундеслиг', 'bundesliga'),
@@ -264,13 +267,18 @@ def parse_express_caption(pid, when, txt):
     raw, first = [], None
     for i, l in enumerate(lines[1:], 1):
         m = LEG_LINE.match(l)
-        if not m:
+        mi = None if m else LEG_INLINE.match(l)
+        if not m and not mi:
             continue
         if first is None: first = i
-        h, a, dd, mm, hm = _unq(m.group(1)), _unq(m.group(2)), m.group(3), m.group(4), m.group(5)
-        nxt = next((x for x in lines[i + 1:] if x), '')
-        if LEG_LINE.match(nxt):
-            continue
+        if m:
+            h, a, dd, mm, hm = _unq(m.group(1)), _unq(m.group(2)), m.group(3), m.group(4), m.group(5)
+            nxt = next((x for x in lines[i + 1:] if x), '')
+            if LEG_LINE.match(nxt) or LEG_INLINE.match(nxt):
+                continue
+        else:
+            h, a, dd, mm, hm = mi.group(1).strip(), mi.group(2).strip(), None, None, None
+            nxt = mi.group(3)
         r2 = BET_KEF.match(nxt) or BET_KEF_IN.match(nxt) or BET_ZA.match(nxt)
         if not r2:
             continue
@@ -401,6 +409,11 @@ class Scores:
         except Exception:
             pass
 
+    def emblem(self, name):
+        """Эмблема по имени; «Салават» в посте — «Салават Юлаев» в данных."""
+        if self.em.get(name): return self.em[name]
+        return next((v for k, v in self.em.items() if v and _same(k, name)), '')
+
     def _add(self, day, h, a, sc):
         self.h.setdefault((day, h, a), sc)
 
@@ -435,6 +448,9 @@ class Scores:
         for d in days:
             sc = self.h.get((d, leg['h'], leg['a']))
             if sc: return sc
+        for d in days:   # «Салават» в посте — «Салават Юлаев» в данных (06.12, #1912)
+            for (dd, h, a), sc in self.h.items():
+                if dd == d and _same(h, leg['h']) and _same(a, leg['a']): return sc
         return self._nhl_api(leg, days)
 
     def _nhl_api(self, leg, days):
@@ -506,7 +522,9 @@ def settle_leg(sport, leg, sc):
         xh = xa = {}
     reg = 'основн' in bet or 'осн.' in bet or sport == 'football'
     H, A = (reg_h, reg_a) if reg else (fin_h, fin_a)
-    num = re.search(r'([+−-]?\d+(?:[,.]\d+)?)\s*\)?\s*,?\s*(?:в основное время|осн\. время)?\s*$', bet)
+    # «Тотал больше 3.5 шайбы» — единицы после линии не мешают (06.12, #1912)
+    bn = re.sub(r'\s+(?:шайб[аы]?|гол(?:а|ов)?|мяч(?:а|ей)?)(?=\s*(?:в основное время|осн\. время)?\s*$)', '', bet)
+    num = re.search(r'([+−-]?\d+(?:[,.]\d+)?)\s*\)?\s*,?\s*(?:в основное время|осн\. время)?\s*$', bn)
     line = float(num.group(1).replace(',', '.').replace('−', '-')) if num else None
     over = 'больше' in bet or ' тб' in bet
     under = 'меньше' in bet
@@ -723,7 +741,7 @@ def sync(picks, log=print):
                     changed += 1; log('= экспресс #%s рассчитан: %s' % (old['id'], old['r']))
             continue
         for l in e['legs']:
-            l['he'], l['ae'] = scores.em.get(l['h'], ''), scores.em.get(l['a'], '')
+            l['he'], l['ae'] = scores.emblem(l['h']), scores.emblem(l['a'])
         settle_express(e, scores)
         picks.append(e); changed += 1
         log('+ экспресс #%s %s %s кэф %s → %s  [%s]' % (
