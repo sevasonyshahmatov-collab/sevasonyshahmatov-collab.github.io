@@ -67,6 +67,11 @@ def main():
     check = '--check' in sys.argv
     res = json.load(open(P('data', 'results.json'), encoding='utf-8'))
     pub = json.load(open(P('stats', 'published.json'), encoding='utf-8'))
+    # посты, удалённые из канала или убранные VSM, — убираем и из итогов
+    gone = [p for p in res['picks'] if str(p.get('id') or '') in express_sync.EXCLUDE_IDS]
+    for p in gone:
+        print('- #%s %s %s — %s: %s (пост удалён из канала)' % (p['id'], p['d'], p.get('h'), p.get('a'), p.get('bet')))
+    res['picks'] = [p for p in res['picks'] if p not in gone]
     picks = res['picks']
     ids = {str(p.get('id')) for p in picks if p.get('id')}
     keys = {(p.get('h'), p.get('a'), day(p)) for p in picks}
@@ -121,7 +126,7 @@ def main():
     except Exception as e:   # экспрессы не должны ломать догрузку ординаров
         print('экспрессы: ошибка', e); exn = 0
     old_pending = res['sum'].get('pending')
-    if not add and not settle and not exn and old_pending == sum(1 for p in picks if not p.get('r')):
+    if not gone and not add and not settle and not exn and old_pending == sum(1 for p in picks if not p.get('r')):
         print('нечего добавлять'); return
     if check:
         return
