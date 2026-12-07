@@ -1,0 +1,395 @@
+{
+ "day": "2026-12-07",
+ "league": "nhl",
+ "skipped": 0,
+ "matches": [
+  {
+   "h": "Айлендерс",
+   "a": "Колорадо",
+   "d": "2026-12-07 21:00",
+   "arena": "",
+   "x1x2": [
+    2.91,
+    4.22,
+    2.09
+   ],
+   "p3": [
+    0.27,
+    0.206,
+    0.524
+   ],
+   "form": {
+    "Айлендерс": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "05.12",
+       "opp": "Сан-Хосе",
+       "home": true,
+       "score": "2:3",
+       "res": "П"
+      },
+      {
+       "date": "04.12",
+       "opp": "Филадельфия",
+       "home": false,
+       "score": "3:2",
+       "res": "В"
+      },
+      {
+       "date": "02.12",
+       "opp": "Флорида",
+       "home": true,
+       "score": "3:6",
+       "res": "П"
+      }
+     ],
+     "points": 33,
+     "games": 29,
+     "place": "8 на Востоке",
+     "gd": 3
+    },
+    "Колорадо": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "06.12",
+       "opp": "Рейнджерс",
+       "home": false,
+       "score": "4:3 ОТ",
+       "res": "В"
+      },
+      {
+       "date": "04.12",
+       "opp": "Детройт",
+       "home": false,
+       "score": "4:0",
+       "res": "В"
+      },
+      {
+       "date": "02.12",
+       "opp": "Бостон",
+       "home": false,
+       "score": "6:3",
+       "res": "В"
+      }
+     ],
+     "points": 41,
+     "games": 29,
+     "place": "4 на Западе",
+     "gd": 40
+    }
+   },
+   "_z": "OAND16WqU5+8/+0N1SGKfApIBBo/sx11hiwp/jG8iFCmq6NfW/9pMJrPGjuxOsxx/RRK3FAQhpdLHVJhXOlmCL5yNayS90PavenSy5N/1M9dQc+yQv/UNnKen7bkTYsJRdtSVHUEDpOFUB4cjKgZ+86DzlIcICSB2GRJR/+j2bHpd1mIgBbrswZ80s+zISKxF71cxOyVhhEV9QByTLqlbEl0LqzRTx1dfJLIA5CCzIxuFhRAL69pyLA6RBMCWe10Qc7ReRch9QD9u7PVr7qmmbKu6JsQznijfz7RcTcD9/9jbKjaR4pBSgvJXyOKWflind7kYUwfqTUAtuamWVqG"
+  },
+  {
+   "h": "Тампа-Бэй",
+   "a": "Коламбус",
+   "d": "2026-12-08 03:00",
+   "arena": "",
+   "x1x2": [
+    2.05,
+    4.2,
+    3.03
+   ],
+   "p3": [
+    0.515,
+    0.219,
+    0.266
+   ],
+   "form": {
+    "Тампа-Бэй": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "06.12",
+       "opp": "Оттава",
+       "home": false,
+       "score": "0:4",
+       "res": "П"
+      },
+      {
+       "date": "03.12",
+       "opp": "Монреаль",
+       "home": false,
+       "score": "2:1",
+       "res": "В"
+      },
+      {
+       "date": "29.11",
+       "opp": "Флорида",
+       "home": false,
+       "score": "2:1",
+       "res": "В"
+      }
+     ],
+     "points": 36,
+     "games": 28,
+     "place": "5 на Востоке",
+     "gd": 8
+    },
+    "Коламбус": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "05.12",
+       "opp": "Нэшвилл",
+       "home": false,
+       "score": "2:1",
+       "res": "В"
+      },
+      {
+       "date": "04.12",
+       "opp": "Каролина",
+       "home": false,
+       "score": "3:2",
+       "res": "В"
+      },
+      {
+       "date": "01.12",
+       "opp": "Питтсбург",
+       "home": false,
+       "score": "5:3",
+       "res": "В"
+      }
+     ],
+     "points": 25,
+     "games": 27,
+     "place": "14 на Востоке",
+     "gd": -14
+    }
+   },
+   "_z": "TFymNim8LZrQkFg+bKNOM3Nypz7S628gzg8K5O+FV4VlYvPhorTKBRQSjRypOLrP+HQtKDtKatt1S9Mi6v6jFPiJ5a402X/ARrVuDT4IyM7+PZZix0TvkIpsoXPPS1cG0/J8DE8NJvbIHW5Hb1slw0VCknVmnUgEGMjXMWm2ymXH6n12bb3/KNOB8BsxH/0G00UDvYs9c/HHfNFn2nS0TZ3E6YVbFTEq90/KC1u6iIUvBf0Jwuk9NjUVI9HlTtnE2UjVsCSj0DcX4rTbSVqFzKVYxMFpp9vGuj8/Nz5MnBVJA67DV6RSBrT2WFiCoUEttDRIIfM11CpYwIRk4tRJSt+jrBw3arD+fiRJL/f1uWEocxlt6X5nBlpfLFSU"
+  },
+  {
+   "h": "Рейнджерс",
+   "a": "Нью-Джерси",
+   "d": "2026-12-08 03:00",
+   "arena": "",
+   "x1x2": [
+    2.94,
+    4.19,
+    2.09
+   ],
+   "p3": [
+    0.333,
+    0.214,
+    0.453
+   ],
+   "form": {
+    "Рейнджерс": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "06.12",
+       "opp": "Колорадо",
+       "home": true,
+       "score": "3:4 ОТ",
+       "res": "П"
+      },
+      {
+       "date": "04.12",
+       "opp": "Сан-Хосе",
+       "home": true,
+       "score": "10:3",
+       "res": "В"
+      },
+      {
+       "date": "01.12",
+       "opp": "Каролина",
+       "home": true,
+       "score": "0:5",
+       "res": "П"
+      }
+     ],
+     "points": 32,
+     "games": 29,
+     "place": "9 на Востоке",
+     "gd": 3
+    },
+    "Нью-Джерси": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "05.12",
+       "opp": "Питтсбург",
+       "home": false,
+       "score": "7:4",
+       "res": "В"
+      },
+      {
+       "date": "04.12",
+       "opp": "Оттава",
+       "home": false,
+       "score": "5:1",
+       "res": "В"
+      },
+      {
+       "date": "02.12",
+       "opp": "Сан-Хосе",
+       "home": true,
+       "score": "5:2",
+       "res": "В"
+      }
+     ],
+     "points": 44,
+     "games": 30,
+     "place": "2 на Востоке",
+     "gd": 30
+    }
+   },
+   "_z": "jrirsJT+MvVppM6NOrlBqkinJR9aP38yAQCpMfdA/V50mDdLbwODyMrMK3RytS80xqtZkgM9raEnX95P+B31qWc5AQP5lZmQLggHYe4vJ/Iph82T1oEMiaLIEbqWfNIHF9sarHFfrqwMZSoAQ0wq7YIkgcSjPZnWg1xrk0QkGgUOzqf5CPDrmuMHNjWgcQ8U7cgQlpRnmU9yK7uD7/oyCHALqyrEgm11/36hh8V/l5UE2/q7gqyGYUQPp4CdYE2V9pNFfKDue/SqHZXlqTm7rvBUWNgNOFI/L0CR4hmd66HoYXpQl50f23EtkvPccsf7lrzjLKBYHOWRa5A="
+  },
+  {
+   "h": "Ванкувер",
+   "a": "Вашингтон",
+   "d": "2026-12-08 05:00",
+   "arena": "",
+   "x1x2": [
+    4.38,
+    4.82,
+    1.606
+   ],
+   "p3": [
+    0.206,
+    0.165,
+    0.629
+   ],
+   "form": {
+    "Ванкувер": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "06.12",
+       "opp": "Даллас",
+       "home": true,
+       "score": "2:5",
+       "res": "П"
+      },
+      {
+       "date": "05.12",
+       "opp": "Баффало",
+       "home": true,
+       "score": "4:6",
+       "res": "П"
+      },
+      {
+       "date": "02.12",
+       "opp": "Вашингтон",
+       "home": false,
+       "score": "0:3",
+       "res": "П"
+      }
+     ],
+     "points": 14,
+     "games": 32,
+     "place": "16 на Западе",
+     "gd": -56
+    },
+    "Вашингтон": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "05.12",
+       "opp": "Калгари",
+       "home": false,
+       "score": "10:3",
+       "res": "В"
+      },
+      {
+       "date": "04.12",
+       "opp": "Эдмонтон",
+       "home": false,
+       "score": "2:4",
+       "res": "П"
+      },
+      {
+       "date": "02.12",
+       "opp": "Ванкувер",
+       "home": true,
+       "score": "3:0",
+       "res": "В"
+      }
+     ],
+     "points": 28,
+     "games": 27,
+     "place": "11 на Востоке",
+     "gd": 3
+    }
+   },
+   "_z": "XNcbW1lMqmV6r2Oqt8l93MpFOo+G2O+EJ3gWjV8j31Wq6Z3YoYOkoO83HPsV0xNMEh9E0JeKC4FsILXTrwNm3EsyP5Pl6jWyQjeuhTOZM8gZKXLMnI+x9XPErUEe0NnWzcJrtudWADvpdqOKlotyh8mXWMSaFn1Ev+RVoFR7q2ioQvjctEepSxrXQ5LQp6qdiK4J06/L8Ic9scflGw1kHWRkiAOmlhbxyw2YnuYzAJqi6ZsincbcxzDRJc554pCg8i07OW18r8qZT9MzAlQjyd5qqbrfpe9y8ZGN/P+pkngX+GlFvglK5s1/qH8IJm6mFInUbQpEiC48mxKs7hKtp2t8QLvWMWs+aD8vUXbX2TULQrZqAFUPa7ILPnAwvnooPg=="
+  }
+ ],
+ "all": [
+  {
+   "d": "2026-12-07 21:00",
+   "h": "Айлендерс",
+   "a": "Колорадо"
+  },
+  {
+   "d": "2026-12-08 03:00",
+   "h": "Тампа-Бэй",
+   "a": "Коламбус"
+  },
+  {
+   "d": "2026-12-08 03:00",
+   "h": "Рейнджерс",
+   "a": "Нью-Джерси"
+  },
+  {
+   "d": "2026-12-08 05:00",
+   "h": "Ванкувер",
+   "a": "Вашингтон"
+  }
+ ],
+ "yday": [
+  {
+   "d": "2026-12-06 03:00",
+   "h": "Оттава",
+   "a": "Тампа-Бэй",
+   "sc": "4:0"
+  },
+  {
+   "d": "2026-12-06 03:00",
+   "h": "Рейнджерс",
+   "a": "Колорадо",
+   "sc": "3:4 ОТ"
+  },
+  {
+   "d": "2026-12-06 03:00",
+   "h": "Каролина",
+   "a": "Торонто",
+   "sc": "4:3 ОТ"
+  },
+  {
+   "d": "2026-12-06 03:00",
+   "h": "Вегас",
+   "a": "Виннипег",
+   "sc": "3:2"
+  },
+  {
+   "d": "2026-12-06 04:00",
+   "h": "Миннесота",
+   "a": "Филадельфия",
+   "sc": "2:1"
+  },
+  {
+   "d": "2026-12-06 06:00",
+   "h": "Лос-Анджелес",
+   "a": "Юта",
+   "sc": "4:1"
+  },
+  {
+   "d": "2026-12-06 06:00",
+   "h": "Ванкувер",
+   "a": "Даллас",
+   "sc": "2:5"
+  },
+  {
+   "d": "2026-12-06 23:00",
+   "h": "Питтсбург",
+   "a": "Сан-Хосе",
+   "sc": "3:2 ОТ"
+  }
+ ]
+}
