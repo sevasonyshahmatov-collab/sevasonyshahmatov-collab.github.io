@@ -1,0 +1,24 @@
+name: feed snapshot (temporary)
+on:
+  push:
+    branches: [claude/project-thread-qq7x86]
+    paths: [.github/workflows/feed-snapshot.yml]
+permissions:
+  contents: write
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch
+        run: |
+          mkdir -p .feed
+          before=""
+          for i in $(seq 1 6); do
+            u="https://t.me/s/jarvibet${before:+?before=$before}"
+            curl -sL -A 'Mozilla/5.0' "$u" -o ".feed/p$i.html"
+            before=$(grep -o 'data-post="jarvibet/[0-9]*"' ".feed/p$i.html" | grep -o '[0-9]*' | sort -n | head -1)
+            echo "page $i min $before"
+          done
+          git config user.name snap; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .feed && git commit -m "feed snapshot" && git push
