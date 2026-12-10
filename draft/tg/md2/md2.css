@@ -1,0 +1,69 @@
+/* «Матчи дня» v2 в стиле «Подиум»: чёрный фон, белый текст, золото, цветные плашки клубов. Префикс md2- */
+@font-face{font-family:"Oswald";font-weight:300 700;font-display:block;src:url(/skin/fonts/oswald-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Oswald";font-weight:300 700;font-display:block;src:url(/skin/fonts/oswald-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212}
+@font-face{font-family:"JV Text";font-weight:400 900;font-display:block;src:url(/assets/vendor/fonts/golos-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"JV Text";font-weight:400 900;font-display:block;src:url(/assets/vendor/fonts/golos-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+:root{--k:#070707;--row:#0a0a0a;--w:#fff;--g1:#b5b5b5;--g2:#6b6b6b;--gold:#d9b25f;--gold2:#f3d98f;--hd:"Oswald","Arial Narrow",sans-serif;--tx:"JV Text",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--w);font-family:var(--tx)}
+
+/* ===== карточка 1080×1350 ===== */
+.md2{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--k);display:flex;flex-direction:column;padding:58px 56px 46px}
+/* «подиум»: золотое свечение сверху и мягкий свет снизу */
+.md2:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(900px 420px at 50% -120px,rgba(217,178,95,.22),transparent 70%),
+             radial-gradient(700px 260px at 50% 1420px,rgba(217,178,95,.14),transparent 70%)}
+.md2>*{position:relative}
+.md2-top{display:flex;align-items:center;justify-content:space-between}
+.md2-logo{font:700 40px/1 var(--hd);letter-spacing:.08em}
+.md2-logo i{font-style:normal;color:var(--gold)}
+.md2-meta{display:flex;align-items:center;gap:14px;color:var(--g1);font:500 30px/1 var(--hd);letter-spacing:.08em;text-transform:uppercase}
+.md2-meta img{height:48px;width:48px;object-fit:contain}
+.md2-h{margin:30px 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.md2-h h1{margin:0;font:700 112px/.92 var(--hd);text-transform:uppercase;letter-spacing:-.005em}
+.md2-h small{display:block;font:500 32px/1 var(--hd);letter-spacing:.14em;color:var(--gold);margin-bottom:14px;text-transform:uppercase}
+.md2-pg{font:500 28px/1 var(--hd);color:var(--g2);letter-spacing:.08em;padding-bottom:10px}
+.md2-line{height:3px;margin:26px 0 24px;background:linear-gradient(90deg,var(--gold),rgba(217,178,95,.15) 70%,transparent)}
+
+.md2-list{flex:1;display:flex;flex-direction:column;justify-content:center;gap:var(--gap,14px)}
+/* строка: [хозяева][время и кэфы][гости]; фон строки один, цвет клуба плавно уходит в него — без чужих полосок */
+.md2-r{height:var(--rh,120px);display:grid;grid-template-columns:minmax(0,1fr) 300px minmax(0,1fr);border-radius:20px;overflow:hidden;background:var(--row);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.07)}
+.md2-t{display:flex;align-items:center;gap:18px;min-width:0;padding:0 22px}
+.md2-t.h{background:linear-gradient(90deg,var(--c) 0%,var(--c) 30%,color-mix(in srgb,var(--c) 45%,var(--row)) 70%,var(--row) 100%)}
+.md2-t.a{flex-direction:row-reverse;text-align:right;background:linear-gradient(270deg,var(--c) 0%,var(--c) 30%,color-mix(in srgb,var(--c) 45%,var(--row)) 70%,var(--row) 100%)}
+/* эмблема целиком внутри круга, ничего не обрезается */
+.md2-em{flex:none;width:var(--es,88px);height:var(--es,88px);border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#fff,#e9e9e9);box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 3px rgba(255,255,255,.22)}
+.md2-em.dk{background:radial-gradient(circle at 35% 30%,#2a2a2a,#0b0b0b);box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 3px rgba(255,255,255,.18)}
+.md2-em img{width:76%;height:76%;object-fit:contain;display:block}
+.md2-n{min-width:0;font:700 var(--fs,34px)/1.08 var(--tx);color:var(--w);text-shadow:0 2px 6px rgba(0,0,0,.55);overflow-wrap:normal;word-break:keep-all;hyphens:none}
+.md2-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--cg,8px);background:transparent}
+.md2-tm{font:700 var(--ts,46px)/1 var(--hd);letter-spacing:.02em;color:var(--w)}
+.md2-k{display:flex;gap:8px}
+.md2-k span{display:flex;flex-direction:column;align-items:center;min-width:78px;padding:5px 6px 6px;border-radius:10px;background:#161616;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.md2-k em{font:500 17px/1 var(--hd);font-style:normal;color:var(--g2);letter-spacing:.08em}
+.md2-k b{font:700 var(--ks,24px)/1.15 var(--hd);color:var(--w)}
+.md2-k span.f{box-shadow:inset 0 0 0 1.5px rgba(217,178,95,.7)}
+.md2-k span.f b{color:var(--gold2)}
+
+.md2-note{margin-top:18px;color:var(--g1);font:500 22px/1.3 var(--tx);display:flex;justify-content:space-between;gap:20px}
+.md2-foot{margin-top:18px;display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:2px solid #222;color:var(--g1);font:500 26px/1.2 var(--tx)}
+.md2-foot b{color:var(--w);font-weight:700}
+.md2-18{border:2px solid #555;border-radius:999px;padding:6px 14px;font:700 22px/1 var(--hd);color:var(--g1)}
+
+/* ===== страница-галерея ===== */
+.pg{max-width:1500px;margin:0 auto;padding:28px 20px 80px}
+.pg h2{font:700 34px/1.1 var(--hd);letter-spacing:.04em;margin:0 0 6px}
+.pg p{color:var(--g1);font-size:17px;line-height:1.5;margin:0 0 10px;max-width:900px}
+.pg-sel{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 24px}
+.pg-sel a{color:var(--w);text-decoration:none;border:1px solid #333;border-radius:999px;padding:8px 14px;font:500 16px var(--tx)}
+.pg-sel a.on{border-color:var(--gold);color:var(--gold2)}
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:26px}
+.pg-it{display:flex;flex-direction:column;gap:10px}
+.pg-box{width:100%;aspect-ratio:1080/1350;position:relative;overflow:hidden;border-radius:14px;background:#111}
+.pg-box .md2{position:absolute;left:0;top:0;transform-origin:0 0}
+.pg-bt{display:flex;gap:10px}
+.pg-bt button,.pg-bt a{flex:1;text-align:center;background:#161616;color:var(--w);border:1px solid #333;border-radius:10px;padding:11px;font:600 16px var(--tx);cursor:pointer;text-decoration:none}
+.pg-bt button:hover,.pg-bt a:hover{border-color:var(--gold)}
+.solo{background:#000}
