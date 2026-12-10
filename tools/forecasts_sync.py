@@ -266,7 +266,7 @@ def settle(items, posts):
                 if p.get('src'): x['src'] = p['src']
             elif q and RMAP.get(q.get('r')):
                 x['r'], x['sc'] = RMAP[q['r']], q.get('sc', '')
-            elif (x['h'], x['a']) in single_res and single_res[(x['h'], x['a'])][2] > x['id']:
+            elif (x['h'], x['a']) in single_res and single_res[(x['h'], x['a'])][2] > int(str(x['id']).split('-')[0]):
                 x['r'], x['sc'] = single_res[(x['h'], x['a'])][:2]
             else:
                 sc = scores.find(x['sport'], x)
@@ -312,13 +312,26 @@ def build(posts, old):
         x.update({'src': 'author' if x['kind'] == 'express' else None, 'r': None, 'sc': '', 'u': None})
         items[str(pid)] = x
         added.append(x)
+    # ординары нового формата и списки «в статистику» (10.12): «Бетис» — «Комо» | Лига чемпионов / ставка · 1,94
+    for pid in sorted(posts):
+        when, txt = posts[pid]
+        for e in ex.parse_post_singles(pid, when, txt):
+            k = (e['h'], e['a'], e['d'][:10])
+            if str(e['id']) in items or str(e['id']) in ex.EXCLUDE_IDS or str(pid) in ex.EXCLUDE_IDS or k in seen_single:
+                continue
+            seen_single.add(k)
+            x = {'id': e['id'], 'url': e['url'], 'type': 'single', 'kind': 'single', 'sport': e['sport'], 'lg': e['lg'],
+                 'd': e['d'], 'posted': e['posted'], 'h': e['h'], 'a': e['a'], 'bet': e['bet'], 'kef': e['kef'],
+                 'note': '', 'src': None, 'r': e.get('mark'), 'sc': '', 'u': _units(e['mark'], e['kef']) if e.get('mark') else None}
+            items[str(e['id'])] = x
+            added.append(x)
     for x in items.values():
         if x['kind'] == 'single':
             teams.fill(x, x['sport'], x['lg'])
         else:
             for l in x['legs']:
                 teams.fill(l, x['sport'], x['lg'])
-    out = sorted(items.values(), key=lambda x: (x['d'], x['id']), reverse=True)
+    out = sorted(items.values(), key=lambda x: (x['d'], str(x['id'])), reverse=True)
     settle(out, posts)
     return out, added
 
