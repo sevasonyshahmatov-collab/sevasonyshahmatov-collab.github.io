@@ -1,0 +1,50 @@
+/* Резервные посты (стиль «Подиум»): прогнозы модели, экспресс модели, итоги дня. Префикс au-, основа — md2.css */
+.au-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 6px;text-align:center}
+.au-c .tm{font:600 24px/1 var(--hd);color:var(--g1);letter-spacing:.06em}
+.au-c .bt{font:700 var(--bs,28px)/1.05 var(--hd);color:var(--gold2);letter-spacing:.02em;text-transform:uppercase}
+.au-c .pk{display:flex;gap:8px;align-items:baseline;font:700 var(--ks,26px)/1 var(--hd)}
+.au-c .pk i{font-style:normal;color:var(--w)}
+.au-c .pk s{text-decoration:none;color:var(--g2);font-size:.8em}
+.au-c .pk b{color:var(--w);background:#161616;border-radius:8px;padding:4px 9px;box-shadow:inset 0 0 0 1.5px rgba(217,178,95,.7)}
+.au-c .nb{font:500 20px/1 var(--hd);color:var(--g2);letter-spacing:.08em}
+/* экспресс: строка матча + полоса ставки */
+.au-leg{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--row);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.07)}
+.au-leg .md2-r{border-radius:0;box-shadow:none}
+.au-bet{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 26px;border-top:1.5px solid #1d1d1d;background:#0d0d0d}
+.au-bet span{font:700 28px/1.15 var(--tx);color:var(--w)}
+.au-bet em{font:500 22px/1 var(--hd);font-style:normal;color:var(--g1);white-space:nowrap}
+.au-bet b{font:700 36px/1 var(--hd);color:var(--gold2);white-space:nowrap}
+.au-tot{margin-top:22px;display:flex;align-items:center;justify-content:space-between;padding:22px 30px;border-radius:20px;
+  background:linear-gradient(90deg,rgba(217,178,95,.22),rgba(217,178,95,.05));box-shadow:inset 0 0 0 2px rgba(217,178,95,.55)}
+.au-tot span{font:500 30px/1.1 var(--hd);letter-spacing:.1em;text-transform:uppercase;color:var(--g1)}
+.au-tot span small{display:block;font-size:22px;color:var(--g2);margin-top:6px;letter-spacing:.06em}
+.au-tot b{font:700 84px/1 var(--hd);color:var(--gold2)}
+/* итоги */
+.au-it{display:grid;grid-template-columns:132px minmax(0,1fr) auto;align-items:center;gap:20px;padding:14px 22px;border-radius:18px;background:var(--row);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.07)}
+.au-it.w{box-shadow:inset 0 0 0 2px rgba(61,220,132,.45)}
+.au-it.l{box-shadow:inset 0 0 0 2px rgba(255,90,90,.4)}
+.au-lg2{display:flex;align-items:center}
+.au-lg2 .md2-em{width:64px;height:64px}
+.au-lg2 .md2-em+.md2-em{margin-left:-14px}
+.au-tx{min-width:0}
+.au-tx b{display:block;font:700 26px/1.15 var(--tx);color:var(--w)}
+.au-tx span{display:block;font:500 22px/1.25 var(--tx);color:var(--g1);margin-top:4px}
+.au-tx ul{margin:6px 0 0;padding:0;list-style:none;font:500 19px/1.3 var(--tx);color:var(--g1)}
+.au-rs{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.au-rs b{font:700 30px/1 var(--hd);color:var(--w)}
+.au-rs i{font:700 20px/1 var(--hd);font-style:normal;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 12px}
+.au-rs i.w{background:rgba(61,220,132,.16);color:#3ddc84}
+.au-rs i.l{background:rgba(255,90,90,.16);color:#ff6b6b}
+.au-rs i.p,.au-rs i.n{background:#1b1b1b;color:var(--g1)}
+.au-sum{display:flex;gap:12px;align-items:baseline;font:700 40px/1 var(--hd);color:var(--gold2)}
+.au-sum small{font:500 24px/1 var(--hd);color:var(--g1);letter-spacing:.08em;text-transform:uppercase}
+/* галерея */
+.au-st{display:inline-block;font:600 13px var(--tx);border-radius:999px;padding:4px 10px;margin-left:8px;vertical-align:middle;background:#1b1b1b;color:var(--g1)}
+.au-st.todo{background:rgba(217,178,95,.2);color:var(--gold2)}
+.au-st.sent{background:rgba(61,220,132,.16);color:#3ddc84}
+.au-txt{white-space:pre-wrap;background:#0f0f0f;border:1px solid #262626;border-radius:12px;padding:14px;font:15px/1.5 var(--tx);color:#ddd;max-height:340px;overflow:auto}
+.au-post{border-top:1px solid #222;padding-top:22px;margin-top:26px}
+.au-post h3{font:700 26px/1.2 var(--hd);letter-spacing:.03em;margin:0 0 12px}
+.au-frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:14px}
+.au-frames div{aspect-ratio:1080/1350;border-radius:12px;overflow:hidden;background:#111;position:relative}
+.au-frames iframe{position:absolute;left:0;top:0;width:1080px;height:1350px;border:0;transform-origin:0 0}

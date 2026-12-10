@@ -1,0 +1,3 @@
+# картинки резервных постов (рисуются в GitHub Actions перед отправкой)
+draft/tg/auto/out/
+__pycache__/
