@@ -39,7 +39,7 @@
     "node_modules"
   ],
   "robots_disallow": [
-    "/draft/",
+    "/draft/", "/ops/",
     "/dev/",
     "/new/",
     "/old/",
