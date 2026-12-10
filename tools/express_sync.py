@@ -13,7 +13,7 @@
 Вызывается из tools/results_sync.py. Для проверки без сети:
 TG_HTML_DIR=папка_с_html python3 tools/results_sync.py --check
 """
-import glob, html, json, os, re, datetime, time, urllib.request
+import glob, html, json, os, re, datetime, time, unicodedata, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -36,14 +36,21 @@ except Exception:
 # Что увидела лента при последнем fetch_posts: все номера постов (и с текстом, и только с картинкой)
 # и прочитана ли она без ошибок — по этому channel_cleanup понимает, какие посты пропали.
 FEED = {'ids': set(), 'ok': False}
+# Пост-ответ → номер поста, на который он ответ (итог «зашла/не зашла» к прогнозу).
+REPLY = {}
 
 
 def _parse_feed(t):
     out = {}
     for m in re.finditer(r'data-post="jarvibet/(\d+)"(.*?)(?=data-post="jarvibet/|\Z)', t, re.S):
         pid, chunk = int(m.group(1)), m.group(2)
-        b = re.search(r'<div class="tgme_widget_message_text[^>]*>(.*?)</div>', chunk, re.S)
+        # у поста-ответа первым идёт процитированный текст исходного поста (js-message_reply_text) —
+        # его пропускаем, иначе итог «✅ … зашла» читается как повтор прогноза (до 10.12 так и было)
+        b = re.search(r'<div class="tgme_widget_message_text(?! js-message_reply_text)[^>]*>(.*?)</div>', chunk, re.S)
         dt = re.search(r'datetime="([^"]+)"', chunk)
+        rp = re.search(r'class="tgme_widget_message_reply[^"]*"\s+href="https://t\.me/jarvibet/(\d+)', chunk)
+        if rp:
+            REPLY[pid] = int(rp.group(1))
         if not b or not dt:
             continue
         txt = re.sub(r'<br\s*/?>', '\n', b.group(1))
@@ -265,7 +272,7 @@ LEG_LINE = re.compile(r'^\s*(?:\d️⃣|\d[.)])?\s*(' + NAME + r')\s+[—–-]\s
 LEG_INLINE = re.compile(r'^\s*(?:\d️⃣|\d[.)])?\s*[«"“]([^»"”\n]{1,32})[»"”]\s+[—–-]\s+[«"“]([^»"”\n]{1,32})[»"”]\s+(\S.*)$')
 BET_ZA = re.compile(r'^\s*(?:беру|ставлю|играю|мой выбор|выбор|ставка)?\s*[—–:-]?\s*(.+?)\s+за\s+(\d+[,.]\d+)(?!\d|[,.]\d)', re.I)
 TOTAL_K = re.compile(r'(?:общий\s+)?(?:кэф|коэффициент)[^\d\n]{0,5}(\d+[,.]\d+)', re.I)
-FLG2 = [('лига чемпионов', 'ucl'), ('лиг[аеиу] европы', 'uel'), ('лиг[аеиу] конференций', 'uecl'), ('апл', 'epl'),
+FLG2 = [('лиг[аеиу] чемпионов', 'ucl'), ('\\bлч\\b', 'ucl'), ('лиг[аеиу] европы', 'uel'), ('лиг[аеиу] конференций', 'uecl'), ('апл', 'epl'),
         ('премьер-лиг', 'epl'), ('ла лиг', 'laliga'), ('сери[яюи] а', 'seriea'), ('бундеслиг', 'bundesliga'),
         ('лиг[аеиу] 1', 'ligue1'), ('рпл', 'rpl')]
 WORDN = {'один': 1, 'одну': 1, 'одного': 1, 'два': 2, 'две': 2, 'двух': 2, 'три': 3, 'трёх': 3, 'трех': 3,
@@ -277,11 +284,12 @@ def _unq(t):
 
 
 def parse_express_caption(pid, when, txt):
-    lines = [l.strip() for l in txt.split('\n')]
+    rawl = txt.split('\n')
+    lines = [_clean(l) for l in rawl]   # флаги, эмодзи и «1️⃣» мешали разбору («🏴«Ливерпуль» — «Порту»🇵🇹», 09.12, #1940)
     head = lines[0] if lines else ''
     hl = head.lower()
     double = 'двойник' in hl
-    if ('экспресс' not in hl and not double) or hl.startswith('итог') or '#итог' in txt.lower():
+    if ('экспресс' not in hl and not double) or hl.startswith('итог') or '#итог' in txt.lower() or is_result_head(rawl[0]):
         return None
     tk = TOTAL_K.search(txt) or re.search(r'\bза\s+(\d+[,.]\d+)', head) or re.search(r'·\s*(\d+[,.]\d+)\s*$', head)
     if not tk:
@@ -298,17 +306,20 @@ def parse_express_caption(pid, when, txt):
         if first is None: first = i
         if m:
             h, a, dd, mm, hm = _unq(m.group(1)), _unq(m.group(2)), m.group(3), m.group(4), m.group(5)
-            nxt = next((x for x in lines[i + 1:] if x), '')
+            j = next((k for k in range(i + 1, len(lines)) if lines[k]), None)
+            nxt = lines[j] if j is not None else ''
             if LEG_LINE.match(nxt) or LEG_INLINE.match(nxt):
                 continue
+            mark = _mark(rawl[i]) or (_mark(rawl[j]) if j is not None else None)
         else:
             h, a, dd, mm, hm = mi.group(1).strip(), mi.group(2).strip(), None, None, None
             nxt = mi.group(3)
+            mark = _mark(rawl[i])
         r2 = BET_KEF.match(nxt) or BET_KEF_IN.match(nxt) or BET_ZA.match(nxt)
         if not r2:
             continue
         bet = _unq(r2.group(1))
-        raw.append((h, a, dd, mm, hm, bet[0].upper() + bet[1:], float(r2.group(2).replace(',', '.'))))
+        raw.append((h, a, dd, mm, hm, bet[0].upper() + bet[1:], float(r2.group(2).replace(',', '.')), mark))
     if len(raw) < 2:
         return None
     pre = ' '.join(lines[:first]).lower()
@@ -322,7 +333,7 @@ def parse_express_caption(pid, when, txt):
         lg = next((c for k, c in FLG2 if re.search(k, pre)), None)
     reg = bool(re.search(r'60 минут|основное время|осн\. время', pre))
     legs, lgs = [], set()
-    for h, a, dd, mm, hm, bet, kef in raw:
+    for h, a, dd, mm, hm, bet, kef, mark in raw:
         f = sched.find(h, a, when, sport)
         if f:
             sport = sport or f[0]; lgs.add(f[1])
@@ -342,6 +353,9 @@ def parse_express_caption(pid, when, txt):
         if reg and sport == 'hockey' and 'основн' not in bet.lower() and 'осн.' not in bet.lower():
             bet += ' в основное время'
         legs.append({'h': h, 'a': a, 'bet': bet, 'kef': kef, 'd': d})
+        if mark: legs[-1]['mark'] = mark   # ✔️/🚫/💱, которые автор проставил в посте после матча
+    if not sport and re.search(r'углов|гол[аов]?\b|обе забьют|ничь|\b1х\b|\bх2\b|мяч', low):
+        sport = 'football'   # футбольные рынки, а лиги в шапке нет
     if not sport:
         return None
     if not lg:
@@ -530,6 +544,8 @@ def _cmp(v, line, over):
 def settle_leg(sport, leg, sc):
     """→ ('w'|'l'|'p', счёт строкой) или (None, '')."""
     bet = leg['bet'].lower().replace('ё', 'е')
+    if re.search(r'фол|карточ|офсайд|сейв|аут', bet):   # статистики нет — только по итогу автора
+        return None, ''
     if sport == 'football':
         gh, ga, xh, xa = sc
         score = '%d:%d' % (gh, ga)
@@ -602,6 +618,8 @@ def settle_express(e, scores):
     for l in e['legs']:
         if l.get('r') in ('w', 'l', 'p'):
             continue
+        if l.get('mark'):
+            l['r'] = l['mark']; continue
         sc = scores.find(e['sport'], l)
         if sc is None:
             continue
@@ -734,6 +752,201 @@ def sync_football_singles(picks, posts, scores, log=print):
     return changed
 
 
+# ───────────── любые посты канала: новый формат ординаров, списки «в статистику», итоги-ответы ─────────────
+# VSM 10.12: «всё, что выложено в канал, — в статистику автоматически; если следующий пост ссылается
+# на прогноз (ответ на него), смотреть по нему, зашёл прогноз или нет».
+def _clean(s):
+    """Строка без эмодзи, флагов и отметок: «1️⃣ 🏴«Ливерпуль» — «Порту»🇵🇹» → «1) «Ливерпуль» — «Порту»»."""
+    s = unicodedata.normalize('NFC', s)
+    s = re.sub(r'(\d)️?⃣', r'\1)', s)
+    out = []
+    for ch in s:
+        o = ord(ch)
+        if (unicodedata.category(ch) in ('So', 'Sk', 'Cf', 'Mn', 'Co', 'Cn', 'Cs') or 0x1F1E6 <= o <= 0x1F1FF
+                or 0xE0000 <= o <= 0xE007F or o in (0xFE0F, 0x200D)):
+            continue
+        out.append(ch)
+    return re.sub(r'[ \t ]+', ' ', ''.join(out)).strip()
+
+
+def _mark(s):
+    """Отметка автора в строке: 🚫/❌ → l, 💱 (возврат) → p, ✔️/✅ → w."""
+    if not s: return None
+    if '🚫' in s or '❌' in s: return 'l'
+    if '💱' in s: return 'p'
+    if '✔' in s or '✅' in s: return 'w'
+    return None
+
+
+RES_L = re.compile(r'не\s+(?:зашл|зашёл|зашел|прош|сыграл|доехал)|проигр|❌|🚫')
+RES_W = re.compile(r'✅|✔|зашл|зашёл|зашел|сыграл|выигр|прош[её]л|прошла|забира|есть контакт|заносим|плюс')
+
+
+def is_result_head(line):
+    l = (line or '').lower()
+    return bool(re.match(r'^\s*(✅|❌|↩|🔄|итог)', l) or re.search(r'сыграл|не\s+зашл|не\s+прош|зашёл!|зашла!|— зашла', l))
+
+
+def verdict(txt):
+    """Итог из поста-ответа по первым строкам: 'w' / 'l' / 'p' / None (просто комментарий)."""
+    head = [l for l in txt.split('\n') if l.strip()][:3]
+    low = '\n'.join(head).lower()
+    if RES_L.search(low): return 'l'
+    if head and 'возврат' in head[0].lower(): return 'p'
+    if RES_W.search(low): return 'w'
+    return None
+
+
+def _sport_lg(txt, h, a, when):
+    low = txt.lower()
+    f = Sched.get().find(h, a, when)
+    if 'кхл' in low or 'нхл' in low or '🏒' in txt:
+        sport = 'hockey'; lg = 'khl' if 'кхл' in low and 'нхл' not in low else 'nhl' if 'нхл' in low else (f and f[1])
+    elif f:
+        sport, lg = f[0], f[1]
+    else:
+        sport, lg = 'football', None
+    if sport == 'football':
+        lg = next((c for k, c in FLG2 if re.search(k, low)), None) or lg or 'foot'
+    return sport, lg or 'nhl', (f[2] if f else None)
+
+
+TEAMS_LINE = re.compile(r'^(?:\d\)\s*)?(' + NAME + r')\s+[—–-]\s+(' + NAME + r')\s*(?:[|·]\s*(.+))?$')
+STAT_LINE = re.compile(r'^(' + NAME + r')\s+[—–-]\s+(' + NAME + r')\s*[,:]\s*(.+?)\s*[·—–]\s*(\d+[,.]\d+)\s*$')
+
+
+def _single(pid, sub, when, txt, h, a, bet, kef, mark):
+    h, a = _unq(h), _unq(a)
+    sport, lg, d = _sport_lg(txt, h, a, when)
+    bet = _unq(bet).strip(' .')
+    e = {'id': '%d-%d' % (pid, sub) if sub else pid, 'url': 'https://t.me/jarvibet/%d' % pid,
+         'sport': sport, 'lg': lg, 'kind': 'single', 'src': 'author',
+         'd': d or when.strftime('%Y-%m-%d %H:%M'), 'posted': when.strftime('%Y-%m-%d %H:%M'),
+         'h': h, 'a': a, 'bet': bet[0].upper() + bet[1:], 'kef': kef,
+         'pm': None, 'r': None, 'sc': '', 'u': None, 'rid': None}
+    if mark: e['mark'] = mark
+    return e
+
+
+def parse_post_singles(pid, when, txt):
+    """Ординары, которых не видят старые разборы:
+    • «🇪🇺 «Бетис» — «Комо» | Лига чемпионов / 📣 Индивидуальный тотал угловых «Бетиса» больше 4,5 · 1,94» (09.12, #1939);
+    • строки после «Матчи, которые пойдут в статистику»: ««Бавария» — «Славия», Фора Славии по фолам (-2) · 1,83» (#1933).
+    Посты-ответы, итоги и «вне статистики» не разбираются."""
+    if pid in REPLY:
+        return []
+    rawl = txt.split('\n')
+    lines = [_clean(l) for l in rawl]
+    low = txt.lower()
+    if not any(lines) or '#итог' in low or is_result_head(next((l for l in rawl if l.strip()), '')):
+        return []
+    out = []
+    # список «в статистику» внутри поста «Моё мнение…»
+    st = next((i for i, l in enumerate(lines) if 'в статистик' in l.lower() and 'вне статистик' not in l.lower()), None)
+    if st is not None:
+        for i in range(st + 1, len(lines)):
+            m = STAT_LINE.match(lines[i])
+            if m:
+                out.append(_single(pid, len(out) + 1, when, txt, m.group(1), m.group(2), m.group(3),
+                                   float(m.group(4).replace(',', '.')), _mark(rawl[i])))
+            elif lines[i] and out:
+                break
+        return out
+    if 'вне статистик' in low or 'экспресс' in low[:200] or 'двойник' in low[:200]:
+        return []
+    nz = [i for i, l in enumerate(lines) if l]
+    for n, i in enumerate(nz[:2]):
+        m = TEAMS_LINE.match(lines[i])
+        if not m:
+            continue
+        for j in nz[n + 1:n + 3]:
+            r = BET_KEF.match(lines[j]) or BET_KEF_IN.match(lines[j])
+            if r and not TEAMS_LINE.match(lines[j]):
+                return [_single(pid, 0, when, txt, m.group(1), m.group(2), r.group(1),
+                                float(r.group(2).replace(',', '.')), _mark(rawl[j]))]
+        break
+    return out
+
+
+def _units(r, kef):
+    return round((kef or 0) - 1, 2) if r == 'w' else -1.0 if r == 'l' else 0.0
+
+
+def sync_post_singles(picks, posts, scores=None, log=print):
+    """Новые ординары из постов нового формата → picks (r из отметки автора, иначе «Ждём итог»)."""
+    ids = {str(p.get('id')) for p in picks if p.get('id')}
+    keys = {(p.get('h'), p.get('a'), (p.get('d') or '')[:10]) for p in picks if p.get('kind') == 'single'}
+    changed = 0
+    for pid in sorted(posts):
+        when, txt = posts[pid]
+        for e in parse_post_singles(pid, when, txt):
+            mark = e.pop('mark', None)
+            old = next((p for p in picks if str(p.get('id')) == str(e['id'])), None)
+            if old is not None:
+                if mark and old.get('r') not in ('w', 'l', 'p'):
+                    old['r'], old['u'] = mark, _units(mark, old.get('kef'))
+                    changed += 1; log('= ординар #%s рассчитан по отметке автора: %s' % (old['id'], mark))
+                continue
+            if str(e['id']) in EXCLUDE_IDS or str(pid) in EXCLUDE_IDS or (e['h'], e['a'], e['d'][:10]) in keys:
+                continue
+            if mark:
+                e['r'], e['u'] = mark, _units(mark, e['kef'])
+            if scores: e['he'], e['ae'] = scores.emblem(e['h']), scores.emblem(e['a'])
+            picks.append(e); ids.add(str(e['id'])); keys.add((e['h'], e['a'], e['d'][:10])); changed += 1
+            log('+ ординар #%s %s %s — %s: %s %s → %s' % (e['id'], e['d'], e['h'], e['a'], e['bet'], e['kef'], e['r'] or 'ждём итог'))
+    return changed
+
+
+UNLINKED = []   # итоги, для которых прогноз в ленте не разобрался (для отчёта)
+
+
+def apply_post_results(picks, posts, log=print):
+    """Итог к прогнозу по посту-ответу (или посту «✅ Экспресс … за 2,00 — сыграл!» без ответа)."""
+    by_id = {}
+    for p in picks:
+        if p.get('id'): by_id.setdefault(str(p['id']), p)
+    changed = 0
+    for pid in sorted(posts):
+        when, txt = posts[pid]
+        r = None
+        tgt = None
+        if pid in REPLY:
+            r = verdict(txt)
+            if not r: continue
+            tgt = by_id.get(str(REPLY[pid]))
+            if tgt is None:
+                src = posts.get(REPLY[pid], (None, ''))[1].lower()
+                if 'прогноз:' in src:   # ординар старого формата — его итог ведёт бот (stats/published.json)
+                    continue
+                if REPLY[pid] not in [x[1] for x in UNLINKED] and str(REPLY[pid]) not in EXCLUDE_IDS:
+                    UNLINKED.append((pid, REPLY[pid], r))
+                continue
+        else:
+            first = next((l for l in txt.split('\n') if l.strip()), '')
+            fl = first.lower()
+            if not (('экспресс' in fl or 'двойник' in fl) and is_result_head(first)):
+                continue
+            r = verdict(txt)
+            k = re.search(r'(?:за|кэф|коэффициент)\s*[—–:-]?\s*(\d+[,.]\d+)', fl)
+            if not r or not k: continue
+            kef = float(k.group(1).replace(',', '.'))
+            lo = (when - datetime.timedelta(days=4)).strftime('%Y-%m-%d %H:%M')
+            cand = [p for p in picks if p.get('kind') == 'express' and p.get('kef') and abs(p['kef'] - kef) < 0.006
+                    and lo <= (p.get('posted') or p['d'])[:16] <= when.strftime('%Y-%m-%d %H:%M')]
+            if not cand: continue
+            tgt = max(cand, key=lambda p: p.get('posted') or p['d'])
+        if tgt.get('r') in ('w', 'l', 'p'):
+            continue
+        sc = re.search(r'(\d{1,2}:\d{1,2})', next((l for l in txt.split('\n') if l.strip()), ''))
+        tgt['r'], tgt['u'], tgt['rid'] = r, _units(r, tgt.get('kef')), pid
+        if sc and tgt.get('kind') == 'single': tgt['sc'] = sc.group(1)
+        changed += 1
+        log('= #%s рассчитан по посту #%s: %s' % (tgt.get('id'), pid, r))
+    for pid, y, r in UNLINKED:
+        log('! пост #%s — итог (%s) к посту #%s, но прогноз #%s автосинк не разобрал' % (pid, r, y, y))
+    return changed
+
+
 def _sig(legs):
     return frozenset((l['h'], l['a']) for l in legs)
 
@@ -761,6 +974,9 @@ def sync(picks, log=print):
                 old['id'], old['url'] = e['id'], e['url']; changed += 1
                 log('= экспресс #%s: проставлен номер поста' % e['id'])
             if old.get('r') not in ('w', 'l', 'p'):
+                for ol in old.get('legs') or []:   # отметки ✔️/🚫, проставленные автором в посте позже
+                    nl = next((l for l in e['legs'] if (l['h'], l['a']) == (ol['h'], ol['a']) and l.get('mark')), None)
+                    if nl and not ol.get('r'): ol['mark'] = nl['mark']
                 settle_express(old, scores)
                 if old.get('r'):
                     changed += 1; log('= экспресс #%s рассчитан: %s' % (old['id'], old['r']))
@@ -776,6 +992,14 @@ def sync(picks, log=print):
         changed += sync_football_singles(picks, posts, scores, log)
     except Exception as err:   # ординары футбола не должны ломать экспрессы
         log('футбольные ординары: ошибка %s' % err)
+    try:
+        changed += sync_post_singles(picks, posts, scores, log)
+    except Exception as err:
+        log('ординары нового формата: ошибка %s' % err)
+    try:
+        changed += apply_post_results(picks, posts, log)
+    except Exception as err:
+        log('итоги по постам-ответам: ошибка %s' % err)
     # уже записанные, но ещё не рассчитанные экспрессы (на случай, если лента не открылась)
     for old in ex:
         if old.get('r') not in ('w', 'l', 'p') and old.get('legs'):
