@@ -3,11 +3,12 @@
 
 Что собирается (всё — только из данных модели и линии, без выдумок):
   itog  — итоги вчерашних прогнозов канала (data/results.json), с 09:00 МСК
-  md    — «Матчи дня» по лигам (шаблон «Подиум» draft/tg/md2), КХЛ с 10:00, футбол с 12:00, НХЛ с 15:30
-  pred  — сводный прогноз модели по лиге (data/model.json + data/lines.json): КХЛ 11:00, футбол 16:00, НХЛ 18:30
-  exp   — экспресс модели из 3 событий (или «двойник», если подходящих 2): КХЛ 12:00, футбол 17:00, НХЛ 19:30
+  md    — «Матчи дня» по лигам (шаблон «Подиум» draft/tg/md2), КХЛ с 08:00, футбол с 09:00, НХЛ с 14:00
+  pred  — сводный прогноз модели по лиге (data/model.json + data/lines.json): КХЛ и футбол 07:00, НХЛ 14:00
+  exp   — экспресс модели из 3 событий (или «двойник», если подходящих 2): КХЛ и футбол 07:00, НХЛ 14:00
 
-Перед отправкой смотрим ленту t.me/s/jarvibet: если похожий пост сегодня уже вышел — не шлём.
+pred и exp приходят всегда (заранее, до матчей). Для md и itog смотрим ленту t.me/s/jarvibet:
+если похожий пост сегодня уже вышел — не шлём.
 Отправленное записываем в data/tg-backup/state.json, чтобы не прислать дважды.
 Картинки рисует tools/tg_render.js (страница draft/tg/auto/card.html, 2160×2700).
 
@@ -31,10 +32,14 @@ TAG = {'nhl': 'нхл', 'khl': 'кхл', 'epl': 'апл', 'laliga': 'лалиг�
        'ligue1': 'лига1', 'rpl': 'рпл', 'ucl': 'лигачемпионов', 'uel': 'лигаевропы', 'portugal': 'португалия'}
 HOCKEY = {'nhl', 'khl'}
 # во сколько (МСК) пост должен был выйти: «вид» → {лига|футбол: час}
+# прогнозы приходят заранее, до игрового дня: КХЛ и футбол — утром, НХЛ (ночные матчи) — днём
 DUE = {'itog': {'*': 9.0},
-       'md': {'khl': 10.0, 'nhl': 15.5, 'foot': 12.0},
-       'pred': {'khl': 11.0, 'nhl': 18.5, 'foot': 16.0},
-       'exp': {'khl': 12.0, 'nhl': 19.5, 'foot': 17.0}}
+       'md': {'khl': 8.0, 'nhl': 14.0, 'foot': 9.0},
+       'pred': {'khl': 7.0, 'nhl': 14.0, 'foot': 7.0},
+       'exp': {'khl': 7.0, 'nhl': 14.0, 'foot': 7.0}}
+# прогнозы и экспресс модели VSM получает всегда (10.12: «чтобы приходили перед каждым игровым днём»),
+# матчи дня и итоги — только если бот их в канал не выложил
+ALWAYS = {'pred', 'exp'}
 PER = {'pred': 6, 'itog': 7}  # строк на одну картинку
 
 
@@ -343,7 +348,8 @@ def send_post(p, chat, feed=True):
     imgs = [os.path.join(IMG, '%s-%d.png' % (re.sub(r'\W', '_', p['id']), i + 1)) for i in range(len(p['cards']))]
     imgs = [x for x in imgs if os.path.exists(x)]
     head = ('🛟 <i>Резервная отправка из репозитория: %s</i>\n\n'
-            % ('в канале этого поста сегодня нет' if feed else 'ленту канала проверить не удалось'))
+            % ('прогноз модели на игровой день' if p['kind'] in ALWAYS else
+               'в канале этого поста сегодня нет' if feed else 'ленту канала проверить не удалось'))
     # в канал/группу (id начинается с -100) — без служебной пометки, только сам пост
     text = (p['text'] if str(chat).startswith('-') else head + p['text'])
     cap = text if len(text) <= 1024 else None
@@ -376,7 +382,7 @@ def main():
             kind, lg = p['kind'], p['lg']
             lgs = [lg] if lg not in ('foot', 'all') else ([x['lg'] for x in p.get('legs', [])] or ['foot'])
             p['status'] = ('sent' if p['id'] in sent else
-                           'bot' if bot_posted(kind, lgs, feed) else 'todo')
+                           'bot' if kind not in ALWAYS and bot_posted(kind, lgs, feed) else 'todo')
         out = {'built': now.strftime('%Y-%m-%d %H:%M'), 'day': str(day), 'feed': feed is not None, 'posts': posts}
         prev = load('draft/tg/auto/last.json', {}) or {}
         sig = lambda d: sorted((p['id'], p.get('status')) for p in d.get('posts', []))
