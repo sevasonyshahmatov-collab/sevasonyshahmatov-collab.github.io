@@ -1,1 +1,1 @@
-window.JV_POSTS={"nhl|2026-12-10|nhl_lak|nhl_sjs":{"id":1937,"url":"https://t.me/jarvibet/1937","src":"model","bet":"Тотал матча больше 5,5 в основное время","kef":1.65,"r":null},"nhl|2026-12-10|nhl_njd|nhl_det":{"id":1938,"url":"https://t.me/jarvibet/1938","src":"model","bet":"Победа Нью-Джерси в основное время","kef":1.8,"r":null}};
+window.JV_POSTS={};
