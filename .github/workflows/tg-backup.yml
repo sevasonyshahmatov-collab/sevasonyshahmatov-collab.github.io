@@ -1,0 +1,64 @@
+name: Резервные посты канала — сборка и отправка в Телеграм
+# Если бот на сервере не выложил пост (матчи дня, прогнозы модели, экспресс, итоги),
+# собираем его из данных сайта и присылаем в Телеграм. Дубли: смотрим ленту t.me/s/jarvibet
+# и data/tg-backup/state.json. Токен и чат — только в GitHub Secrets: TG_BOT_TOKEN, TG_CHAT_ID.
+on:
+  schedule:
+    # не в :00/:30. GitHub запускает расписание с опозданием или пропускает, поэтому слотов много,
+    # а ещё запускаемся после коммитов бота с данными (ниже)
+    - cron: '17,47 * * * *'
+  push:
+    branches: [main]
+    paths: [data/today.js, data/today.json, data/lines.json, data/model.json, 'data/khl-*.json', 'data/nhl-*.json',
+            football/data/football.json, stats/published.json, app/data.json,
+            .github/workflows/tg-backup.yml, tools/tg_backup.py, tools/tg_render.js]
+  workflow_run:
+    workflows: ['Итоги и прогнозы канала — догрузка на сайт']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tg-backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HAS_TG: ${{ secrets.TG_BOT_TOKEN != '' && secrets.TG_CHAT_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Собрать посты и сверить с лентой канала
+        id: build
+        run: python3 tools/tg_backup.py build
+      - name: Нарисовать картинки (Подиум, 2160×2700)
+        if: steps.build.outputs.todo != '0' && env.HAS_TG == 'true'
+        env:
+          CHROME_CHANNEL: chrome
+        run: |
+          npm install --no-save --no-audit --no-fund playwright-core
+          node tools/tg_render.js
+      - name: Отправить в Телеграм
+        if: steps.build.outputs.todo != '0' && env.HAS_TG == 'true'
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python3 tools/tg_backup.py send
+      - name: Сохранить отметки об отправке
+        if: always()
+        run: |
+          git add -N data/tg-backup draft/tg/auto/last.json 2>/dev/null || true
+          if git diff --quiet -- data/tg-backup && [ "${{ steps.build.outputs.changed }}" != "1" ]; then echo "без изменений"; exit 0; fi
+          git config user.name "jarvis-tg-backup"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tg-backup draft/tg/auto/last.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Резервные посты канала: отметки"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i*10))
+          done
+          exit 1
