@@ -296,3 +296,5 @@ img{display:block}
  .bb-sq{width:calc(20% - 7px);min-width:58px}
  .bb-sq b{font-size:13px}
 }
+.bb-demo.bb-live{background:#141414;border-bottom:1px solid #262626;color:#bdbdbd}
+.bb-demo.bb-live b{background:#2e7d32}
