@@ -116,3 +116,6 @@ html.m7 #m6root .j6-fact.m7-tn{border-top:6px solid #8a94a3!important}
 html.m7 #m6root .j6-fact.m7-t .j6-meter i{height:6px}
 .m7-strip{grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:6px}
 @media (max-width:700px){.m7-strip{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+/* подвал: тёмный фон (правило «Ночной арены» делает его прозрачным — перебиваем) */
+html.m7.m7.m7[data-bg] footer.jvf.jvf,html.m7.m7.m7 footer.jvf.jvf{background:#0b0f1a!important;background-color:#0b0f1a!important}
+html.m7.m7.m7[data-bg] main+footer.jvf.jvf,html.m7.m7.m7 body>footer.jvf.jvf{margin-top:40px!important}
