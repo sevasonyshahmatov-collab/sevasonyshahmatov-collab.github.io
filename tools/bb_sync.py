@@ -46,7 +46,7 @@ def fetch(url, binary=False, tries=3):
                 b = r.read()
                 return b if binary else json.loads(b.decode("utf-8-sig"))
         except urllib.error.HTTPError as e:
-            last = f"HTTP {e.code}"
+            last = f"HTTP {e.code} {e.read()[:200]!r}"
             if e.code in (400, 401, 403, 404):
                 break
         except Exception as e:  # сеть, таймаут, не JSON
@@ -91,15 +91,15 @@ ESPN_ABBR = {"GS": "gsw", "NY": "nyk", "NO": "nop", "SA": "sas", "UTAH": "uta", 
 # Евролига: код клуба -> наш id; если код новый — ищем по словам из названия
 EL_CODE = {"MAD": "real", "BAR": "barca", "OLY": "oly", "PAN": "pao", "ULK": "fener", "IST": "efes", "MCO": "monaco",
            "PAR": "partizan", "RED": "zvezda", "ZAL": "zalgiris", "TEL": "maccabi", "MUN": "bayern", "VIR": "virtus",
-           "MIL": "milano", "BAS": "baskonia", "PAM": "valencia", "PRS": "paris", "ASV": "asvel", "HTA": "hapoel", "DUB": "dubai"}
+           "MIL": "milano", "BAS": "baskonia", "PAM": "valencia", "PRS": "paris", "ASV": "asvel", "HTA": "hapoel", "DUB": "dubai", "BES": "besiktas"}
 EL_WORDS = {"real": "real", "barcelona": "barca", "olympiacos": "oly", "panathinaikos": "pao", "fenerbahce": "fener",
             "efes": "efes", "monaco": "monaco", "partizan": "partizan", "crvena": "zvezda", "zvezda": "zvezda",
             "zalgiris": "zalgiris", "maccabi": "maccabi", "bayern": "bayern", "virtus": "virtus", "milan": "milano",
             "baskonia": "baskonia", "valencia": "valencia", "paris": "paris", "asvel": "asvel", "villeurbanne": "asvel",
-            "hapoel": "hapoel", "dubai": "dubai"}
+            "hapoel": "hapoel", "dubai": "dubai", "besiktas": "besiktas"}
 VTB_WORDS = {"цска": "cska", "зенит": "zenit", "уникс": "unics", "локомотив": "lokokuban", "парма": "parma",
              "автодор": "avtodor", "нижний": "nn", "пари": "nn", "самара": "samara", "мба": "mbamai", "енисей": "enisey",
-             "уралмаш": "uralmash", "астана": "astana"}
+             "уралмаш": "uralmash", "астана": "astana", "динамо": "dinamo"}
 
 
 def new_team(lg, key, name, abbr):
@@ -125,20 +125,13 @@ def nba():
     games = []
     start = dt.date(2026, 10, 1)
     end = TODAY + dt.timedelta(days=AHEAD)
-    url = ("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
-           f"?dates={start:%Y%m%d}-{end:%Y%m%d}&limit=1500")
-    j = fetch(url)
-    evs = j.get("events", [])
+    evs, d = [], start
+    while d <= end:  # помесячно: длинный диапазон ESPN не принимает
+        e2 = min(end, (d.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1))
+        evs += fetch("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+                     f"?dates={d:%Y%m%d}-{e2:%Y%m%d}&limit=500").get("events", [])
+        d = e2 + dt.timedelta(days=1)
     log(f"НБА/ESPN: событий {len(evs)}")
-    if len(evs) >= 1000:  # на всякий случай: диапазон мог обрезаться — догружаем помесячно
-        evs = []
-        d = start
-        while d <= end:
-            e2 = min(end, (d.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1))
-            evs += fetch("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
-                         f"?dates={d:%Y%m%d}-{e2:%Y%m%d}&limit=1500").get("events", [])
-            d = e2 + dt.timedelta(days=1)
-        log(f"НБА/ESPN: помесячно событий {len(evs)}")
     for e in evs:
         try:
             comp = e["competitions"][0]
@@ -310,6 +303,21 @@ def vtb(cache):
     for t in tried:
         log("  ВТБ:", t)
     log(f"ВТБ/Infobasket: матчей {len(rows)}")
+    if DRY and rows:
+        done = [r for r in rows if (r.get("ScoreA") or 0)]
+        if done:
+            r0 = done[0]
+            log("  ВТБ ключи сыгранного:", peek(r0, 3000))
+            for u in (f"https://org.infobasket.su/Widget/GetOnline/{r0['GameID']}?format=json",
+                      f"https://org.infobasket.su/Api/GetOnline/{r0['GameID']}?format=json",
+                      f"https://org.infobasket.su/Widget/BoxScore/{r0['GameID']}?format=json",
+                      f"https://org.infobasket.su/Api/GameBoxScore/{r0['GameID']}?format=json",
+                      f"https://org.infobasket.su/Widget/GamePage/{r0['GameID']}?format=json"):
+                try:
+                    log("  проба", u, "->", peek(fetch(u, tries=1), 1500))
+                except Exception as ex:
+                    log("  проба", u, "->", ex)
+        log("  ВТБ клубы:", sorted({r.get("ShortTeamNameAru") for r in rows} | {r.get("ShortTeamNameBru") for r in rows}, key=str))
     if rows:
         log("  пример:", peek(rows[0], 800))
     games = []
