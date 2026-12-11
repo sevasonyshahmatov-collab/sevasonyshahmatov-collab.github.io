@@ -82,9 +82,9 @@ const formDots = (f, n = 5) => `<span class="bb-form">${f.slice(-n).map(x => `<i
 function pick(g) {
   const m = g.model, fav = m.p1 >= m.p2 ? 'home' : 'away', p = Math.max(m.p1, m.p2);
   const fid = g[fav];
-  return {fid, p, k: fav === 'home' ? m.odds.p1 : m.odds.p2, txt: T[fid].short + ' — победа', note: p >= 70 ? 'явный фаворит' : p >= 58 ? 'заметный перевес' : 'почти равные шансы'};
+  return {fid, p, k: m.odds ? (fav === 'home' ? m.odds.p1 : m.odds.p2) : null, txt: T[fid].short + ' — победа', note: p >= 70 ? 'явный фаворит' : p >= 58 ? 'заметный перевес' : 'почти равные шансы'};
 }
-const fmtK = k => k.toFixed(2).replace('.', ',');
+const fmtK = k => k ? k.toFixed(2).replace('.', ',') : '—';
 const fmtL = x => (x > 0 ? '+' : x < 0 ? '−' : '') + String(Math.abs(x)).replace('.', ',');
 
 /* ---- шапка, демо-плашка, подвал ---- */
@@ -99,6 +99,11 @@ function shell(active) {
     const dm = document.createElement('div'); dm.className = 'bb-demo';
     dm.innerHTML = `<div class="bb-wrap"><b>ДЕМО</b><span>Черновик раздела. Клубы и лиги настоящие, а счета, таблицы и проценты модели — пример заполнения. Настоящие цифры появятся, когда бот начнёт выгружать баскетбол.</span></div>`;
     hd.after(dm);
+  } else if (D.generated) {
+    const dm = document.createElement('div'); dm.className = 'bb-demo bb-live';
+    const off = D.leagues.filter(l => l.nodata).map(l => l.name);
+    dm.innerHTML = `<div class="bb-wrap"><b>ДАННЫЕ</b><span>Обновлено ${esc(D.generated)} · источники: ${D.leagues.filter(l => !l.nodata).map(l => esc(l.name) + ' — ' + esc(l.source)).join(', ')}${off.length ? ' · <b style="background:#c62828">нет данных</b> ' + off.map(esc).join(', ') + ' — источник не ответил' : ''}. Проценты — расчёт по рейтингам клубов${D.odds ? ', кэфы — медиана букмекеров' : ', кэфов пока нет'}.</span></div>`;
+    hd.after(dm);
   }
   const ft = document.createElement('footer'); ft.className = 'bb-foot';
   ft.innerHTML = `<div class="bb-wrap"><span class="s18">18+</span><span>Прогнозы не гарантируют результат. JarvisBet · баскетбол — черновик.</span><a href="/draft/basketball/README.md">Формат данных</a><a href="/">Главная сайта</a></div>`;
@@ -111,7 +116,7 @@ function matchCard(g) {
   return `<a class="bb-mc" href="match.html?id=${g.id}" data-lg="${g.league}">
 <div class="bb-mc-h"><div class="bb-mc-t"><b>${g.time}</b><small>${isNight(g.time) ? 'ночь, МСК' : 'МСК'}</small></div>
 <div>${lgTag(g.league)}${teamSpan(g.home, 30)}${teamSpan(g.away, 30)}</div></div>
-<div class="bb-mc-m">${em(pk.fid, 30)}<div><small>Расчёт модели · ${pk.p}%</small><b>${esc(pk.txt)}</b></div><span class="k">${fmtK(pk.k)}</span></div>
+<div class="bb-mc-m">${em(pk.fid, 30)}<div><small>Расчёт модели · ${pk.p}%</small><b>${esc(pk.txt)}</b></div>${pk.k ? `<span class="k">${fmtK(pk.k)}</span>` : ''}</div>
 <div class="bb-mc-s"><span>Тотал <b>${String(m.total.line).replace('.', ',')}</b> · больше ${m.total.over}%</span><span>Ожид. счёт <b>${m.exp[0]}:${m.exp[1]}</b></span></div></a>`;
 }
 
@@ -286,7 +291,7 @@ P.match = () => {
 <section class="bb-phero" style="--c:${col(h)}"><div class="bb-wrap">
  <a class="bb-crumb" href="league.html?l=${g.league}">← ${esc(l.name)}</a>
  <div class="bb-ph-m" style="flex-wrap:wrap">${em(g.home, 110)}${em(g.away, 110)}<div><small>${esc(l.name)} · ${dRel(g.date)}, ${g.time} МСК</small><h1 style="font-size:clamp(44px,6vw,96px)">${esc(h.short)} — ${esc(a.short)}</h1></div></div>
- ${fin ? `<div class="bb-stats"><div class="bb-stat"><b>${g.score[0]} : ${g.score[1]}</b><small>итог${g.ot ? ' (ОТ)' : ''}</small></div>${g.quarters[0].map((v, i) => i < 3 ? `<div class="bb-stat"><b>${v}:${g.quarters[1][i]}</b><small>${i + 1}-я четверть</small></div>` : '').join('')}</div>` : ''}
+ ${fin ? `<div class="bb-stats"><div class="bb-stat"><b>${g.score[0]} : ${g.score[1]}</b><small>итог${g.ot ? ' (ОТ)' : ''}</small></div>${(g.quarters || [[]])[0].map((v, i) => i < 3 ? `<div class="bb-stat"><b>${v}:${g.quarters[1][i]}</b><small>${i + 1}-я четверть</small></div>` : '').join('')}</div>` : ''}
 </div></section>
 <section class="bb-sec li"><div class="bb-wrap">
  ${fin ? '' : `<div class="bb-2"><div>
@@ -298,7 +303,7 @@ P.match = () => {
   <div class="bb-note">${verdict}</div>
  </div><div>
   <div class="bb-kick">Линия</div><h3 class="bb-h3" style="margin-top:14px">Кэфы и оценка модели</h3>
-  <div class="bb-cmp">${[['Победа ' + h.short, m.odds.p1, m.p1, g.home], ['Победа ' + a.short, m.odds.p2, m.p2, g.away]].map(r => `<div class="bb-cmp-r" style="grid-template-columns:1fr 80px 80px"><span class="bb-team">${em(r[3], 26)}<span>${esc(r[0])}</span></span><span class="v" style="text-align:right">${fmtK(r[1])}</span><span class="v" style="text-align:right;color:#888">${r[2]}%</span></div>`).join('')}</div>
+  <div class="bb-cmp">${[['Победа ' + h.short, m.odds && m.odds.p1, m.p1, g.home], ['Победа ' + a.short, m.odds && m.odds.p2, m.p2, g.away]].map(r => `<div class="bb-cmp-r" style="grid-template-columns:1fr 80px 80px"><span class="bb-team">${em(r[3], 26)}<span>${esc(r[0])}</span></span><span class="v" style="text-align:right">${fmtK(r[1])}</span><span class="v" style="text-align:right;color:#888">${r[2]}%</span></div>`).join('')}</div>
   <p style="font-size:14px;color:#777">Кэфы в демо — пример. В рабочей версии — линия букмекера на момент публикации, как в хоккее и футболе.</p>
  </div></div>`}
  <div class="bb-mt"><div class="bb-kick">Сравнение</div><h2 class="bb-h2" style="font-size:clamp(32px,3.6vw,56px)">Сезон в цифрах</h2>
