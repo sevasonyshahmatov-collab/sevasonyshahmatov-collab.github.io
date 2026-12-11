@@ -326,38 +326,6 @@ def vtb(cache):
         log("  ВТБ:", t)
     log(f"ВТБ/Infobasket: матчей {len(rows)}")
     if DRY and rows:
-        done = [r for r in rows if (r.get("ScoreA") or 0)]
-        if done:
-            r0 = done[0]
-            log("  ВТБ ключи сыгранного:", peek(r0, 3000))
-            def walk(x, path=""):
-                if isinstance(x, dict):
-                    for k, v in x.items():
-                        yield from walk(v, f"{path}.{k}")
-                elif isinstance(x, list):
-                    for i, v in enumerate(x[:6]):
-                        yield from walk(v, f"{path}[{i}]")
-                else:
-                    yield path, x
-            try:
-                go = fetch(f"https://org.infobasket.su/Widget/GetOnline/{r0['GameID']}?format=json", tries=1)
-                hits = [(p, v) for p, v in walk(go) if re.search(r"score|period|quarter|point|pts", p, re.I) and v not in (None, 0, "")]
-                log("  GetOnline: верхние ключи", list(go)[:40])
-                log("  GetOnline поля счёта:", peek(hits[:80], 1500))
-                log("  OnlinePlays всего", len(go.get("OnlinePlays") or []), "примеры:", peek((go.get("OnlinePlays") or [])[:4], 2500))
-                gt = [{k: v for k, v in t.items() if k != "Players"} for t in go.get("GameTeams") or []]
-                log("  GameTeams без игроков:", peek(gt, 2500))
-            except Exception as ex:
-                log("  GetOnline:", ex)
-            for u in (
-                      f"https://org.infobasket.su/Api/GetOnline/{r0['GameID']}?format=json",
-                      f"https://org.infobasket.su/Widget/BoxScore/{r0['GameID']}?format=json",
-                      f"https://org.infobasket.su/Api/GameBoxScore/{r0['GameID']}?format=json",
-                      f"https://org.infobasket.su/Widget/GamePage/{r0['GameID']}?format=json"):
-                try:
-                    log("  проба", u, "->", peek(fetch(u, tries=1), 1500))
-                except Exception as ex:
-                    log("  проба", u, "->", ex)
         log("  ВТБ клубы:", sorted({r.get("ShortTeamNameAru") for r in rows} | {r.get("ShortTeamNameBru") for r in rows}, key=str))
     if rows:
         log("  пример:", peek(rows[0], 800))
@@ -392,7 +360,7 @@ def vtb(cache):
                 g.update(status="final", score=[int(sa), int(sb)], ot=0)
                 q = cache.get(str(gid))
                 if q is None:
-                    q = vtb_quarters(gid)
+                    q = vtb_quarters(gid, pick(r, "TeamAid"))
                     if q:
                         cache[str(gid)] = q
                 if q:
@@ -405,20 +373,44 @@ def vtb(cache):
     return games
 
 
-def vtb_quarters(gid):
-    for url in (f"https://org.infobasket.su/Widget/GetOnline/{gid}?format=json",
-                f"https://org.infobasket.su/Api/GameBoxScore/{gid}?format=json"):
-        try:
-            j = fetch(url, tries=1)
-        except Exception:
+def vtb_quarters(gid, team_a=None):
+    """Четверти ВТБ: в Infobasket их нет готовыми, считаем по розыгрышам (GetOnline).
+    Принимаем результат, только если сумма очков по розыгрышам совпала с итоговым счётом."""
+    try:
+        go = fetch(f"https://org.infobasket.su/Widget/GetOnline/{gid}?format=json", tries=2)
+    except Exception as ex:
+        log("  ВТБ четверти", gid, ex)
+        return None
+    starts = {}
+    for st in go.get("OnlineStarts") or []:
+        sid = st.get("StartID")
+        if sid is not None:
+            starts[sid] = st.get("TeamNumber")
+    teams = {t.get("TeamNumber"): t for t in go.get("GameTeams") or []}
+    if len(teams) < 2 or not starts:
+        return None
+    a_num = next((n for n, t in teams.items() if team_a and t.get("TeamID") == team_a), min(teams))
+    b_num = next(n for n in teams if n != a_num)
+    per = {}
+    hist = {}
+    for p in go.get("OnlinePlays") or []:
+        tp = p.get("PlayTypeID")
+        hist[tp] = hist.get(tp, 0) + 1
+        pts = {1: 1, 2: 2, 3: 3}.get(tp)
+        tn = starts.get(p.get("StartID"))
+        if not pts or tn is None:
             continue
-        s = json.dumps(j, ensure_ascii=False)
-        m = re.search(r'"ScoreByPeriods"\s*:\s*"([^"]+)"', s)
-        if m:  # вида "20:18, 25:22, 19:24, 21:17" (+ ОТ)
-            pairs = re.findall(r"(\d+)\s*:\s*(\d+)", m[1])
-            if len(pairs) >= 4:
-                return {"q": [[int(a) for a, _ in pairs[:4]], [int(b) for _, b in pairs[:4]]], "ot": len(pairs) - 4}
-    return None
+        k = p.get("PlayPeriod") or 0
+        per.setdefault(k, {a_num: 0, b_num: 0})
+        per[k][tn] = per[k].get(tn, 0) + pts
+    tot_a = sum(v.get(a_num, 0) for v in per.values())
+    tot_b = sum(v.get(b_num, 0) for v in per.values())
+    if tot_a != teams[a_num].get("Score") or tot_b != teams[b_num].get("Score") or not all(k in per for k in (1, 2, 3, 4)):
+        log(f"  ВТБ четверти {gid}: не сошлось {tot_a}:{tot_b} против {teams[a_num].get('Score')}:{teams[b_num].get('Score')};"
+            f" типы {sorted(hist.items())[:30]}; старт-пример {peek((go.get('OnlineStarts') or [])[:2], 600)}")
+        return None
+    return {"q": [[per[k][a_num] for k in (1, 2, 3, 4)], [per[k][b_num] for k in (1, 2, 3, 4)]],
+            "ot": len([k for k in per if k > 4])}
 
 
 # ---------------------------------------------------------------- кэфы (The Odds API)

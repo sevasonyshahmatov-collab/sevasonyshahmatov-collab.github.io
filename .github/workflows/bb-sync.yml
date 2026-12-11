@@ -23,8 +23,16 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
-          # на ветке Claude — пробный прогон без коммита
-          if [ "${GITHUB_REF_NAME}" != "main" ]; then python3 tools/bb_sync.py --dry; else python3 tools/bb_sync.py; fi
+          python3 tools/bb_sync.py
+      - name: Пробный прогон (ветка Claude) — результат в артефакт, без коммита
+        if: github.ref_name != 'main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bb-live
+          path: |
+            draft/basketball/data/live.js
+            draft/basketball/data/sync-log.txt
+            draft/basketball/logos
       - name: Закоммитить
         if: github.ref_name == 'main'
         run: |
