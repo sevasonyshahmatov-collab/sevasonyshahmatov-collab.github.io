@@ -12,18 +12,24 @@
 
 Остальные workflows работают на встроенном `GITHUB_TOKEN`, секретов не требуют.
 
-## Сервер `/opt/jarvis/.env` (известные названия; 📥 полный список — снять с сервера как `.env.example` без значений)
+## Сервер `/opt/jarvis/.env` (названия сняты с сервера 11.12)
 
 | Название | Что | Где выпустить |
 |---|---|---|
-| `YT_CLIENT_ID`, `YT_CLIENT_SECRET` | OAuth-клиент «JARVIS Uploader» | Google Cloud Console → проект «JARVIS YouTube» → APIs & Services → Credentials |
-| `YT_REFRESH_TOKEN` | Доступ к YouTube-каналу | Запустить `yt_auth.py` на сервере, войти владельцем канала (scope `youtube.upload` + `yt-analytics.readonly`) |
-| `YT_SLOTS_*` (напр. `YT_SLOTS_FOOT`) | Сколько роликов в день грузить на YouTube по лиге | Настройка, не секрет |
-| Токен @jarviskaper_bot ❓ название | Технический бот | @BotFather |
-| Токен Instagram ❓ название | Публикация роликов | Meta for Developers (приложение + долгоживущий токен Instagram Graph API) |
-| Доступ к GitHub для `jarvis-site-bot` ❓ (deploy key или токен) | Пуш сайта | GitHub → репозиторий → Settings → Deploy keys (или fine-grained token) |
-| Ключ ИИ для разборов ❓ | Тексты разборов | Консоль провайдера ИИ |
-| Источники линий/статистики ❓ | API-ключи данных | Кабинеты провайдеров |
+| `TG_BOT_TOKEN` | Токен бота на сервере | @BotFather → `/token` |
+| `SITE_TOKEN`, `SITE_REPO`, `SITE_URL` | Доступ `jarvis-site-bot` к этому репозиторию и адрес сайта | GitHub → Settings → Developer settings → Fine-grained token (доступ Contents: write к репозиторию сайта) |
+| `APISPORTS_KEY` | Данные матчей (API-Sports) | Кабинет api-sports.io |
+| `ODDS_API_KEY` | Коэффициенты (The Odds API) | Кабинет the-odds-api.com |
+| `GEMINI_API_KEY` | ИИ Google Gemini (тексты/разборы) | Google AI Studio → API keys |
+| `IG_TOKEN`, `IG_USER_ID` | Публикация в Instagram (Graph API); токен продлевает таймер `ig-token` | Meta for Developers → приложение → Instagram Graph API |
+| `YT_CLIENT_ID`, `YT_CLIENT_SECRET` | OAuth-клиент «JARVIS Uploader» | Google Cloud Console → проект «JARVIS YouTube» → Credentials |
+| `YT_REFRESH_TOKEN` | Доступ к YouTube-каналу | `yt_auth.py` на сервере, вход владельцем канала (scope `youtube.upload` + `yt-analytics.readonly`) |
+| `REGRU_*` | API регистратора домена REG.RU | Личный кабинет REG.RU → API |
+| `TRACKS_*` | Музыка для роликов | ❓ уточнить сервис |
+| `YT_SLOTS_*` | Сколько роликов в день на YouTube по лиге | Настройка, не секрет |
+
+Anthropic API-ключа нет: Claude работает по подписке через CLI (вход в аккаунт командой `claude` на сервере).
+Проверка живости ключей — таймер `check-keys` (пн 10:00).
 
 ## Бот-витрина `/opt/jarvis-vitrina/bot` (config / .env)
 
@@ -44,12 +50,14 @@
 | Аккаунт | Что даёт |
 |---|---|
 | GitHub `sevasonyshahmatov-collab` | Репозиторий, Pages, Actions |
-| Регистратор домена jarvisbet.ru ❓ | DNS |
+| Регистратор домена jarvisbet.ru — REG.RU (судя по `REGRU_*`) | DNS |
 | Хостинг сервера ❓ | VPS, оплата, консоль (вход без SSH) |
 | Telegram владельца | Канал @jarvibet, оба бота в BotFather, Premium |
 | Google (владелец YouTube @jarvibet) | YouTube, Google Cloud, таблицы, Search Console |
 | Instagram @jarvisbet_ / Meta | Ролики |
 | Яндекс | Метрика 114811335, Вебмастер |
-| Claude (2 аккаунта) | Проект «JarvisBet», Remote Control на сервере |
+| Claude (2 аккаунта, подписка) | Проект «JarvisBet», Remote Control; второй аккаунт делает прогнозы и экспрессы |
+| API-Sports, The Odds API, Google AI Studio | Данные, кэфы, ИИ (платные/лимитные ключи) |
+| Яндекс-диск, Google Drive | Облачные копии сервера (rclone, пока не подключены) |
 
 **Совет:** в Telegram, Google, GitHub включить двухфакторную защиту и сохранить резервные коды офлайн. Каналу @jarvibet добавить второго администратора (запасной аккаунт VSM) — тогда при потере основного канал не пропадёт. Ботам — то же через передачу владения (BotFather → Transfer ownership) при необходимости.

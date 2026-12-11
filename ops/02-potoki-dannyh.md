@@ -15,7 +15,10 @@
 - Экспресс / «Двойник»: GIF-купон; в тексте «(выбор автора)», общий кэф = произведение кэфов событий.
 - Задания: `/opt/jarvis/jobs/team-job.sh team/out/<день>/<задание>.json`, уведомления — `/opt/jarvis/server/notify.py`.
 - **Код выбора ставки, разбора, баннеров и кнопок есть только на сервере.** 📥 забрать (см. [08](08-chego-ne-hvataet.md)).
-- Источники линий/кэфов и счетов (какие API/сайты) ❓ уточнить на сервере (`/opt/jarvis/CLAUDE.md`, `PREDICTIONS-HANDOVER.md`). НХЛ-счета берутся в т. ч. из `api-web.nhle.com`.
+- Прогнозы КХЛ/НХЛ: `picks-data.sh` собирает данные в `brief.md`, затем `claude -p` на втором аккаунте Claude выбирает ставки и пишет разбор (навыки `/opt/jarvis/.claude/skills/jarvis-picks`, `jarvis-send`, `jarvis-recap`, `jarvis-postmatch`).
+- Экспресс: кэф 1,75–2,05, собирается из прогнозов дня (нет прогнозов — нет экспресса).
+- Футбол: модель + The Odds API → `football.json`. Данные матчей — API-Sports, счета НХЛ — `api-web.nhle.com`.
+- Итоги экспрессов: таймеры `express-results` / `express-foot-results` каждые 30 мин, итоги дня — `recap-run` 08:20.
 
 ## 2. Сайт: генерация на сервере → GitHub → Pages
 
