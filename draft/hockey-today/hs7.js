@@ -81,14 +81,66 @@ function pickCards(){const L=picks();if(!L.length)return'';return L.map(x=>{cons
  return `<a class="h7-pk${c?' solo':''}" style="--ch:${C[0]};--ca:${C[1]}${c?`;--c:${c};--o:${onC(c)}`:''}" href="${link(m).match(/href="([^"]+)"/)[1]}">
   <span class="h7-pkk">${esc(x.k)}</span>${em}<b class="h7-pkb">${esc(x.big)}</b><span class="h7-pkt">${esc(x.t)}</span><span class="h7-pkm">${esc(m.hn)} — ${esc(m.an)} · ${esc(m.t.slice(11))}</span></a>`}).join('')}
 
+function notes(){const L=picks().slice(0,3);if(!L.length)return'';return `<ul class="h7-notes">${L.map(x=>`<li><span>${esc(x.k)}</span><b>${esc(x.big)}</b><small>${esc(x.m.hn)} — ${esc(x.m.an)}</small></li>`).join('')}</ul>`}
 const firstLabel=JVL.gday(first.t)===day&&first.t.slice(11)<'12:00'&&first.lg==='nhl'?'ночью':'';
-root.innerHTML=`<div class="h7-w">
- <header class="h7-head"><div><p class="h7-kick"><i></i>${dd} ${MON[mo-1]} · ${wd}${isToday?' · сегодня':''}</p><h1 class="h7-h1" id="hs-h1">Хоккей <em>${isToday?'сегодня':'ближайший день'}</em></h1></div>
-  <ul class="h7-nums"><li><b>${D.length}</b><span>${plural(D.length,'матч','матча','матчей')} · ${lgs.map(l=>LGN[l]).join(' и ')}</span></li><li><b>${esc(first.t.slice(11))}</b><span>первая шайба, МСК${firstLabel?' · '+firstLabel:''}</span></li>${xgs.length?`<li><b>≈${Math.round(xgSum)}</b><span>${plural(Math.round(xgSum),'шайбу','шайбы','шайб')} ждёт модель</span></li>`:''}</ul>
+/* ── варианты первого экрана (черновик): ?v=a таблица, b плитки, c матч в центре, d по времени, e выбор модели ── */
+const VAR=(new URLSearchParams(location.search).get('v')||'a').toLowerCase();
+const VN={a:'Таблица дня',b:'Плитки',c:'Матч в центре',d:'По времени',e:'Выбор модели'};
+const HEAD=` <header class="h7-head"><div><p class="h7-kick"><i></i>${dd} ${MON[mo-1]} · ${wd}${isToday?' · сегодня':''}</p><h1 class="h7-h1" id="hs-h1">Хоккей <em>${isToday?'сегодня':'ближайший день'}</em></h1><p class="h7-lead">${D.length} ${plural(D.length,'матч','матча','матчей')} ${lgs.map(l=>LGN[l]).join(' и ')} · первая шайба в ${esc(first.t.slice(11))} МСК${xgs.length?` · модель ждёт ≈${Math.round(xgSum)} ${plural(Math.round(xgSum),'шайбу','шайбы','шайб')}`:''}</p></div>
+
+  <div class="h7-stat"></div></header>`;
+const SW=`<nav class="h7-var" aria-label="Варианты оформления">${Object.entries(VN).map(([k,n])=>`<a href="?v=${k}" class="${k===VAR?'on':''}"><b>${k.toUpperCase()}</b>${n}</a>`).join('')}</nav>`;
+/* выбор модели в матче: исход с наибольшей вероятностью среди П1/П2 (ничью как «выбор» не показываем), кэф, перевес над линией */
+function mpick(m){const md=m.md;if(!md)return null;const w=win(m),i=md.p1>=md.p2?0:2,fl=m.ln?JVL.fair(m.ln):null,K=m.ln?[m.ln.p1,m.ln.x,m.ln.p2]:null;
+ const p=[md.p1,md.x,md.p2][i],d=fl?p-fl[i]:null;return{i,s:i?m.a:m.h,n:i?m.an:m.hn,p,w:w[i?1:0],k:K?K[i]:null,d,lab:i?'П2':'П1',C:pair(m.h,m.a)[i?1:0]}}
+const href=m=>link(m).match(/href="([^"]+)"/)[1];
+const val=p=>p&&p.d!=null&&P(p.d)>=3;
+const kf=p=>p&&p.k?`<span class="h7-k">${p.lab} <b>${f(p.k,2)}</b></span>`:'';
+const vb=p=>val(p)?`<span class="h7-v">+${P(p.d)} п.п. к линии</span>`:'';
+const cdn=m=>`<span class="h7-cd" data-t="${esc(m.t)}"></span>`;
+const filt=`<div class="h7-filt" role="tablist"><button class="on" data-f="all">Все <i>${D.length}</i></button>${lgs.length>1?lgs.map(l=>`<button data-f="${l}">${LGN[l]} <i>${D.filter(m=>m.lg===l).length}</i></button>`).join(''):''}<button data-f="val">Модель выше линии <i>${D.filter(m=>val(mpick(m))).length}</i></button></div>`;
+
+function vA(){return `<div class="h7-sh"><span>Все матчи дня</span>${filt}</div><div class="h7-tbl">${D.map(m=>{const p=mpick(m),C=pair(m.h,m.a),w=win(m);
+ return `<a class="h7-tr" data-lg="${m.lg}" data-val="${val(p)?1:0}" href="${href(m)}"><span class="h7-tt"><time>${esc(m.t.slice(11))}</time><small>${LGN[m.lg]}</small></span>
+  <span class="h7-tm"><span>${img(m.h,0)}<b>${esc(m.hn)}</b></span><span>${img(m.a,0)}<b>${esc(m.an)}</b></span></span>
+  <span class="h7-tw">${w?`<span class="h7-mini"><i style="--c:${C[0]};flex-basis:${(w[0]*100).toFixed(1)}%"></i><i style="--c:${C[1]}"></i></span><small>${P(w[0])}% · ${P(w[1])}%</small>`:'<small>расчёта пока нет</small>'}</span>
+  <span class="h7-tp">${p?`<span class="h7-pick" style="--c:${p.C}">${img(p.s,0)}${esc(p.n)} <b>${P(p.p)}%</b></span>`:''}${vb(p)}</span>
+  <span class="h7-tk">${kf(p)}</span><span class="h7-go">Разбор →</span></a>`}).join('')}</div>`}
+
+function vB(){return `<div class="h7-sh"><span>Матчи дня</span>${filt}</div><div class="h7-tiles">${D.map(m=>{const p=mpick(m),C=pair(m.h,m.a),w=win(m);
+ return `<a class="h7-tile" data-lg="${m.lg}" data-val="${val(p)?1:0}" href="${href(m)}" style="--ch:${C[0]};--ca:${C[1]}">
+  <span class="h7-tl-top"><time>${esc(m.t.slice(11))}</time><small>${LGN[m.lg]}</small>${cdn(m)}${val(p)?'<span class="h7-star">★ ценность</span>':''}</span>
+  <span class="h7-tl-teams"><span>${img(m.h,1)}<b>${esc(m.hn)}</b></span><i>vs</i><span>${img(m.a,1)}<b>${esc(m.an)}</b></span></span>
+  ${w?`<span class="h7-tl-bar"><b style="--c:${C[0]};--o:${onC(C[0])};flex-basis:${(w[0]*100).toFixed(1)}%">${P(w[0])}%</b><b style="--c:${C[1]};--o:${onC(C[1])};flex-basis:${(w[1]*100).toFixed(1)}%">${P(w[1])}%</b></span>`:''}
+  <span class="h7-tl-foot">${p?`<span>Модель: <b>${esc(p.n)}</b></span>`:'<span>Расчёт позже</span>'}${kf(p)}</span></a>`}).join('')}</div>`}
+
+function vD(){const G={};D.forEach(m=>{(G[m.t.slice(11)]=G[m.t.slice(11)]||[]).push(m)});
+ return `<div class="h7-sh"><span>Вечер по времени</span>${filt}</div><div class="h7-line">${Object.entries(G).map(([t,L])=>`<div class="h7-slot"><div class="h7-when"><time>${esc(t)}</time>${cdn(L[0])}<small>${L.length} ${plural(L.length,'матч','матча','матчей')}</small></div><div class="h7-slotm">${L.map(m=>{const p=mpick(m),C=pair(m.h,m.a),w=win(m);
+  return `<a class="h7-sm" data-lg="${m.lg}" data-val="${val(p)?1:0}" href="${href(m)}" style="--ch:${C[0]};--ca:${C[1]}"><span class="h7-smt">${img(m.h,0)}<b>${esc(m.hn)}</b><i>—</i><b>${esc(m.an)}</b>${img(m.a,0)}</span>
+   ${w?`<span class="h7-mini big"><i style="--c:${C[0]};flex-basis:${(w[0]*100).toFixed(1)}%"></i><i style="--c:${C[1]}"></i></span>`:''}
+   <span class="h7-smf"><small>${LGN[m.lg]}</small>${p?`<span>модель: <b>${esc(p.n)} ${P(p.p)}%</b></span>`:''}${kf(p)}${vb(p)}</span></a>`}).join('')}</div></div>`).join('')}</div>`}
+
+function vE(){const R=D.map(m=>({m,p:mpick(m)})).filter(x=>x.p);const top=R.slice().sort((a,b)=>((b.p.d||0)+b.p.p*.3)-((a.p.d||0)+a.p.p*.3)).slice(0,3),rest=D.filter(m=>!top.some(x=>x.m===m));
+ return `<div class="h7-sh"><span>Что выбрала модель</span><small>сильнейшие исходы вечера: шанс по модели и перевес над линией</small></div>
+ <div class="h7-best">${top.map((x,n)=>{const m=x.m,p=x.p,C=pair(m.h,m.a);return `<a class="h7-bc" href="${href(m)}" style="--c:${p.C};--o:${onC(p.C)};--ch:${C[0]};--ca:${C[1]}"><span class="h7-bn">${n+1}</span>
+  <span class="h7-bh">${img(p.s,1,'big')}<span><small>${esc(m.t.slice(11))} · ${LGN[m.lg]} · ${esc(m.hn)} — ${esc(m.an)}</small><b>${esc(p.n)} — победа</b></span></span>
+  <span class="h7-bm"><span><b>${P(p.p)}%</b><small>шанс в основное время</small></span><span><b>${p.k?f(p.k,2):'—'}</b><small>кэф линии</small></span><span><b>${p.d!=null?(p.d>0?'+':'')+P(p.d):'—'}</b><small>п.п. к линии</small></span></span>
+  <span class="h7-bgo">Разбор матча →</span></a>`}).join('')}</div>
+ ${rest.length?`<div class="h7-sh h7-sh2"><span>Остальные матчи</span></div><div class="h7-tbl">${rest.map(m=>{const p=mpick(m);return `<a class="h7-tr sm" href="${href(m)}"><span class="h7-tt"><time>${esc(m.t.slice(11))}</time><small>${LGN[m.lg]}</small></span><span class="h7-tm"><span>${img(m.h,0)}<b>${esc(m.hn)}</b></span><span>${img(m.a,0)}<b>${esc(m.an)}</b></span></span><span class="h7-tp">${p?`<span class="h7-pick" style="--c:${p.C}">${img(p.s,0)}${esc(p.n)} <b>${P(p.p)}%</b></span>`:''}</span><span class="h7-tk">${kf(p)}</span><span class="h7-go">Разбор →</span></a>`}).join('')}</div>`:''}`}
+
+if(VAR!=='c'){
+ root.innerHTML=`<div class="h7-w h7-v${VAR}">${SW}${HEAD}<div class="h7-body">${({a:vA,b:vB,d:vD,e:vE}[VAR]||vA)()}</div></div>`;
+ if(stat)root.querySelector('.h7-stat').appendChild(stat);
+ root.querySelectorAll('.h7-filt').forEach(F=>F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const k=b.dataset.f;
+  root.querySelectorAll('[data-lg]').forEach(el=>{el.hidden=!(k==='all'||el.dataset.lg===k||(k==='val'&&el.dataset.val==='1'))});root.querySelectorAll('.h7-slot').forEach(sl=>sl.hidden=![...sl.querySelectorAll('[data-lg]')].some(x=>!x.hidden))}));
+ const tk=()=>root.querySelectorAll('.h7-cd[data-t]').forEach(e=>e.textContent=JV.inMin(JV.left(e.dataset.t)));tk();setInterval(tk,1000);
+ return}
+root.innerHTML=`<div class="h7-w h7-vc">${SW}
+ <header class="h7-head"><div><p class="h7-kick"><i></i>${dd} ${MON[mo-1]} · ${wd}${isToday?' · сегодня':''}</p><h1 class="h7-h1" id="hs-h1">Хоккей <em>${isToday?'сегодня':'ближайший день'}</em></h1><p class="h7-lead">${D.length} ${plural(D.length,'матч','матча','матчей')} ${lgs.map(l=>LGN[l]).join(' и ')} · первая шайба в ${esc(first.t.slice(11))} МСК${xgs.length?` · модель ждёт ≈${Math.round(xgSum)} ${plural(Math.round(xgSum),'шайбу','шайбы','шайб')}`:''}</p></div>
+
   <div class="h7-stat"></div></header>
  <div class="h7-grid"><div class="h7-left"><div class="h7-sh"><span>Матч в центре</span><span class="h7-nav"><button type="button" data-d="-1" aria-label="Предыдущий матч">‹</button><b class="h7-pos"></b><button type="button" data-d="1" aria-label="Следующий матч">›</button></span></div><div class="h7-stw"></div></div>
-  <aside class="h7-right"><div class="h7-sh"><span>Афиша вечера</span><small>нажмите на матч</small></div><div class="h7-post">${poster()}</div></aside></div>
- <div class="h7-sh h7-sh2"><span>Главное за вечер</span></div><div class="h7-pks">${pickCards()}</div>
+  <aside class="h7-right"><div class="h7-sh"><span>Афиша вечера</span><small>нажмите на матч</small></div><div class="h7-post">${poster()}</div>${notes()}</aside></div>
 </div>`;
 if(stat)root.querySelector('.h7-stat').appendChild(stat);
 
