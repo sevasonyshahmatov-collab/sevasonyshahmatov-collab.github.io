@@ -183,3 +183,12 @@ html body #matches #mlist li.match .xd.x7 .x7-d.pos{color:#0b7a42!important}html
 .x7-strip>span:last-child{box-shadow:0 0 0 2px var(--c,#10161f)}
 html body .xd.x7 .x7-strip>span>i,html body .xd.x7 .x7-strip>span>i small,html body .m7-strip>span>i,html body .m7-strip>span>i small{color:#fff!important}
 html body .xd.x7 .x7-strip>span>b,html body .m7-strip>span>b{color:#10161f!important}
+/* форма: хозяева сверху, гости снизу, справа большой логотип */
+.x7-stack{display:flex;flex-direction:column;gap:16px}
+.x7-fr{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:16px;align-items:center;padding:14px;border-radius:14px;background:linear-gradient(90deg,#fff 55%,color-mix(in srgb,var(--c) 14%,#fff));border:1px solid var(--x7l)}
+.x7-fr+.x7-fr{border-top:1px solid var(--x7l)}
+.x7-fr h5 small{font:600 12px/1 var(--display,inherit);color:var(--x7i2);margin-left:2px}
+.x7-fr .x7-avg{margin:10px 0 0}
+.x7-big{display:grid;place-items:center;width:128px;height:128px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 40%,#fff),0 10px 24px -10px color-mix(in srgb,var(--c) 70%,transparent)}
+.x7-big img{width:96px;height:96px;object-fit:contain}
+@media (max-width:620px){.x7-fr{grid-template-columns:minmax(0,1fr) 64px;gap:10px;padding:10px}.x7-big{width:64px;height:64px;align-self:start}.x7-big img{width:46px;height:46px}}

@@ -94,10 +94,10 @@ function form(m,C){const col=(s,n,c)=>{const G=games(s),l10=G.slice(0,10),w=l10.
   const gf=l10.reduce((a,g)=>a+g.gf,0),ga=l10.reduce((a,g)=>a+g.ga,0),k=l10.length||1;
   const ch=l10.slice().reverse().map(g=>{const r=g.gf>g.ga?'w':'l';
    return `<span class="${r}${g.x?' x':''}" title="${esc((r==='w'?'Победа над ':'Поражение от ')+NM(g.o)+' '+g.gf+':'+g.ga+(g.x?' '+g.x:'')+' · '+dd(g.d))}"><i>${r==='w'?'В':'П'}${g.x?`<small>${esc(g.x)}</small>`:''}</i>${EM(g.o)}<b>${g.gf}:${g.ga}</b><u>${dd(g.d)}</u></span>`}).join('');
-  return `<div class="x7-fc" style="--c:${c}"><h5>${EM(s)}<span>${esc(n)}</span><em>${w} из ${l10.length}</em></h5>
+  return `<div class="x7-fc x7-fr" style="--c:${c}"><div class="x7-fl"><h5>${EM(s)}<span>${esc(n)}</span><small>${s===m.h?'дома':'в гостях'}</small><em>${w} из ${l10.length}</em></h5>
    <div class="x7-strip" aria-label="последние матчи, слева направо — от старых к новым">${ch}</div>
-   <p class="x7-avg">за ${l10.length} ${plural(l10.length,'матч','матча','матчей')}: забивает <b>${f(gf/k)}</b> · пропускает <b>${f(ga/k)}</b></p></div>`};
- return `<section class="x7-b x7-form2"><h4>Форма <span class="note">последние 10 матчей</span></h4><div class="x7-two">${col(m.h,m.hn,C[0])}${col(m.a,m.an,C[1])}</div></section>`}
+   <p class="x7-avg">за ${l10.length} ${plural(l10.length,'матч','матча','матчей')}: забивает <b>${f(gf/k)}</b> · пропускает <b>${f(ga/k)}</b></p></div><a class="x7-big" href="/team/index.html?id=${encodeURIComponent(s)}" aria-label="${esc(n)}, страница клуба"><img src="/assets/em/${encodeURIComponent(s)}.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src='/assets/em/s/${encodeURIComponent(s)}.webp'"></a></div>`};
+ return `<section class="x7-b x7-form2"><h4>Форма <span class="note">последние 10 матчей</span></h4><div class="x7-stack">${col(m.h,m.hn,C[0])}${col(m.a,m.an,C[1])}</div></section>`}
 
 function h2h(m,C){const L=h2hList(m),many=!!((TT()[m.h]||{}).h2h);
  const head=`<h4>Личные встречи <span class="note">${many?'за 3 сезона':'в этом сезоне'}</span></h4>`;
