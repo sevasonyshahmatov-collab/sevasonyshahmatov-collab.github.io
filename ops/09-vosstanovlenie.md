@@ -22,10 +22,11 @@
 1. [ ] Новый VPS (Ubuntu, часовой пояс `Europe/Moscow`: `timedatectl set-timezone Europe/Moscow`). Вход по SSH-ключу.
 2. [ ] Склонировать приватный репозиторий-резерв сервера (см. [08](08-chego-ne-hvataet.md)) в `/opt/jarvis` и `/opt/jarvis-vitrina/bot`.
 3. [ ] Python venv: `python3 -m venv /opt/jarvis/venv && /opt/jarvis/venv/bin/pip install -r requirements.txt`; системные пакеты (ffmpeg, шрифты, браузер для рендера).
-4. [ ] Восстановить `.env` из зашифрованной копии (или выпустить ключи заново по [07](07-sekrety.md)): токены обоих ботов, YouTube, Instagram, ИИ, данные.
+4. [ ] Восстановить `.env` из зашифрованной копии (или выпустить ключи заново по [07](07-sekrety.md)): `TG_BOT_TOKEN`, `SITE_*`, `APISPORTS_KEY`, `ODDS_API_KEY`, `GEMINI_API_KEY`, `IG_*`, `YT_*`, `REGRU_*`, `TRACKS_*`.
+   Поставить Caddy, docker, fail2ban, rclone (подключить Яндекс-диск и Google Drive). Войти в оба аккаунта Claude: `claude` и `CLAUDE_CONFIG_DIR=/root/.claude-acc2 claude`.
 5. [ ] Восстановить базу подписчиков из дампа (или из российской базы `rudb`).
-6. [ ] Скопировать `jarvis-*.service`/`.timer` в `/etc/systemd/system/`, затем `systemctl daemon-reload && systemctl enable --now jarvis-vitrina jarvis-<…>.timer`.
-7. [ ] Доступ к GitHub для `jarvis-site-bot` (deploy key).
+6. [ ] Скопировать `jarvis-*.service`/`.timer` в `/etc/systemd/system/`, затем `systemctl daemon-reload && systemctl enable --now jarvis-vitrina jarvis-hook` и все таймеры из [03](03-raspisanie.md) (кроме отключённых `domain-watch`, `night-nudge`, `night-report`).
+7. [ ] Доступ к GitHub для `jarvis-site-bot`: `SITE_TOKEN` и клон сайта в `/opt/jarvis/site`.
 8. [ ] Проверка: `systemctl list-timers 'jarvis-*'`; `python3 /opt/jarvis/server/notify.py "тест"` — сообщение пришло в @jarviskaper_bot; @JarvisTablePayBot отвечает на /start; ближайший таймер прогнозов прислал пост-предложение; коммит сайта появился.
 9. [ ] Claude на сервере: установить Claude Code, запустить `claude remote-control` в tmux (`rc`, `rc2`).
 10. [ ] Пока сервера нет: сайт продолжает работать (статистика из канала обновляется через Actions), но новых матчей/прогнозов/роликов не будет. Посты можно собирать вручную в студии `https://jarvisbet.ru/draft/tg/studio/` (работает офлайн).
