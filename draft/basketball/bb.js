@@ -116,7 +116,7 @@ function matchCard(g) {
   return `<a class="bb-mc" href="match.html?id=${g.id}" data-lg="${g.league}">
 <div class="bb-mc-h"><div class="bb-mc-t"><b>${g.time}</b><small>${isNight(g.time) ? 'ночь, МСК' : 'МСК'}</small></div>
 <div>${lgTag(g.league)}${teamSpan(g.home, 30)}${teamSpan(g.away, 30)}</div></div>
-<div class="bb-mc-m">${em(pk.fid, 30)}<div><small>Расчёт модели · ${pk.p}%</small><b>${esc(pk.txt)}</b></div><span class="k">${fmtK(pk.k)}</span></div>
+<div class="bb-mc-m">${em(pk.fid, 30)}<div><small>Расчёт модели · ${pk.p}%</small><b>${esc(pk.txt)}</b></div>${pk.k ? `<span class="k">${fmtK(pk.k)}</span>` : ''}</div>
 <div class="bb-mc-s"><span>Тотал <b>${String(m.total.line).replace('.', ',')}</b> · больше ${m.total.over}%</span><span>Ожид. счёт <b>${m.exp[0]}:${m.exp[1]}</b></span></div></a>`;
 }
 
