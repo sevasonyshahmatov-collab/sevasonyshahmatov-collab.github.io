@@ -1,0 +1,108 @@
+/* JARVIS · страница матча v7 — светлая тема поверх v6 (черновик 11.12). Включается классом html.m7. */
+html.m7{--m7bg:#f3f5f8;--m7ink:#10161f;--m7i2:#5d6773;--m7i3:#8a94a3;--m7ln:#e3e7ee;--m7gold:#b07d00}
+html.m7 body{background:var(--m7bg)!important}
+html.m7 main:has(>.mx-hero)::before,html.m7 main:has(>.mx-hero)::after{opacity:0!important;display:none!important}
+html.m7 main:has(>.mx-hero){background:var(--m7bg)!important}
+/* v6 переменные: светлые карточки */
+html.m7 .m6{--c1:#fff;--c2:#f6f7fa;--c3:#eef1f5;--ln:var(--m7ln);--i2:var(--m7i2);--i3:var(--m7i3);--y:var(--m7gold);color:var(--m7ink)!important}
+html.m7 .m6 :is(h2,h3,.j6-O,b,strong){color:var(--m7ink)}
+html.m7 .m6 .j6-card{background:#fff!important;border-color:var(--m7ln)!important;box-shadow:0 1px 2px rgba(16,22,31,.04),0 8px 24px -12px rgba(16,22,31,.12)}
+html.m7 .m6 .j6-sec{padding-top:48px}
+html.m7 .m6 .j6-kick{color:var(--m7gold)!important}.html.m7 .m6 .j6-kick:before{background:var(--m7gold)}
+html.m7 .m6 .j6-sub{color:var(--m7i2)!important}
+html.m7 .j6-seg{background:#eef1f5!important;border-color:var(--m7ln)!important}
+html.m7 .j6-seg button{color:var(--m7i2)!important}
+html.m7 .j6-seg button:hover{color:var(--m7ink)!important}
+html.m7 .j6-seg button.j6-on{background:var(--m7ink)!important;color:#fff!important}
+html.m7 .m6-nav{background:rgba(255,255,255,.9)!important;border-bottom:1px solid var(--m7ln)!important}
+html.m7 .m6-nav a{color:var(--m7i2)!important}
+html.m7 .m6-nav a.j6-on{background:var(--m7ink)!important;color:#fff!important}
+html.m7 .m6-mini,html.m7 .m6-mini *{color:var(--m7ink)!important}
+/* текст, который в v6 был белым */
+html.m7 .m6 [class*="j6-"]:not(.j6-on):not(.j6-seg button){color:inherit}
+html.m7 #m6root *{border-color:var(--m7ln)}
+html.m7 #m6root :is(.j6-kpi,.j6-fact,.j6-ps,.j6-st,.j6-gk,.j6-cl li,.j6-hl li){background:#f6f7fa!important}
+/* заголовок страницы под шапкой */
+html.m7 main>.wrap.mx-head,html.m7 main>.wrap.mx-head *{color:var(--m7ink)}
+html.m7 .fc-sec,html.m7 .fc-sec h2{color:var(--m7ink)}
+
+/* шапка: шансы и кэфы под временем */
+.m7-hero{margin:14px auto 0;max-width:420px;width:100%;text-align:center}
+.m7-hcap{font:700 11px/1 var(--tx,inherit);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:8px}
+.m7-hs{height:34px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+html body .m7-hero .x7-split>b{color:var(--o,#fff)!important;font:800 17px/1 var(--hd,inherit)}
+.m7-odds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.m7-odds span{position:relative;display:flex;align-items:baseline;justify-content:center;gap:6px;padding:8px 6px;border-radius:10px;background:rgba(10,12,18,.55);backdrop-filter:blur(6px);color:#fff}
+.m7-odds span.on{background:#fff}.m7-odds span.on *{color:#10161f!important}
+.m7-odds small{font:700 11px/1 var(--tx,inherit);opacity:.75}
+.m7-odds b{font:800 18px/1 var(--hd,inherit);color:#fff!important}
+.m7-odds em{font-style:normal;font-size:11px;opacity:.75}
+.m7-odds i{position:absolute;top:-8px;right:-4px;font:800 10px/1 var(--tx,inherit);font-style:normal;padding:3px 5px;border-radius:999px;background:#13a35a;color:#fff!important}
+.m7-odds i.neg{background:#e5484d}
+.m7-tl{margin-top:8px;font-size:12.5px;color:rgba(255,255,255,.85)}
+
+/* «Главное» */
+.m7-main{padding-top:28px!important}
+.m7-main .xd.x7{padding:0!important;background:none}
+.m7-x7 .x7-facts{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+html.m7 .m7-x7 .x7-f b{color:var(--m7ink)!important}
+html.m7 .m7-x7 .x7-f small{color:var(--m7i2)!important}
+html.m7 .m7-x7 .x7-f.up :is(.ic,.tr){color:#13a35a!important}
+html.m7 .m7-x7 .x7-f.down :is(.ic,.tr){color:#e5484d!important}
+
+/* график разницы шайб */
+.m7-card{margin-top:16px}
+.m7-card .x7-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.m7-fc{--win:#13a35a;--loss:#e5484d}
+.m7-fc h5{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:800 16px/1.1 var(--hd,inherit);color:var(--m7ink)}
+.m7-fc h5 .x7-em{width:24px;height:24px}
+html body .m7-fc h5 em{margin-left:auto;font:800 12px/1 var(--tx,inherit);font-style:normal;padding:5px 9px;border-radius:999px;background:var(--c);color:#fff!important}
+.m7-chart{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;position:relative}
+.m7-chart::before{content:"";position:absolute;left:0;right:0;top:60px;border-top:1px dashed #c8ced8}
+.m7-chart>span{display:grid;grid-template-rows:60px 60px 18px 24px;justify-items:center}
+.m7-chart>span>i{width:70%;max-width:26px;grid-row:1;align-self:end;border-radius:6px 6px 2px 2px;background:var(--win)}
+.m7-chart>span.l>i{grid-row:2;align-self:start;border-radius:2px 2px 6px 6px;background:var(--loss)}
+.m7-chart>span.x>i{opacity:.5}
+.m7-chart>span>b{grid-row:3;font:700 11.5px/1 var(--tx,inherit);color:var(--m7i2)!important;align-self:center}
+.m7-chart>span .x7-em{grid-row:4;width:22px;height:22px}
+@media (max-width:700px){.m7-card .x7-two{grid-template-columns:1fr}.m7-chart{gap:3px}.m7-chart>span{grid-template-rows:44px 44px 16px 20px}.m7-chart::before{top:44px}.m7-chart>span>b{font-size:9.5px}.m7-chart>span .x7-em{width:16px;height:16px}.m7-odds b{font-size:15px}.m7-hero{max-width:none;padding:0 12px}}
+/* фон «Ночная арена» сайта → светлый */
+html.m7.m7[data-bg] body,html.m7.m7 body{background:var(--m7bg)!important;color:var(--m7ink)}
+html.m7.m7[data-bg] body::before,html.m7.m7[data-bg] body::after{display:none!important}
+html.m7.m7[data-bg] main{--ink:#10161f;--ink-2:#3b4552;--ink-3:#5d6773;--paper:#fff;--card:#fff;--rule:#e3e7ee;color:var(--m7ink)}
+html.m7 #m6root .j6-fact p b{color:var(--m7ink)!important}
+html.m7 .m7-chart{height:auto!important}
+html.m7 .m7-card .j6-muted{margin-top:12px}
+html.m7 #m6root .j6-fact p{color:var(--m7i2)!important}
+html.m7 #m6root .j6-fact p .j6-fb{color:var(--m7ink)!important}
+html.m7 #m6root .j6-tlr span{color:var(--m7i2)!important}
+html.m7 #m6root .j6-no{color:rgba(16,22,31,.06)!important}
+html.m7 #m6root .j6-tn{color:var(--m7ink)!important}
+html.m7 .fc-crumbs,html.m7 .fc-crumbs *{color:var(--m7i2)!important}
+html.m7 .mx-h1 span{color:var(--m7gold)!important}
+html.m7 .mx-h1{color:var(--m7ink)!important}
+/* шапка сайта и подвал остаются тёмными */
+html.m7 .jv-nav,html.m7 header.hd,html.m7 body>header{background:#0b0f1a!important}
+html.m7 footer,html.m7 .jvf{background:#0b0f1a!important}
+html.m7.m7 footer.jvf{background:#0b0f1a!important}
+html.m7 .bgv-sw{display:none!important}
+html.m7 #m6root .j6-poll{background:linear-gradient(100deg,color-mix(in srgb,var(--m7h) 14%,#fff),#fff 45%,color-mix(in srgb,var(--m7a) 14%,#fff))!important;border:1px solid var(--m7ln)!important}
+html.m7 #m6root .j6-poll h3{color:var(--m7ink)!important}
+html.m7 #m6root .j6-poll p{color:var(--m7i2)!important}
+html.m7 #m6root .j6-poll button{background:#fff!important;border:1px solid var(--m7ln)!important;color:var(--m7ink)!important}
+html.m7 #m6root .j6-k span{background:#eef1f5!important;color:var(--m7i2)!important}
+html.m7 #m6root .j6-k span.j6-f{background:var(--m7ink)!important;color:#fff!important}
+html.m7 #m6root .j6-gkc strong{color:var(--m7ink)!important}
+html.m7 #m6root svg text{fill:var(--m7ink)}
+html.m7 #m6root .j6-gkc svg text{fill:var(--m7ink)!important}
+/* телефон: шансы и кэфы — отдельной полосой под шапкой, факты — горизонтальной лентой */
+.m7-hero-m{display:none}
+@media (max-width:700px){
+ main>.mx-hero .m7-hero{display:none}
+ .m7-hero-m{display:block;padding:12px 14px 14px;background:linear-gradient(90deg,color-mix(in srgb,var(--ch) 85%,#000),color-mix(in srgb,var(--ca) 85%,#000))}
+ .m7-hero-m .m7-hero{margin:0;padding:0}
+ .m7-x7 .x7-facts{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:6px;scrollbar-width:none}
+ .m7-x7 .x7-facts::-webkit-scrollbar{display:none}
+ .m7-x7 .x7-f{flex:0 0 72%;scroll-snap-align:start}
+ html.m7 .m6 .j6-sec{padding-top:36px}
+}
