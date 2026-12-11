@@ -237,6 +237,141 @@ def build(lg, day):
     return {'lg': lg, 'day': day, 'posts': posts, 'skipped': skipped}
 
 
+# ---------- резервная отправка (GitHub Actions, workflow tg-picks) ----------
+MSK = dt.timezone(dt.timedelta(hours=3))
+# к этому времени сервер должен был прислать прогнозы (README сервера: КХЛ — до 08:00, НХЛ — до 14:00 МСК)
+DEADLINE = {'khl': 8.25, 'nhl': 14.25}
+STATE = 'data/tg-backup/state.json'
+
+
+def tg(method, fields, files=None):
+    import urllib.request, urllib.error, uuid
+    url = 'https://api.telegram.org/bot%s/%s' % (os.environ['TG_BOT_TOKEN'], method)
+    b = uuid.uuid4().hex
+    body = b''
+    for k, v in fields.items():
+        body += ('--%s\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n' % (b, k, v)).encode()
+    for k, path in (files or {}).items():
+        with open(path, 'rb') as f:
+            data = f.read()
+        ct = 'video/mp4' if path.endswith('.mp4') else 'image/png'
+        body += ('--%s\r\nContent-Disposition: form-data; name="%s"; filename="%s"\r\nContent-Type: %s\r\n\r\n'
+                 % (b, k, os.path.basename(path), ct)).encode() + data + b'\r\n'
+    body += ('--%s--\r\n' % b).encode()
+    req = urllib.request.Request(url, body, {'Content-Type': 'multipart/form-data; boundary=' + b})
+    try:
+        r = json.loads(urllib.request.urlopen(req, timeout=90).read())
+    except urllib.error.HTTPError as e:
+        r = json.loads(e.read() or b'{}')
+    if not r.get('ok'):
+        raise RuntimeError('%s: %s' % (method, r.get('description')))
+    return r
+
+
+def buttons(pid):  # как у сервера (render/team_job.py): нажатия обрабатывает сам @jarviskaper_bot
+    return json.dumps({'inline_keyboard': [[{'text': 'Опубликовать', 'callback_data': 'tm|pub|' + pid}],
+                                           [{'text': 'Редактировать', 'callback_data': 'tm|edit|' + pid},
+                                            {'text': 'Не надо', 'callback_data': 'tm|no|' + pid}]]}, ensure_ascii=False)
+
+
+def due(now, force=False):
+    """Лиги, по которым пора слать резерв: срок сервера прошёл, сервер не отметился, мы ещё не слали."""
+    srv = load('data/tg-backup/server.json', {}) or {}
+    sent = (load(STATE, {}) or {}).get('sent', {})
+    day = now.strftime('%Y-%m-%d')
+    out = []
+    for lg, h in DEADLINE.items():
+        k = '%s|picks|%s' % (day, lg)
+        if k in sent:
+            continue
+        if str(srv.get('picks_' + lg, '')).startswith(day):
+            print(lg, ': сервер прислал сам —', srv['picks_' + lg])
+            continue
+        if not force and now < dt.datetime.combine(now.date(), dt.time(0), MSK) + dt.timedelta(hours=h):
+            continue
+        out.append(lg)
+    return day, out
+
+
+def run(force=False, only=None):
+    now = dt.datetime.now(MSK)
+    day, lgs = due(now, force)
+    if only:
+        lgs = [x for x in lgs if x == only]
+    jobs = []
+    for lg in lgs:
+        job = build(lg, day)
+        soon = (now + dt.timedelta(minutes=45)).strftime('%Y-%m-%d %H:%M')
+        job['posts'] = [p for p in job['posts'] if p['start'] > soon]   # на начавшиеся и вот-вот начнущиеся — не шлём
+        print(lg, ': постов', len(job['posts']), 'пропущено', job['skipped'])
+        jobs.append(job)
+    os.makedirs(os.path.join(ROOT, 'draft/tg/auto/out'), exist_ok=True)
+    with open(os.path.join(ROOT, 'draft/tg/auto/out/jobs.json'), 'w', encoding='utf-8') as f:
+        json.dump({'day': day, 'jobs': jobs}, f, ensure_ascii=False, indent=1)
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+            f.write('todo=%d\n' % sum(len(j['posts']) for j in jobs))
+    for j in jobs:
+        with open(os.path.join(ROOT, 'draft/tg/auto/out/picks-%s.json' % j['lg']), 'w', encoding='utf-8') as f:
+            json.dump(j, f, ensure_ascii=False, indent=1)
+
+
+def send():
+    chat = os.environ.get('TG_CHAT_ID')
+    if not (os.environ.get('TG_BOT_TOKEN') and chat):
+        print('секреты не заданы — не шлём')
+        return
+    J = load('draft/tg/auto/out/jobs.json', {}) or {}
+    st = load(STATE, {}) or {}
+    sent = st.setdefault('sent', {})
+    now = dt.datetime.now(MSK)
+    failed = False
+    for job in J.get('jobs', []):
+        k = '%s|picks|%s' % (J['day'], job['lg'])
+        if k in sent or not job['posts']:
+            continue
+        L = LGN[job['lg']]
+        head = ['<b>Прогнозы %s на %s</b> — резерв из репозитория, %d %s' % (
+            L, job['posts'][0]['date'], len(job['posts']), plural(len(job['posts']), 'матч', 'матча', 'матчей')), '']
+        for i, p in enumerate(job['posts'], 1):
+            head.append('%d. %s %s — %s: %s · %s' % (i, p['time'], p['home'], p['away'], p['bet'], kf(p['kef'])))
+        head += ['', 'Сервер свои прогнозы к сроку не прислал, поэтому эти собраны из данных сайта без ИИ: '
+                 'ставка — самая вероятная с кэфом от 1,6, обоснование — по форме и таблице. Перед публикацией лучше поправить текст.',
+                 'Под каждым постом: «Опубликовать», «Редактировать», «Не надо».']
+        if job['skipped']:
+            head.append('Пропущено: ' + '; '.join(job['skipped']))
+        try:
+            tg('sendMessage', {'chat_id': chat, 'text': '\n'.join(head), 'parse_mode': 'HTML'})
+            for p in job['posts']:
+                base = os.path.join(ROOT, 'draft/tg/auto/out', p['pid'])
+                f = {'chat_id': chat, 'caption': p['text'], 'parse_mode': 'HTML', 'reply_markup': buttons(p['pid'])}
+                if os.path.exists(base + '.mp4'):
+                    tg('sendAnimation', f, {'animation': base + '.mp4'})
+                elif os.path.exists(base + '.png'):
+                    tg('sendPhoto', f, {'photo': base + '.png'})
+                else:
+                    tg('sendMessage', {'chat_id': chat, 'text': p['text'], 'parse_mode': 'HTML', 'reply_markup': buttons(p['pid'])})
+                print('отправлено:', p['pid'])
+            sent[k] = now.strftime('%Y-%m-%d %H:%M')
+        except Exception as e:
+            print('НЕ отправлено:', job['lg'], e)
+            failed = True
+    lim = str((now - dt.timedelta(days=10)).date())
+    st['sent'] = {a: b for a, b in sent.items() if a[:10] >= lim}
+    os.makedirs(os.path.join(ROOT, 'data/tg-backup'), exist_ok=True)
+    with open(os.path.join(ROOT, STATE), 'w', encoding='utf-8') as f:
+        json.dump(st, f, ensure_ascii=False, indent=1)
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] in ('run', 'send'):
+    if sys.argv[1] == 'run':
+        run(force='--force' in sys.argv, only=next((x for x in sys.argv[2:] if x in ('khl', 'nhl')), None))
+    else:
+        send()
+    sys.exit(0)
+
 if __name__ == '__main__':
     lg = sys.argv[1] if len(sys.argv) > 1 else 'nhl'
     day = sys.argv[2] if len(sys.argv) > 2 else dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime('%Y-%m-%d')
