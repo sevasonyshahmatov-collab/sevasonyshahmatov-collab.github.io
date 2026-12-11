@@ -332,6 +332,7 @@ def build(posts, old):
             for l in x['legs']:
                 teams.fill(l, x['sport'], x['lg'])
     out = sorted(items.values(), key=lambda x: (x['d'], str(x['id'])), reverse=True)
+    ex.pin_stakes(out)
     settle(out, posts)
     return out, added
 
