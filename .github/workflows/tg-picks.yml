@@ -1,0 +1,70 @@
+name: Резервные прогнозы — если сервер не прислал
+# Сервер (/opt/jarvis) шлёт владельцу в @jarviskaper_bot прогнозы КХЛ к 08:00 и НХЛ к 14:00 МСК и отмечается
+# в data/tg-backup/server.json. Если к сроку отметки нет — собираем посты в формате бота из данных сайта
+# (tools/tg_picks.py, без ИИ), рисуем баннеры (генератор ординара) и шлём владельцу с кнопками бота.
+# Токен и чат — GitHub Secrets: TG_BOT_TOKEN (@jarviskaper_bot), TG_CHAT_ID. В канал ничего не уходит.
+on:
+  schedule:
+    # 08:20 и 14:20 МСК и запасные слоты — GitHub часто опаздывает с расписанием
+    - cron: '20,50 5-8 * * *'
+    - cron: '20,50 11-15 * * *'
+  push:
+    branches: [main]
+    paths: [data/tg-backup/server.json, data/today.js, data/lines.json, 'data/khl-*.json', 'data/nhl-*.json']
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Слать сейчас, не дожидаясь срока (khl или nhl)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: tg-picks
+  cancel-in-progress: false
+jobs:
+  picks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HAS_TG: ${{ secrets.TG_BOT_TOKEN != '' && secrets.TG_CHAT_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Пора ли слать (срок прошёл, сервер не отметился)
+        id: due
+        run: |
+          if [ -n "${{ github.event.inputs.force }}" ]; then
+            python3 tools/tg_picks.py run --force "${{ github.event.inputs.force }}"
+          else
+            python3 tools/tg_picks.py run
+          fi
+      - name: Баннеры (MP4 как у бота)
+        if: steps.due.outputs.todo != '0' && env.HAS_TG == 'true'
+        env:
+          CHROME_CHANNEL: chrome
+        run: |
+          npm install --no-save --no-audit --no-fund playwright-core
+          for f in draft/tg/auto/out/picks-*.json; do
+            node tools/tg_picks_render.js "$f" || node tools/tg_picks_render.js "$f" --png || true
+          done
+      - name: Отправить владельцу
+        if: steps.due.outputs.todo != '0' && env.HAS_TG == 'true'
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python3 tools/tg_picks.py send
+      - name: Сохранить отметку об отправке
+        if: always()
+        run: |
+          git diff --quiet -- data/tg-backup && { echo "без изменений"; exit 0; }
+          git config user.name "jarvis-tg-backup"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tg-backup/state.json
+          git commit -m "Резервные прогнозы: отметка отправки"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i*10))
+          done
+          exit 1
