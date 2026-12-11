@@ -27,6 +27,21 @@ DASH = '—–-'
 # Посты, которые VSM попросил убрать с сайта: автосинк их не возвращает
 # (06.12: #1899 Монреаль — Флорида, #1891 Металлург — Трактор).
 EXCLUDE_IDS = {'1899', '1891'}
+# Ставки, которые VSM назвал вручную: автосинк всегда держит эту сумму, а не ставку по умолчанию
+# (11.12: двойник #1917 Тоттенхэм—Арсенал + Милан—Парма 06.12 — 20 000 ₽, а не 10 000 ₽).
+STAKE_PINS = {'1917': 20000}
+
+
+def pin_stakes(items, log=print):
+    """Проставляет закреплённые суммы ставок (STAKE_PINS). → число изменений."""
+    n = 0
+    for x in items:
+        s = STAKE_PINS.get(str(x.get('id') or ''))
+        if s and x.get('stake') != s:
+            x['stake'] = s; n += 1; log('= #%s: ставка %s ₽ (закреплена)' % (x['id'], s))
+    return n
+
+
 # Посты, удалённые из канала (их находит tools/channel_cleanup.py раз в 6 часов): тоже не возвращаем.
 DELETED_PATH = P('data', 'tg-deleted.json')
 try:
@@ -1000,6 +1015,7 @@ def sync(picks, log=print):
         changed += apply_post_results(picks, posts, log)
     except Exception as err:
         log('итоги по постам-ответам: ошибка %s' % err)
+    changed += pin_stakes(picks, log)
     # уже записанные, но ещё не рассчитанные экспрессы (на случай, если лента не открылась)
     for old in ex:
         if old.get('r') not in ('w', 'l', 'p') and old.get('legs'):
