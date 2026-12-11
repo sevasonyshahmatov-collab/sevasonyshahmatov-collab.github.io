@@ -23,7 +23,8 @@ const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 const lum=c=>{const [r,g,b]=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
 const usable=c=>{const r=hex(c);if(!r)return false;const l=lum(r);return l>.02&&l<.8};
 function colorsOf(s){const T=TT()[s]||{},pl=(window.JV_EMPL||{})[s],out=[];if(pl&&usable(pl[1]))out.push(pl[1]);(T.colors||[]).forEach(c=>{if(usable(c)&&!out.includes(c))out.push(c)});if(!out.length)out.push('#2a3f6b');return out}
-function pair(h,a){const H=colorsOf(h),A=colorsOf(a),ch=H[0];let ca=A.find(c=>dist(hex(c),hex(ch))>110);if(!ca)ca='#3b4552';return[ch,ca]}
+function pair(h,a){const H=colorsOf(h),A=colorsOf(a),ch=H[0];/* гости: свой цвет, если он не сливается с хозяевами (Калгари красный при оранжевой Филадельфии); иначе следующий свой; серый — только если всё совпало */
+ let ca=A.find(c=>dist(hex(c),hex(ch))>70)||A.find(c=>dist(hex(c),hex(ch))>40);if(!ca)ca='#3b4552';return[ch,ca]}
 const onC=c=>{const r=hex(c);return r&&lum(r)>.38?'#10161f':'#fff'};
 
 /* матчи игрового дня (как на странице): сегодня, а если сегодня всё сыграно — ближайший день */
@@ -72,10 +73,12 @@ const SW=`<nav class="h8-sw" aria-label="Концепции первого эк�
 /* ── 1. Афиша ─────────────────────────────────────────── */
 function v1(){
  const po=m=>{const p=m.pk,w=m.w;return `<a class="h8-po" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]}">
+  <span class="h8-po-bg" aria-hidden="true"><img class="h8-po-za" src="${EMB(m.a)}" alt="" loading="lazy"></span>
+  <img class="h8-po-zh" src="${EMB(m.h)}" alt="" loading="lazy" aria-hidden="true">
   ${m===lead.m?`<span class="h8-rib">${lead.why==='value'?'★ Модель выше линии':'Матч вечера'}</span>`:''}
-  <span class="h8-po-t"><span class="h8-po-l">${img(m.h,1)}</span><span class="h8-po-n"><small>дома</small><b>${esc(m.hn)}</b>${w?`<em>${P(w[0])}%</em>`:''}</span></span>
+  <span class="h8-po-t"><span class="h8-po-n"><small>дома</small><b>${esc(m.hn)}</b>${w?`<em>${P(w[0])}%</em>`:''}</span></span>
   <span class="h8-po-c"><small>${LGN[m.lg]}${night(m)?' · ночь':''}</small><time>${esc(hm(m))}</time><span class="h8-cd" data-t="${esc(m.t)}">${esc(left(m))}</span></span>
-  <span class="h8-po-b"><span class="h8-po-n h8-po-nr"><small>в гостях</small><b>${esc(m.an)}</b>${w?`<em>${P(w[1])}%</em>`:''}</span><span class="h8-po-l">${img(m.a,1)}</span></span>
+  <span class="h8-po-b"><span class="h8-po-n h8-po-nr"><small>в гостях</small><b>${esc(m.an)}</b>${w?`<em>${P(w[1])}%</em>`:''}</span></span>
   <span class="h8-po-f">${p?`<span>Модель: ${img(p.s,0)}<b>${esc(p.n)}</b></span>${p.k?`<i>${p.lab} ${f(p.k,2)}</i>`:''}`:'<span>Расчёт модели появится позже</span>'}</span></a>`};
  return `<div class="h8-w"><header class="h8-hd1"><div><p class="h8-kick">${DATE} · ${wd}${isToday?' · сегодня':''}</p><h1 class="h8-h1" id="hs-h1">Хоккей <em>${isToday?'сегодня':'ближайший день'}</em></h1>
   <p class="h8-lead">${SUM} · первая шайба ${FIRST}. Выберите матч — откроется разбор.</p></div>${STAT}</header>
