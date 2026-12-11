@@ -121,17 +121,29 @@ def by_words(lg, words, name):
 
 
 # ---------------------------------------------------------------- НБА (ESPN)
-def nba():
+def nba(cache):
+    """ESPN по дням (диапазоны дат для НБА ESPN не принимает). Прошедшие дни, где все матчи
+    сыграны, кладём в кэш и больше не качаем."""
     games = []
-    start = dt.date(2026, 10, 1)
+    start = dt.date(2026, 10, 20)
     end = TODAY + dt.timedelta(days=AHEAD)
-    evs, d = [], start
-    while d <= end:  # помесячно: длинный диапазон ESPN не принимает
-        e2 = min(end, (d.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1))
-        evs += fetch("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
-                     f"?dates={d:%Y%m%d}-{e2:%Y%m%d}&limit=500").get("events", [])
-        d = e2 + dt.timedelta(days=1)
-    log(f"НБА/ESPN: событий {len(evs)}")
+    evs, d, calls = [], start, 0
+    while d <= end:
+        key = f"{d:%Y%m%d}"
+        if key in cache:
+            evs += cache[key]
+        else:
+            day = fetch("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+                        f"?dates={key}&limit=100").get("events", [])
+            calls += 1
+            if d < TODAY - dt.timedelta(days=1) and all(
+                    ((e.get("status") or {}).get("type") or {}).get("completed") or
+                    ((e.get("status") or {}).get("type") or {}).get("name") in ("STATUS_POSTPONED", "STATUS_CANCELED")
+                    for e in day):
+                cache[key] = [slim_espn(e) for e in day]
+            evs += day
+        d += dt.timedelta(days=1)
+    log(f"НБА/ESPN: событий {len(evs)}, запросов {calls}")
     for e in evs:
         try:
             comp = e["competitions"][0]
@@ -174,6 +186,16 @@ def nba():
         except Exception as ex:
             log("  НБА: пропущено событие", e.get("id"), repr(ex)[:120])
     return games
+
+
+def slim_espn(e):
+    """Оставляем от события ESPN только то, что нужно сборщику (для кэша)."""
+    c = e["competitions"][0]
+    return dict(id=e["id"], date=e["date"], season={"type": (e.get("season") or {}).get("type")}, status=e.get("status"),
+                competitions=[dict(competitors=[dict(homeAway=x["homeAway"], score=x.get("score"),
+                                                     linescores=[{"value": l.get("value")} for l in x.get("linescores", [])],
+                                                     team={k: x["team"].get(k) for k in ("abbreviation", "displayName", "logo")})
+                                                for x in c["competitors"]])])
 
 
 # ---------------------------------------------------------------- Евролига
@@ -308,7 +330,23 @@ def vtb(cache):
         if done:
             r0 = done[0]
             log("  ВТБ ключи сыгранного:", peek(r0, 3000))
-            for u in (f"https://org.infobasket.su/Widget/GetOnline/{r0['GameID']}?format=json",
+            def walk(x, path=""):
+                if isinstance(x, dict):
+                    for k, v in x.items():
+                        yield from walk(v, f"{path}.{k}")
+                elif isinstance(x, list):
+                    for i, v in enumerate(x[:6]):
+                        yield from walk(v, f"{path}[{i}]")
+                else:
+                    yield path, x
+            try:
+                go = fetch(f"https://org.infobasket.su/Widget/GetOnline/{r0['GameID']}?format=json", tries=1)
+                hits = [(p, v) for p, v in walk(go) if re.search(r"score|period|quarter|point|pts", p, re.I) and v not in (None, 0, "")]
+                log("  GetOnline: верхние ключи", list(go)[:40])
+                log("  GetOnline поля счёта:", peek(hits[:80], 4000))
+            except Exception as ex:
+                log("  GetOnline:", ex)
+            for u in (
                       f"https://org.infobasket.su/Api/GetOnline/{r0['GameID']}?format=json",
                       f"https://org.infobasket.su/Widget/BoxScore/{r0['GameID']}?format=json",
                       f"https://org.infobasket.su/Api/GameBoxScore/{r0['GameID']}?format=json",
@@ -338,8 +376,9 @@ def vtb(cache):
                 if not tid or tid not in TEAMS:
                     tid = new_team("vtb", nm, nm, nm[:3])
                 TEAMS[tid]["_src"] = nm
-                if src:
-                    TEAMS[tid].setdefault("_logo_src", f"https://org.infobasket.su/Api/GetTeamLogo/{src}?full=1")
+                lg_url = r.get("TeamLogoA" if len(ids) == 0 else "TeamLogoB")
+                if lg_url:
+                    TEAMS[tid].setdefault("_logo_src", lg_url)
                 ids.append(tid)
             g = dict(id=f"vtb-{gid}", league="vtb", date=f"{when[0]}", time=when[1], home=ids[0], away=ids[1])
             sa, sb = pick(r, "ScoreA", "TeamAScore"), pick(r, "ScoreB", "TeamBScore")
@@ -500,7 +539,7 @@ def main():
     cpath = os.path.join(DATA, "cache.json")
     cache = json.load(open(cpath)) if os.path.exists(cpath) else {}
     games, status = [], {}
-    for lg, fn in (("nba", nba), ("el", el), ("vtb", lambda: vtb(cache.setdefault("vtb_q", {})))):
+    for lg, fn in (("nba", lambda: nba(cache.setdefault("nba_days", {}))), ("el", el), ("vtb", lambda: vtb(cache.setdefault("vtb_q", {})))):
         try:
             gs = fn()
         except Exception as ex:
