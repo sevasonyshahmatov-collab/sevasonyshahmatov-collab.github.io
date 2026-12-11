@@ -320,3 +320,141 @@ html body section#hsday.h8-v5 #hs-h1 em{color:transparent!important}
  .h8-tk-teams{grid-template-columns:1fr;gap:8px}.h8-tk-teams>span{gap:10px}.h8-tk-teams>span:last-child{flex-direction:row;text-align:left}.h8-tk-teams i{display:none}
 }
 @media (prefers-reduced-motion:reduce){#hsday.h8 *{transition:none!important;animation:none!important}}
+
+/* ═════ 1. АФИША — 5 вариантов (?v=1&p=a…e): разное расположение эмблем, фон и место времени; время не закрывает эмблемы ═════ */
+.h8-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:1600px;margin:-8px auto 0;padding:0 clamp(14px,3vw,44px) 16px;font:500 13px/1 var(--tx);color:#fff}
+.h8-sub>span{margin-right:6px;font:600 12px/1 var(--hd);letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+#hsday.h8 .h8-sub a{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:8px;border:1px dashed rgba(245,200,76,.45)}
+.h8-sub a b{display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:rgba(245,200,76,.2);font:700 12px/1 var(--hd);color:var(--g)}
+#hsday.h8 .h8-sub a.h8-on{background:rgba(245,200,76,.14);border-style:solid;border-color:var(--g)}
+#hsday.h8 .h8-q{position:relative;display:flex;flex-direction:column;min-height:clamp(470px,36vw,560px);border-radius:22px;isolation:isolate;color:#fff;scroll-snap-align:start;box-shadow:0 30px 60px -30px rgba(0,0,0,.9);transition:transform .35s cubic-bezier(.23,1,.32,1),box-shadow .35s}
+#hsday.h8 .h8-q:hover{transform:translateY(-6px);box-shadow:0 40px 70px -30px rgba(0,0,0,.95),0 0 0 2px var(--g)}
+#hsday.h8 .h8-q img{display:block;width:100%;height:100%;object-fit:contain}
+.h8-q-n{position:relative;display:grid;gap:3px;min-width:0}
+.h8-q-n small{font:600 11px/1 var(--hd);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.h8-q-n b{font:700 clamp(24px,2vw,34px)/1 var(--hd);text-transform:uppercase;overflow-wrap:break-word;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.h8-q-n em{font:700 22px/1 var(--hd);font-style:normal;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.h8-q-na{text-align:right;justify-items:end}
+.h8-q-m{display:flex;align-items:center;gap:7px;min-width:0;font-size:14px;color:#c9ced8}
+#hsday.h8 .h8-q-m img{flex:none;width:20px;height:20px}
+.h8-q-m b{color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h8-q-m i{flex:none;margin-left:auto;font:700 15px/1 var(--hd);font-style:normal;padding:6px 10px;border-radius:8px;background:var(--g);color:#111}
+.h8-q-f{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:auto;padding:13px 18px;border-radius:0 0 22px 22px;background:#060709}
+.h8-q-f .h8-q-m{flex:1 1 200px}
+.h8-qs{padding-top:40px;margin-top:-12px}
+.h8-q .h8-rib{z-index:3}
+.h8-sticker{filter:drop-shadow(0 22px 26px rgba(0,0,0,.5))}
+
+/* A · Диагональ: время ушло вниз, в чёрную полосу */
+.h8-pa .h8-qs{padding-top:100px;margin-top:-72px}
+.h8-q-bg{position:absolute;inset:0;z-index:-2;border-radius:inherit;overflow:hidden;background:linear-gradient(165deg,color-mix(in srgb,var(--ch) 92%,#fff 8%),color-mix(in srgb,var(--ch) 60%,#000))}
+.h8-q-bg::before{content:"";position:absolute;inset:0;background:linear-gradient(200deg,color-mix(in srgb,var(--ca) 60%,#000),var(--ca));clip-path:polygon(0 56%,100% 42%,100% 100%,0 100%)}
+.h8-q-la{position:absolute;left:-18%;bottom:70px;width:84%;aspect-ratio:1;transform:rotate(8deg);filter:drop-shadow(0 22px 26px rgba(0,0,0,.45));transition:transform .45s cubic-bezier(.23,1,.32,1)}
+.h8-q-lh{position:absolute;z-index:-1;top:-74px;right:-4px;width:62%;aspect-ratio:1;transform:rotate(-7deg);filter:drop-shadow(0 22px 26px rgba(0,0,0,.5));transition:transform .45s cubic-bezier(.23,1,.32,1)}
+.h8-qa:hover .h8-q-lh{transform:rotate(-2deg) scale(1.06) translateY(-6px)}
+.h8-qa:hover .h8-q-la{transform:rotate(3deg) scale(1.05)}
+.h8-qa>.h8-q-n{padding:26px 18px 0;max-width:56%}
+.h8-qa>.h8-q-na{margin:auto 0 0 auto;padding:0 18px 18px;max-width:60%}
+.h8-qa .h8-q-f{margin-top:0}
+.h8-q-tm{display:flex;align-items:center;gap:10px}
+.h8-q-tm time{font:700 40px/.9 var(--hd);color:#fff}
+.h8-q-tm small{font:600 11px/1.35 var(--hd);letter-spacing:.12em;text-transform:uppercase;color:var(--g)}
+.h8-q-tm .h8-cd{font:500 12px/1.3 var(--tx);letter-spacing:0;text-transform:none;color:#c9ced8}
+
+/* B · Пополам: вертикальный раздел, эмблемы обрезаны внешними краями, время — золотая плашка над карточкой */
+html body section#hsday.h8.h8-v1.h8-pb{background:repeating-linear-gradient(-60deg,rgba(245,200,76,.05) 0 1px,transparent 1px 26px),radial-gradient(900px 500px at 50% 0,#1b1a14,transparent 70%),#08090b!important}
+.h8-qb{background:linear-gradient(90deg,var(--ch) 0 50%,var(--ca) 50% 100%)}
+.h8-q-halves{position:absolute;inset:0 0 54px;display:grid;grid-template-columns:1fr 1fr;border-radius:22px 22px 0 0;overflow:hidden;z-index:-1}
+.h8-q-halves i{position:relative;overflow:hidden}
+.h8-q-halves i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65))}
+.h8-q-halves img{position:absolute;top:44%;width:150%!important;height:auto!important;aspect-ratio:1;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));transition:transform .45s cubic-bezier(.23,1,.32,1)}
+.h8-q-halves i:first-child img{right:-28%;transform:translateY(-50%) rotate(-6deg)}
+.h8-q-halves i:last-child img{left:-28%;transform:translateY(-50%) rotate(6deg)}
+.h8-q-halves i+i{box-shadow:-3px 0 0 #07080b}
+.h8-qb:hover .h8-q-halves img{scale:1.05}
+.h8-q-pill{position:absolute;z-index:3;top:-26px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;padding:9px 20px 8px;border-radius:14px;background:var(--g);color:#111;box-shadow:0 12px 24px -10px rgba(0,0,0,.7);white-space:nowrap}
+.h8-q-pill time{font:700 34px/.9 var(--hd)}
+.h8-q-pill small{font:600 11px/1 var(--hd);letter-spacing:.08em;text-transform:uppercase}
+.h8-q-pill .h8-cd{font:inherit;color:inherit}
+.h8-q-names{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin-top:auto;padding:0 18px 16px}
+.h8-qb .h8-q-f{margin-top:0}
+
+/* C · Лицом к лицу: тёмная карточка с подсветкой цветами клубов, эмблемы друг напротив друга, время крупно внизу */
+html body section#hsday.h8.h8-v1.h8-pc{background:radial-gradient(1100px 600px at 50% -20%,rgba(255,255,255,.12),transparent 60%),radial-gradient(600px 300px at 50% 110%,rgba(245,200,76,.12),transparent 70%),#05060a!important}
+.h8-qc{background:radial-gradient(90% 60% at 0% 20%,color-mix(in srgb,var(--ch) 75%,transparent),transparent 70%),radial-gradient(90% 60% at 100% 62%,color-mix(in srgb,var(--ca) 75%,transparent),transparent 70%),#0b0c10;border:1px solid rgba(255,255,255,.08)}
+.h8-q-top{display:flex;justify-content:space-between;gap:10px;padding:18px 18px 0;font-size:13px;color:#d6dae2}
+.h8-q-top small{font:600 12px/1 var(--hd);letter-spacing:.16em;text-transform:uppercase;color:var(--g)}
+.h8-q-vs{position:relative;height:clamp(220px,17vw,270px);margin:6px 0 0}
+.h8-q-vs i{position:absolute;width:56%;aspect-ratio:1;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6));transition:transform .45s cubic-bezier(.23,1,.32,1)}
+.h8-q-vs i.h{left:2%;top:0;transform:rotate(-8deg)}
+.h8-q-vs i.a{right:2%;bottom:0;transform:rotate(8deg)}
+.h8-q-vs b{position:absolute;left:50%;top:50%;z-index:2;display:grid;place-items:center;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#0b0c10;border:2px solid var(--g);font:700 16px/1 var(--hd);color:var(--g)}
+.h8-qc:hover .h8-q-vs i.h{transform:rotate(-3deg) translateX(6px)}.h8-qc:hover .h8-q-vs i.a{transform:rotate(3deg) translateX(-6px)}
+.h8-qc .h8-q-names{margin-top:0;padding-top:4px}
+.h8-q-big{display:block;margin:auto 0 10px;text-align:center;font:700 clamp(60px,5.2vw,84px)/.9 var(--hd);color:var(--g);letter-spacing:.01em}
+.h8-qc .h8-q-f{margin-top:0}
+
+/* D · Баннеры: широкие строки, эмблемы обрезаны краями, по центру чёрная полоса со временем */
+html body section#hsday.h8.h8-v1.h8-pd{background:linear-gradient(180deg,#0a0a0c,#14110a)!important}
+.h8-banners{display:grid;gap:16px}
+#hsday.h8 .h8-qd{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px) minmax(0,1fr);align-items:center;min-height:200px;overflow:hidden;background:linear-gradient(100deg,color-mix(in srgb,var(--ch) 85%,#000) 0,var(--ch) 50%,var(--ca) 50%,color-mix(in srgb,var(--ca) 85%,#000) 100%)}
+.h8-q-side{position:absolute;top:50%;z-index:-1;width:clamp(220px,22vw,330px);aspect-ratio:1;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));transition:transform .45s cubic-bezier(.23,1,.32,1)}
+.h8-q-side.h{left:-3%;transform:translateY(-50%) rotate(-8deg)}
+.h8-q-side.a{right:-3%;transform:translateY(-50%) rotate(8deg)}
+.h8-qd:hover .h8-q-side.h{transform:translateY(-50%) rotate(-3deg) scale(1.05)}.h8-qd:hover .h8-q-side.a{transform:translateY(-50%) rotate(3deg) scale(1.05)}
+.h8-qd>.h8-q-n{padding:0 26px;justify-self:end;text-align:right;justify-items:end;max-width:46%}
+.h8-qd>.h8-q-na{justify-self:start;text-align:left;justify-items:start}
+.h8-qd .h8-q-n b{font-size:clamp(26px,2.3vw,40px)}
+.h8-q-mid{align-self:stretch;display:grid;align-content:center;justify-items:center;gap:6px;padding:16px 34px;background:#07080b;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%);text-align:center}
+.h8-q-mid small{font:600 12px/1 var(--hd);letter-spacing:.16em;text-transform:uppercase;color:var(--g)}
+.h8-q-mid time{font:700 58px/.9 var(--hd)}
+.h8-q-mid .h8-cd{font-size:12.5px;color:#c9ced8}
+.h8-q-mid em{font:600 11px/1 var(--hd);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
+.h8-q-mid .h8-q-m{margin-top:4px;font-size:13px}.h8-q-mid .h8-q-m i{margin-left:4px}
+
+/* E · Светлая: светлый фон страницы, белые карточки, полосы клубов сверху как на свитере, эмблемы спускаются на белое */
+html body section#hsday.h8.h8-v1.h8-pe{background:radial-gradient(900px 500px at 85% -10%,rgba(245,200,76,.35),transparent 60%),#f3f1ec!important;color:#111!important}
+html body section#hsday.h8-v1.h8-pe #hs-h1{color:#111!important;text-shadow:none!important}
+html body section#hsday.h8-v1.h8-pe #hs-h1 em{color:#c28d0f!important}
+.h8-pe .h8-kick{color:#8a6a0d!important}.h8-pe .h8-lead{color:#4a4f58}
+.h8-pe .h8-sw,.h8-pe .h8-sub{color:#111}
+.h8-pe .h8-sub a b{color:#7a5c08}
+#hsday.h8-pe .h8-stat{background:#111;border-color:#111}.h8-pe .h8-stat b{color:#fff}
+.h8-pe .h8-arw button{color:#111;border-color:#111}
+#hsday.h8 .h8-qe{background:#fff;color:#111;box-shadow:0 24px 50px -30px rgba(60,40,0,.45)}
+.h8-q-panel{position:absolute;inset:0 0 auto;height:170px;display:grid;grid-template-columns:1fr 1fr;border-radius:22px 22px 0 0;overflow:hidden;z-index:-1}
+.h8-q-panel i{background:linear-gradient(180deg,transparent 0 58%,#fff 58% 63%,transparent 63% 70%,#fff 70% 75%,transparent 75%),var(--ch)}
+.h8-q-panel i+i{background:linear-gradient(180deg,transparent 0 58%,#fff 58% 63%,transparent 63% 70%,#fff 70% 75%,transparent 75%),var(--ca)}
+.h8-q-logos{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:22px 14px 0}
+.h8-q-logos i{aspect-ratio:1;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));transition:transform .45s cubic-bezier(.23,1,.32,1)}
+.h8-q-logos i:first-child{transform:rotate(-5deg)}.h8-q-logos i:last-child{transform:rotate(5deg)}
+.h8-qe:hover .h8-q-logos i{transform:none scale(1.04)}
+.h8-qe .h8-q-names{margin-top:6px;padding-bottom:8px}
+.h8-qe .h8-q-n b{text-shadow:none;font-size:clamp(22px,1.8vw,30px)}.h8-qe .h8-q-n em{text-shadow:none;color:#444}
+.h8-q-row{display:flex;align-items:center;gap:12px;padding:6px 18px 14px;border-top:1px dashed #d8d2c4;margin:0 18px;padding-left:0;padding-right:0}
+.h8-q-row time{font:700 52px/.9 var(--hd);color:#111}
+.h8-q-row small{font:600 12px/1.35 var(--hd);letter-spacing:.12em;text-transform:uppercase;color:#8a6a0d}
+.h8-q-row .h8-cd{font:500 12.5px/1.3 var(--tx);letter-spacing:0;text-transform:none;color:#555}
+.h8-qe .h8-q-f{margin-top:auto;background:#f4f1ea}
+.h8-qe .h8-q-m{color:#555}.h8-qe .h8-q-m b{color:#111}
+
+@media (max-width:640px){
+ .h8-sub{gap:5px}.h8-sub>span{flex-basis:100%;margin-bottom:2px}
+ #hsday.h8 .h8-sub a{padding:5px 8px 5px 5px;font-size:12px}
+ #hsday.h8 .h8-qd{grid-template-columns:1fr 1fr;grid-template-areas:"m m" "h a";min-height:0}
+ .h8-qd .h8-q-mid{grid-area:m;clip-path:none;padding:12px}
+ .h8-qd>.h8-q-n{grid-area:h;justify-self:start;text-align:left;justify-items:start;padding:16px 14px 70px;max-width:none}
+ .h8-qd>.h8-q-na{grid-area:a;justify-self:end;text-align:right;justify-items:end}
+ .h8-q-side{top:auto;bottom:-40px;width:150px}.h8-q-side.h{left:auto;right:52%;transform:rotate(-8deg)}.h8-q-side.a{right:-8%;transform:rotate(8deg)}
+ .h8-qd:hover .h8-q-side.h,.h8-qd:hover .h8-q-side.a{transform:none}
+ .h8-qd .h8-q-n b{font-size:22px}
+}
+.h8-qa .h8-q-f .h8-q-m{flex-basis:100%}
+.h8-qc .h8-q-top{padding-right:64px}
+#hsday.h8 .h8-qe{min-height:0}
+html body section#hsday.h8-v1.h8-pe #hs-h1 em{color:#111!important;background:linear-gradient(transparent 55%,var(--g) 55% 88%,transparent 88%);padding:0 .05em}
+@media (max-width:640px){
+ .h8-qc .h8-q-top{padding-right:18px;font-size:12px}.h8-qc .h8-q-top small{white-space:nowrap}
+ .h8-q-mid time{font-size:42px}
+ .h8-q-halves img{top:40%}
+}

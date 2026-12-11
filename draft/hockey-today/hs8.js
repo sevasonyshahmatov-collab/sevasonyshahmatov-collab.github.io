@@ -72,18 +72,47 @@ const SW=`<nav class="h8-sw" aria-label="Концепции первого эк�
 
 /* ── 1. Афиша ─────────────────────────────────────────── */
 function v1(){
- const po=m=>{const p=m.pk,w=m.w;return `<a class="h8-po" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]}">
-  <span class="h8-po-bg" aria-hidden="true"><img class="h8-po-za" src="${EMB(m.a)}" alt="" loading="lazy"></span>
-  <img class="h8-po-zh" src="${EMB(m.h)}" alt="" loading="lazy" aria-hidden="true">
-  ${m===lead.m?`<span class="h8-rib">${lead.why==='value'?'★ Модель выше линии':'Матч вечера'}</span>`:''}
-  <span class="h8-po-t"><span class="h8-po-n"><small>дома</small><b>${esc(m.hn)}</b>${w?`<em>${P(w[0])}%</em>`:''}</span></span>
-  <span class="h8-po-c"><small>${LGN[m.lg]}${night(m)?' · ночь':''}</small><time>${esc(hm(m))}</time><span class="h8-cd" data-t="${esc(m.t)}">${esc(left(m))}</span></span>
-  <span class="h8-po-b"><span class="h8-po-n h8-po-nr"><small>в гостях</small><b>${esc(m.an)}</b>${w?`<em>${P(w[1])}%</em>`:''}</span></span>
-  <span class="h8-po-f">${p?`<span>Модель: ${img(p.s,0)}<b>${esc(p.n)}</b></span>${p.k?`<i>${p.lab} ${f(p.k,2)}</i>`:''}`:'<span>Расчёт модели появится позже</span>'}</span></a>`};
- return `<div class="h8-w"><header class="h8-hd1"><div><p class="h8-kick">${DATE} · ${wd}${isToday?' · сегодня':''}</p><h1 class="h8-h1" id="hs-h1">Хоккей <em>${isToday?'сегодня':'ближайший день'}</em></h1>
+ const PV={a:'Диагональ',b:'Пополам',c:'Лицом к лицу',d:'Баннеры',e:'Светлая'};
+ let pv=(new URLSearchParams(location.search).get('p')||'a').toLowerCase();if(!PV[pv])pv='a';
+ root.classList.add('h8-p'+pv);
+ const sub=`<nav class="h8-sub" aria-label="Варианты афиши"><span>Варианты афиши</span>${Object.entries(PV).map(([k,n])=>`<a href="?v=1&p=${k}" class="${k===pv?'h8-on':''}"><b>${k.toUpperCase()}</b>${n}</a>`).join('')}</nav>`;
+ const L=s=>`<img src="${EMB(s)}" alt="" loading="lazy">`;
+ const rib=m=>m===lead.m?`<span class="h8-rib">${lead.why==='value'?'★ Модель выше линии':'Матч вечера'}</span>`:'';
+ const nm=(m,i)=>`<span class="h8-q-n${i?' h8-q-na':''}"><small>${i?'в гостях':'дома'}</small><b>${esc(i?m.an:m.hn)}</b>${m.w?`<em>${P(m.w[i])}%</em>`:''}</span>`;
+ const lg=m=>`${LGN[m.lg]}${night(m)?' · ночь':''}`;
+ const cd=m=>`<span class="h8-cd" data-t="${esc(m.t)}">${esc(left(m))}</span>`;
+ const mdl=m=>{const p=m.pk;return p?`<span class="h8-q-m">Модель: ${img(p.s,0)}<b>${esc(p.n)}</b>${p.k?`<i>${p.lab} ${f(p.k,2)}</i>`:''}</span>`:'<span class="h8-q-m">Расчёт модели позже</span>'};
+ const A=m=>`<a class="h8-q h8-qa" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]}">
+  <span class="h8-q-bg" aria-hidden="true"><span class="h8-q-la">${L(m.a)}</span></span><span class="h8-q-lh" aria-hidden="true">${L(m.h)}</span>${rib(m)}
+  ${nm(m,0)}${nm(m,1)}
+  <span class="h8-q-f"><span class="h8-q-tm"><time>${esc(hm(m))}</time><small>${lg(m)}<br>${cd(m)}</small></span>${mdl(m)}</span></a>`;
+ const B=m=>`<a class="h8-q h8-qb" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]}">
+  <span class="h8-q-pill"><time>${esc(hm(m))}</time><small>${lg(m)} · ${cd(m)}</small></span>${rib(m)}
+  <span class="h8-q-halves" aria-hidden="true"><i>${L(m.h)}</i><i>${L(m.a)}</i></span>
+  <span class="h8-q-names">${nm(m,0)}${nm(m,1)}</span>
+  <span class="h8-q-f">${mdl(m)}</span></a>`;
+ const C=m=>`<a class="h8-q h8-qc" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]}">${rib(m)}
+  <span class="h8-q-top"><small>${lg(m)}</small>${cd(m)}</span>
+  <span class="h8-q-vs" aria-hidden="true"><i class="h">${L(m.h)}</i><b>VS</b><i class="a">${L(m.a)}</i></span>
+  <span class="h8-q-names">${nm(m,0)}${nm(m,1)}</span>
+  <time class="h8-q-big">${esc(hm(m))}</time>
+  <span class="h8-q-f">${mdl(m)}</span></a>`;
+ const Dd=m=>`<a class="h8-q h8-qd" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]}">
+  <span class="h8-q-side h" aria-hidden="true">${L(m.h)}</span><span class="h8-q-side a" aria-hidden="true">${L(m.a)}</span>
+  ${nm(m,0)}
+  <span class="h8-q-mid"><small>${lg(m)}</small><time>${esc(hm(m))}</time>${cd(m)}${m===lead.m?`<em>${lead.why==='value'?'★ модель выше линии':'матч вечера'}</em>`:''}${mdl(m)}</span>
+  ${nm(m,1)}</a>`;
+ const E=m=>`<a class="h8-q h8-qe" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]}">${rib(m)}
+  <span class="h8-q-panel" aria-hidden="true"><i></i><i></i></span>
+  <span class="h8-q-logos" aria-hidden="true"><i>${L(m.h)}</i><i>${L(m.a)}</i></span>
+  <span class="h8-q-names">${nm(m,0)}${nm(m,1)}</span>
+  <span class="h8-q-row"><time>${esc(hm(m))}</time><small>${lg(m)}<br>${cd(m)}</small></span>
+  <span class="h8-q-f">${mdl(m)}</span></a>`;
+ const R={a:A,b:B,c:C,d:Dd,e:E}[pv];
+ const list=pv==='d'?`<div class="h8-banners">${D.map(R).join('')}</div>`:`<div class="h8-posters h8-qs${D.length>4?' h8-many':''}">${D.map(R).join('')}</div>${D.length>4?`<div class="h8-arw"><button type="button" data-d="-1" aria-label="Назад">‹</button><button type="button" data-d="1" aria-label="Дальше">›</button></div>`:''}`;
+ return `${sub}<div class="h8-w"><header class="h8-hd1"><div><p class="h8-kick">${DATE} · ${wd}${isToday?' · сегодня':''}</p><h1 class="h8-h1" id="hs-h1">Хоккей <em>${isToday?'сегодня':'ближайший день'}</em></h1>
   <p class="h8-lead">${SUM} · первая шайба ${FIRST}. Выберите матч — откроется разбор.</p></div>${STAT}</header>
-  <div class="h8-posters${D.length>4?' h8-many':''}">${D.map(po).join('')}</div>
-  ${D.length>4?`<div class="h8-arw"><button type="button" data-d="-1" aria-label="Назад">‹</button><button type="button" data-d="1" aria-label="Дальше">›</button></div>`:''}</div>`}
+  ${list}</div>`}
 
 /* ── 2. Лёд ───────────────────────────────────────────── */
 function v2(){
