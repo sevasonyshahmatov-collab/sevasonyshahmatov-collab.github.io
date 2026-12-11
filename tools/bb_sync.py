@@ -343,7 +343,10 @@ def vtb(cache):
                 go = fetch(f"https://org.infobasket.su/Widget/GetOnline/{r0['GameID']}?format=json", tries=1)
                 hits = [(p, v) for p, v in walk(go) if re.search(r"score|period|quarter|point|pts", p, re.I) and v not in (None, 0, "")]
                 log("  GetOnline: верхние ключи", list(go)[:40])
-                log("  GetOnline поля счёта:", peek(hits[:80], 4000))
+                log("  GetOnline поля счёта:", peek(hits[:80], 1500))
+                log("  OnlinePlays всего", len(go.get("OnlinePlays") or []), "примеры:", peek((go.get("OnlinePlays") or [])[:4], 2500))
+                gt = [{k: v for k, v in t.items() if k != "Players"} for t in go.get("GameTeams") or []]
+                log("  GameTeams без игроков:", peek(gt, 2500))
             except Exception as ex:
                 log("  GetOnline:", ex)
             for u in (
