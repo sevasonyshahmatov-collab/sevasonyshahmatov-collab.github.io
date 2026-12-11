@@ -1,0 +1,163 @@
+/* JARVIS · «Хоккей сегодня» — 5 разных концепций первого экрана (черновик 11.12, draft/hockey-today, ?v=1…5).
+   1 Афиша — постеры матчей в цветах клубов, чёрный фон;
+   2 Лёд — каждый матч как хоккейная площадка, шайба у границы шансов, светлый «ледовый» фон;
+   3 Табло — перекидное табло как в аэропорту, золотые буквы;
+   4 Газета — первая полоса спортивной газеты: главный матч, колонки, программа вечера;
+   5 Билеты — билеты на матчи на золотом фоне, корешок с выбором модели.
+   Данные: JVL (today.js, lines.js, model.js), JV_TEAMS (teams-lite), JV_EMPL (plates). Префикс h8-. */
+(()=>{
+'use strict';
+const root=document.getElementById('hsday');if(!root||!window.JVL||!window.JV)return;
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const f=(v,d=1)=>v==null||isNaN(v)?'—':(+v).toFixed(d).replace('.',',');
+const P=v=>Math.round(v*100);
+const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?c:k>1&&k<5?b:k===1?a:c};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TT=()=>(window.JV_TEAMS||{}).teams||{};
+const LGN={khl:'КХЛ',nhl:'НХЛ'};
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],WD=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+const EMS=s=>`/assets/em/s/${encodeURIComponent(s)}.webp`,EMB=s=>`/assets/em/${encodeURIComponent(s)}.webp`;
+const img=(s,big,cls='')=>`<img class="h8-em ${cls}" src="${big?EMB(s):EMS(s)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${EMS(s)}'">`;
+const hex=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(c||'');if(!m)return null;const n=parseInt(m[1],16);return[n>>16&255,n>>8&255,n&255]};
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const lum=c=>{const [r,g,b]=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+const usable=c=>{const r=hex(c);if(!r)return false;const l=lum(r);return l>.02&&l<.8};
+function colorsOf(s){const T=TT()[s]||{},pl=(window.JV_EMPL||{})[s],out=[];if(pl&&usable(pl[1]))out.push(pl[1]);(T.colors||[]).forEach(c=>{if(usable(c)&&!out.includes(c))out.push(c)});if(!out.length)out.push('#2a3f6b');return out}
+function pair(h,a){const H=colorsOf(h),A=colorsOf(a),ch=H[0];let ca=A.find(c=>dist(hex(c),hex(ch))>110);if(!ca)ca='#3b4552';return[ch,ca]}
+const onC=c=>{const r=hex(c);return r&&lum(r)>.38?'#10161f':'#fff'};
+
+/* матчи игрового дня (как на странице): сегодня, а если сегодня всё сыграно — ближайший день */
+const ALL=(JVL.TD.matches||[]).filter(m=>m.lg==='khl'||m.lg==='nhl').map(m=>({...m,ln:JVL.L[m.key]||null,md:JVL.M[m.key]||null})).sort((a,b)=>a.t<b.t?-1:1);
+const FRESH=ALL.filter(m=>JV.left(m.t)>-3*3600);
+const DQ=/^\d{4}-\d\d-\d\d$/.test(new URLSearchParams(location.search).get('day')||'')?new URLSearchParams(location.search).get('day'):null;
+const day=DQ||(FRESH.length?JVL.gday(FRESH[0].t):ALL.length?JVL.gday(ALL[ALL.length-1].t):null);
+const D=day?ALL.filter(m=>JVL.gday(m.t)===day):[];
+if(!D.length)return;
+const isToday=day===JVL.gdayNow();
+const [y,mo,dd]=day.split('-').map(Number),wd=WD[new Date(Date.UTC(y,mo-1,dd)).getUTCDay()];
+const lgs=[...new Set(D.map(m=>m.lg))],first=D[0];
+const T=s=>TT()[s]||{};
+
+/* расчёты по матчу */
+const win=m=>{const md=m.md;if(!md)return null;let w1=md.w1!=null?md.w1:md.p1+md.x/2,w2=md.w2!=null?md.w2:md.p2+md.x/2;const s=w1+w2;return[w1/s,w2/s]};
+function pick(m){const md=m.md;if(!md)return null;const i=md.p1>=md.p2?0:2,fl=m.ln?JVL.fair(m.ln):null,K=m.ln?[m.ln.p1,m.ln.x,m.ln.p2]:null,p=[md.p1,md.x,md.p2][i];
+ return{side:i?1:0,s:i?m.a:m.h,n:i?m.an:m.hn,lab:i?'П2':'П1',p,w:win(m)[i?1:0],k:K?K[i]:null,d:fl?p-fl[i]:null}}
+const val=p=>!!(p&&p.d!=null&&P(p.d)>=3);
+const night=m=>m.t.slice(0,10)!==day;
+const hm=m=>m.t.slice(11);
+const href=m=>{const a=JV.matchLink(m.lg,m.t,m.h,m.a,'x');const r=/href="([^"]+)"/.exec(a);return r?r[1]:'#'};
+const left=m=>{const s=JV.left(m.t);return s>0?JV.inMin(s):s>-3*3600?'идёт':'завершён'};
+const form=(s,n=5)=>{const g=(T(s).games||[]).filter(x=>x.gf!=null).slice(-n);return g.map(x=>x.gf>x.ga?1:0)};
+const xg=m=>m.md&&m.md.lam?m.md.lam[0]+m.md.lam[1]:null;
+const totals=D.map(xg).filter(v=>v!=null),xgSum=totals.reduce((a,b)=>a+b,0);
+D.forEach(m=>{m.C=pair(m.h,m.a);m.w=win(m);m.pk=pick(m);m.val=val(m.pk)});
+/* «матч вечера»: где модель сильнее всего выше линии; если таких нет — самый равный */
+const lead=(()=>{const v=D.filter(m=>m.val).sort((a,b)=>b.pk.d-a.pk.d)[0];if(v)return{m:v,why:'value'};
+ const e=D.filter(m=>m.w).sort((a,b)=>Math.abs(a.w[0]-a.w[1])-Math.abs(b.w[0]-b.w[1]))[0];return e?{m:e,why:'even'}:{m:D[0],why:'first'}})();
+const fav=D.filter(m=>m.pk).sort((a,b)=>b.pk.w-a.pk.w)[0];
+const hot=D.filter(m=>xg(m)!=null).sort((a,b)=>xg(b)-xg(a))[0];
+const DATE=`${dd} ${MON[mo-1]}`;
+const SUM=`${D.length} ${plural(D.length,'матч','матча','матчей')} ${lgs.map(l=>LGN[l]).join(' и ')}`;
+const FIRST=`${night(first)?'ночью в ':'в '}${hm(first)} МСК`;
+
+/* плашка статистики: исходный блок остаётся в DOM (его заполняет skin/sec5.js), мы показываем его текст */
+const stat=root.querySelector('.s5-stat');const keep=document.createElement('div');keep.hidden=true;if(stat)keep.appendChild(stat);
+const STAT=`<a class="h8-stat" href="/hockey/stats/"><small>Статистика прогнозов</small><b data-h8s="rate">Все итоги</b><span data-h8s="sub">модель, лиги, все прогнозы с исходом</span></a>`;
+function syncStat(){if(!stat)return;const r=stat.querySelector('[data-s5="rate"]'),s=stat.querySelector('[data-s5="sub"]');root.querySelectorAll('[data-h8s="rate"]').forEach(e=>e.textContent=r?r.textContent:'');root.querySelectorAll('[data-h8s="sub"]').forEach(e=>e.textContent=s?s.textContent:'')}
+
+const VN={1:'Афиша',2:'Лёд',3:'Табло',4:'Газета',5:'Билеты'};
+let V=(new URLSearchParams(location.search).get('v')||'1');if(!VN[V])V='1';
+const SW=`<nav class="h8-sw" aria-label="Концепции первого экрана"><span>Черновик · концепции</span>${Object.entries(VN).map(([k,n])=>`<a href="?v=${k}" class="${k===V?'h8-on':''}"><b>${k}</b>${n}</a>`).join('')}</nav>`;
+
+/* ── 1. Афиша ─────────────────────────────────────────── */
+function v1(){
+ const po=m=>{const p=m.pk,w=m.w;return `<a class="h8-po" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]}">
+  ${m===lead.m?`<span class="h8-rib">${lead.why==='value'?'★ Модель выше линии':'Матч вечера'}</span>`:''}
+  <span class="h8-po-t"><span class="h8-po-l">${img(m.h,1)}</span><span class="h8-po-n"><small>дома</small><b>${esc(m.hn)}</b>${w?`<em>${P(w[0])}%</em>`:''}</span></span>
+  <span class="h8-po-c"><small>${LGN[m.lg]}${night(m)?' · ночь':''}</small><time>${esc(hm(m))}</time><span class="h8-cd" data-t="${esc(m.t)}">${esc(left(m))}</span></span>
+  <span class="h8-po-b"><span class="h8-po-n h8-po-nr"><small>в гостях</small><b>${esc(m.an)}</b>${w?`<em>${P(w[1])}%</em>`:''}</span><span class="h8-po-l">${img(m.a,1)}</span></span>
+  <span class="h8-po-f">${p?`<span>Модель: ${img(p.s,0)}<b>${esc(p.n)}</b></span>${p.k?`<i>${p.lab} ${f(p.k,2)}</i>`:''}`:'<span>Расчёт модели появится позже</span>'}</span></a>`};
+ return `<div class="h8-w"><header class="h8-hd1"><div><p class="h8-kick">${DATE} · ${wd}${isToday?' · сегодня':''}</p><h1 class="h8-h1" id="hs-h1">Хоккей <em>${isToday?'сегодня':'ближайший день'}</em></h1>
+  <p class="h8-lead">${SUM} · первая шайба ${FIRST}. Выберите матч — откроется разбор.</p></div>${STAT}</header>
+  <div class="h8-posters${D.length>4?' h8-many':''}">${D.map(po).join('')}</div>
+  ${D.length>4?`<div class="h8-arw"><button type="button" data-d="-1" aria-label="Назад">‹</button><button type="button" data-d="1" aria-label="Дальше">›</button></div>`:''}</div>`}
+
+/* ── 2. Лёд ───────────────────────────────────────────── */
+function v2(){
+ const lane=m=>{const w=m.w||[.5,.5],p=m.pk,x=Math.max(28,Math.min(72,50+(w[0]-.5)*56)).toFixed(1); /* шайба между синими линиями: 50 % — поровну */return `<a class="h8-ln" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]};--x:${x}%">
+  <span class="h8-ln-t"><time>${esc(hm(m))}</time><b class="h8-ln-nm">${img(m.h,0)}${esc(m.hn)} — ${esc(m.an)}${img(m.a,0)}</b><small>${LGN[m.lg]}${night(m)?' · ночь':''}</small><span class="h8-cd" data-t="${esc(m.t)}">${esc(left(m))}</span></span>
+  <span class="h8-rink"><i class="h8-zh"></i><i class="h8-za"></i><i class="h8-bl h8-bll"></i><i class="h8-rl"></i><i class="h8-bl h8-blr"></i><i class="h8-fo"></i>
+   <span class="h8-rs h8-rh">${img(m.h,1)}<span><b>${esc(m.hn)}</b><em>${m.w?P(w[0])+'%':'—'}</em></span></span>
+   <span class="h8-puck" aria-hidden="true"></span>
+   <span class="h8-rs h8-ra"><span><b>${esc(m.an)}</b><em>${m.w?P(w[1])+'%':'—'}</em></span>${img(m.a,1)}</span></span>
+  <span class="h8-ln-p">${p?`<small>Модель</small><b>${esc(p.n)}</b>${p.k?`<span>${p.lab} · кэф ${f(p.k,2)}</span>`:''}${m.val?`<i>+${P(p.d)} п.п. к линии</i>`:''}`:'<small>Расчёт позже</small>'}</span></a>`};
+ return `<div class="h8-w"><header class="h8-hd2"><div><p class="h8-kick">${DATE} · ${wd}${isToday?' · сегодня':''}</p><h1 class="h8-h1" id="hs-h1">Хоккей <em>${isToday?'сегодня':'ближайший день'}</em></h1></div>
+  <p class="h8-lead">${SUM}, первая шайба ${FIRST}. <b>Шайба на площадке</b> стоит там, куда модель отдаёт перевес: чем ближе к воротам команды, тем меньше у неё шансов.</p>${STAT}</header>
+  <div class="h8-lanes">${D.map(lane).join('')}</div></div>`}
+
+/* ── 3. Табло ─────────────────────────────────────────── */
+const FL=(s,n,cls='')=>{s=String(s).toUpperCase();const a=[...s.padEnd(n,' ')].slice(0,n);return `<span class="h8-fl ${cls}" aria-hidden="true">${a.map(c=>`<i data-c="${esc(c)}">${c===' '?'&nbsp;':esc(c)}</i>`).join('')}</span><span class="h8-sr">${esc(s)}</span>`};
+function v3(){
+ const NL=Math.min(12,Math.max(8,...D.map(m=>Math.max(m.hn.length,m.an.length))));
+ const row=m=>{const p=m.pk,st=JV.left(m.t);return `<a class="h8-br${m.val?' h8-val':''}" href="${href(m)}">
+  <span class="c-t">${FL(hm(m),5)}</span><span class="c-l">${FL(LGN[m.lg],3,'h8-wt')}</span>
+  <span class="c-h">${img(m.h,0)}${FL(m.hn,NL,'h8-wt')}</span><span class="c-a">${img(m.a,0)}${FL(m.an,NL,'h8-wt')}</span>
+  <span class="c-p">${p?FL(`${p.lab} ${P(p.p)}%`,7):FL('—',7)}</span><span class="c-k">${p&&p.k?FL(f(p.k,2),4):FL('—',4)}</span>
+  <span class="c-s"><i class="h8-led${st<=0&&st>-3*3600?' h8-live':''}"></i><span class="h8-cd" data-t="${esc(m.t)}">${esc(left(m))}</span>${m.val?'<em>★ модель выше линии</em>':''}</span></a>`};
+ return `<div class="h8-w"><div class="h8-board">
+  <header class="h8-bhd"><div><p class="h8-kick">${DATE} · ${wd}${isToday?' · сегодня':''} · ${SUM}</p><h1 class="h8-h1" id="hs-h1">${FL('Хоккей',6,'h8-big')} ${FL(isToday?'сегодня':'завтра',isToday?7:6,'h8-big')}</h1></div>${STAT}</header>
+  <div class="h8-bth"><span class="c-t">Время</span><span class="c-l">Лига</span><span class="c-h">Хозяева</span><span class="c-a">Гости</span><span class="c-p">Модель</span><span class="c-k">Кэф</span><span class="c-s">Статус</span></div>
+  ${D.map(row).join('')}
+  <p class="h8-bnote">Время московское. «Модель» — самый вероятный исход в основное время, «кэф» — линия букмекера на него. Нажмите на строку, чтобы открыть разбор.</p></div></div>`}
+
+/* ── 4. Газета ────────────────────────────────────────── */
+function story(m,why){const p=m.pk,w=m.w,th=T(m.h),ta=T(m.a);
+ const head=why==='value'?`${p.n}: модель даёт ${P(p.p)} %, линия — меньше`:why==='even'?`${m.hn} и ${m.an} — самый равный матч вечера`:p&&p.w>=.62?`${p.n} — явный фаворит: ${P(p.w)} % на победу`:`${m.hn} — ${m.an}: модель за ${p?p.n:'—'}`;
+ const s=[];if(p)s.push(`По расчёту модели ${p.side?'гости':'хозяева'}, «${p.n}», выигрывают в основное время с вероятностью ${P(p.p)} %${p.k?`, букмекер даёт на это кэф ${f(p.k,2)}`:''}${val(p)?` — это на ${P(p.d)} п.п. выше, чем закладывает линия`:''}.`);
+ if(th.place&&ta.place)s.push(`«${m.hn}» — ${th.place}-е место${th.conf?` на ${th.conf==='Восток'?'Востоке':th.conf==='Запад'?'Западе':th.conf}`:''}${th.l10s?`, в последних 10 матчах ${th.l10s}`:''}; «${m.an}» — ${ta.place}-е${ta.l10s?`, ${ta.l10s}`:''}.`);
+ if(m.md&&m.md.lam)s.push(`Модель ждёт счёт около ${f(m.md.lam[0],1)} : ${f(m.md.lam[1],1)}${m.md.totals&&m.md.totals['5.5']!=null?`, тотал больше 5,5 — ${P(m.md.totals['5.5'])} %`:''}.`);
+ return{head,text:s.join(' ')}}
+function v4(){const L=lead.m,S=story(L,lead.why),rk=m=>m===fav?0:m===hot?1:m.val?2:3,rest=D.filter(m=>m!==L).sort((a,b)=>rk(a)-rk(b)||(a.t<b.t?-1:1)).slice(0,4);
+ const brief=m=>{const p=m.pk,why=m===fav&&m!==L?'fav':m===hot&&m!==L?'hot':'';
+  const h=why==='fav'?`${p.n} — фаворит вечера`:why==='hot'?`${m.hn} — ${m.an}: больше всего шайб`:p?`${m.hn} — ${m.an}: шансы ${P(m.w[0])} на ${P(m.w[1])}`:`${m.hn} — ${m.an}`;
+  const t=why==='hot'?`Модель ждёт ${f(xg(m),1)} шайбы на двоих.`:p?`Модель: ${p.n}, ${P(p.p)} % в основное время${p.k?`, кэф ${f(p.k,2)}`:''}.`:'Расчёт модели появится позже.';
+  return `<a class="h8-nb" href="${href(m)}"><span class="h8-nb-k">${night(m)?'Ночь · ':''}${esc(hm(m))} · ${LGN[m.lg]}</span><span class="h8-nb-l">${img(m.h,0)}${img(m.a,0)}</span><b>${esc(h)}</b><span>${esc(t)}</span><u>Разбор →</u></a>`};
+ return `<div class="h8-w"><div class="h8-paper">
+  <header class="h8-mast"><div class="h8-mrule"><span>${wd}, ${DATE} ${y}</span><span>Вечерний выпуск</span><span>${SUM}</span></div>
+   <h1 class="h8-h1" id="hs-h1">Хоккей <em>${isToday?'сегодня':'завтра'}</em></h1>
+   <div class="h8-mrule h8-mrb"><span>Прогнозы модели JARVIS и линия букмекеров</span>${STAT}</div></header>
+  <div class="h8-np">
+   <article class="h8-lead4"><p class="h8-rub">${lead.why==='value'?'Главное · модель выше линии':'Главный матч вечера'}</p>
+    <h2><a href="${href(L)}">${esc(S.head)}</a></h2>
+    <a class="h8-pic" href="${href(L)}" style="--ch:${L.C[0]};--ca:${L.C[1]}"><span>${img(L.h,1)}<b>${esc(L.hn)}</b>${L.w?`<em>${P(L.w[0])}%</em>`:''}</span><span class="h8-pic-m"><time>${esc(hm(L))}</time><small>${LGN[L.lg]} · ${esc(left(L))}</small></span><span>${img(L.a,1)}<b>${esc(L.an)}</b>${L.w?`<em>${P(L.w[1])}%</em>`:''}</span></a>
+    <p class="h8-txt">${esc(S.text)}</p><a class="h8-more" href="${href(L)}">Читать полный разбор матча →</a>
+    <section class="h8-prog"><p class="h8-rub">Программа вечера</p>${D.map(m=>{const p=m.pk;return `<a href="${href(m)}"><time>${esc(hm(m))}</time><span class="h8-pt">${img(m.h,0)}${esc(m.hn)} — ${esc(m.an)}${img(m.a,0)}</span><i></i><span class="h8-pp">${p?`${p.lab} ${P(p.p)}%${p.k?` · ${f(p.k,2)}`:''}`:'—'}</span></a>`}).join('')}</section></article>
+   <aside class="h8-col"><p class="h8-rub">Ещё на этот вечер</p>${rest.map(brief).join('')||'<p>Сегодня один матч.</p>'}</aside>
+  </div>
+
+ </div></div>`}
+
+/* ── 5. Билеты ────────────────────────────────────────── */
+function v5(){
+ const bars=m=>{const a=form(m.h,10),b=form(m.a,10);return [...a,2,...b].map(v=>`<i class="h8-b${v}"></i>`).join('')};
+ const tk=(m,i)=>{const p=m.pk,th=T(m.h);return `<a class="h8-tk${m===lead.m?' h8-tklead':''}" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]}">
+  <span class="h8-tk-m"><span class="h8-tk-top"><small>${LGN[m.lg]} · билет № ${String(i+1).padStart(2,'0')}</small><small>${esc(m.arena||th.arena||'')}</small></span>
+   <span class="h8-tk-teams"><span>${img(m.h,1)}<b>${esc(m.hn)}</b></span><i>—</i><span>${img(m.a,1)}<b>${esc(m.an)}</b></span></span>
+   <span class="h8-tk-bot"><span><small>${night(m)?'Ночь, ':''}МСК</small><time>${esc(hm(m))}</time></span><span class="h8-cd" data-t="${esc(m.t)}">${esc(left(m))}</span>${m.w?`<span class="h8-tk-w"><i style="flex-basis:${(m.w[0]*100).toFixed(1)}%"></i><i></i></span>`:''}</span></span>
+  <span class="h8-tk-s"><small>Выбор модели</small>${p?`<span class="h8-tk-pick">${img(p.s,0)}<b>${esc(p.lab)}</b></span><em>${P(p.p)}%</em><span>${p.k?`кэф ${f(p.k,2)}`:'кэфа пока нет'}</span>${m.val?`<strong>+${P(p.d)} п.п.</strong>`:''}`:'<span>позже</span>'}<span class="h8-bar" title="Форма: последние 10 матчей, высокая черта — победа">${bars(m)}</span></span></a>`};
+ return `<div class="h8-w"><header class="h8-hd5"><p class="h8-kick">${DATE} · ${wd}${isToday?' · сегодня':''}</p><h1 class="h8-h1" id="hs-h1">Хоккей <em>${isToday?'сегодня':'завтра'}</em></h1>
+  <div class="h8-hd5r"><p class="h8-lead">${SUM}. Первая шайба ${FIRST}.<br>Берите билет — внутри полный разбор.</p>${STAT}</div></header>
+  <div class="h8-tks">${D.map(tk).join('')}</div></div>`}
+
+root.classList.add('h8','h8-v'+V);document.documentElement.classList.add('h8-on');
+root.innerHTML=SW+({1:v1,2:v2,3:v3,4:v4,5:v5}[V])();
+root.appendChild(keep);
+if(stat){syncStat();new MutationObserver(syncStat).observe(stat,{subtree:true,childList:true,characterData:true})}
+const tick=()=>root.querySelectorAll('.h8-cd[data-t]').forEach(e=>{const s=JV.left(e.dataset.t);e.textContent=s>0?JV.inMin(s):s>-3*3600?'идёт':'завершён'});setInterval(tick,1000);
+
+/* афиша: стрелки листают ленту постеров */
+const arw=root.querySelector('.h8-arw');if(arw){const sc=root.querySelector('.h8-posters');arw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sc.scrollBy({left:+b.dataset.d*sc.clientWidth*.8,behavior:RM?'auto':'smooth'})})}
+/* табло: буквы перелистываются при загрузке */
+if(V==='3'&&!RM){const AB='АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ0123456789';root.querySelectorAll('.h8-fl i').forEach((el,k)=>{const c=el.dataset.c;if(c===' ')return;let n=3+Math.floor(Math.random()*5)+(k%12>>1);
+ const go=()=>{if(--n<=0){el.textContent=c;el.classList.remove('h8-flip');return}el.textContent=AB[Math.random()*AB.length|0];el.classList.remove('h8-flip');void el.offsetWidth;el.classList.add('h8-flip');setTimeout(go,55)};setTimeout(go,120)})}
+})();
