@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, 'claude/project-thread-e9gtgq']
-    paths: [tools/bb_sync.py, .github/workflows/bb-sync.yml]
+    paths: [tools/bb_sync.py, .github/workflows/bb-sync.yml]   # коммит бота сюда не попадает — цикла нет
 permissions:
   contents: write
 concurrency:
@@ -24,17 +24,7 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
           python3 tools/bb_sync.py
-      - name: Пробный прогон (ветка Claude) — результат в артефакт, без коммита
-        if: github.ref_name != 'main'
-        uses: actions/upload-artifact@v4
-        with:
-          name: bb-live
-          path: |
-            draft/basketball/data/live.js
-            draft/basketball/data/sync-log.txt
-            draft/basketball/logos
       - name: Закоммитить
-        if: github.ref_name == 'main'
         run: |
           git add draft/basketball/data/live.js draft/basketball/data/cache.json draft/basketball/data/sync-log.txt draft/basketball/logos || true
           git diff --cached --quiet && { echo "без изменений"; exit 0; }
@@ -42,7 +32,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Баскетбол: живые данные черновика"
           for i in 1 2 3 4; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME" && exit 0
             sleep $((i*10))
           done
           exit 1
