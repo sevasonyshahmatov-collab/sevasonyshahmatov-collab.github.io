@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jarvis · резервные прогнозы — образец</title>
+<style>
+body{margin:0;background:#0e1621;color:#e9eef3;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1200px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:26px;margin:0 0 6px}.lead{color:#9fb0c0;max-width:860px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:26px;align-items:start}
+.msg{background:#182533;border-radius:14px;overflow:hidden;max-width:420px}
+.msg img{width:100%;display:block}
+.cap{padding:10px 12px 8px;white-space:pre-wrap;font-size:15px}
+.cap blockquote{margin:6px 0;padding:6px 10px;border-left:3px solid #e8505b;background:rgba(232,80,91,.08);border-radius:6px;white-space:normal}
+.cap i{color:#d7dee6}.cap .tg{color:#6ab3f3}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;max-width:420px}
+.btns span{background:#1f2f40;border-radius:8px;text-align:center;padding:9px;font-weight:600;font-size:14px}
+.btns span:first-child{grid-column:1/-1}
+.note{color:#9fb0c0;font-size:14px;margin-top:6px}
+</style></head>
+<body><div class="w">
+<h1>Резервные прогнозы — образец (НХЛ, игровой день 11.12)</h1>
+<p class="lead">Так пост придёт в @jarviskaper_bot, если сервер свои прогнозы не прислал: баннер как у бота, текст по формату бота,
+кнопки «Опубликовать / Редактировать / Не надо». Ставка — самая вероятная с кэфом от 1,6 (модель сайта + линия),
+обоснование собрано из данных сайта без ИИ: форма за 3 матча, место, очки, разница шайб, вероятность модели.
+Это только образец: отправка выключена.</p>
+<div class="grid" id="g"></div></div>
+<script>
+fetch('sample/picks-nhl.json?v='+Date.now()).then(function(r){return r.json()}).then(function(D){
+  var g=document.getElementById('g');
+  D.posts.forEach(function(p){
+    var t=p.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/&lt;(\/?(b|i|blockquote))>/g,'<$1>')
+      .replace(/(#\S+)/g,'<span class="tg">$1</span>');
+    var d=document.createElement('div');
+    d.innerHTML='<div class="msg"><img src="sample/'+p.pid+'.jpg" alt=""><div class="cap">'+t+'</div></div>'+
+      '<div class="btns"><span>Опубликовать</span><span>Редактировать</span><span>Не надо</span></div>'+
+      '<div class="note">'+p.pid+' · вероятность по модели '+Math.round(p.p*100)+'% · '+p.text.length+' знаков</div>';
+    g.appendChild(d);
+  });
+  if(D.skipped.length){var s=document.createElement('p');s.className='lead';s.textContent='Пропущено: '+D.skipped.join('; ');g.after(s)}
+});
+</script>
+</body></html>
