@@ -92,12 +92,11 @@ function model(m,C){const md=m.md,ln=m.ln;if(!md)return `<section class="x7-b x7
 
 function form(m,C){const col=(s,n,c)=>{const G=games(s),l10=G.slice(0,10),w=l10.filter(g=>g.gf>g.ga).length;
   const gf=l10.reduce((a,g)=>a+g.gf,0),ga=l10.reduce((a,g)=>a+g.ga,0),k=l10.length||1;
-  const ch=l10.slice().reverse().map(g=>{const d=g.gf-g.ga,h=Math.min(Math.abs(d),5)/5*100;
-   return `<span class="${d>0?'w':'l'}${g.x?' x':''}" title="${esc((d>0?'Победа над ':'Поражение от ')+NM(g.o)+' '+g.gf+':'+g.ga+(g.x?' '+g.x:'')+' · '+dd(g.d))}"><i style="height:${Math.max(h,14)}%"></i>${EM(g.o)}</span>`}).join('');
+  const ch=l10.slice().reverse().map(g=>{const r=g.gf>g.ga?'w':'l';
+   return `<span class="${r}${g.x?' x':''}" title="${esc((r==='w'?'Победа над ':'Поражение от ')+NM(g.o)+' '+g.gf+':'+g.ga+(g.x?' '+g.x:'')+' · '+dd(g.d))}"><i>${r==='w'?'В':'П'}${g.x?`<small>${esc(g.x)}</small>`:''}</i>${EM(g.o)}<b>${g.gf}:${g.ga}</b><u>${dd(g.d)}</u></span>`}).join('');
   return `<div class="x7-fc" style="--c:${c}"><h5>${EM(s)}<span>${esc(n)}</span><em>${w} из ${l10.length}</em></h5>
-   <div class="x7-chart" aria-label="разница шайб в последних матчах">${ch}</div>
-   <p class="x7-avg">за ${l10.length} ${plural(l10.length,'матч','матча','матчей')}: забивает <b>${f(gf/k)}</b> · пропускает <b>${f(ga/k)}</b></p>
-   <ul>${G.slice(0,6).map(g=>{const r=g.gf>g.ga?'w':'l';return `<li><b class="x7-r ${r}${g.x?' x':''}">${r==='w'?'В':'П'}</b><span class="op">${EM(g.o)}${esc(NM(g.o))}</span><span class="sc">${g.gf}:${g.ga}${g.x?`<small>${esc(g.x)}</small>`:''}</span><span class="d">${dd(g.d)}</span></li>`}).join('')||'<li class="x7-none">Нет данных</li>'}</ul></div>`};
+   <div class="x7-strip" aria-label="последние матчи, слева направо — от старых к новым">${ch}</div>
+   <p class="x7-avg">за ${l10.length} ${plural(l10.length,'матч','матча','матчей')}: забивает <b>${f(gf/k)}</b> · пропускает <b>${f(ga/k)}</b></p></div>`};
  return `<section class="x7-b x7-form2"><h4>Форма <span class="note">последние 10 матчей</span></h4><div class="x7-two">${col(m.h,m.hn,C[0])}${col(m.a,m.an,C[1])}</div></section>`}
 
 function h2h(m,C){const L=h2hList(m),many=!!((TT()[m.h]||{}).h2h);

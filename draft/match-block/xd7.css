@@ -169,3 +169,17 @@ html body #matches #mlist li.match .xd.x7 :is(.x7-cr .v,.x7-cr .v small,.x7-cr .
 html body #matches #mlist li.match .xd.x7 :is(.x7-cr.wh .v.h,.x7-cr.wa .v.a,.x7-avg b,.x7-ol b){color:var(--x7ink)!important}
 html body #matches #mlist li.match .xd.x7 .x7-d.pos{color:#0b7a42!important}html body #matches #mlist li.match .xd.x7 .x7-d.neg{color:#c0262c!important}
 @media (max-width:620px){.x7-chips{grid-template-columns:repeat(3,minmax(0,1fr))}.x7-c b{font-size:20px}.x7-ch small{display:none}.x7-hl .d small{display:none}.x7-hl li{grid-template-columns:40px minmax(0,1fr) 54px minmax(0,1fr)}}
+/* лента последних матчей (вместо графика) */
+.x7-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.x7-strip>span{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border-radius:10px;background:#e3f6ec;border:1px solid #bfe9d2;cursor:default}
+.x7-strip>span.l{background:#fdecec;border-color:#f6c9ca}
+.x7-strip>span.x{opacity:.8;border-style:dashed}
+.x7-strip>span>i{position:absolute;top:-6px;left:-4px;display:flex;align-items:center;gap:2px;padding:2px 5px;border-radius:6px;font:800 10px/1.1 var(--display,inherit);font-style:normal;background:var(--win,#13a35a)}
+.x7-strip>span.l>i{background:var(--loss,#e5484d)}
+.x7-strip>span>i small{font-size:8.5px;opacity:.9}
+.x7-strip .x7-em{width:24px!important;height:24px!important}
+.x7-strip>span>b{font:800 14px/1 var(--display,inherit)}
+.x7-strip>span>u{text-decoration:none;font-size:10.5px;color:var(--x7i2,#5d6773)}
+.x7-strip>span:last-child{box-shadow:0 0 0 2px var(--c,#10161f)}
+html body .xd.x7 .x7-strip>span>i,html body .xd.x7 .x7-strip>span>i small,html body .m7-strip>span>i,html body .m7-strip>span>i small{color:#fff!important}
+html body .xd.x7 .x7-strip>span>b,html body .m7-strip>span>b{color:#10161f!important}

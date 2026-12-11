@@ -90,10 +90,10 @@ function hero(m,C){const md=m.md,ln=m.ln;if(!md&&!ln)return'';
   ${ln&&ln.tot?`<div class="m7-tl">Тотал ${f(ln.tot)} · Б ${f(ln.over,2)} · М ${f(ln.under,2)}</div>`:''}</div>`}
 
 function chartCard(m,C){const col=(s,n,c)=>{const G=games(s),l10=G.slice(0,10),w=l10.filter(g=>g.gf>g.ga).length;
-  const ch=l10.slice().reverse().map(g=>{const d=g.gf-g.ga,h=Math.min(Math.abs(d),5)/5*100;
-   return `<span class="${d>0?'w':'l'}${g.x?' x':''}" title="${esc((d>0?'Победа над ':'Поражение от ')+NM(g.o)+' '+g.gf+':'+g.ga+(g.x?' '+g.x:'')+' · '+dd(g.d))}"><i style="height:${Math.max(h,14)}%"></i><b>${g.gf}:${g.ga}</b>${EM(g.o)}</span>`}).join('');
-  return `<div class="x7-fc m7-fc" style="--c:${c}"><h5>${EM(s)}<span>${esc(n)}</span><em>${w} из ${l10.length}</em></h5><div class="x7-chart m7-chart">${ch}</div></div>`};
- return `<div class="j6-card m7-card"><div class="j6-hd"><h4>Разница шайб · последние 10 матчей</h4></div><div class="x7-two">${col(m.h,m.hn,C[0])}${col(m.a,m.an,C[1])}</div><p class="j6-muted">Столбик вверх — победа, вниз — поражение; высота — разница шайб, бледный — овертайм или буллиты.</p></div>`}
+  const ch=l10.slice().reverse().map(g=>{const r=g.gf>g.ga?'w':'l';
+   return `<span class="${r}${g.x?' x':''}" title="${esc((r==='w'?'Победа над ':'Поражение от ')+NM(g.o)+' '+g.gf+':'+g.ga+(g.x?' '+g.x:'')+' · '+dd(g.d))}"><i>${r==='w'?'В':'П'}${g.x?`<small>${esc(g.x)}</small>`:''}</i>${EM(g.o)}<b>${g.gf}:${g.ga}</b><u>${dd(g.d)}</u></span>`}).join('');
+  return `<div class="x7-fc m7-fc" style="--c:${c}"><h5>${EM(s)}<span>${esc(n)}</span><em>${w} из ${l10.length}</em></h5><div class="x7-strip m7-strip">${ch}</div></div>`};
+ return `<div class="j6-card m7-card"><div class="j6-hd"><h4>Последние 10 матчей · от старых к новым</h4></div><div class="x7-two">${col(m.h,m.hn,C[0])}${col(m.a,m.an,C[1])}</div><p class="j6-muted">Зелёный — победа, красный — поражение; ОТ и Б — овертайм и буллиты (бледнее).</p></div>`}
 
 async function run(){if(document.documentElement.dataset.m7)return;document.documentElement.dataset.m7='1';
  const [D]=await Promise.all([fetch('/assets/data/teams.json').then(r=>r.json()).catch(()=>null),load('/data/model.js'),load('/data/lines.js')]);

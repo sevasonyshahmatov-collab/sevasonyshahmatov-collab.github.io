@@ -114,3 +114,5 @@ html.m7 #m6root .j6-fact.m7-t .j6-O{color:color-mix(in srgb,var(--tc) 70%,#10161
 html.m7 #m6root .j6-fact.m7-t .j6-O small{color:color-mix(in srgb,var(--tc) 55%,#5d6773)!important}
 html.m7 #m6root .j6-fact.m7-tn{border-top:6px solid #8a94a3!important}
 html.m7 #m6root .j6-fact.m7-t .j6-meter i{height:6px}
+.m7-strip{grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:6px}
+@media (max-width:700px){.m7-strip{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
