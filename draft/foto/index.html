@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Фото футболистов — сравнение источников (черновик)</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+@font-face{font-family:Oswald;src:url(/skin/fonts/oswald-cyrillic.woff2) format("woff2");font-display:swap}
+:root{--bg:#0b0d12;--card:#151922;--line:#252b38;--tx:#eef1f6;--mut:#8f98aa;--ok:#3ddc84;--bad:#ff5d5d;--mid:#ffc24b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1600px;margin:0 auto;padding:28px 22px 80px}
+h1,h2,h3{font-family:Oswald,system-ui,sans-serif;font-weight:600;letter-spacing:.01em;margin:0}
+h1{font-size:clamp(28px,4vw,46px);text-transform:uppercase}h2{font-size:clamp(22px,2.6vw,30px);margin:46px 0 14px;text-transform:uppercase}
+.mut{color:var(--mut)}
+.match{display:flex;align-items:center;gap:14px;margin:14px 0 6px;font-family:Oswald,sans-serif;font-size:24px}
+.match img{width:44px;height:44px;object-fit:contain}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:14px 0}
+.box b{color:#fff}
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:sticky;top:0;z-index:3;background:rgba(11,13,18,.94);backdrop-filter:blur(8px);padding:10px 0;margin-left:260px}
+.legend div{font-family:Oswald,sans-serif;font-size:15px;text-transform:uppercase;text-align:center;line-height:1.2}
+.legend small{display:block;font-family:system-ui;text-transform:none;color:var(--mut);font-size:13px}
+.team{display:flex;align-items:center;gap:12px;margin:34px 0 8px;font-family:Oswald,sans-serif;font-size:26px;text-transform:uppercase}
+.team img{width:40px;height:40px;object-fit:contain}
+.row{display:grid;grid-template-columns:250px repeat(5,1fr);gap:10px;align-items:stretch;padding:10px 0;border-top:1px solid var(--line)}
+.who{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.who .n{font-family:Oswald,sans-serif;font-size:21px;line-height:1.15}
+.who .c{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}.who .c img{width:20px;height:20px}
+.cell{position:relative;aspect-ratio:1;background:radial-gradient(120% 90% at 50% 0%,#232a3a,#10131a);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.cell img{width:100%;height:100%;display:block;object-fit:contain;object-position:50% 100%}
+.cell.wk img{object-fit:cover;object-position:50% 22%}
+.cell .px{position:absolute;left:8px;top:8px;font:600 12px/1 system-ui;background:rgba(0,0,0,.6);padding:4px 7px;border-radius:7px;color:#fff}
+.cell .px.lo{background:var(--bad)}.cell .px.hi{background:#16834a}
+.cell .no{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px;text-align:center;padding:10px}
+.cell a.cr{position:absolute;right:6px;bottom:6px;font-size:11px;color:#cfd6e4;background:rgba(0,0,0,.55);padding:3px 6px;border-radius:6px;text-decoration:none}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:12px 10px;border-top:1px solid var(--line);vertical-align:top}
+th{font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;color:var(--mut);font-size:14px}
+.v{font-weight:700;white-space:nowrap}.v.ok{color:var(--ok)}.v.bad{color:var(--bad)}.v.mid{color:var(--mid)}
+ol li{margin:6px 0}
+@media (max-width:900px){.legend{display:none}.row{grid-template-columns:repeat(2,1fr)}.who{grid-column:1/-1}
+ .cell::before{content:attr(data-l);position:absolute;left:8px;bottom:8px;font:600 12px system-ui;color:#fff;background:rgba(0,0,0,.6);padding:3px 7px;border-radius:6px;z-index:2}
+ .cell a.cr{bottom:auto;top:6px}table{font-size:14px}.tw{overflow-x:auto}}
+</style></head><body><div class="w">
+<p class="mut">Черновик · 11.12.2026 · на боевые страницы не влияет</p>
+<h1>Фото футболистов: почему выглядят плохо и где взять лучше</h1>
+<div class="match"><img src="/assets/fc/fulham.webp" alt=""> Фулхэм — Брентфорд <img src="/assets/fc/brentford.webp" alt=""> <span class="mut" style="font-size:17px;font-family:system-ui">12.12, последние составы обеих команд</span></div>
+
+<div class="box"><b>Почему сейчас плохо.</b> На сайте 1623 фото игроков, из них <b>1435 (88%) взяты с api-sports</b>. Там у каждого игрока одна картинка <b>150×150 пикселей</b>. Мы растягиваем её до 256 px, а в профиле игрока показываем ещё крупнее, на хорошем экране это 400–500 px. Картинку растягивают в 3 раза, поэтому она мыльная, а края после вырезания фона рваные. Ещё 188 фото вырезаны из Wikimedia, но тоже сохранены всего в 256 px. Собирали долго, но сам источник маленький, и сколько ни собирай, лучше не станет.</div>
+
+<h2>Сравнение на живых составах</h2>
+<p class="mut">В каждой клетке слева сверху настоящий размер картинки, который пришёл в ваш браузер. Красный цвет значит меньше 300 px, такая картинка на ПК будет мыльной. Колонки api-sports, ESPN и Wikimedia грузятся прямо с их серверов. Если клетка пустая, у источника нет фото этого игрока.</p>
+<div class="legend"><div>Сейчас на сайте<small>api-sports, растянуто до 256</small></div><div>ИИ-увеличение<small>то же фото, улучшено нейросетью</small></div><div>Оригинал api-sports<small>media.api-sports.io</small></div><div>ESPN<small>откуда у нас составы</small></div><div>Wikimedia Commons<small>оригинал, свободная лицензия</small></div></div>
+<div id="grid"></div>
+
+<h2>Источники: качество и права</h2>
+<div class="box tw"><table>
+<tr><th>Источник</th><th>Размер</th><th>Вид</th><th>Права</th><th>Вывод</th></tr>
+<tr><td><b>api-sports</b> (сейчас)</td><td>150×150</td><td>студийные, единый стиль</td><td>отдаются вместе с API, но лицензии на сами снимки (они от фотоагентств) API не даёт</td><td class="v mid">мало пикселей</td></tr>
+<tr><td><b>Flashscore</b></td><td>небольшие аватарки</td><td>студийные, мелкие</td><td>чужой контент, условия сайта запрещают копирование, ботов блокируют</td><td class="v bad">нет</td></tr>
+<tr><td><b>Официальный сайт АПЛ</b></td><td>110×140 в открытом доступе</td><td>студийные, вырезанные</td><td>© Premier League / Getty, переиспользование запрещено</td><td class="v bad">нет</td></tr>
+<tr><td><b>Сайты клубов</b></td><td>крупные</td><td>студийные</td><td>© клуба или агентства, только с разрешения</td><td class="v bad">нет</td></tr>
+<tr><td><b>FotMob, SofaScore, Transfermarkt</b></td><td>небольшие</td><td>разные</td><td>чужие сервисы, запрещено условиями</td><td class="v bad">нет</td></tr>
+<tr><td><b>ESPN</b></td><td>разный, у многих футболистов фото нет (см. колонку выше)</td><td>студийные</td><td>© ESPN</td><td class="v bad">нет</td></tr>
+<tr><td><b>Wikimedia Commons</b></td><td>оригиналы 2000–6000 px</td><td>живые фото с матчей: разный фон и ракурс</td><td>свободные лицензии CC BY / BY-SA, нужно подписать автора. Страница «Авторы фото» у нас уже есть</td><td class="v ok">да, основной бесплатный</td></tr>
+<tr><td><b>ИИ-увеличение</b> того, что уже есть</td><td>600 px и больше</td><td>края чище, лицо немного «гладкое»</td><td>как у исходника</td><td class="v mid">временно, сразу для всех</td></tr>
+<tr><td><b>Платные студийные</b>: Getty Images / PA (официальные фото АПЛ), Sportradar Images, SportsDataIO</td><td>1000 px и больше, с вырезанным фоном</td><td>как на сайтах лиг</td><td>лицензия по договору, цена по запросу</td><td class="v ok">лучшее качество, платно</td></tr>
+</table></div>
+
+<h2>Что предлагаю</h2>
+<div class="box"><ol>
+<li><b>Wikimedia в полном размере.</b> Брать оригинал, обрезать по лицу и хранить в 600–800 px, а не в 256. Файлы уже найдены для 1766 игроков (photos.json), из них 946 сейчас показываются из маленького api-sports. Бесплатно и законно, нужно только указать автора.</li>
+<li><b>У кого на Wikimedia ничего нет:</b> фото api-sports, улучшенное нейросетью. Будет заметно аккуратнее нынешнего, хотя до студийного не дотянет.</li>
+<li><b>Если нужен единый студийный вид, как на сайте АПЛ,</b> это только платная лицензия (Getty/PA или Sportradar). Могу запросить у них цены.</li>
+</ol>
+<p class="mut">Flashscore и сайты лиг советую не брать: снимки там тоже маленькие, а прав на них нет.</p></div>
+</div>
+<script>
+const P=[{"t": "fulham", "id": "153765", "n": "Бернд Лено", "en": "Bernd Leno", "pos": "G", "as": "1438", "wk": "20180602 FIFA Friendly Match Austria vs. Germany Bernd Leno 850 0646.jpg", "cur": "as"}, {"t": "fulham", "id": "197163", "n": "Тимоти Кастань", "en": "Timothy Castagne", "pos": "RB", "as": "2920", "wk": "Timothy Castagne USMNT v Belgium Mar 28 2026-17 (cropped).jpg", "cur": "as"}, {"t": "fulham", "id": "222396", "n": "Энтони Робинсон", "en": "Antonee Robinson", "pos": "LB", "as": "19549", "wk": "Antonee Robinson Belgium v USA 6 July 2026-163.jpg", "cur": "as"}, {"t": "fulham", "id": "324164", "n": "Ши Чарльз", "en": "Shea Charles", "pos": "LM", "as": "284356", "wk": "Shea Charles 17102026 (3).jpg", "cur": "as"}, {"t": "fulham", "id": "313230", "n": "Давид Аффенгрубер", "en": "David Affengruber", "pos": "CD-R", "as": "126640", "wk": "", "cur": "as"}, {"t": "fulham", "id": "263110", "n": "Кэлвин Басси", "en": "Calvin Bassey", "pos": "CD-L", "as": "152967", "wk": "GAE - Ajax - 52788531068 (Calvin Bassey).jpg", "cur": "as"}, {"t": "fulham", "id": "241328", "n": "Райан Сессеньон", "en": "Ryan Sessegnon", "pos": "AM-R", "as": "19032", "wk": "Ryan Sessegnon 24082024 (2).jpg", "cur": "as"}, {"t": "fulham", "id": "218998", "n": "Сандер Берге", "en": "Sander Berge", "pos": "RM", "as": "1934", "wk": "Sander Berge France v Norway 26 June 26-025.jpg", "cur": "as"}, {"t": "fulham", "id": "301525", "n": "Родриго Мунис Карвальо", "en": "Rodrigo Muniz", "pos": "F", "as": "195106", "wk": "Rodrigo Muniz with a fan.jpg", "cur": "as"}, {"t": "fulham", "id": "336460", "n": "Хуго Ларссон", "en": "Hugo Larsson", "pos": "AM", "as": "335094", "wk": "Hugo Larsson (2023).jpg", "cur": "as"}, {"t": "fulham", "id": "12172", "n": "Сесар Паласиос", "en": "César Palacios", "pos": "AM-L", "as": "386306", "wk": "César Palacios 17102026 (4).jpg", "cur": "as"}, {"t": "brentford", "id": "275599", "n": "Куивин Келлехер", "en": "Caoimhín Kelleher", "pos": "G", "as": "281", "wk": "Liverpool FC gegen 1. FSV Mainz 05 (Testspiel 23. Juli 2021) 10.jpg", "cur": "as"}, {"t": "brentford", "id": "356640", "n": "Майкл Кайоде", "en": "Michael Kayode", "pos": "RB", "as": "", "wk": "Brentford v AFC Bournemouth 27122025 (Kayode).jpg", "cur": ""}, {"t": "brentford", "id": "284490", "n": "Кин Луис-Поттер", "en": "Keane Lewis-Potter", "pos": "LB", "as": "106725", "wk": "Keane Lewis-Potter 2022 (2) (cropped).jpg", "cur": "as"}, {"t": "brentford", "id": "225564", "n": "Витали Янельт", "en": "Vitaly Janelt", "pos": "LM", "as": "25073", "wk": "Vitaly Janelt 29112025 (2).jpg", "cur": "as"}, {"t": "brentford", "id": "206173", "n": "Кристофер Айер", "en": "Kristoffer Ajer", "pos": "CD-R", "as": "1119", "wk": "Kristoffer Vassbakk Ajer France v Norway 26 June 26-013.jpg", "cur": "as"}, {"t": "brentford", "id": "270507", "n": "Ван ден Берг, Сепп", "en": "Sepp van den Berg", "pos": "CD-L", "as": "36922", "wk": "Sepp van den berg-1545340900 (cropped).jpeg", "cur": "as"}, {"t": "brentford", "id": "307657", "n": "Джейдон Энтони", "en": "Jaidon Anthony", "pos": "AM-R", "as": "196855", "wk": "Jaidon Anthony 2020.png", "cur": "as"}, {"t": "brentford", "id": "228547", "n": "Мамаду Сангаре", "en": "Mamadou Sangare", "pos": "RM", "as": "277306", "wk": "", "cur": "as"}, {"t": "brentford", "id": "301894", "n": "Игор Тиаго Насименто Родригес", "en": "Igor Thiago", "pos": "F", "as": "196156", "wk": "Igor Thiago Brazil V Morocco 13 June 2026-120 (cropped).jpg", "cur": "as"}, {"t": "brentford", "id": "308932", "n": "Миккель Дамсгор", "en": "Mikkel Damsgaard", "pos": "AM", "as": "", "wk": "Mikkel Damsgaard 29112025 (2) (cropped).jpg", "cur": ""}, {"t": "brentford", "id": "315530", "n": "Данго Оаттара", "en": "Dango Ouattara", "pos": "AM-L", "as": "", "wk": "Dango Ouattara 2023.jpg", "cur": "wk"}];
+const T={fulham:'Фулхэм',brentford:'Брентфорд'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cell=(lab,src,cls,extra)=>`<div class="cell ${cls||''}" data-l="${lab}">${src?`<img src="${src}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="sz(this)" onerror="nf(this)">`:'<div class="no">нет фото</div>'}${extra||''}</div>`;
+function sz(i){const w=i.naturalWidth,h=i.naturalHeight,s=document.createElement('span');s.className='px '+(Math.min(w,h)<300?'lo':'hi');s.textContent=w+'×'+h+' px';i.parentNode.appendChild(s)}
+function nf(i){const p=i.parentNode;i.remove();if(!p.querySelector('.no'))p.insertAdjacentHTML('afterbegin','<div class="no">нет фото</div>')}
+let h='',cur='';
+for(const p of P){
+ if(p.t!==cur){cur=p.t;h+=`<div class="team"><img src="/assets/fc/${p.t}.webp" alt="">${T[p.t]}</div>`}
+ const wk=p.wk?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(p.wk)+'?width=900':'';
+ h+=`<div class="row"><div class="who"><div class="n">${esc(p.n)}</div><div class="c"><img src="/assets/fc/s/${p.t}.webp" alt="">${T[p.t]} · ${esc(p.pos)}</div></div>`+
+  cell('Сейчас','/football/data/ph/'+p.id+'.webp')+
+  cell('ИИ','ai/'+p.id+'.webp')+
+  cell('api-sports',p.as?'https://media.api-sports.io/football/players/'+p.as+'.png':'')+
+  cell('ESPN','https://a.espncdn.com/i/headshots/soccer/players/full/'+p.id+'.png')+
+  cell('Wikimedia',wk,'wk',p.wk?`<a class="cr" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.wk.replace(/ /g,'_'))}" target="_blank" rel="noopener">автор и лицензия</a>`:'')+'</div>';
+}
+document.getElementById('grid').innerHTML=h;
+</script></body></html>
