@@ -106,3 +106,11 @@ html.m7 #m6root .j6-gkc svg text{fill:var(--m7ink)!important}
  .m7-x7 .x7-f{flex:0 0 72%;scroll-snap-align:start}
  html.m7 .m6 .j6-sec{padding-top:36px}
 }
+/* факторы в цвет команды */
+html.m7 #m6root .j6-fact.m7-t{background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 22%,#fff) 0%,color-mix(in srgb,var(--tc) 8%,#fff) 70%)!important;border:1px solid color-mix(in srgb,var(--tc) 35%,#fff)!important;border-top:6px solid var(--tc)!important}
+html.m7 #m6root .j6-fact.m7-t .j6-tag{background:var(--tc)!important;color:var(--to)!important}
+html.m7 #m6root .j6-fact.m7-t .j6-tag img{background:#fff;border-radius:50%;padding:2px}
+html.m7 #m6root .j6-fact.m7-t .j6-O{color:color-mix(in srgb,var(--tc) 70%,#10161f)!important}
+html.m7 #m6root .j6-fact.m7-t .j6-O small{color:color-mix(in srgb,var(--tc) 55%,#5d6773)!important}
+html.m7 #m6root .j6-fact.m7-tn{border-top:6px solid #8a94a3!important}
+html.m7 #m6root .j6-fact.m7-t .j6-meter i{height:6px}

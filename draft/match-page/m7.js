@@ -104,6 +104,9 @@ async function run(){if(document.documentElement.dataset.m7)return;document.docu
  const root=document.getElementById('m6root');const fx=facts(m);
  if(root&&fx)root.insertAdjacentHTML('afterbegin',`<section class="j6-sec m7-main" id="s-main"><div class="j6-kick">Главное</div><div class="xd x7 m7-x7" style="--ch:${C[0]};--ca:${C[1]}">${fx}</div></section>`);
  const cs=document.querySelector('#s-cal .j6-sub');if(cs)cs.innerHTML=cs.innerHTML.replace('Белым','Тёмным');
+ /* факторы: карточка в цвет команды, к которой относится (по эмблеме в метке) */
+ document.querySelectorAll('#s-facts .j6-fact').forEach(f=>{const im=f.querySelector('.j6-tag img'),sl=im?((im.getAttribute('src')||'').match(/\/em\/(?:s\/)?([^/.]+)\.webp/)||[])[1]:null;
+  const i=sl===m.h?0:sl===m.a?1:-1;if(i<0){f.classList.add('m7-tn');return}f.classList.add('m7-t');f.style.setProperty('--tc',C[i]);f.style.setProperty('--to',onC(C[i]))});
  const fm=document.querySelector('#s-form .j6-card');if(fm)fm.insertAdjacentHTML('afterend',chartCard(m,C));}
 const go=()=>document.getElementById('m6root')&&document.getElementById('m6root').children.length?run():0;
 addEventListener('jv-match-rendered',()=>setTimeout(go,50));
