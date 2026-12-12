@@ -302,3 +302,12 @@ window.JVPair=function(a,b,da,db){
 /*jv-grow*/(function(){try{var c=document.currentScript&&document.currentScript.src;if(!c||document.getElementById("jv-grow"))return;var e=document.createElement("script");e.id="jv-grow";e.defer=true;e.src=c.replace(/nav\.js(\?.*)?$/,"grow/grow.js?v=11262125");document.head.appendChild(e)}catch(x){}})();
 /* Яндекс Метрика + согласие (01.12): общий загрузчик, переживает перегенерацию страниц */
 (function(){try{if(!document.querySelector('script[src*="consent.js"]')){var c=document.createElement('script');c.async=true;c.src='/assets/consent.js?v=5';document.head.appendChild(c)}}catch(e){}})();
+/* 12.12 · «Хоккей сегодня» в формате «Звёзды» (по образцу VSM; черновик draft/hockey-today/?v=21): первый экран раздела «Хоккей».
+   Страницу перегенерирует бот, поэтому подключаем отсюда. Пока не загрузилось — старый экран скрыт (не дольше 4 с). */
+(function(){try{if(!/^\/hockey\/(index\.html)?$/.test(location.pathname)||/[?&]old=1/.test(location.search))return;
+ var st=document.createElement('style');st.id='jv-hs21-wait';st.textContent='#hsday:not(.h8){visibility:hidden}';document.head.appendChild(st);
+ setTimeout(function(){var x=document.getElementById('jv-hs21-wait');if(x)x.remove()},4000);
+ var go=function(){if(!document.getElementById('hsday')||window.JV_HS_PROD)return;window.JV_HS_PROD=1;
+  var l=document.createElement('link');l.rel='stylesheet';l.href='/skin/hs21.css?v=1';document.head.appendChild(l);
+  var s=document.createElement('script');s.src='/skin/hs21.js?v=1';l.onload=function(){document.body.appendChild(s)};l.onerror=l.onload};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}catch(e){}})();
