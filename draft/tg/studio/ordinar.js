@@ -315,13 +315,24 @@ function mp4(btn){
       give(new Blob([muxer.target.buffer],{type:'video/mp4'}),fname('mp4'));say('Готово: видео 1080×1080, '+DUR+' с, по кругу.')});
   }).catch(function(e){say('Не получилось: '+e.message)}).then(function(){busy(btn,0)});
 }
+/* GIF: полный размер 1080×1080, 20 кадров/с, своя палитра 256 цветов на каждый кадр (точность rgb565)
+   и упорядоченный дизеринг Байера 4×4 — без полос на кольцах панелей; узор привязан к пикселю, поэтому не мерцает */
+var BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(function(v){return (v+.5)/16-.5});
+function dither(px,w,amp){for(var y=0,i=0;y<w;y++)for(var x=0;x<w;x++,i+=4){var d=BAYER[(y&3)*4+(x&3)]*amp;
+  px[i]=Math.max(0,Math.min(255,px[i]+d));px[i+1]=Math.max(0,Math.min(255,px[i+1]+d));px[i+2]=Math.max(0,Math.min(255,px[i+2]+d))}}
 function gif(btn){
-  var G=window.gifenc,GW=540,FPS=15,N=DUR*FPS;busy(btn,1);
-  layers(1).then(function(L){var big=cv(W,W),bx=big.getContext('2d'),sm=cv(GW,GW),sx=sm.getContext('2d'),enc=G.GIFEncoder(),pal=null,n=0;
-    function step(){if(n>=N)return Promise.resolve();scene(bx,L,n/N);sx.drawImage(big,0,0,GW,GW);var px=sx.getImageData(0,0,GW,GW).data;
-      if(!pal)pal=G.quantize(px,256,{format:'rgb444'});enc.writeFrame(G.applyPalette(px,pal,'rgb444'),GW,GW,{palette:pal,delay:Math.round(1000/FPS)});
+  var G=window.gifenc,GW=W,FPS=15,N=DUR*FPS;busy(btn,1);
+  layers(1).then(function(L){var big=cv(W,W),bx=big.getContext('2d',{willReadFrequently:true}),enc=G.GIFEncoder(),n=0,prev=null;
+    function step(){if(n>=N)return Promise.resolve();scene(bx,L,n/N);var px=bx.getImageData(0,0,GW,GW).data,src=px.slice();
+      var pal=G.quantize(px,255,{format:'rgb565'});dither(px,GW,8);var idx=G.applyPalette(px,pal,'rgb565');
+      // что не изменилось с прошлого кадра (фон, текст) — прозрачным: остаётся прошлый кадр, файл в разы меньше
+      if(prev){var T=pal.length;pal.push([0,0,0]);for(var k=0,q=0;k<idx.length;k++,q+=4)
+        if(Math.abs(src[q]-prev[q])+Math.abs(src[q+1]-prev[q+1])+Math.abs(src[q+2]-prev[q+2])<4)idx[k]=T;else{prev[q]=src[q];prev[q+1]=src[q+1];prev[q+2]=src[q+2]}
+        enc.writeFrame(idx,GW,GW,{palette:pal,delay:Math.round(1000/FPS),transparent:true,transparentIndex:T,dispose:1})}
+      else{prev=src;enc.writeFrame(idx,GW,GW,{palette:pal,delay:Math.round(1000/FPS),dispose:1})}
       n++;btn.textContent='Кадр '+n+' из '+N;return tick().then(step)}
-    return step().then(function(){enc.finish();give(new Blob([enc.bytes()],{type:'image/gif'}),fname('gif'));say('Готово: GIF 540×540. Для качества лучше видео MP4.')})})
+    return step().then(function(){enc.finish();var b=new Blob([enc.bytes()],{type:'image/gif'});give(b,fname('gif'));
+      say('Готово: GIF 1080×1080, '+DUR+' с, '+(b.size/1048576).toFixed(1)+' МБ.')})})
   .catch(function(e){say('Не получилось: '+e.message)}).then(function(){busy(btn,0)});
 }
 
