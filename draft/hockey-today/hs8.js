@@ -66,9 +66,9 @@ const stat=root.querySelector('.s5-stat');const keep=document.createElement('div
 const STAT=`<a class="h8-stat" href="/hockey/stats/"><small>Статистика прогнозов</small><b data-h8s="rate">Все итоги</b><span data-h8s="sub">модель, лиги, все прогнозы с исходом</span></a>`;
 function syncStat(){if(!stat)return;const r=stat.querySelector('[data-s5="rate"]'),s=stat.querySelector('[data-s5="sub"]');root.querySelectorAll('[data-h8s="rate"]').forEach(e=>e.textContent=r?r.textContent:'');root.querySelectorAll('[data-h8s="sub"]').forEach(e=>e.textContent=s?s.textContent:'')}
 
-const VN={1:'Афиша',2:'Лёд',3:'Табло',4:'Газета',5:'Билеты',6:'Карточки',7:'Неон',8:'Эфир',9:'Мозаика',10:'Полосы'};
+const VN={1:'Афиша',2:'Лёд',3:'Табло',4:'Газета',5:'Билеты',6:'Карточки',7:'Неон',8:'Эфир',9:'Мозаика',10:'Полосы',11:'Лента времени',12:'Подбор',13:'Карусель',14:'Приложение',15:'Матч-ап'};
 let V=(new URLSearchParams(location.search).get('v')||'1');if(!VN[V])V='1';
-const SW=`<nav class="h8-sw" aria-label="Концепции первого экрана"><span>Черновик · концепции</span>${Object.entries(VN).map(([k,n])=>`${k==='6'?'<span class="h8-sw-new">Новые 12.12</span>':''}<a href="?v=${k}" class="${k===V?'h8-on':''}"><b>${k}</b>${n}</a>`).join('')}</nav>`;
+const SW=`<nav class="h8-sw" aria-label="Концепции первого экрана"><span>Черновик · концепции</span>${Object.entries(VN).map(([k,n])=>`${k==='6'?'<span class="h8-sw-new">12.12</span>':''}${k==='11'?'<span class="h8-sw-new">Ещё</span>':''}<a href="?v=${k}" class="${k===V?'h8-on':''}"><b>${k}</b>${n}</a>`).join('')}</nav>`;
 
 /* ── 1. Афиша ─────────────────────────────────────────── */
 function v1(){
@@ -226,8 +226,52 @@ function v10(){const i0=Math.max(0,D.indexOf(lead.m));const s=(m,i)=>`<a class="
    <span class="h8-sp-bot"><time>${esc(hm(m))}</time>${qmd(m)}</span></span>${i===i0?qtag(m):''}</a>`;
  return qhead('Наведите на полосу — матч раскроется.')+`<div class="h8-sps">${D.map(s).join('')}</div></div>`}
 
+/* ── 11–15: другие форматы — лента времени, подбор, карусель, приложение, матч-ап (12.12) ── */
+const pct=(a,b)=>a+b?a/(a+b):.5;
+/* 11. Лента времени — матчи на оси времени вечера */
+function v11(){const G=[];D.forEach(m=>{const k=m.t;let g=G.find(x=>x.t===k);if(!g)G.push(g={t:k,L:[]});g.L.push(m)});
+ const chip=m=>`<a class="h8-tl" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]}"><span class="h8-tl-l" aria-hidden="true"><i>${QL(m.h)}</i><i>${QL(m.a)}</i></span>
+  <span class="h8-tl-n"><b>${esc(m.hn)}</b><b>${esc(m.an)}</b></span>${m.w?`<span class="h8-tl-p"><em>${P(m.w[0])}%</em>${qbar(m)}<em>${P(m.w[1])}%</em></span>`:''}${qtag(m)}${m.pk&&m.pk.k?`<span class="h8-tl-k">${m.pk.lab} ${f(m.pk.k,2)}</span>`:''}</a>`;
+ return qhead('Вечер по часам: выберите время и матч.')+`<div class="h8-tlw"><div class="h8-tla">${G.map(g=>`<section class="h8-tls"><header><time>${esc(g.t.slice(11))}</time><small>${night(g.L[0])?'ночь · ':''}${qcd(g.L[0])}</small></header><div class="h8-tlc">${g.L.map(chip).join('')}</div></section>`).join('')}</div></div></div>`}
+/* 12. Подбор — «Куда поставить сегодня?»: выбираете, что важно, и видите три лучших матча */
+const PK={fav:{n:'Надёжный фаворит',d:'самые высокие шансы на победу по модели',sc:m=>m.pk?m.pk.w:-1,why:m=>m.pk?`${m.pk.n}: ${P(m.pk.w)} % на победу`:''},
+ val:{n:'Модель выше линии',d:'где расчёт модели выше, чем у букмекера',sc:m=>m.pk&&m.pk.d!=null?m.pk.d:-1,why:m=>m.pk&&m.pk.d!=null?`${m.pk.n}: ${m.pk.d>0?'+':''}${P(m.pk.d)} п.п. к линии`:''},
+ hot:{n:'Много шайб',d:'больше всего ожидаемых шайб на двоих',sc:m=>xg(m)??-1,why:m=>xg(m)!=null?`ожидается ${f(xg(m),1)} шайбы`:''},
+ eq:{n:'Равная игра',d:'шансы команд почти поровну',sc:m=>m.w?-Math.abs(m.w[0]-m.w[1]):-9,why:m=>m.w?`${P(m.w[0])} на ${P(m.w[1])}`:''}};
+function pickList(k){return D.slice().sort((a,b)=>PK[k].sc(b)-PK[k].sc(a)).slice(0,3)}
+function pickHTML(k){return pickList(k).map((m,i)=>`<a class="h8-pb${i===0?' h8-pb1':''}" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]}"><span class="h8-pb-n">${i+1}</span>
+  <span class="h8-pb-l" aria-hidden="true"><i>${QL(m.h)}</i><i>${QL(m.a)}</i></span>
+  <span class="h8-pb-t"><b>${esc(m.hn)} — ${esc(m.an)}</b><em>${esc(PK[k].why(m))}</em><small>${esc(hm(m))} МСК · ${qlg(m)} · ${qcd(m)}</small></span>${qmd(m)}</a>`).join('')}
+function v12(){return `<div class="h8-w"><header class="h8-hd12"><p class="h8-kick">${DATE} · ${wd}${isToday?' · сегодня':''} · ${SUM}</p><h1 class="h8-h1" id="hs-h1">Куда поставить <em>сегодня?</em></h1><p class="h8-lead">Выберите, что для вас важно, — модель подберёт три матча вечера.</p></header>
+ <div class="h8-pq" role="tablist">${Object.entries(PK).map(([k,o],i)=>`<button type="button" role="tab" class="h8-pqb${i===0?' h8-on':''}" data-k="${k}"><b>${o.n}</b><small>${o.d}</small></button>`).join('')}</div>
+ <div class="h8-pr">${pickHTML('fav')}</div>
+ <div class="h8-pall"><span>Все матчи вечера:</span>${D.map(m=>`<a href="${href(m)}">${img(m.h,0)}${img(m.a,0)}<b>${esc(hm(m))}</b> ${esc(m.hn)} — ${esc(m.an)}</a>`).join('')}</div>${STAT}</div>`}
+/* 13. Карусель — постеры в 3D, центральный крупно */
+function v13(){const i0=Math.max(0,D.indexOf(lead.m));return qhead('Листайте стрелками или свайпом.')+`<div class="h8-cf" data-i="${i0}" tabindex="0" aria-label="Карусель матчей">${D.map((m,i)=>`<a class="h8-cfi" data-i="${i}" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]}">
+  <span class="h8-cf-bg" aria-hidden="true"><i class="h">${QL(m.h)}</i><i class="a">${QL(m.a)}</i></span>${qtag(m)}
+  <span class="h8-cf-t"><small>${qlg(m)}</small><time>${esc(hm(m))}</time>${qcd(m)}</span>
+  <span class="h8-cf-n"><b>${esc(m.hn)}</b><i>${m.w?P(m.w[0])+' : '+P(m.w[1]):'vs'}</i><b>${esc(m.an)}</b></span>${qmd(m)}</a>`).join('')}
+  <button type="button" class="h8-cfb" data-d="-1" aria-label="Назад">‹</button><button type="button" class="h8-cfb n" data-d="1" aria-label="Дальше">›</button></div>
+  <div class="h8-cfd">${D.map((m,i)=>`<button type="button" data-i="${i}" aria-label="${esc(m.hn)} — ${esc(m.an)}"></button>`).join('')}</div></div>`}
+/* 14. Приложение — чистый список, как в спортивном приложении; нажмите на строку — раскроется */
+function v14(){const row=m=>{const p=m.pk,th=T(m.h),ta=T(m.a);return `<div class="h8-ap" style="--ch:${m.C[0]};--ca:${m.C[1]}"><button type="button" class="h8-ap-h" aria-expanded="false">
+  <span class="h8-ap-tm"><span>${img(m.h,1)}<b>${esc(m.hn)}</b><small>${th.place?th.place+'-е место':''}</small></span><span>${img(m.a,1)}<b>${esc(m.an)}</b><small>${ta.place?ta.place+'-е место':''}</small></span></span>
+  <span class="h8-ap-w">${m.w?`<em>${P(m.w[0])}%</em><em>${P(m.w[1])}%</em>`:''}</span>
+  <span class="h8-ap-r"><time>${esc(hm(m))}</time><small>${qlg(m)}</small>${m.val?'<i>★ ценность</i>':''}</span></button>
+  <div class="h8-ap-x">${qbar(m)}<div class="h8-ap-g"><span><small>Модель</small><b>${p?`${esc(p.n)} · ${P(p.p)}%`:'—'}</b></span><span><small>Кэф ${p?p.lab:''}</small><b>${p&&p.k?f(p.k,2):'—'}</b></span><span><small>Ждём шайб</small><b>${xg(m)!=null?f(xg(m),1):'—'}</b></span><span><small>Форма (10)</small><b>${esc(qrec(m.h))} / ${esc(qrec(m.a))}</b></span></div><a href="${href(m)}">Разбор матча →</a></div></div>`};
+ return qhead('Нажмите на матч — раскроется коротко, дальше разбор.')+`<div class="h8-aps">${D.map(row).join('')}</div></div>`}
+/* 15. Матч-ап — команды лицом к лицу по цифрам сезона */
+function v15(){const st=s=>{const t=T(s),g=+t.gp||0;return{gf:g?t.gf/g:null,ga:g?t.ga/g:null,pts:g?t.pts/(2*g):null,pl:+t.place||null}};
+ const bar=(n,a,b,inv,fm)=>{if(a==null||b==null)return '';let x=inv?pct(b,a):pct(a,b);return `<span class="h8-mu-r"><b>${fm(a)}</b><span class="h8-mu-b"><i style="flex-basis:${(x*100).toFixed(1)}%"></i><i></i></span><b>${fm(b)}</b><small>${n}</small></span>`};
+ const card=m=>{const a=st(m.h),b=st(m.a);return `<a class="h8-mu" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]}">${qtag(m)}
+  <span class="h8-mu-h"><span class="h8-mu-l" aria-hidden="true">${QL(m.h)}</span><span class="h8-mu-c"><small>${qlg(m)}</small><time>${esc(hm(m))}</time>${qcd(m)}</span><span class="h8-mu-l" aria-hidden="true">${QL(m.a)}</span></span>
+  <span class="h8-q-names">${qn(m,0)}${qn(m,1)}</span>
+  <span class="h8-mu-s">${bar('Забивает за игру',a.gf,b.gf,0,v=>f(v,1))}${bar('Пропускает за игру',a.ga,b.ga,1,v=>f(v,1))}${bar('Очки, % от возможных',a.pts,b.pts,0,v=>P(v)+'%')}${m.md&&m.md.lam?bar('Ожидаемые шайбы',m.md.lam[0],m.md.lam[1],0,v=>f(v,1)):''}</span>
+  <span class="h8-q-f">${qmd(m)}</span></a>`};
+ return qhead('Сравните команды по цифрам сезона.')+`<div class="h8-mus">${D.map(card).join('')}</div></div>`}
+
 root.classList.add('h8','h8-v'+V);if(+V>=6)root.classList.add('h8-v1','h8-new');document.documentElement.classList.add('h8-on');
-root.innerHTML=SW+({1:v1,2:v2,3:v3,4:v4,5:v5,6:v6,7:v7,8:v8,9:v9,10:v10}[V])();
+root.innerHTML=SW+({1:v1,2:v2,3:v3,4:v4,5:v5,6:v6,7:v7,8:v8,9:v9,10:v10,11:v11,12:v12,13:v13,14:v14,15:v15}[V])();
 root.appendChild(keep);
 if(stat){syncStat();new MutationObserver(syncStat).observe(stat,{subtree:true,childList:true,characterData:true})}
 const tick=()=>root.querySelectorAll('.h8-cd[data-t]').forEach(e=>{const s=JV.left(e.dataset.t);e.textContent=s>0?JV.inMin(s):s>-3*3600?'идёт':'завершён'});setInterval(tick,1000);
@@ -243,4 +287,16 @@ if(V==='8'){const w=root.querySelector('.h8-tvw'),rail=root.querySelector('.h8-r
 /* полосы: наведение раскрывает; на телефоне первое нажатие раскрывает, второе открывает разбор */
 if(V==='10'){const ss=[...root.querySelectorAll('.h8-sp')];const open=s=>ss.forEach(x=>x.classList.toggle('h8-open',x===s));
  ss.forEach(s=>{s.addEventListener('mouseenter',()=>open(s));s.addEventListener('focus',()=>open(s));s.addEventListener('click',e=>{if(!s.classList.contains('h8-open')){e.preventDefault();open(s)}})})}
+/* подбор: кнопки меняют тройку */
+if(V==='12'){const q=root.querySelector('.h8-pq'),r=root.querySelector('.h8-pr');q.addEventListener('click',e=>{const b=e.target.closest('.h8-pqb');if(!b)return;q.querySelectorAll('.h8-pqb').forEach(x=>x.classList.toggle('h8-on',x===b));r.innerHTML=pickHTML(b.dataset.k);tick();if(!RM&&r.animate)r.animate([{opacity:.2,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)'})})}
+/* карусель: позиция карточек по смещению от текущей */
+if(V==='13'){const cf=root.querySelector('.h8-cf'),its=[...cf.querySelectorAll('.h8-cfi')],dots=[...root.querySelectorAll('.h8-cfd button')];let cur=+cf.dataset.i;
+ const lay=()=>{const sm=innerWidth<640,dx=sm?190:300;its.forEach((el,i)=>{const o=i-cur,a=Math.abs(o);el.style.transform=`translateX(calc(-50% + ${o*dx}px)) perspective(1200px) rotateY(${-Math.sign(o)*Math.min(a,1)*38}deg) scale(${1-Math.min(a,3)*.12})`;el.style.zIndex=20-a;el.style.opacity=a>3?0:1-a*.12;el.classList.toggle('h8-cur',o===0);el.tabIndex=o===0?0:-1});dots.forEach((d,i)=>d.classList.toggle('h8-on',i===cur))};
+ const go=i=>{cur=Math.max(0,Math.min(its.length-1,i));lay()};lay();addEventListener('resize',lay);
+ cf.addEventListener('click',e=>{const b=e.target.closest('.h8-cfb');if(b){go(cur+ +b.dataset.d);return}const it=e.target.closest('.h8-cfi');if(it&&!it.classList.contains('h8-cur')){e.preventDefault();go(+it.dataset.i)}});
+ root.querySelector('.h8-cfd').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+ cf.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+ let sx=null;cf.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});cf.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>40)go(cur+(d<0?1:-1))},{passive:true})}
+/* приложение: строка раскрывается */
+if(V==='14'){root.querySelectorAll('.h8-ap-h').forEach(b=>b.addEventListener('click',()=>{const ap=b.parentElement,o=!ap.classList.contains('h8-open');ap.classList.toggle('h8-open',o);b.setAttribute('aria-expanded',o)}))}
 })();
