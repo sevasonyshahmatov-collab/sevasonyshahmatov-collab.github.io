@@ -1,1 +1,1 @@
-window.JV_POSTS={};
+window.JV_POSTS={"nhl|2026-12-13|nhl_tor|nhl_vgk":{"id":1963,"url":"https://t.me/jarvibet/1963","src":"model","bet":"Тотал матча больше 5,5 в основное время","kef":1.72,"r":null},"nhl|2026-12-13|nhl_ott|nhl_edm":{"id":1962,"url":"https://t.me/jarvibet/1962","src":"model","bet":"Индивидуальный тотал Оттавы больше 2,5 в основное время","kef":1.61,"r":null}};
