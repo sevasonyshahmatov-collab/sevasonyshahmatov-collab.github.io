@@ -1034,3 +1034,32 @@ html body section#hsday.h8-p21d #hs-h1 em{color:#111!important}
 .h8-s21-vs i{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 8px 14px rgba(0,0,0,.45))!important}
 .h8-p21d .h8-s21-vs i{filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))!important}
 @media (max-width:860px){.h8-s21 .h8-s21-stage{grid-template-columns:1fr}.h8-s21 .h8-s21-ph{height:230px}}
+/* 21 · правки VSM 12.12: игроки ближе (правый чуть поверх левого), подписи компактнее, лента матчей сверху */
+.h8-s21-phs{display:grid;grid-template-columns:1fr 1fr;align-items:end}
+.h8-s21-p0{z-index:1}.h8-s21-p1{z-index:2}
+.h8-s21-p0 .h8-s21-ph{transform:translateX(13%)}.h8-s21-p1 .h8-s21-ph{transform:translateX(-13%)}
+.h8-s21-ph{height:360px}
+.h8-s21-pl{gap:3px;padding:8px 8px 9px}
+.h8-s21-pl>small{font-size:11px;letter-spacing:.14em}
+.h8-s21-pl>b{font-size:clamp(17px,1.35vw,22px)}
+.h8-s21-st{font-size:13px}.h8-s21-st b{font-size:15px}.h8-s21-st i{margin:0 5px 0 2px}
+.h8-s21-cap{margin-top:8px;font-size:12px}
+.h8-s21-fxh{font:700 12px/1 var(--hd);letter-spacing:.14em;text-transform:uppercase;color:#8f98a6}
+.h8-p21d .h8-s21-fxh{color:#5b6270}
+.h8-s21-strip{display:flex;overflow-x:auto;margin:0 0 22px;background-color:#0b0b0d;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.08);scrollbar-width:thin;scrollbar-color:#3a3d44 transparent}
+#hsday.h8 .h8-s21-sc{flex:none;display:grid;gap:9px;width:258px;padding:14px 22px 14px;border:0;border-right:1px solid rgba(255,255,255,.08);border-bottom:3px solid transparent;background-color:#0b0b0d;color:#fff;text-align:left;font:inherit;cursor:pointer;transition:background-color .2s,border-color .2s}
+#hsday.h8 .h8-s21-sc:hover{background-color:#151518}
+#hsday.h8 .h8-s21-sc.h8-on{background-color:#17171a;border-bottom-color:var(--g)}
+.h8-s21-sch{display:flex;justify-content:space-between;align-items:center;font:600 12.5px/1 var(--tx);color:#9aa3b2}.h8-s21-sch time{font:700 13px/1 var(--tx);color:#fff}
+.h8-s21-sct{display:flex;align-items:center;gap:12px;font:600 17px/1.1 var(--tx);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h8-s21-sct i{flex:none;width:24px;height:24px}
+.h8-p21d .h8-s21-strip{background-color:#0b0b0d}
+@media (max-width:860px){
+ .h8-s21 .h8-s21-ph{height:240px}
+ .h8-s21-p0 .h8-s21-ph{transform:translateX(10%)}.h8-s21-p1 .h8-s21-ph{transform:translateX(-10%)}
+ #hsday.h8 .h8-s21-sc{width:190px;padding:10px 14px}.h8-s21-sct{font-size:14.5px;gap:9px}.h8-s21-sct i{width:20px;height:20px}
+ .h8-s21-pl>b{font-size:16px}
+}
+.h8-s21-phs{grid-column:1/-1;width:100%}
+@media (max-width:860px){.h8-s21{gap:6px}.h8-s21-l{gap:12px}.h8-s21-strip{margin-bottom:16px}}
+@media (max-width:860px){#hsday.h8 .h8-s21-img{height:122%;max-width:none}.h8-s21 .h8-s21-ph{height:220px}}

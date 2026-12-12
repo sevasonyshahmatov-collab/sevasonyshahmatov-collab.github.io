@@ -64,12 +64,16 @@ const FIRST=`${night(first)?'ночью в ':'в '}${hm(first)} МСК`;
 
 /* плашка статистики: исходный блок остаётся в DOM (его заполняет skin/sec5.js), мы показываем его текст */
 const stat=root.querySelector('.s5-stat');const keep=document.createElement('div');keep.hidden=true;if(stat)keep.appendChild(stat);
+/* на основном сайте старый экран (skin/hsday5.js) дорисовывается асинхронно — прячем его узлы в скрытый блок, чтобы он не падал */
+if(window.JV_HS_PROD)[...root.childNodes].forEach(n=>{if(n!==keep)keep.appendChild(n)});
 const STAT=`<a class="h8-stat" href="/hockey/stats/"><small>Статистика прогнозов</small><b data-h8s="rate">Все итоги</b><span data-h8s="sub">модель, лиги, все прогнозы с исходом</span></a>`;
 function syncStat(){if(!stat)return;const r=stat.querySelector('[data-s5="rate"]'),s=stat.querySelector('[data-s5="sub"]');root.querySelectorAll('[data-h8s="rate"]').forEach(e=>e.textContent=r?r.textContent:'');root.querySelectorAll('[data-h8s="sub"]').forEach(e=>e.textContent=s?s.textContent:'');root.querySelectorAll('[data-h8s="pct"]').forEach(e=>e.textContent=r?((r.textContent.match(/[\d,.]+\s*%/)||[''])[0]):'')}
 
 const VN={1:'Афиша',2:'Лёд',3:'Табло',4:'Газета',5:'Билеты',6:'Карточки',7:'Неон',8:'Эфир',9:'Мозаика',10:'Полосы',11:'Лента времени',12:'Подбор',13:'Карусель',14:'Приложение',15:'Матч-ап',16:'Заголовки',17:'Цифра матча',18:'Чат',19:'Сторис',20:'Досье',21:'Звёзды'};
 let V=(new URLSearchParams(location.search).get('v')||'1');if(!VN[V])V='1';
-const SW=`<nav class="h8-sw" aria-label="Концепции первого экрана"><span>Черновик · концепции</span>${Object.entries(VN).map(([k,n])=>`${k==='6'?'<span class="h8-sw-new">12.12</span>':''}${k==='11'?'<span class="h8-sw-new">Ещё</span>':''}${k==='16'?'<span class="h8-sw-new">С фактами</span>':''}${k==='21'?'<span class="h8-sw-new">С игроками</span>':''}<a href="${location.pathname}?v=${k}" class="${k===V?'h8-on':''}"><b>${k}</b>${n}</a>`).join('')}</nav>`;
+/* на основном сайте (assets/nav.js ставит window.JV_HS_PROD) — только «Звёзды», без переключателей черновика */
+const PROD=!!window.JV_HS_PROD;if(PROD)V='21';
+const SW=PROD?'':`<nav class="h8-sw" aria-label="Концепции первого экрана"><span>Черновик · концепции</span>${Object.entries(VN).map(([k,n])=>`${k==='6'?'<span class="h8-sw-new">12.12</span>':''}${k==='11'?'<span class="h8-sw-new">Ещё</span>':''}${k==='16'?'<span class="h8-sw-new">С фактами</span>':''}${k==='21'?'<span class="h8-sw-new">С игроками</span>':''}<a href="${location.pathname}?v=${k}" class="${k===V?'h8-on':''}"><b>${k}</b>${n}</a>`).join('')}</nav>`;
 
 /* ── 1. Афиша ─────────────────────────────────────────── */
 function v1(){
@@ -319,6 +323,10 @@ function FX(m){const o=[],N=[m.hn,m.an],S=[m.h,m.a],E=N.map(esc),add=x=>o.push(x
   const R=F.rest||[],km=(R[1]||[]).find(t=>/км/.test(t.l)),k=km?nm2(km.v):0;
   if(k>=1500){const tz=/разница во времени\s*(.+)/.exec(km.s||'');add({tone:'ice',lab:'Дорога',st:'Дальняя дорога',s:S[1],big:sh(k),unit:'км перелёта у гостей',h:`${N[1]} — ${sh(k)} км перелёта`,t:`${E[1]} — <b>${sh(k)} км перелёта</b>${tz?', разница во времени '+esc(tz[1]):''} перед этим матчем.`,sc:26+k/220+(tz?4:0)})}
   R.forEach((L,i)=>{const b=(L||[]).find(t=>/за 7 дней/.test(t.l)),n=b?nm2(b.v):0;if(n>=4)add({tone:'down',lab:'График',st:'Плотный график',s:S[i],big:String(n),unit:'матча за 7 дней',h:`${N[i]}: ${n}-й матч за 7 дней`,t:`${E[i]} проводит <b>${n}-й матч за 7 дней</b> — усталость может сказаться.`,sc:25+(n-4)*5})});
+  const rs=R.map(L=>(L||[]).find(t=>/отдых/.test(t.l))),rv=rs.map(t=>t?nm2(t.v):null);
+  if(rv[0]!=null&&rv[1]!=null){const b2b=[0,1].filter(i=>rv[i]===0);
+   if(b2b.length===1){const i=b2b[0];add({tone:'down',lab:'Без отдыха',st:'Без отдыха',s:S[i],big:'0',unit:'дней отдыха',h:`${N[i]} играет второй день подряд`,t:`${E[i]} играет <b>второй день подряд</b>, у соперника — ${rv[1-i]} ${esc(rs[1-i].l)}.`,sc:36})}
+   else add({tone:'ice',lab:'Отдых',st:'Отдых',s:rv[0]>rv[1]?S[0]:rv[1]>rv[0]?S[1]:null,big:`${rv[0]}:${rv[1]}`,unit:'дней отдыха',h:`Отдых: ${rv[0]} и ${rv[1]}`,t:`Отдых перед матчем: ${E[0]} — <b>${rv[0]} ${esc(rs[0].l)}</b>, ${E[1]} — <b>${rv[1]} ${esc(rs[1].l)}</b>.`,sc:rv[0]===rv[1]?12:22+Math.abs(rv[0]-rv[1])*5})}
   if(F.ov&&F.ov[0]!=null&&F.ov[1]!=null&&Math.min(F.ov[0],F.ov[1])>=70)add({tone:'ice',lab:'Тотал',st:'Результативная пара',s:null,big:`${Math.round((F.ov[0]+F.ov[1])/2)} %`,unit:`матчей с тоталом больше ${F.ovl}`,h:`Больше ${F.ovl}: ${F.ov[0]} % и ${F.ov[1]} %`,t:`Больше ${esc(F.ovl)} шайб — в <b>${F.ov[0]} %</b> домашних матчей хозяев и в <b>${F.ov[1]} %</b> выездных у гостей.`,sc:26+(Math.min(F.ov[0],F.ov[1])-70)/2})}
  if(!o.length&&p)add({tone:'ice',lab:'Модель',st:'Расчёт модели',s:p.s,big:`${P(p.w)} %`,unit:'шанс на победу',h:`${p.n}: ${P(p.w)} % на победу`,t:`Модель отдаёт небольшое преимущество: <b>${esc(p.n)} — ${P(p.w)} %</b> на победу.`,sc:1});
  if(!o.length)add({tone:'ice',lab:'Матч',st:'Матч дня',s:null,big:hm(m),unit:'МСК',h:`${N[0]} — ${N[1]}`,t:'Форма, вратари и расчёт модели — в разборе матча.',sc:0});
@@ -400,27 +408,28 @@ const phSrc=p=>{const m=/teamplayers_db\/(\d+)\/(\d+)\.jpg/.exec(p.img||'');retu
 function star(m,i){const L=PL[m.lg+'|'+ABR(i?m.a:m.h)];if(!L)return null;
  return L.map(p=>{let g=0,a=0,p5=0;p.log.forEach(x=>{g+=x[3]||0;a+=x[4]||0});p.log.slice(-5).forEach(x=>{p5+=(x[3]||0)+(x[4]||0)});return{p,gp:p.log.length,g,a,pts:g+a,p5}}).sort((x,y)=>y.pts-x.pts||y.g-x.g)[0]||null}
 const P21={a:'Как на образце',b:'Крупно',c:'С фактами',d:'Светлая',e:'Дуэль'};
-let pv21=(new URLSearchParams(location.search).get('p')||'a').toLowerCase();if(!P21[pv21])pv21='a';
+let pv21=(new URLSearchParams(location.search).get('p')||'a').toLowerCase();if(!P21[pv21]||window.JV_HS_PROD)pv21='a';
 let s21=null;
 function pl21(m,i){const x=star(m,i),tn=i?m.an:m.hn,s=i?m.a:m.h;
  const ph=x?`<img class="h8-s21-img" src="${esc(phSrc(x.p))}" alt="${esc(x.p.n)}" onerror="this.outerHTML='<img class=&quot;h8-s21-img h8-s21-emb&quot; src=&quot;${EMB(s)}&quot; alt=&quot;&quot;>'">`:`<img class="h8-s21-img h8-s21-emb" src="${EMB(s)}" alt="">`;
  return `<div class="h8-s21-p h8-s21-p${i}" style="--c:${m.C[i]}"><span class="h8-s21-ph">${ph}</span><span class="h8-s21-pl"><small>${esc(tn)}</small>
   ${x?`<b>${esc(x.p.n)}</b><span class="h8-s21-st"><b>${x.gp}</b><i>и</i> <b>${x.g}</b><i>г</i> <b>${x.a}</b><i>п</i> <b class="h8-s21-o">${x.pts}</b><i>о</i></span>`:`<b>${plState<2?'…':'—'}</b><span class="h8-s21-st"><i>${plState<2?'загружаем игроков':'нет данных игроков'}</i></span>`}</span></div>`}
 function fx21(m){const out=m.F.slice();[0,1].forEach(i=>{const x=star(m,i);if(x&&x.p5>=5&&!out.some(f=>f.lab==='В ударе'&&f.s===(i?m.a:m.h)))out.push({tone:'gold',lab:'В ударе',st:'Игрок вечера',s:i?m.a:m.h,h:`${x.p.n} — ${x.p5} ${plural(x.p5,'очко','очка','очков')} за 5 матчей`,t:`${esc(x.p.n)} (${esc(i?m.an:m.hn)}) набрал <b>${x.p5} ${plural(x.p5,'очко','очка','очков')}</b> за 5 последних матчей.`,sc:30+(x.p5-5)*5})});return out.sort((a,b)=>b.sc-a.sc)}
-function card21(m){const md=m.md,F=fx21(m),nf=pv21==='c'?3:1;
+const MODELF=/^(Модель выше линии|Равный матч|Фаворит|Много шайб|Мало шайб|Модель|Матч)$/;
+function card21(m){const md=m.md,F0=fx21(m),FT=F0.filter(x=>!MODELF.test(x.lab)),F=FT.length?FT:F0,nf=pv21==='c'?3:2;
  const bar=md?`<span class="h8-s21-bar"><i style="flex:${md.p1}"></i><i style="flex:${md.x}"></i><i style="flex:${md.p2}"></i></span><span class="h8-s21-bl"><span>П1 <b>${P(md.p1)}%</b></span><span>Ничья <b>${P(md.x)}%</b></span><span>П2 <b>${P(md.p2)}%</b></span></span>`:'<span class="h8-s21-bl"><span>Расчёт модели появится ближе к матчу</span></span>';
  return `<div class="h8-s21-card"><span class="h8-s21-ch"><b>Расчёт модели</b><span><button type="button" data-d="-1" aria-label="Предыдущий матч">‹</button><button type="button" data-d="1" aria-label="Следующий матч">›</button></span></span>
   <a class="h8-s21-vs" href="${href(m)}"><span><i>${QL(m.h)}</i><b>${esc(m.hn)}</b></span><span class="h8-s21-tm"><time>${esc(hm(m))}</time><small>${dd} ${MON[mo-1].slice(0,3)} · МСК</small>${qcd(m)}</span><span><i>${QL(m.a)}</i><b>${esc(m.an)}</b></span></a>
   ${bar}
-  <span class="h8-s21-fx">${F.slice(0,nf).map(x=>`<span style="--tc:${TONE[x.tone]}"><em>${esc(x.lab)}</em>${x.t}</span>`).join('')}</span>
+  <span class="h8-s21-fx"><small class="h8-s21-fxh">Главное о матче</small>${F.slice(0,nf).map(x=>`<span style="--tc:${TONE[x.tone]}"><em>${esc(x.lab)}</em>${x.t}</span>`).join('')}</span>
   ${m.pk&&m.pk.k?`<a class="h8-s21-go" href="${href(m)}">Разбор матча <span>${esc(m.pk.lab)} · ${f(m.pk.k,2)}</span></a>`:`<a class="h8-s21-go" href="${href(m)}">Разбор матча</a>`}</div>`}
-function stage21(m){return `<div class="h8-s21-c" style="--ch:${m.C[0]};--ca:${m.C[1]}">${pv21==='e'?'<span class="h8-s21-vsb" aria-hidden="true">VS</span>':''}${pl21(m,0)}${pl21(m,1)}<p class="h8-s21-cap">${LGN[m.lg]} ${esc(plSeason||'сезон')} · Игры / Голы / Передачи / Очки</p></div><div class="h8-s21-r">${card21(m)}</div>`}
+function stage21(m){return `<div class="h8-s21-c" style="--ch:${m.C[0]};--ca:${m.C[1]}">${pv21==='e'?'<span class="h8-s21-vsb" aria-hidden="true">VS</span>':''}<div class="h8-s21-phs">${pl21(m,0)}${pl21(m,1)}</div><p class="h8-s21-cap">${LGN[m.lg]} ${esc(plSeason||'сезон')} · Игры / Голы / Передачи / Очки</p></div><div class="h8-s21-r">${card21(m)}</div>`}
+const strip21=()=>`<div class="h8-s21-strip" role="tablist" aria-label="Матчи дня">${D.map((m,i)=>`<button type="button" class="h8-s21-sc${i===s21?' h8-on':''}" data-i="${i}"><span class="h8-s21-sch"><small>${LGN[m.lg]}</small><time>${night(m)?'ночь ':''}${esc(hm(m))}${night(m)?'':' МСК'}</time></span><span class="h8-s21-sct"><i>${QL(m.h)}</i>${esc(m.hn)}</span><span class="h8-s21-sct"><i>${QL(m.a)}</i>${esc(m.an)}</span></button>`).join('')}</div>`;
 function v21(){if(s21==null)s21=Math.max(0,D.indexOf(lead.m));root.classList.add('h8-p21'+pv21);
- const sub=`<nav class="h8-sub" aria-label="Варианты"><span>Варианты «Звёзд»</span>${Object.entries(P21).map(([k,n])=>`<a href="${location.pathname}?v=21&p=${k}" class="${k===pv21?'h8-on':''}"><b>${k.toUpperCase()}</b>${n}</a>`).join('')}</nav>`;
- return sub+`<div class="h8-w h8-s21 h8-s21v-${pv21}"><div class="h8-s21-l"><p class="h8-kick">${dd} ${MON[mo-1]} · ${lgs.map(l=>LGN[l]).join(' и ')}</p><h1 class="h8-h1" id="hs-h1">Хоккей <em>сегодня</em></h1>
-  <a class="h8-s21-all" href="#matches">Все ${D.length} ${plural(D.length,'матч','матча','матчей')} <span aria-hidden="true">↓</span></a><a class="h8-s21-stat" href="/hockey/stats/"><b data-h8s="pct"></b> прогнозов зашло <span aria-hidden="true">↗</span></a></div>
-  <div class="h8-s21-stage" data-i="${s21}">${stage21(D[s21])}</div></div>
-  <div class="h8-w h8-s21-dots" role="tablist">${D.map((m,i)=>`<button type="button" class="h8-s21-dot${i===s21?' h8-on':''}" data-i="${i}" aria-label="${esc(m.hn)} — ${esc(m.an)}"><i>${QL(m.h)}</i><i>${QL(m.a)}</i><small>${esc(hm(m))}</small></button>`).join('')}</div>`}
+ const sub=PROD?'':`<nav class="h8-sub" aria-label="Варианты"><span>Варианты «Звёзд»</span>${Object.entries(P21).map(([k,n])=>`<a href="${location.pathname}?v=21&p=${k}" class="${k===pv21?'h8-on':''}"><b>${k.toUpperCase()}</b>${n}</a>`).join('')}</nav>`;
+ return strip21()+sub+`<div class="h8-w h8-s21 h8-s21v-${pv21}"><div class="h8-s21-l"><p class="h8-kick">${dd} ${MON[mo-1]} · ${lgs.map(l=>LGN[l]).join(' и ')}</p><h1 class="h8-h1" id="hs-h1">Хоккей <em>сегодня</em></h1>
+  <a class="h8-s21-all" href="${location.pathname}#matches">Все ${D.length} ${plural(D.length,'матч','матча','матчей')} <span aria-hidden="true">↓</span></a><a class="h8-s21-stat" href="/hockey/stats/"><b data-h8s="pct"></b> прогнозов зашло <span aria-hidden="true">↗</span></a></div>
+  <div class="h8-s21-stage" data-i="${s21}">${stage21(D[s21])}</div></div>`}
 
 root.classList.add('h8','h8-v'+V);if(+V>=6)root.classList.add('h8-v1','h8-new');document.documentElement.classList.add('h8-on');
 root.innerHTML=SW+({1:v1,2:v2,3:v3,4:v4,5:v5,6:v6,7:v7,8:v8,9:v9,10:v10,11:v11,12:v12,13:v13,14:v14,15:v15,16:v16,17:v17,18:v18,19:v19,20:v20,21:v21}[V])();
@@ -468,8 +477,9 @@ function bind16(){
   root.querySelector('.h8-st-side').addEventListener('click',e=>{const b=e.target.closest('.h8-st-pin');if(!b)return;show(+b.dataset.i,0);if(innerWidth<900)stage.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
   if(rings[stI])rings[stI].classList.add('h8-seen')}
 }
-if(V==='21'){const go=i=>{s21=(i+D.length)%D.length;const st=root.querySelector('.h8-s21-stage');st.innerHTML=stage21(D[s21]);root.querySelectorAll('.h8-s21-dot').forEach((d,k)=>d.classList.toggle('h8-on',k===s21));tick();if(!RM&&st.animate)st.animate([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)'})};
- root.addEventListener('click',e=>{const b=e.target.closest('.h8-s21-ch button');if(b){go(s21+ +b.dataset.d);return}const d=e.target.closest('.h8-s21-dot');if(d)go(+d.dataset.i)});
- loadPL().then(()=>{const st=root.querySelector('.h8-s21-stage');if(st)st.innerHTML=stage21(D[s21]);tick()})}
+if(V==='21'){const go=i=>{s21=(i+D.length)%D.length;const st=root.querySelector('.h8-s21-stage');st.innerHTML=stage21(D[s21]);root.querySelectorAll('.h8-s21-sc').forEach((d,k)=>{d.classList.toggle('h8-on',k===s21);if(k===s21&&d.parentElement.scrollWidth>d.parentElement.clientWidth)d.parentElement.scrollTo({left:d.offsetLeft-d.parentElement.clientWidth/2+d.offsetWidth/2,behavior:RM?'auto':'smooth'})});tick();if(!RM&&st.animate)st.animate([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)'})};
+ root.addEventListener('click',e=>{const b=e.target.closest('.h8-s21-ch button');if(b){go(s21+ +b.dataset.d);return}const d=e.target.closest('.h8-s21-sc');if(d)go(+d.dataset.i)});
+ const sc0=()=>{const d=root.querySelector('.h8-s21-sc.h8-on'),P0=d&&d.parentElement;if(P0&&P0.scrollWidth>P0.clientWidth)P0.scrollLeft+=d.getBoundingClientRect().left-P0.getBoundingClientRect().left-P0.clientWidth/2+d.offsetWidth/2};sc0();setTimeout(sc0,500);
+ loadPL().then(()=>{const st=root.querySelector('.h8-s21-stage');if(st)st.innerHTML=stage21(D[s21]);tick();sc0()})}
 if(+V>=16){bind16();loadFX().then(ch=>{if(!ch)return;fxAll();root.classList.add('h8-re');root.innerHTML=SW+({16:v16,17:v17,18:v18,19:v19,20:v20,21:v21}[V])();root.appendChild(keep);if(stat)syncStat();tick();bind16()})}
 })();
