@@ -69,14 +69,14 @@ function syncStat(){if(!stat)return;const r=stat.querySelector('[data-s5="rate"]
 
 const VN={1:'Афиша',2:'Лёд',3:'Табло',4:'Газета',5:'Билеты',6:'Карточки',7:'Неон',8:'Эфир',9:'Мозаика',10:'Полосы',11:'Лента времени',12:'Подбор',13:'Карусель',14:'Приложение',15:'Матч-ап',16:'Заголовки',17:'Цифра матча',18:'Чат',19:'Сторис',20:'Досье',21:'Звёзды'};
 let V=(new URLSearchParams(location.search).get('v')||'1');if(!VN[V])V='1';
-const SW=`<nav class="h8-sw" aria-label="Концепции первого экрана"><span>Черновик · концепции</span>${Object.entries(VN).map(([k,n])=>`${k==='6'?'<span class="h8-sw-new">12.12</span>':''}${k==='11'?'<span class="h8-sw-new">Ещё</span>':''}${k==='16'?'<span class="h8-sw-new">С фактами</span>':''}${k==='21'?'<span class="h8-sw-new">С игроками</span>':''}<a href="?v=${k}" class="${k===V?'h8-on':''}"><b>${k}</b>${n}</a>`).join('')}</nav>`;
+const SW=`<nav class="h8-sw" aria-label="Концепции первого экрана"><span>Черновик · концепции</span>${Object.entries(VN).map(([k,n])=>`${k==='6'?'<span class="h8-sw-new">12.12</span>':''}${k==='11'?'<span class="h8-sw-new">Ещё</span>':''}${k==='16'?'<span class="h8-sw-new">С фактами</span>':''}${k==='21'?'<span class="h8-sw-new">С игроками</span>':''}<a href="${location.pathname}?v=${k}" class="${k===V?'h8-on':''}"><b>${k}</b>${n}</a>`).join('')}</nav>`;
 
 /* ── 1. Афиша ─────────────────────────────────────────── */
 function v1(){
  const PV={a:'Диагональ',b:'Пополам',c:'Лицом к лицу',d:'Баннеры',e:'Светлая'};
  let pv=(new URLSearchParams(location.search).get('p')||'a').toLowerCase();if(!PV[pv])pv='a';
  root.classList.add('h8-p'+pv);
- const sub=`<nav class="h8-sub" aria-label="Варианты афиши"><span>Варианты афиши</span>${Object.entries(PV).map(([k,n])=>`<a href="?v=1&p=${k}" class="${k===pv?'h8-on':''}"><b>${k.toUpperCase()}</b>${n}</a>`).join('')}</nav>`;
+ const sub=`<nav class="h8-sub" aria-label="Варианты афиши"><span>Варианты афиши</span>${Object.entries(PV).map(([k,n])=>`<a href="${location.pathname}?v=1&p=${k}" class="${k===pv?'h8-on':''}"><b>${k.toUpperCase()}</b>${n}</a>`).join('')}</nav>`;
  const L=s=>`<img src="${EMB(s)}" alt="" loading="lazy">`;
  const rib=m=>m===lead.m?`<span class="h8-rib">${lead.why==='value'?'★ Модель выше линии':'Матч вечера'}</span>`:'';
  const nm=(m,i)=>`<span class="h8-q-n${i?' h8-q-na':''}"><small>${i?'в гостях':'дома'}</small><b>${esc(i?m.an:m.hn)}</b>${m.w?`<em>${P(m.w[i])}%</em>`:''}</span>`;
@@ -416,7 +416,7 @@ function card21(m){const md=m.md,F=fx21(m),nf=pv21==='c'?3:1;
   ${m.pk&&m.pk.k?`<a class="h8-s21-go" href="${href(m)}">Разбор матча <span>${esc(m.pk.lab)} · ${f(m.pk.k,2)}</span></a>`:`<a class="h8-s21-go" href="${href(m)}">Разбор матча</a>`}</div>`}
 function stage21(m){return `<div class="h8-s21-c" style="--ch:${m.C[0]};--ca:${m.C[1]}">${pv21==='e'?'<span class="h8-s21-vsb" aria-hidden="true">VS</span>':''}${pl21(m,0)}${pl21(m,1)}<p class="h8-s21-cap">${LGN[m.lg]} ${esc(plSeason||'сезон')} · Игры / Голы / Передачи / Очки</p></div><div class="h8-s21-r">${card21(m)}</div>`}
 function v21(){if(s21==null)s21=Math.max(0,D.indexOf(lead.m));root.classList.add('h8-p21'+pv21);
- const sub=`<nav class="h8-sub" aria-label="Варианты"><span>Варианты «Звёзд»</span>${Object.entries(P21).map(([k,n])=>`<a href="?v=21&p=${k}" class="${k===pv21?'h8-on':''}"><b>${k.toUpperCase()}</b>${n}</a>`).join('')}</nav>`;
+ const sub=`<nav class="h8-sub" aria-label="Варианты"><span>Варианты «Звёзд»</span>${Object.entries(P21).map(([k,n])=>`<a href="${location.pathname}?v=21&p=${k}" class="${k===pv21?'h8-on':''}"><b>${k.toUpperCase()}</b>${n}</a>`).join('')}</nav>`;
  return sub+`<div class="h8-w h8-s21 h8-s21v-${pv21}"><div class="h8-s21-l"><p class="h8-kick">${dd} ${MON[mo-1]} · ${lgs.map(l=>LGN[l]).join(' и ')}</p><h1 class="h8-h1" id="hs-h1">Хоккей <em>сегодня</em></h1>
   <a class="h8-s21-all" href="#matches">Все ${D.length} ${plural(D.length,'матч','матча','матчей')} <span aria-hidden="true">↓</span></a><a class="h8-s21-stat" href="/hockey/stats/"><b data-h8s="pct"></b> прогнозов зашло <span aria-hidden="true">↗</span></a></div>
   <div class="h8-s21-stage" data-i="${s21}">${stage21(D[s21])}</div></div>
