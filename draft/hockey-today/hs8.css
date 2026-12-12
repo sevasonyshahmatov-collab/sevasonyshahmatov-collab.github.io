@@ -1076,3 +1076,59 @@ html body section#hsday.h8-p21d #hs-h1 em{color:#111!important}
 #hsday.h8.h8-v21{padding-bottom:28px}
 @media (max-width:860px){.h8-s21-cap{position:static;margin-top:8px}.h8-s21 .h8-s21-ph{height:220px}}
 .h8-s21-c{position:relative}.h8-s21-cap{top:4px}
+/* 21 · правки VSM 12.12 (3): экран на всю высоту, «подробнее о матче», автопереключение, плывущая лента */
+.h8-s21-ch>span{display:flex;align-items:center}
+.h8-s21-ch .h8-s21-pz{position:relative}
+.h8-s21-pz i{position:absolute;left:50%;top:50%;width:10px;height:12px;transform:translate(-50%,-50%);border-left:3px solid currentColor;border-right:3px solid currentColor}
+.h8-s21-pz.h8-on i{width:0;height:0;border:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;transform:translate(-35%,-50%)}
+.h8-s21-prog{display:block;height:3px;margin:-6px 0 -4px;border-radius:2px;background-color:rgba(255,255,255,.1);overflow:hidden}
+.h8-s21-prog i{display:block;height:100%;width:100%;background:var(--g);transform-origin:left;transform:scaleX(0);animation:h8prog 5s linear forwards}
+@keyframes h8prog{to{transform:scaleX(1)}}
+#hsday.h8-v21:has(.h8-s21-stage:hover,.h8-s21-more:hover) .h8-s21-prog i,#hsday.h8-s21-paused .h8-s21-prog i{animation-play-state:paused}
+#hsday.h8-s21-paused .h8-s21-prog i{opacity:.35}
+@media (prefers-reduced-motion:reduce){.h8-s21-prog{display:none}}
+/* лента */
+.h8-s21-strip{overflow:hidden}
+.h8-s21-trk{display:flex;width:max-content}
+.h8-s21-strip.h8-mq .h8-s21-trk{animation:h8mq var(--dur,60s) linear infinite}
+.h8-s21-strip.h8-mq:hover .h8-s21-trk,.h8-s21-strip.h8-mq:focus-within .h8-s21-trk{animation-play-state:paused}
+@keyframes h8mq{to{transform:translateX(calc(-1 * var(--w,0px)))}}
+@media (prefers-reduced-motion:reduce){.h8-s21-strip{overflow-x:auto}}
+/* подробнее о матче */
+.h8-s21-more{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:16px;margin-top:18px}
+.h8-s21-cmp{gap:5px}
+.h8-s21-mb{display:grid;align-content:start;gap:7px;padding:15px 18px;border-radius:16px;background-color:#18181b;border:1px solid rgba(255,255,255,.09);color:#fff;min-width:0}
+.h8-s21-mh{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2px}
+.h8-s21-mh span{font:700 13px/1 var(--hd);letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.h8-s21-mh small{font-size:12px;color:#8f98a6}
+.h8-s21-cr{display:grid;grid-template-columns:58px 1fr 58px;align-items:center;row-gap:3px;font-size:12.5px;color:#aab1bd}
+.h8-s21-cr>span:not(.h8-s21-cb){text-align:center}
+.h8-s21-cr>b{font:700 15px/1 var(--tx);color:#d9dde3}.h8-s21-cr>b:last-of-type{text-align:right}
+.h8-s21-cr>b.h8-hi{color:#fff}
+.h8-s21-cb{grid-column:1/-1;display:flex;gap:3px;height:4px}
+.h8-s21-cb i{border-radius:2px;background:var(--ch,#fff);min-width:3px}.h8-s21-cb i+i{background:var(--ca,#888)}
+.h8-s21-fr{display:grid;gap:6px}
+.h8-s21-fr+.h8-s21-fr{padding-top:8px;border-top:1px solid rgba(255,255,255,.07)}
+.h8-s21-frl{display:flex;align-items:center;gap:10px}.h8-s21-frl i{width:26px;height:26px;flex:none}.h8-s21-frl i img{width:100%;height:100%;object-fit:contain}
+.h8-s21-frl b{font:700 15px/1 var(--hd);text-transform:uppercase;letter-spacing:.02em}.h8-s21-frl small{margin-left:auto;font-size:12.5px;color:#aab1bd}
+.h8-s21-frg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.h8-s21-frg>span{display:flex;justify-content:center;align-items:center;gap:6px;padding:7px 2px 6px;border-radius:10px;background-color:#202024;border-bottom:3px solid #c0474a}
+.h8-s21-frg>span.h8-fw{border-bottom-color:#3fae6a}
+.h8-s21-frg i{width:20px;height:20px}.h8-s21-frg i img{width:100%;height:100%;object-fit:contain}
+.h8-s21-frg b{font:700 15px/1 var(--tx);color:#fff}.h8-s21-frg sup{font-size:9px;margin-left:1px;color:#aab1bd}
+.h8-s21-frg small{font-size:11px;color:#8f98a6}
+.h8-s21-mfx{display:block;padding:8px 12px;border-radius:10px;background-color:#202024;border-left:3px solid var(--tc);font-size:13px;line-height:1.42;color:#d6dae1}
+.h8-s21-mfx em{display:block;margin-bottom:3px;font:700 10.5px/1 var(--hd);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--tc)}.h8-s21-mfx b{color:#fff}
+#hsday.h8 .h8-s21-mgo{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:10px 2px 0;color:var(--g);font:600 14px/1 var(--tx)}
+#hsday.h8 .h8-s21-mgo:hover{text-decoration:underline}
+/* ПК: первый экран на всю высоту окна, фото растут вместе с экраном */
+@media (min-width:1100px) and (min-height:640px){
+ #hsday.h8.h8-v21{display:flex;flex-direction:column;min-height:var(--h8av,100vh);box-sizing:border-box}
+ #hsday.h8-v21>.h8-s21{flex:1 0 auto}
+ #hsday.h8-v21>.h8-w{width:100%;box-sizing:border-box}
+ #hsday.h8-v21 .h8-s21-ph{height:clamp(320px,calc(var(--h8av,900px) - 500px),640px)}
+}
+@media (max-width:1180px){.h8-s21-more{grid-template-columns:1fr 1fr}.h8-s21-mf{grid-column:1/-1}}
+@media (max-width:860px){.h8-s21-more{grid-template-columns:1fr;gap:12px;margin-top:16px}.h8-s21-mf{grid-column:auto}.h8-s21-mb{padding:14px}}
+.h8-s21-frg>span>span{display:grid;gap:2px;justify-items:start}
+.h8-s21-frg small{font-size:10.5px;line-height:1;color:#8f98a6}
