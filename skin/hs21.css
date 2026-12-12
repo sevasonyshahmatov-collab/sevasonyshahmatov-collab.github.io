@@ -1063,3 +1063,16 @@ html body section#hsday.h8-p21d #hs-h1 em{color:#111!important}
 .h8-s21-phs{grid-column:1/-1;width:100%}
 @media (max-width:860px){.h8-s21{gap:6px}.h8-s21-l{gap:12px}.h8-s21-strip{margin-bottom:16px}}
 @media (max-width:860px){#hsday.h8 .h8-s21-img{height:122%;max-width:none}.h8-s21 .h8-s21-ph{height:220px}}
+/* 21 · правки VSM 12.12 (2): низ игроков, расчёта и «Хоккей сегодня» на одной линии, без пустоты снизу */
+.h8-s21{align-items:end}
+.h8-s21-stage{align-items:end}
+.h8-s21-c{display:block;min-height:0;padding-top:0}
+.h8-s21-cap{position:absolute;left:0;right:0;top:-2px;margin:0;z-index:3}
+.h8-s21-ph{height:410px}
+.h8-s21-card{gap:14px;padding:22px 24px}
+.h8-s21-vs i{width:76px;height:76px}
+.h8-s21-fx>span{font-size:15px;padding:13px 15px}
+.h8-s21-l{padding-bottom:2px}
+#hsday.h8.h8-v21{padding-bottom:28px}
+@media (max-width:860px){.h8-s21-cap{position:static;margin-top:8px}.h8-s21 .h8-s21-ph{height:220px}}
+.h8-s21-c{position:relative}.h8-s21-cap{top:4px}
