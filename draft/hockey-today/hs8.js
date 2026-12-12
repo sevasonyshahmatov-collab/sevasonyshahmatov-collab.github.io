@@ -4,6 +4,7 @@
    3 Табло — перекидное табло как в аэропорту, золотые буквы;
    4 Газета — первая полоса спортивной газеты: главный матч, колонки, программа вечера;
    5 Билеты — билеты на матчи на золотом фоне, корешок с выбором модели.
+   6–15 — новые форматы 12.12; 16–20 — с фактами к матчам (Заголовки, Цифра матча, Чат, Сторис, Досье).
    Данные: JVL (today.js, lines.js, model.js), JV_TEAMS (teams-lite), JV_EMPL (plates). Префикс h8-. */
 (()=>{
 'use strict';
@@ -66,9 +67,9 @@ const stat=root.querySelector('.s5-stat');const keep=document.createElement('div
 const STAT=`<a class="h8-stat" href="/hockey/stats/"><small>Статистика прогнозов</small><b data-h8s="rate">Все итоги</b><span data-h8s="sub">модель, лиги, все прогнозы с исходом</span></a>`;
 function syncStat(){if(!stat)return;const r=stat.querySelector('[data-s5="rate"]'),s=stat.querySelector('[data-s5="sub"]');root.querySelectorAll('[data-h8s="rate"]').forEach(e=>e.textContent=r?r.textContent:'');root.querySelectorAll('[data-h8s="sub"]').forEach(e=>e.textContent=s?s.textContent:'')}
 
-const VN={1:'Афиша',2:'Лёд',3:'Табло',4:'Газета',5:'Билеты',6:'Карточки',7:'Неон',8:'Эфир',9:'Мозаика',10:'Полосы',11:'Лента времени',12:'Подбор',13:'Карусель',14:'Приложение',15:'Матч-ап'};
+const VN={1:'Афиша',2:'Лёд',3:'Табло',4:'Газета',5:'Билеты',6:'Карточки',7:'Неон',8:'Эфир',9:'Мозаика',10:'Полосы',11:'Лента времени',12:'Подбор',13:'Карусель',14:'Приложение',15:'Матч-ап',16:'Заголовки',17:'Цифра матча',18:'Чат',19:'Сторис',20:'Досье'};
 let V=(new URLSearchParams(location.search).get('v')||'1');if(!VN[V])V='1';
-const SW=`<nav class="h8-sw" aria-label="Концепции первого экрана"><span>Черновик · концепции</span>${Object.entries(VN).map(([k,n])=>`${k==='6'?'<span class="h8-sw-new">12.12</span>':''}${k==='11'?'<span class="h8-sw-new">Ещё</span>':''}<a href="?v=${k}" class="${k===V?'h8-on':''}"><b>${k}</b>${n}</a>`).join('')}</nav>`;
+const SW=`<nav class="h8-sw" aria-label="Концепции первого экрана"><span>Черновик · концепции</span>${Object.entries(VN).map(([k,n])=>`${k==='6'?'<span class="h8-sw-new">12.12</span>':''}${k==='11'?'<span class="h8-sw-new">Ещё</span>':''}${k==='16'?'<span class="h8-sw-new">С фактами</span>':''}<a href="?v=${k}" class="${k===V?'h8-on':''}"><b>${k}</b>${n}</a>`).join('')}</nav>`;
 
 /* ── 1. Афиша ─────────────────────────────────────────── */
 function v1(){
@@ -270,8 +271,126 @@ function v15(){const st=s=>{const t=T(s),g=+t.gp||0;return{gf:g?t.gf/g:null,ga:g
   <span class="h8-q-f">${qmd(m)}</span></a>`};
  return qhead('Сравните команды по цифрам сезона.')+`<div class="h8-mus">${D.map(card).join('')}</div></div>`}
 
+
+/* ═════ 16–20: факты к матчам (12.12) — фразы, как в «Главном за вечер» на сайте ═════
+   Сразу — из таблицы и формы команд (JV_TEAMS) и расчёта модели; после загрузки — со страниц разбора: вратари, кто в форме, перелёт, плотный график, тоталы. */
+const FXP={};
+const nm2=t=>{const x=/-?\d[\d\s ]*(?:[.,]\d+)?/.exec(String(t||''));return x?+x[0].replace(/[\s ]/g,'').replace(',','.'):null};
+const GM=s=>(T(s).games||[]).filter(g=>g.gf!=null&&g.ga!=null);
+function strk(s){const G=GM(s);if(!G.length)return null;const w=G[G.length-1].gf>G[G.length-1].ga;let n=0;for(let i=G.length-1;i>=0&&(G[i].gf>G[i].ga)===w;i--)n++;return{w,n}}
+function pageFX(doc){const F={};try{
+ const sec=id=>{const h=doc.getElementById(id);return h?h.closest('section'):null};
+ const cards=id=>{const s=sec(id);return s?[...s.querySelectorAll('.mq-card')].slice(0,2):[]};
+ F.gk=cards('mq-gk').map(c=>[...c.querySelectorAll('tbody tr')].map(tr=>{const td=tr.querySelectorAll('td');if(td.length<3)return null;const n0=td[0].childNodes[0];return{n:(n0?n0.textContent:td[0].textContent).trim(),gp:nm2(td[1].textContent),sv:nm2(td[2].textContent)}}).filter(Boolean));
+ F.hot=cards('mq-hot').map(c=>[...c.querySelectorAll('tbody tr')].map(tr=>{const td=[...tr.querySelectorAll('td')].map(x=>x.textContent.trim());return td.length>=4?{n:td[0],g:nm2(td[1]),a:nm2(td[2]),p:nm2(td[3])}:null}).filter(Boolean));
+ F.rest=cards('mq-rest').map(c=>[...c.querySelectorAll('.mq-tiles li')].map(li=>({v:((li.querySelector('b')||{}).textContent||'').trim(),l:((li.querySelector('span')||{}).textContent||'').trim(),s:((li.querySelector('small')||{}).textContent||'').trim()})));
+ const ha=doc.querySelector('table.mq-ha');
+ if(ha)ha.querySelectorAll('tbody tr').forEach(tr=>{const k=((tr.querySelector('th')||{}).textContent||'').trim();if(/^Тотал больше/.test(k)){F.ov=[...tr.querySelectorAll('td')].map(x=>nm2(x.textContent));F.ovl=k.replace(/^Тотал больше\s*/,'')}});
+}catch(e){}return F}
+const sh=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+function FX(m){const o=[],N=[m.hn,m.an],S=[m.h,m.a],E=N.map(esc),add=x=>o.push(x),TS=S.map(T);
+ S.forEach((s,i)=>{const st=strk(s);
+  if(st&&st.n>=3)add(st.w?{tone:'up',lab:'Серия',st:'Серия вечера',s,big:String(st.n),unit:plural(st.n,'победа','победы','побед')+' подряд',h:`${N[i]} — ${st.n} ${plural(st.n,'победа','победы','побед')} подряд`,t:`${E[i]} подходит к матчу с серией из <b>${st.n} ${plural(st.n,'победы','побед','побед')} подряд</b>.`,sc:40+(st.n-3)*10}
+   :{tone:'down',lab:'Кризис',st:'Кризис вечера',s,big:String(st.n),unit:plural(st.n,'поражение','поражения','поражений')+' подряд',h:`${N[i]} — ${st.n} ${plural(st.n,'поражение','поражения','поражений')} подряд`,t:`${E[i]} подходит к матчу с серией из <b>${st.n} ${plural(st.n,'поражения','поражений','поражений')} подряд</b>.`,sc:34+(st.n-3)*8});
+  else{const L=GM(s).slice(-10),w=L.filter(g=>g.gf>g.ga).length;
+   if(L.length>=8&&w>=8)add({tone:'up',lab:'Форма',st:'Лучшая форма',s,big:`${w} из ${L.length}`,unit:'побед в последних матчах',h:`${N[i]}: ${w} побед в ${L.length} последних`,t:`${E[i]} побеждает в <b>${w} из ${L.length}</b> последних матчей.`,sc:30+(w-7)*6});
+   else if(L.length>=8&&w<=2)add({tone:'down',lab:'Спад',st:'Кризис вечера',s,big:`${w} из ${L.length}`,unit:'побед в последних матчах',h:`${N[i]}: всего ${w} ${plural(w,'победа','победы','побед')} в ${L.length}`,t:`У команды ${E[i]} всего <b>${w} ${plural(w,'победа','победы','побед')} в ${L.length}</b> последних матчах.`,sc:28})}});
+ const hr=TS[0].tr&&TS[0].tr.home,ar=TS[1].tr&&TS[1].tr.away;
+ if(hr&&hr[0]+hr[1]>=8&&hr[0]/(hr[0]+hr[1])>=.65){const n=hr[0]+hr[1];add({tone:'up',lab:'Крепость',st:'Крепость',s:S[0],big:`${hr[0]} из ${n}`,unit:'побед дома',h:`${N[0]} дома: ${hr[0]} побед из ${n}`,t:`Дома ${E[0]} выигрывает <b>${hr[0]} ${plural(hr[0],'матч','матча','матчей')} из ${n}</b>.`,sc:30+(hr[0]/n-.65)*80})}
+ if(ar&&ar[0]+ar[1]>=6){const n=ar[0]+ar[1],r=ar[0]/n;
+  if(r>=.6)add({tone:'up',lab:'На выезде',st:'Сильный выезд',s:S[1],big:`${ar[0]} из ${n}`,unit:'побед в гостях',h:`${N[1]} в гостях: ${ar[0]} побед из ${n}`,t:`В гостях ${E[1]} выигрывает <b>${ar[0]} ${plural(ar[0],'матч','матча','матчей')} из ${n}</b>.`,sc:30+(r-.6)*80});
+  else if(r<=.3)add({tone:'down',lab:'Слабый выезд',st:'Слабый выезд',s:S[1],big:`${ar[0]} из ${n}`,unit:'побед в гостях',h:`${N[1]} в гостях: ${ar[0]} из ${n}`,t:`В гостях у команды ${E[1]} всего <b>${ar[0]} ${plural(ar[0],'победа','победы','побед')} в ${n}</b> матчах.`,sc:28+(.3-r)*60})}
+ const pl=TS.map(t=>+t.place||0);
+ if(pl[0]&&pl[1]&&TS[0].conf===TS[1].conf){
+  if(Math.max(...pl)<=4)add({tone:'gold',lab:'Лидеры',st:'Встреча лидеров',s:null,big:`${pl[0]}-е и ${pl[1]}-е`,unit:'места в конференции',h:'Встречаются команды из первой четвёрки',t:`Встреча лидеров: ${E[0]} — <b>${pl[0]}-е место</b>, ${E[1]} — <b>${pl[1]}-е</b> (${esc(TS[0].conf)}).`,sc:38+(4-Math.max(...pl))*4});
+  else if(Math.abs(pl[0]-pl[1])>=10){const b=pl[0]<pl[1]?0:1;add({tone:'ice',lab:'Лидер и аутсайдер',st:'Лидер против аутсайдера',s:S[b],big:`${pl[b]} vs ${pl[1-b]}`,unit:'места в таблице',h:`${pl[b]}-е место против ${pl[1-b]}-го`,t:`${E[b]} — <b>${pl[b]}-е место</b> в конференции, ${E[1-b]} — только <b>${pl[1-b]}-е</b>.`,sc:27+Math.abs(pl[0]-pl[1])/2})}}
+ const p=m.pk;
+ if(m.val){const fl=p.p-p.d;add({tone:'gold',lab:'Модель выше линии',st:'Модель выше линии',s:p.s,big:`+${P(p.d)}`,unit:'п.п. против линии',h:`${p.n}: модель ${P(p.p)} % против ${P(fl)} % у линии`,t:`Модель даёт победу ${esc(p.n)} в основное время <b>${P(p.p)} %</b>, у букмекеров — ${P(fl)} %.`,sc:52+P(p.d)*3})}
+ if(m.w&&Math.abs(m.w[0]-m.w[1])<.06)add({tone:'ice',lab:'Равный матч',st:'Самый равный матч',s:null,big:`${P(m.w[0])}:${P(m.w[1])}`,unit:'шансы по модели',h:`Почти 50 на 50: ${P(m.w[0])} % на ${P(m.w[1])} %`,t:`Модель не видит явного фаворита: <b>${P(m.w[0])} % на ${P(m.w[1])} %</b> с учётом овертайма.`,sc:30+(.06-Math.abs(m.w[0]-m.w[1]))*100});
+ if(p&&p.w>=.64)add({tone:'gold',lab:'Фаворит',st:'Главный фаворит',s:p.s,big:`${P(p.w)} %`,unit:'шанс на победу',h:`${p.n} — ${P(p.w)} % на победу`,t:`${esc(p.n)} — явный фаворит: <b>${P(p.w)} % на победу</b> по модели с учётом овертайма.`,sc:30+(p.w-.64)*120});
+ const x=xg(m);
+ if(x!=null&&x>=6.6)add({tone:'ice',lab:'Много шайб',st:'Больше всего шайб',s:null,big:f(x),unit:'шайбы ждёт модель',h:`Модель ждёт ${f(x)} шайбы`,t:`Модель ждёт <b>${f(x)} шайбы</b> на двоих — один из самых результативных матчей вечера.`,sc:27+(x-6.6)*15});
+ else if(x!=null&&x<=5.3)add({tone:'ice',lab:'Мало шайб',st:'Самый закрытый',s:null,big:f(x),unit:'шайбы ждёт модель',h:`Модель ждёт всего ${f(x)} шайбы`,t:`Модель ждёт закрытый матч: <b>${f(x)} шайбы</b> на двоих.`,sc:24+(5.3-x)*15});
+ const F=FXP[m.key];
+ if(F){(F.hot||[]).forEach((L,i)=>{const h=(L||[]).slice().sort((a,b)=>b.p-a.p)[0];if(!h||h.p<7)return;
+   add({tone:'gold',lab:'В ударе',st:'Игрок вечера',s:S[i],big:String(h.p),unit:plural(h.p,'очко','очка','очков')+' за 5 матчей',h:`${h.n} — ${h.p} ${plural(h.p,'очко','очка','очков')} за 5 матчей`,t:`${esc(h.n)} (${E[i]}) набрал <b>${h.p} ${plural(h.p,'очко','очка','очков')}</b> (${h.g}+${h.a}) за 5 последних матчей.`,sc:30+(h.p-7)*6})});
+  (F.gk||[]).forEach((L,i)=>{const g=(L||[]).filter(x=>x.gp>=10&&x.sv!=null).sort((a,b)=>b.gp-a.gp)[0];if(!g||g.sv<92)return;
+   add({tone:'gold',lab:'Вратарь',st:'Вратарь вечера',s:S[i],big:f(g.sv)+' %',unit:'отражённых бросков',h:`${g.n} отражает ${f(g.sv)} % бросков`,t:`${esc(g.n)} (${E[i]}) отражает <b>${f(g.sv)} % бросков</b> за сезон.`,sc:30+(g.sv-92)*20})});
+  const R=F.rest||[],km=(R[1]||[]).find(t=>/км/.test(t.l)),k=km?nm2(km.v):0;
+  if(k>=1500){const tz=/разница во времени\s*(.+)/.exec(km.s||'');add({tone:'ice',lab:'Дорога',st:'Дальняя дорога',s:S[1],big:sh(k),unit:'км перелёта у гостей',h:`${N[1]} — ${sh(k)} км перелёта`,t:`${E[1]} — <b>${sh(k)} км перелёта</b>${tz?', разница во времени '+esc(tz[1]):''} перед этим матчем.`,sc:26+k/220+(tz?4:0)})}
+  R.forEach((L,i)=>{const b=(L||[]).find(t=>/за 7 дней/.test(t.l)),n=b?nm2(b.v):0;if(n>=4)add({tone:'down',lab:'График',st:'Плотный график',s:S[i],big:String(n),unit:'матча за 7 дней',h:`${N[i]}: ${n}-й матч за 7 дней`,t:`${E[i]} проводит <b>${n}-й матч за 7 дней</b> — усталость может сказаться.`,sc:25+(n-4)*5})});
+  if(F.ov&&F.ov[0]!=null&&F.ov[1]!=null&&Math.min(F.ov[0],F.ov[1])>=70)add({tone:'ice',lab:'Тотал',st:'Результативная пара',s:null,big:`${Math.round((F.ov[0]+F.ov[1])/2)} %`,unit:`матчей с тоталом больше ${F.ovl}`,h:`Больше ${F.ovl}: ${F.ov[0]} % и ${F.ov[1]} %`,t:`Больше ${esc(F.ovl)} шайб — в <b>${F.ov[0]} %</b> домашних матчей хозяев и в <b>${F.ov[1]} %</b> выездных у гостей.`,sc:26+(Math.min(F.ov[0],F.ov[1])-70)/2})}
+ if(!o.length&&p)add({tone:'ice',lab:'Модель',st:'Расчёт модели',s:p.s,big:`${P(p.w)} %`,unit:'шанс на победу',h:`${p.n}: ${P(p.w)} % на победу`,t:`Модель отдаёт небольшое преимущество: <b>${esc(p.n)} — ${P(p.w)} %</b> на победу.`,sc:1});
+ if(!o.length)add({tone:'ice',lab:'Матч',st:'Матч дня',s:null,big:hm(m),unit:'МСК',h:`${N[0]} — ${N[1]}`,t:'Форма, вратари и расчёт модели — в разборе матча.',sc:0});
+ return o.sort((a,b)=>b.sc-a.sc)}
+const fxAll=()=>D.forEach(m=>{m.F=FX(m)});fxAll();
+/* главное за вечер: самые сильные факты, по возможности про разные матчи и разного рода */
+function night4(n=4){const all=[];D.forEach(m=>m.F.forEach(x=>all.push({m,x})));all.sort((a,b)=>b.x.sc-a.x.sc);const out=[],um=new Set(),us=new Set();
+ all.forEach(c=>{if(out.length<n&&!um.has(c.m.key)&&!us.has(c.x.st)){out.push(c);um.add(c.m.key);us.add(c.x.st)}});all.forEach(c=>{if(out.length<n&&!out.includes(c)&&!us.has(c.x.st)){out.push(c);us.add(c.x.st)}});return out}
+const TONE={up:'#36d07c',down:'#ff5d61',gold:'#f5c84c',ice:'#8fc4ff'};
+const fem=x=>x.s?`<span class="h8-fx-em" aria-hidden="true">${QL(x.s)}</span>`:'';
+const fpk=m=>{const p=m.pk;return p?`<span class="h8-fx-pk">${img(p.s,0)}<span>Модель: <b>${esc(p.lab)} ${esc(p.n)}</b>${p.k?` · ${f(p.k,2)}`:''}</span></span>`:''};
+const fvs=m=>`<span class="h8-fx-vs"><i aria-hidden="true">${QL(m.h)}</i><b>${esc(m.hn)}</b><small>—</small><b>${esc(m.an)}</b><i aria-hidden="true">${QL(m.a)}</i></span>`;
+const ftm=m=>`<span class="h8-fx-tm">${LGN[m.lg]} · <time>${night(m)?'ночь ':''}${esc(hm(m))}</time> МСК · ${qcd(m)}</span>`;
+
+/* 16. Заголовки — каждый матч продаёт себя одной фразой */
+function v16(){const L=D.slice().sort((a,b)=>b.F[0].sc-a.F[0].sc)[0],list=[L,...D.filter(m=>m!==L)];
+ const c=(m,i)=>{const a=m.F[0],b=m.F[1];return `<a class="h8-hl${i===0?' h8-hl-big':''}" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]};--tc:${TONE[a.tone]}">${a.s?`<span class="h8-hl-bg" aria-hidden="true">${QL(a.s)}</span>`:''}
+  <span class="h8-hl-top"><span class="h8-hl-lab">${esc(a.lab)}</span>${ftm(m)}</span>
+  <span class="h8-hl-h">${esc(a.h)}</span><span class="h8-hl-t">${a.t}</span>
+  ${m.F.slice(1,i===0?4:2).map(b=>`<span class="h8-hl-2"><em style="--tc:${TONE[b.tone]}">${esc(b.lab)}</em>${b.t}</span>`).join('')}
+  <span class="h8-hl-f">${fvs(m)}${fpk(m)}</span></a>`};
+ return qhead('Главное о каждом матче — одной фразой. Самый яркий — первым.')+`<div class="h8-hls">${list.map(c).join('')}</div></div>`}
+
+/* 17. Цифра матча — у каждого матча своё главное число (светлый) */
+function v17(){const c=m=>{const a=m.F[0];return `<a class="h8-nm" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]};--tc:${a.tone==='up'?'#0f9d58':a.tone==='down'?'#d93036':a.tone==='gold'?'#b8860b':'#1f5fbf'}">
+  <span class="h8-nm-top"><span class="h8-nm-lab">${esc(a.lab)}</span>${ftm(m)}</span>
+  <span class="h8-nm-big">${fem(a)}<b>${esc(a.big)}</b></span><span class="h8-nm-u">${esc(a.unit)}</span>
+  <span class="h8-nm-t">${a.t}</span>
+  ${m.F[1]?`<span class="h8-nm-more">ещё: ${m.F.slice(1,3).map(x=>`<em>${esc(x.h)}</em>`).join('')}</span>`:''}
+  <span class="h8-nm-f">${fvs(m)}${fpk(m)}</span></a>`};
+ return `<div class="h8-w"><header class="h8-hd17"><div><p class="h8-kick">${DATE} · ${wd}${isToday?' · сегодня':''} · ${SUM}</p><h1 class="h8-h1" id="hs-h1">Хоккей сегодня <em>в цифрах</em></h1><p class="h8-lead">У каждого матча — одно главное число. Нажмите на карточку, чтобы открыть разбор.</p></div>${STAT}</header>
+ <div class="h8-nms">${D.map(c).join('')}</div></div>`}
+
+/* 18. Чат — JARVIS рассказывает о вечере сообщениями */
+function v18(){const N4=night4(4);
+ const msg=m=>`<div class="h8-ch-g" style="--ch:${m.C[0]};--ca:${m.C[1]}">
+  <a class="h8-ch-card" href="${href(m)}"><span class="h8-ch-l" aria-hidden="true">${QL(m.h)}${QL(m.a)}</span><span class="h8-ch-n"><b>${esc(m.hn)} — ${esc(m.an)}</b>${ftm(m)}</span>${qbar(m)}</a>
+  ${m.F.slice(0,2).map(x=>`<p class="h8-ch-b"><em style="--tc:${TONE[x.tone]}">${esc(x.lab)}</em>${x.t}</p>`).join('')}
+  ${m.pk?`<p class="h8-ch-b h8-ch-pk">${img(m.pk.s,0)}<span>Модель: <b>${esc(m.pk.lab)} ${esc(m.pk.n)}</b> — ${P(m.pk.w)} % на победу${m.pk.k?`, кэф ${f(m.pk.k,2)}`:''}</span><a href="${href(m)}">Разбор →</a></p>`:''}</div>`;
+ return `<div class="h8-w h8-chw"><div class="h8-ch"><header class="h8-ch-hd"><span class="h8-ch-av">J</span><span><b>JARVIS</b><small>хоккей · ${DATE}${isToday?', сегодня':''}</small></span><span class="h8-ch-on">в сети</span></header>
+  <div class="h8-ch-feed"><p class="h8-ch-day">${DATE}</p><p class="h8-ch-b h8-ch-hi">Сегодня <b>${esc(SUM)}</b>, первая шайба <b>${esc(FIRST)}</b>. Коротко о каждом — что важно знать перед ставкой 👇</p>
+  ${D.map(msg).join('')}<p class="h8-ch-typing"><i></i><i></i><i></i> JARVIS считает вечер…</p></div></div>
+  <aside class="h8-ch-side"><h1 class="h8-h1" id="hs-h1">Хоккей <em>сегодня</em></h1><p class="h8-lead">Главное о вечере — в одной переписке.</p>
+  <p class="h8-kick">Главное за вечер</p>${N4.map(({m,x})=>`<a class="h8-ch-pin" href="${href(m)}" style="--tc:${TONE[x.tone]}"><small>${esc(x.st)}</small><b>${esc(x.h)}</b><span>${esc(m.hn)} — ${esc(m.an)} · ${esc(hm(m))}</span></a>`).join('')}${STAT}</aside></div>`}
+
+/* 19. Сторис — кружки матчей, история из фактов листается сама */
+let stI=null,stJ=0,stT=null;
+function storyHTML(m){const fx=m.F.slice(0,3);const segs=fx.length+(m.pk?1:0);return `<div class="h8-st-card" style="--ch:${m.C[0]};--ca:${m.C[1]}" data-n="${segs}">
+  <span class="h8-st-bars">${Array.from({length:segs},(_,j)=>`<i class="${j<stJ?'h8-done':j===stJ?'h8-cur':''}"><b></b></i>`).join('')}</span>
+  <span class="h8-st-hd"><span class="h8-st-ls" aria-hidden="true">${QL(m.h)}${QL(m.a)}</span><span><b>${esc(m.hn)} — ${esc(m.an)}</b>${ftm(m)}</span></span>
+  <span class="h8-st-art" aria-hidden="true"><i>${QL(m.h)}</i><i>${QL(m.a)}</i></span>
+  ${fx.map((x,j)=>`<span class="h8-st-sl${j===stJ?' h8-on':''}" style="--tc:${TONE[x.tone]}"><em>${esc(x.lab)}</em><b>${esc(x.big)}</b><small>${esc(x.unit)}</small><span>${x.t}</span></span>`).join('')}
+  ${m.pk?`<span class="h8-st-sl${fx.length===stJ?' h8-on':''}" style="--tc:#f5c84c"><em>Выбор модели</em><b>${P(m.pk.w)} %</b><small>${esc(m.pk.lab)} ${esc(m.pk.n)}${m.pk.k?' · кэф '+f(m.pk.k,2):''}</small><span>Шанс на победу с учётом овертайма. Полный расчёт — в разборе.</span></span>`:''}
+  <button type="button" class="h8-st-tap h8-st-prev" aria-label="Назад"></button><button type="button" class="h8-st-tap h8-st-next" aria-label="Дальше"></button>
+  <a class="h8-st-go" href="${href(m)}">Открыть разбор →</a></div>`}
+function v19(){if(stI==null)stI=Math.max(0,D.indexOf(lead.m));const N4=night4(4);
+ return qhead('Нажмите на кружок — история матча из фактов листается сама.')+`<div class="h8-st-rings" role="tablist">${D.map((m,i)=>`<button type="button" class="h8-st-ring${i===stI?' h8-on':''}" data-i="${i}" style="--ch:${m.C[0]};--ca:${m.C[1]}"><span>${QL(m.h)}${QL(m.a)}</span><small>${esc(hm(m))}</small></button>`).join('')}</div>
+ <div class="h8-st"><div class="h8-st-stage">${storyHTML(D[stI])}</div>
+ <div class="h8-st-side"><p class="h8-kick">Главное за вечер</p>${N4.map(({m,x})=>`<button type="button" class="h8-st-pin" data-i="${D.indexOf(m)}" style="--tc:${TONE[x.tone]}">${fem(x)||`<span class="h8-fx-em" aria-hidden="true">${QL(m.h)}</span>`}<span><small>${esc(x.st)}</small><b>${esc(x.h)}</b><span>${esc(m.hn)} — ${esc(m.an)} · ${esc(hm(m))}</span></span></button>`).join('')}<p class="h8-kick h8-st-k2">Все матчи вечера</p><div class="h8-st-all">${D.map((m,i)=>`<button type="button" class="h8-st-pin h8-st-row" data-i="${i}" style="--tc:${TONE[m.F[0].tone]}"><time>${esc(hm(m))}</time><span class="h8-st-rl" aria-hidden="true">${QL(m.h)}${QL(m.a)}</span><span><small>${esc(m.F[0].lab)}</small><b>${esc(m.F[0].h)}</b></span></button>`).join('')}</div></div></div></div>`}
+
+/* 20. Досье — каждый матч и три факта «почему смотреть» в одну строку */
+function v20(){const N4=night4(4);
+ const row=m=>`<a class="h8-ds" href="${href(m)}" style="--ch:${m.C[0]};--ca:${m.C[1]}">
+  <span class="h8-ds-t"><time>${esc(hm(m))}</time><small>${LGN[m.lg]}${night(m)?' · ночь':''}</small></span>
+  <span class="h8-ds-m"><span class="h8-ds-l" aria-hidden="true">${QL(m.h)}${QL(m.a)}</span><span><b>${esc(m.hn)}</b><b>${esc(m.an)}</b></span></span>
+  <span class="h8-ds-f">${m.F.slice(0,3).map(x=>`<span class="h8-ds-x" style="--tc:${TONE[x.tone]}"><em>${esc(x.lab)}</em><span>${x.t}</span></span>`).join('')}</span>
+  <span class="h8-ds-p">${m.pk?`<small>Модель</small><b>${img(m.pk.s,0)}${esc(m.pk.lab)}</b><span>${P(m.pk.w)} %${m.pk.k?' · '+f(m.pk.k,2):''}</span>`:'<small>Модель позже</small>'}</span></a>`;
+ return qhead('Три факта о каждом матче — выберите, что вам ближе.')+`<div class="h8-ds-top">${N4.map(({m,x})=>`<a class="h8-ds-st" href="${href(m)}" style="--tc:${TONE[x.tone]};--ch:${m.C[0]}">${x.s?`<span class="h8-ds-stbg" aria-hidden="true">${QL(x.s)}</span>`:''}<small>${esc(x.st)}</small><b>${esc(x.h)}</b><span>${fvs(m)}</span></a>`).join('')}</div>
+ <div class="h8-dss">${D.map(row).join('')}</div></div>`}
+
 root.classList.add('h8','h8-v'+V);if(+V>=6)root.classList.add('h8-v1','h8-new');document.documentElement.classList.add('h8-on');
-root.innerHTML=SW+({1:v1,2:v2,3:v3,4:v4,5:v5,6:v6,7:v7,8:v8,9:v9,10:v10,11:v11,12:v12,13:v13,14:v14,15:v15}[V])();
+root.innerHTML=SW+({1:v1,2:v2,3:v3,4:v4,5:v5,6:v6,7:v7,8:v8,9:v9,10:v10,11:v11,12:v12,13:v13,14:v14,15:v15,16:v16,17:v17,18:v18,19:v19,20:v20}[V])();
 root.appendChild(keep);
 if(stat){syncStat();new MutationObserver(syncStat).observe(stat,{subtree:true,childList:true,characterData:true})}
 const tick=()=>root.querySelectorAll('.h8-cd[data-t]').forEach(e=>{const s=JV.left(e.dataset.t);e.textContent=s>0?JV.inMin(s):s>-3*3600?'идёт':'завершён'});setInterval(tick,1000);
@@ -299,4 +418,22 @@ if(V==='13'){const cf=root.querySelector('.h8-cf'),its=[...cf.querySelectorAll('
  let sx=null;cf.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});cf.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>40)go(cur+(d<0?1:-1))},{passive:true})}
 /* приложение: строка раскрывается */
 if(V==='14'){root.querySelectorAll('.h8-ap-h').forEach(b=>b.addEventListener('click',()=>{const ap=b.parentElement,o=!ap.classList.contains('h8-open');ap.classList.toggle('h8-open',o);b.setAttribute('aria-expanded',o)}))}
+/* 16–20: факты со страниц разбора догружаются, экран перерисовывается один раз */
+function loadFX(){const go=()=>{const L=window.JV_MATCHLINKS||{};let ok=0;return Promise.all(D.map(m=>{const p=L[m.key];if(!p)return null;return fetch('/'+p,{credentials:'same-origin'}).then(r=>r.ok?r.text():'').then(t=>{if(t){FXP[m.key]=pageFX(new DOMParser().parseFromString(t,'text/html'));ok++}}).catch(()=>{})})).then(()=>ok>0)};
+ if(window.JV_MATCHLINKS)return go();return new Promise(r=>{const s=document.createElement('script');s.src='/data/matchlinks.js';s.onload=s.onerror=()=>r();document.head.appendChild(s)}).then(go)}
+function bind16(){
+ if(V==='19'){const stage=root.querySelector('.h8-st-stage'),rings=[...root.querySelectorAll('.h8-st-ring')];
+  const show=(i,j)=>{stI=(i+D.length)%D.length;stJ=j||0;stage.innerHTML=storyHTML(D[stI]);rings.forEach((r,k)=>{r.classList.toggle('h8-on',k===stI);if(k===stI)r.classList.add('h8-seen')});const on=rings[stI];if(on&&on.parentElement.scrollWidth>on.parentElement.clientWidth)on.parentElement.scrollTo({left:on.offsetLeft-on.parentElement.clientWidth/2+on.offsetWidth/2,behavior:RM?'auto':'smooth'});tick()};
+  const seg=d=>{const c=stage.querySelector('.h8-st-card'),n=+c.dataset.n;let j=stJ+d;if(j>=n){show(stI+1,0);return}if(j<0){show(stI-1,0);return}stJ=j;
+   c.querySelectorAll('.h8-st-bars i').forEach((b,k)=>{b.className=k<j?'h8-done':k===j?'h8-cur':''});c.querySelectorAll('.h8-st-sl').forEach((s,k)=>s.classList.toggle('h8-on',k===j))};
+  stage.addEventListener('animationend',e=>{if(e.target.matches('.h8-st-bars i.h8-cur b'))seg(1)});
+  stage.addEventListener('click',e=>{const b=e.target.closest('.h8-st-tap');if(b)seg(b.classList.contains('h8-st-next')?1:-1)});
+  const pz=v=>{const c=stage.querySelector('.h8-st-card');if(c)c.classList.toggle('h8-pause',v)};
+  stage.addEventListener('mouseenter',()=>pz(true));stage.addEventListener('mouseleave',()=>pz(false));
+  stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight')seg(1);if(e.key==='ArrowLeft')seg(-1)});
+  root.querySelector('.h8-st-rings').addEventListener('click',e=>{const b=e.target.closest('.h8-st-ring');if(b)show(+b.dataset.i,0)});
+  root.querySelector('.h8-st-side').addEventListener('click',e=>{const b=e.target.closest('.h8-st-pin');if(!b)return;show(+b.dataset.i,0);if(innerWidth<900)stage.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
+  if(rings[stI])rings[stI].classList.add('h8-seen')}
+}
+if(+V>=16){bind16();loadFX().then(ch=>{if(!ch)return;fxAll();root.classList.add('h8-re');root.innerHTML=SW+({16:v16,17:v17,18:v18,19:v19,20:v20}[V])();root.appendChild(keep);if(stat)syncStat();tick();bind16()})}
 })();
