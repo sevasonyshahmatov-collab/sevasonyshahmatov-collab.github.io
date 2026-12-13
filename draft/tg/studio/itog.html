@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jarvis Итог">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="/draft/icon-192.png">
+<title>Jarvis · генератор итогов матча</title>
+<link rel="stylesheet" href="../tg.css?v=4">
+<link rel="stylesheet" href="studio.css?v=3">
+</head>
+<body class="tgp st">
+<div class="st-w">
+  <div class="tgp-hd"><div class="tg-logo" style="font-size:30px">JAR<i>V</i>IS <span class="st-sub">студия</span></div><span id="net" class="st-net"></span></div>
+  <nav class="st-tabs"><a href="./">Экспресс · Двойник · Матчи дня</a><a href="ordinar.html">Ординар</a><a href="itog.html" class="on">Итог матча</a></nav>
+
+  <div class="st-grid">
+    <form class="st-form" id="f" autocomplete="off" onsubmit="return false">
+      <div class="st-row2">
+        <label>Лига<select id="lg">
+          <option value="KHL">КХЛ</option><option value="NHL">НХЛ</option><option value="VHL">ВХЛ</option>
+          <option value="EPL">АПЛ</option><option value="LALIGA">Ла Лига</option><option value="SERIEA">Серия А</option><option value="BUNDES">Бундеслига</option><option value="LIGUE1">Лига 1</option><option value="RPL">РПЛ</option><option value="UCL">Лига чемпионов</option><option value="UEL">Лига Европы</option>
+        </select></label>
+        <label>Дата<input id="date" placeholder="суббота, 12 декабря"></label>
+      </div>
+
+      <div class="st-ord">
+        <div class="st-side"><span class="n">1</span>
+          <div class="st-row2 sc"><label>Хозяева<div class="tm"><input id="h" list="dl" placeholder="Каролина"></div></label><label>Счёт<input id="hs" inputmode="numeric" placeholder="3"></label><label>Цвет<input id="hc" type="color"></label></div>
+        </div>
+        <div class="st-side"><span class="n">2</span>
+          <div class="st-row2 sc"><label>Гости<div class="tm"><input id="a" list="dl" placeholder="Айлендерс"></div></label><label>Счёт<input id="as" inputmode="numeric" placeholder="2"></label><label>Цвет<input id="ac" type="color"></label></div>
+        </div>
+      </div>
+
+      <label>Как закончился матч<div class="st-seg sm" id="endSeg"></div></label>
+      <label>Подпись под счётом<input id="pill" placeholder="Победа Каролины · овертайм"></label>
+      <p class="st-note" style="margin-top:-6px">Пишется сама по счёту, можно поправить. Чтобы вернуть автоматическую — очистите поле.</p>
+
+      <label>Прогноз<input id="pick" placeholder="Тотал матча больше 5,5 в основное время"></label>
+      <div class="st-row2">
+        <label>Кэф<input id="kef" inputmode="decimal" placeholder="1,60"></label>
+        <label>Итог<div class="st-seg sm" data-k="res"><button type="button" data-v="w">✓ Зашёл</button><button type="button" data-v="l">✕ Не зашёл</button><button type="button" data-v="p">↺ Возврат</button></div></label>
+      </div>
+      <label>Пояснение<input id="note" placeholder="3:2 ОТ — 4 гола в осн. время"></label>
+      <label>Подпись внизу<input id="foot" placeholder="@jarvibet"></label>
+
+      <div class="st-act">
+        <button type="button" class="st-b" data-act="mp4">Скачать видео MP4 (как GIF в Телеграме)</button>
+        <button type="button" class="st-b" data-act="png2">PNG · высокое качество</button>
+        <button type="button" class="st-b g" data-act="png1">PNG 1080×1350</button>
+        <button type="button" class="st-b g" data-act="gif">GIF</button>
+        <button type="button" class="st-b g" id="play">⏸ Пауза</button>
+      </div>
+      <p class="st-note" id="msg"></p>
+
+      <details class="st-det"><summary>Как пользоваться</summary>
+        <p class="st-note">Выберите лигу, начните писать команды и выберите из списка — эмблемы подставятся сами. Впишите счёт, прогноз, кэф и отметьте, зашёл он или нет. Подпись под счётом («Победа Каролины · овертайм») пишется сама.</p>
+        <p class="st-note">Эмблема и счёт проигравшей команды бледнеют, фон сверху — в цвете победителя (цвет можно поменять рядом со счётом). Видео MP4 — 1080×1350, 4 секунды по кругу. Страница, как и вся студия, работает без интернета, если один раз открыть её с интернетом.</p>
+      </details>
+      <button type="button" class="st-link" id="reset">Очистить всё</button>
+    </form>
+
+    <div class="st-pv"><canvas id="pv" class="st-cv it" width="1080" height="1350"></canvas><p class="st-note" id="pvNote"></p></div>
+  </div>
+</div>
+<datalist id="dl"></datalist>
+<script src="../vendor/gifenc-1.0.3.js"></script>
+<script src="vendor/mp4-muxer-5.1.3.js"></script>
+<script src="teams.js?v=2"></script>
+<script src="ordteams.js?v=2"></script>
+<script src="itog.js?v=1"></script>
+</body></html>
