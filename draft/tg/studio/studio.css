@@ -59,3 +59,5 @@
 .st input[type=color]{padding:3px;height:43px;cursor:pointer}
 .st-cv{width:100%;height:auto;aspect-ratio:1;border-radius:12px;display:block;background:#161418}
 @media (max-width:520px){.st-tabs a{font-size:13px;padding:7px 11px}.st-row3{grid-template-columns:80px 60px}.st-row3 .st-wide{grid-column:1/-1}.st-row3.odds{grid-template-columns:1fr 1fr 1fr}}
+.st-cv.it{aspect-ratio:4/5}
+.st-row2.sc{grid-template-columns:1fr 80px 64px}
