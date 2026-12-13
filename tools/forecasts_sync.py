@@ -337,6 +337,29 @@ def build(posts, old):
     return out, added
 
 
+BETLIKE = re.compile(r'(кэф|коэф|экспресс|двойник|ординар|тотал|\bТБ|\bТМ|\bП[12]\b|фора|победа|обе забьют)', re.I)
+KEF = re.compile(r'(?<![\d:])[1-9][,.]\d{2}(?!\d)')
+
+
+def unparsed(posts, items):
+    """Посты ленты, похожие на ставку, которых нет на сайте (ни в прогнозах, ни в итогах) — журнал для ручной сверки."""
+    have = {str(x['id']).split('-')[0] for x in items}
+    try:
+        have |= {str(x['id']).split('-')[0] for x in json.load(open(P('data', 'results.json'), encoding='utf-8'))['picks']}
+    except Exception:
+        pass
+    out = []
+    for pid in sorted(posts):
+        when, txt = posts[pid]
+        if str(pid) in have or str(pid) in ex.EXCLUDE_IDS or pid in ex.REPLY:
+            continue
+        if not (KEF.search(txt) and BETLIKE.search(txt)) or ex.verdict(txt):
+            continue
+        out.append({'id': pid, 'url': 'https://t.me/jarvibet/%d' % pid, 'posted': when.strftime('%Y-%m-%d %H:%M'),
+                    'text': txt.strip()[:600]})
+    return out
+
+
 def main():
     check = '--check' in sys.argv
     path = P('data', 'forecasts.json')
@@ -353,6 +376,18 @@ def main():
         print('+ %s #%s %s %s %s' % (x['type'], x['id'], x['d'], x['lg'],
               (x['h'] + ' — ' + x['a'] + ': ' + x['bet']) if x['kind'] == 'single' else
               '; '.join('%s — %s: %s' % (l['h'], l['a'], l['bet']) for l in x['legs'])))
+    miss = unparsed(posts, items)
+    for m in miss:
+        print('? не разобран #%d %s: %s' % (m['id'], m['posted'], m['text'][:160].replace('\n', ' / ')))
+    if not check:
+        mp = P('data', 'tg-unparsed.json')
+        try:
+            old_miss = json.load(open(mp, encoding='utf-8')).get('items')
+        except Exception:
+            old_miss = None
+        if old_miss != miss:
+            open(mp, 'w', encoding='utf-8').write(json.dumps({'built': datetime.datetime.now(MSK).strftime('%Y-%m-%d %H:%M'),
+                                                              'items': miss}, ensure_ascii=False, indent=1))
     if json.dumps(items, ensure_ascii=False, sort_keys=True) == before:
         print('без изменений'); return
     now = datetime.datetime.now(MSK)
