@@ -42,10 +42,11 @@ def site_ids():
     """Номер поста → как он подписан на сайте (для журнала)."""
     out = {}
     for x in _load(P('data', 'forecasts.json'), {}).get('items', []):
-        out[int(x['id'])] = '%s %s' % (x['d'], (x['h'] + ' — ' + x['a']) if x.get('h') else 'экспресс')
+        # у списка ординаров одного поста номера вида «1933-2» (с 10.12) — сверяем по номеру поста
+        out[int(str(x['id']).split('-')[0])] = '%s %s' % (x['d'], (x['h'] + ' — ' + x['a']) if x.get('h') else 'экспресс')
     for x in _load(P('data', 'results.json'), {}).get('picks', []):
-        if str(x.get('id') or '').isdigit():
-            out.setdefault(int(x['id']), '%s %s' % (x['d'], (x['h'] + ' — ' + x['a']) if x.get('h') else 'экспресс'))
+        if str(x.get('id') or '').split('-')[0].isdigit():
+            out.setdefault(int(str(x['id']).split('-')[0]), '%s %s' % (x['d'], (x['h'] + ' — ' + x['a']) if x.get('h') else 'экспресс'))
     try:
         for k, v in _posts_js().items():
             if str(v.get('id') or '').isdigit():
