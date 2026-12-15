@@ -35,7 +35,7 @@
     var o = window.jvMoney(list);                 // одно правило для всего сайта (skin/money5.js)
     o.u = o.units; return o;
   }
-  var kindOf = function (x) { return x.kind === 'express' ? (x.legs && x.legs.length === 2 ? 'double' : 'express') : 'single'; };
+  var kindOf = function (x) { if (x.pro) return x.kind; return x.kind === 'express' ? (x.legs && x.legs.length === 2 ? 'double' : 'express') : 'single'; };
   var stakeOf = function (x) { return x.stake || {single: 10000, double: 20000, express: 30000}[kindOf(x)]; };   /* stake в данных — точная сумма (у «Двойника» 10 000 ₽) */
   var netOf = function (x) { var s = stakeOf(x); return x.r === 'w' ? (x.kef ? Math.round((x.kef - 1) * s) : null) : x.r === 'l' ? -s : x.r === 'p' ? 0 : null; };
   var rub = function (n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString('ru-RU') + ' ₽'; };
@@ -50,13 +50,36 @@
     return {total: total, missingOdds: missingOdds};
   }
 
-  fetch('/data/results.json', {cache: 'no-cache'}).then(function (r) { return r.json(); }).then(draw).catch(function () {
+  /* Pro is separately verified and affects cards only, never rollups. */
+  function projectPro(feed) {
+    var outcomes = {win:'w', loss:'l', push:'p'};
+    var validText = function (v, n) { return typeof v === 'string' && v.trim() === v && v.length > 0 && v.length <= n && !/[\x00-\x1f\x7f]/.test(v); };
+    if (!feed || feed.schema !== 1 || !Array.isArray(feed.results)) return [];
+    var keys = 'date,event,kind,outcome,score,sport';
+    var seen = new Set();
+    return feed.results.filter(function (r) {
+      if (!r || Object.keys(r).sort().join() !== keys || !validText(r.event, 120) || !validText(r.score, 40)) return false;
+      if (!['hockey','football'].includes(r.sport) || !['single','double','express'].includes(r.kind) || !Object.hasOwn(outcomes, r.outcome)) return false;
+      if (typeof r.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) return false;
+      var d = new Date(r.date + 'T00:00:00Z');
+      if (Number.isNaN(d.getTime()) || d.toISOString().slice(0,10) !== r.date) return false;
+      var key = [r.date,r.event,r.kind,r.sport].join('|');
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).map(function (r) { return {pro:true, d:r.date, sport:r.sport, kind:r.kind, lg:'', r:outcomes[r.outcome], sc:r.score, event:r.event}; });
+  }
+
+  var mainResults = fetch('/data/results.json', {cache:'no-cache'}).then(function (r) { if (!r.ok) throw new Error('results'); return r.json(); });
+  var proResults = SPORT !== 'all' ? Promise.resolve([]) : fetch('/data/results-pro.json', {cache:'no-cache'})
+    .then(function (r) { if (!r.ok) throw new Error('Pro results'); return r.json(); }).then(projectPro).catch(function () { return []; });
+  Promise.all([mainResults, proResults]).then(function (feeds) { draw(feeds[0], feeds[1]); }).catch(function () {
     $('list').replaceChildren(el('li', 'st-empty', 'Не удалось загрузить итоги. Обновите страницу чуть позже.'));
     $('cap').textContent = 'нет данных';
   });
 
   var EM = {};
-  function draw(J) {
+  function draw(J, pro) {
     (J.picks || []).forEach(function (x) { [x].concat(x.legs || []).forEach(function (g) { if (g.h && g.he) EM[g.h] = EM[g.h] || g.he; if (g.a && g.ae) EM[g.a] = EM[g.a] || g.ae; }); });
     var all = (J.picks || []).filter(function (x) { return SPORT === 'all' || x.sport === SPORT; }).sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : b.id - a.id; });
     var done = all.filter(function (x) { return x.r === 'w' || x.r === 'l' || x.r === 'p'; });
@@ -79,7 +102,7 @@
     bars($('kef'), group(done.filter(function (x) { return x.kef; }), function (x) { return x.kef < 1.6 ? 'до 1,60' : x.kef < 1.8 ? '1,60–1,79' : x.kef < 2 ? '1,80–1,99' : '2,00 и выше'; },
       ['до 1,60', '1,60–1,79', '1,80–1,99', '2,00 и выше']));
     bars($('kind'), group(done, function (x) { return kindOf(x) === 'double' ? 'Двойники (выбор автора)' : kindOf(x) === 'express' ? 'Экспрессы (выбор автора)' : x.src === 'model' ? 'Одиночные · выбор модели' : x.src === 'author' ? 'Одиночные · выбор автора' : 'Одиночные · ранние посты'; }));
-    list(all);
+    list(all.concat(pro).sort(function (a,b) { return b.d.localeCompare(a.d) || (b.id || 0) - (a.id || 0); }));
   }
 
   function group(list, key, order) {
@@ -217,6 +240,13 @@
       var li = el('li', 'st-row r-' + (x.r || 'n'));
       var when = el('p', 'st-when'); when.append(el('b', '', dday(x.d)), el('span', '', LG[x.lg] || ''));
       var mid = el('div', 'st-mid');
+      if (x.pro) {
+        var badge = el('span', 'st-auth', 'Pro'); badge.setAttribute('aria-label', 'Из закрытой группы Pro'); badge.title = 'Из закрытой группы Pro';
+        mid.append(el('p', 'st-tm', x.event), badge);
+        var result = RES[x.r];
+        li.append(when, mid, el('p', 'st-k', '—'), el('p', 'st-sc', x.sc), el('p', 'st-res', result[0]));
+        return li;
+      }
       if (x.kind === 'express') {
         var det = el('details', 'st-exp'); det.open = true; var sm = el('summary', '', x.bet || (kindOf(x) === 'double' ? 'Двойник' : 'Экспресс'));
         if (x.src === 'author') sm.append(el('small', 'st-auth', ' (выбор автора)')); det.append(sm); var ul = el('ul');
@@ -243,12 +273,13 @@
     }
     function paint() {
       var B = all.filter(function (x) { return (!F.sp || x.sport === F.sp) && (!F.lg || x.lg === F.lg) && (!F.r || x.r === F.r) && (!F.kind || kindOf(x) === F.kind); });
-      paintSums(B);
+      paintSums(B.filter(function (x) { return !x.pro; }));
       var L = B.filter(function (x) { return !F.m || x.d.slice(0, 7) === F.m; });
-      var totals = agg(L), cash = cashResult(L);
+      var publicOnly = L.filter(function (x) { return !x.pro; });
+      var totals = agg(publicOnly), cash = cashResult(publicOnly);
       var rate = totals.w + totals.l ? ' · ' + dec(totals.rate) + ' % зашло' : '';
-      selection.textContent = 'По фильтрам: ' + L.length + ' · зашло ' + totals.w + ' · не зашло ' + totals.l +
-        ' · возврат ' + totals.p + ' · без итога ' + (L.length - totals.n) + rate +
+      selection.textContent = 'По фильтрам (основной канал): ' + publicOnly.length + ' · зашло ' + totals.w + ' · не зашло ' + totals.l +
+        ' · возврат ' + totals.p + ' · без итога ' + (publicOnly.length - totals.n) + rate +
         ' · чистый итог ' + (totals.n > cash.missingOdds ? rub(cash.total) : '—') +
         (cash.missingOdds ? ' (' + cash.missingOdds + ' выигр. без коэффициента)' : '');
       ol.replaceChildren.apply(ol, L.slice(0, shown).map(row));
