@@ -50,6 +50,19 @@ def _note(lines, start):
     return (t[:277].rsplit(' ', 1)[0] + '…') if len(t) > 280 else t
 
 
+def _decorated_edge(text):
+    """Remove only surrounding emoji decoration from display labels."""
+    import unicodedata as ud
+    def decorated(c):
+        return c.isspace() or ud.category(c) in ('So', 'Sk') or c in '\ufe0e\ufe0f\u200d'
+    lo, hi = 0, len(text)
+    while lo < hi and decorated(text[lo]):
+        lo += 1
+    while hi > lo and decorated(text[hi - 1]):
+        hi -= 1
+    return text[lo:hi]
+
+
 def parse_single(pid, when, txt):
     """Ординар на хоккей или футбол. Однострочные повторы постов (превью) не разбираются."""
     raw = [l.strip() for l in txt.strip().split('\n')]
@@ -60,7 +73,7 @@ def parse_single(pid, when, txt):
     hd = re.match(r'^(.+?)\s*·\s*(\d{1,2})\s+([а-яё]+)\s*·\s*(\d{1,2}:\d{2})', lines[0])
     m = ex.MATCH.match(lines[1])
     pr = next((l for l in lines[2:5] if l.lower().startswith('прогноз')), None)
-    kf = next((l for l in lines[2:6] if l.lower().startswith('кэф')), None)
+    kf = next((l for l in lines[2:6] if _decorated_edge(l).lower().startswith('кэф')), None)
     if not hd or not m or not pr or not kf or not ex._month(hd.group(3)):
         return None
     lgw = hd.group(1).lower()
@@ -78,7 +91,7 @@ def parse_single(pid, when, txt):
     return {'id': pid, 'url': 'https://t.me/jarvibet/%d' % pid, 'type': 'single', 'kind': 'single',
             'sport': sport, 'lg': lg,
             'd': '%04d-%02d-%02d %s' % (_year(when, mon), mon, int(hd.group(2)), hd.group(4).zfill(5)),
-            'posted': when.strftime('%Y-%m-%d %H:%M'), 'h': m.group(1).strip(), 'a': m.group(2).strip(),
+            'posted': when.strftime('%Y-%m-%d %H:%M'), 'h': _decorated_edge(m.group(1)), 'a': _decorated_edge(m.group(2)),
             'bet': bet[0].upper() + bet[1:], 'kef': float(k.group(1).replace(',', '.')),
             'note': _note(raw, raw.index(kf) + 1)}
 
