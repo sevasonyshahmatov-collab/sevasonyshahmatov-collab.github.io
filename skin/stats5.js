@@ -52,7 +52,7 @@
 
   /* Pro is separately verified and affects cards only, never rollups. */
   function projectPro(feed) {
-    var outcomes = {win:'w', loss:'l', push:'p'};
+    var outcomes = {win:'w', loss:'l', push:'p', pending:'n'};
     var validText = function (v, n) { return typeof v === 'string' && v.trim() === v && v.length > 0 && v.length <= n && !/[\x00-\x1f\x7f]/.test(v); };
     if (!feed || feed.schema !== 1 || !Array.isArray(feed.results)) return [];
     var keys = 'date,event,kind,outcome,score,sport';
@@ -243,7 +243,7 @@
       if (x.pro) {
         var badge = el('span', 'st-auth', 'Pro'); badge.setAttribute('aria-label', 'Из закрытой группы Pro'); badge.title = 'Из закрытой группы Pro';
         mid.append(el('p', 'st-tm', x.event), badge);
-        var result = RES[x.r];
+        var result = RES[x.r] || ['Ждём итог', '…'];
         li.append(when, mid, el('p', 'st-k', '—'), el('p', 'st-sc', x.sc), el('p', 'st-res', result[0]));
         return li;
       }

@@ -2,11 +2,27 @@
   "schema": 1,
   "results": [
     {
-      "date": "2026-12-17",
+      "date": "2026-12-14",
+      "event": "Футбольный двойник",
+      "kind": "double",
+      "outcome": "win",
+      "score": "2:0 · 1:1",
+      "sport": "football"
+    },
+    {
+      "date": "2026-12-15",
+      "event": "Ночной двойник НХЛ",
+      "kind": "double",
+      "outcome": "win",
+      "score": "3:3 · 2:2 (60 мин)",
+      "sport": "hockey"
+    },
+    {
+      "date": "2026-12-16",
       "event": "Ночной экспресс НХЛ",
       "kind": "express",
       "outcome": "win",
-      "score": "4:2 · 5:3 · 3:4 Б",
+      "score": "4:3 ОТ · 2:8 · 1:2 Б",
       "sport": "hockey"
     },
     {
@@ -15,6 +31,30 @@
       "kind": "double",
       "outcome": "win",
       "score": "4:2 · 3:3 (60 мин)",
+      "sport": "hockey"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "Ночной экспресс НХЛ",
+      "kind": "express",
+      "outcome": "win",
+      "score": "4:2 · 5:3 · 3:4 Б",
+      "sport": "hockey"
+    },
+    {
+      "date": "2026-12-18",
+      "event": "Ночной двойник НХЛ",
+      "kind": "double",
+      "outcome": "pending",
+      "score": "—",
+      "sport": "hockey"
+    },
+    {
+      "date": "2026-12-18",
+      "event": "Ночной экспресс НХЛ",
+      "kind": "express",
+      "outcome": "pending",
+      "score": "—",
       "sport": "hockey"
     }
   ]
