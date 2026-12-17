@@ -1,1 +1,1 @@
-window.JV_POSTS={};
+window.JV_POSTS={"nhl|2026-12-18|nhl_njd|nhl_tor":{"id":2012,"url":"https://t.me/jarvibet/2012","src":null,"bet":"Тотал матча больше 5,5","kef":1.6,"r":null},"nhl|2026-12-18|nhl_wsh|nhl_det":{"id":2011,"url":"https://t.me/jarvibet/2011","src":null,"bet":"Победа Вашингтона в основное время","kef":1.88,"r":null}};
