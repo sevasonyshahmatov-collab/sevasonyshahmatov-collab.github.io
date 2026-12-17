@@ -1,1 +1,21 @@
-{"schema":1,"results":[]}
+{
+  "schema": 1,
+  "results": [
+    {
+      "date": "2026-12-17",
+      "event": "Ночной экспресс НХЛ",
+      "kind": "express",
+      "outcome": "win",
+      "score": "4:2 · 5:3 · 3:4 Б",
+      "sport": "hockey"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "Ночной двойник НХЛ",
+      "kind": "double",
+      "outcome": "win",
+      "score": "4:2 · 3:3 (60 мин)",
+      "sport": "hockey"
+    }
+  ]
+}
