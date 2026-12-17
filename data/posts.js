@@ -1,1 +1,1 @@
-window.JV_POSTS={"nhl|2026-12-17|nhl_ana|nhl_van":{"id":2000,"url":"https://t.me/jarvibet/2000","src":null,"bet":"Индивидуальный тотал Анахайма больше 3,5","kef":1.65,"r":null},"nhl|2026-12-17|nhl_phi|nhl_nyr":{"id":2001,"url":"https://t.me/jarvibet/2001","src":null,"bet":"Итоговая победа Филадельфия (с ОТ и Б)","kef":1.65,"r":null}};
+window.JV_POSTS={};
