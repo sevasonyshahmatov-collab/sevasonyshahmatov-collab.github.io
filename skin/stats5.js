@@ -110,7 +110,21 @@
   }
   var proResults = SPORT !== 'all' ? Promise.resolve([]) : fetch('/data/results-pro.json', {cache:'no-cache'})
     .then(function (r) { if (!r.ok) throw new Error('Pro results'); return r.json(); }).then(projectPro).catch(function () { return []; });
-  Promise.all([mainResults, proResults, checkedResults]).then(function (feeds) { mergeChecked(feeds[0], feeds[2]); draw(feeds[0], feeds[1]); }).catch(function () {
+  // Reviewed outcomes for specific published ordinaries, retained across journal refreshes.
+  // Hide only the explicitly excluded card; its settled outcome still counts in the balance.
+  function applyReviewedOrdinaries(J) {
+    var reviewed = [[2006,"2026-12-17","khl","Шанхайские Драконы","Спартак","Спартак Тб 2,5 в осн. время",1.67,"l","3:0",true],[2010,"2026-12-17","khl","Сочи","Локомотив","Ф2(-1.5)",1.77,"w","1:3",false],[2011,"2026-12-18","nhl","Вашингтон","Детройт","Победа Вашингтона в основное время",1.88,"l","1:4",false],[2012,"2026-12-18","nhl","Нью-Джерси","Торонто","ТБ 5,5 в осн. время",1.6,"l","2:1",false],[2021,"2026-12-18","nhl","Оттава","Чикаго","ТБ 5,5 в осн. время",1.85,"w","1:5",false]];
+    (J.picks || []).forEach(function (p) {
+      if (p.kind !== 'single' || p.sport !== 'hockey') return;
+      var row = reviewed.find(function (x) { return Number(p.id) === x[0] &&
+        String(p.d || '').slice(0,10) === x[1] && p.lg === x[2] &&
+        p.h === x[3] && p.a === x[4] && p.bet === x[5] && Number(p.kef) === x[6]; });
+      if (!row) return;
+      p.r = row[7]; p.sc = row[8]; p.u = p.r === 'w' ? Math.round((p.kef - 1) * 100) / 100 : -1;
+      if (row[9]) p.balanceOnly = true;
+    });
+  }
+  Promise.all([mainResults, proResults, checkedResults]).then(function (feeds) { mergeChecked(feeds[0], feeds[2]); applyReviewedOrdinaries(feeds[0]); draw(feeds[0], feeds[1]); }).catch(function () {
     $('list').replaceChildren(el('li', 'st-empty', 'Не удалось загрузить итоги. Обновите страницу чуть позже.'));
     $('cap').textContent = 'нет данных';
   });
