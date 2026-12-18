@@ -142,7 +142,7 @@
       "outcome": "win",
       "score": "4:2 · 5:3 · 3:4 Б",
       "sport": "hockey",
-      "kef": null,
+      "kef": 1.94,
       "legs": [
         {
           "h": "Филадельфия",
