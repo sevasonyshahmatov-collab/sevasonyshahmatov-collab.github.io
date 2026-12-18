@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "results": [
     {
       "date": "2026-12-14",
@@ -7,7 +7,30 @@
       "kind": "double",
       "outcome": "win",
       "score": "2:0 · 1:1",
-      "sport": "football"
+      "sport": "football",
+      "kef": 1.69,
+      "legs": [
+        {
+          "h": "Халл Сити",
+          "a": "Тоттенхэм",
+          "bet": "Тотал матча меньше 3,5",
+          "kef": 1.35,
+          "sc": "2:0",
+          "outcome": "win",
+          "he": "",
+          "ae": "assets/fc/tottenham_hotspur.webp"
+        },
+        {
+          "h": "Эспаньол",
+          "a": "Сельта",
+          "bet": "Тотал матча меньше 3,5",
+          "kef": 1.25,
+          "sc": "1:1",
+          "outcome": "win",
+          "he": "assets/fc/espanyol.webp",
+          "ae": "assets/fc/celta_vigo.webp"
+        }
+      ]
     },
     {
       "date": "2026-12-15",
@@ -15,7 +38,30 @@
       "kind": "double",
       "outcome": "win",
       "score": "3:3 · 2:2 (60 мин)",
-      "sport": "hockey"
+      "sport": "hockey",
+      "kef": 2,
+      "legs": [
+        {
+          "h": "Филадельфия",
+          "a": "Флорида",
+          "bet": "«Флорида» не проиграет в основное время (X2)",
+          "kef": null,
+          "sc": "3:3 (60 мин)",
+          "outcome": "win",
+          "he": "assets/em/nhl_phi.webp",
+          "ae": "assets/em/nhl_fla.webp"
+        },
+        {
+          "h": "Колорадо",
+          "a": "Юта",
+          "bet": "«Колорадо» не проиграет в основное время (1X)",
+          "kef": null,
+          "sc": "2:2 (60 мин)",
+          "outcome": "win",
+          "he": "assets/em/nhl_col.webp",
+          "ae": "assets/em/nhl_uta.webp"
+        }
+      ]
     },
     {
       "date": "2026-12-16",
@@ -23,7 +69,40 @@
       "kind": "express",
       "outcome": "win",
       "score": "4:3 ОТ · 2:8 · 1:2 Б",
-      "sport": "hockey"
+      "sport": "hockey",
+      "kef": 1.74,
+      "legs": [
+        {
+          "h": "Бостон",
+          "a": "Флорида",
+          "bet": "Индивидуальный тотал «Флориды» больше 1,5",
+          "kef": 1.17,
+          "sc": "4:3 ОТ",
+          "outcome": "win",
+          "he": "assets/em/nhl_bos.webp",
+          "ae": "assets/em/nhl_fla.webp"
+        },
+        {
+          "h": "Коламбус",
+          "a": "Каролина",
+          "bet": "Индивидуальный тотал «Коламбуса» меньше 3,5",
+          "kef": 1.22,
+          "sc": "2:8",
+          "outcome": "win",
+          "he": "assets/em/nhl_cbj.webp",
+          "ae": "assets/em/nhl_car.webp"
+        },
+        {
+          "h": "Сент-Луис",
+          "a": "Виннипег",
+          "bet": "Фора «Виннипега» +2,5",
+          "kef": 1.22,
+          "sc": "1:2 Б",
+          "outcome": "win",
+          "he": "assets/em/nhl_stl.webp",
+          "ae": "assets/em/nhl_wpg.webp"
+        }
+      ]
     },
     {
       "date": "2026-12-17",
@@ -31,7 +110,30 @@
       "kind": "double",
       "outcome": "win",
       "score": "4:2 · 3:3 (60 мин)",
-      "sport": "hockey"
+      "sport": "hockey",
+      "kef": 2.03,
+      "legs": [
+        {
+          "h": "Анахайм",
+          "a": "Ванкувер",
+          "bet": "Тотал матча больше 5,5 в основное время",
+          "kef": 1.4,
+          "sc": "4:2",
+          "outcome": "win",
+          "he": "assets/em/nhl_ana.webp",
+          "ae": "assets/em/nhl_van.webp"
+        },
+        {
+          "h": "Вегас",
+          "a": "Сан-Хосе",
+          "bet": "Тотал матча больше 5,5 в основное время",
+          "kef": 1.45,
+          "sc": "3:3 (60 мин)",
+          "outcome": "win",
+          "he": "assets/em/nhl_vgk.webp",
+          "ae": "assets/em/nhl_sjs.webp"
+        }
+      ]
     },
     {
       "date": "2026-12-17",
@@ -39,15 +141,51 @@
       "kind": "express",
       "outcome": "win",
       "score": "4:2 · 5:3 · 3:4 Б",
-      "sport": "hockey"
+      "sport": "hockey",
+      "kef": null,
+      "legs": [
+        {
+          "h": "Филадельфия",
+          "a": "Рейнджерс",
+          "bet": "Фора «Филадельфии» +1,5",
+          "kef": null,
+          "sc": "4:2",
+          "outcome": "win",
+          "he": "assets/em/nhl_phi.webp",
+          "ae": "assets/em/nhl_nyr.webp"
+        },
+        {
+          "h": "Колорадо",
+          "a": "Айлендерс",
+          "bet": "Индивидуальный тотал «Айлендерс» меньше 3,5",
+          "kef": null,
+          "sc": "5:3",
+          "outcome": "win",
+          "he": "assets/em/nhl_col.webp",
+          "ae": "assets/em/nhl_nyi.webp"
+        },
+        {
+          "h": "Вегас",
+          "a": "Сан-Хосе",
+          "bet": "Тотал матча больше 4,5",
+          "kef": null,
+          "sc": "3:4 Б",
+          "outcome": "win",
+          "he": "assets/em/nhl_vgk.webp",
+          "ae": "assets/em/nhl_sjs.webp"
+        }
+      ]
     },
     {
       "date": "2026-12-18",
-      "event": "Ночной двойник НХЛ",
+      "event": "Архивный расчёт VIP",
       "kind": "double",
       "outcome": "loss",
-      "score": "1:4 · 4:3 ОТ",
-      "sport": "hockey"
+      "score": "—",
+      "sport": "hockey",
+      "kef": 2,
+      "legs": [],
+      "balanceOnly": true
     },
     {
       "date": "2026-12-18",
@@ -55,7 +193,40 @@
       "kind": "express",
       "outcome": "win",
       "score": "4:3 ОТ · 2:1 · 5:1",
-      "sport": "hockey"
+      "sport": "hockey",
+      "kef": 1.91,
+      "legs": [
+        {
+          "h": "Коламбус",
+          "a": "Сиэтл",
+          "bet": "Индивидуальный тотал «Сиэтла» больше 1,5",
+          "kef": 1.25,
+          "sc": "4:3 ОТ",
+          "outcome": "win",
+          "he": "assets/em/nhl_cbj.webp",
+          "ae": "assets/em/nhl_sea.webp"
+        },
+        {
+          "h": "Нью-Джерси",
+          "a": "Торонто",
+          "bet": "Индивидуальный тотал «Торонто» меньше 3,5",
+          "kef": 1.25,
+          "sc": "2:1",
+          "outcome": "win",
+          "he": "assets/em/nhl_njd.webp",
+          "ae": "assets/em/nhl_tor.webp"
+        },
+        {
+          "h": "Эдмонтон",
+          "a": "Даллас",
+          "bet": "Индивидуальный тотал «Эдмонтона» больше 1,5",
+          "kef": 1.22,
+          "sc": "5:1",
+          "outcome": "win",
+          "he": "assets/em/nhl_edm.webp",
+          "ae": "assets/em/nhl_dal.webp"
+        }
+      ]
     }
   ]
 }
