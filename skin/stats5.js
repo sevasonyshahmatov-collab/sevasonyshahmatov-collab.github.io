@@ -84,9 +84,33 @@
   }
 
   var mainResults = fetch('/data/results.json', {cache:'no-cache'}).then(function (r) { if (!r.ok) throw new Error('results'); return r.json(); });
+  /* Отдельно проверенные пропуски не теряются при очередной выгрузке из канала. */
+  var checkedResults = fetch('/data/results-verified-additions.json', {cache:'no-cache'}).then(function (r) {
+    if (!r.ok) return []; return r.json();
+  }).then(function (rows) { return Array.isArray(rows) ? rows : []; }).catch(function () { return []; });
+  function mergeChecked(J, rows) {
+    var picks = J.picks || [];
+    var norm = function (v) { return String(v || '').normalize('NFKC').toLowerCase().replace(/ё/g, 'е').replace(/[^а-яa-z0-9.,+−-]+/g, ' ').trim(); };
+    rows.forEach(function (x) {
+      if (!x || x.kind !== 'single' || !['hockey','football'].includes(x.sport) || !['w','l','p'].includes(x.r) ||
+          !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(x.d || '') || !Number.isFinite(x.kef) || x.kef < 1 ||
+          !x.h || !x.a || !x.bet || !x.sc || !/^https:\/\/www\.khl\.ru\/news\/[\d/]+\.html$/.test(x.url || '')) return;
+      var existing = picks.find(function (p) {
+        if (p.kind !== 'single' || String(p.d || '').slice(0,10) !== x.d.slice(0,10) ||
+            norm(p.h) !== norm(x.h) || norm(p.a) !== norm(x.a)) return false;
+        if (norm(p.bet) === norm(x.bet)) return true;
+        var b = norm(p.bet);
+        return x.checkKey === 'ska-itb2' && /(?:тотал|итб)/.test(b) && /(?:ска|итб2)/.test(b) &&
+          /(?:больше|итб|тб)/.test(b) && /(?:^| )2(?:[.,]0+)?(?: |$)/.test(b);
+      });
+      if (!existing) picks.push(x);
+      else if (!existing.r) { existing.r = x.r; existing.sc = x.sc; existing.u = x.u; if (!existing.kef) existing.kef = x.kef; }
+    });
+    J.picks = picks;
+  }
   var proResults = SPORT !== 'all' ? Promise.resolve([]) : fetch('/data/results-pro.json', {cache:'no-cache'})
     .then(function (r) { if (!r.ok) throw new Error('Pro results'); return r.json(); }).then(projectPro).catch(function () { return []; });
-  Promise.all([mainResults, proResults]).then(function (feeds) { draw(feeds[0], feeds[1]); }).catch(function () {
+  Promise.all([mainResults, proResults, checkedResults]).then(function (feeds) { mergeChecked(feeds[0], feeds[2]); draw(feeds[0], feeds[1]); }).catch(function () {
     $('list').replaceChildren(el('li', 'st-empty', 'Не удалось загрузить итоги. Обновите страницу чуть позже.'));
     $('cap').textContent = 'нет данных';
   });
@@ -282,7 +306,7 @@
       var stake = stakeOf(x), net = netOf(x);
       var fin = net == null ? (x.r === 'w' ? 'выигрыш без кэфа' : 'ожидается') : rub(net);
       res.append(main, el('small', 'st-cash', (x.pro ? 'Расчёт от ' : 'Ставка ') + stake.toLocaleString('ru-RU') + ' ₽ · ' + fin));
-      var ext = /^https:\/\/t\.me\//.test(x.url || ''), go = el('a', 'st-post', x.id ? 'Пост →' : ext ? 'Канал →' : 'Разбор →'); go.href = x.url; if (ext) { go.target = '_blank'; go.rel = 'noopener'; } go.setAttribute('aria-label', 'Пост с разбором в канале: ' + (x.h ? x.h + ' — ' + x.a : x.bet));
+      var ext = /^https:\/\/t\.me\//.test(x.url || ''), go = el('a', 'st-post', x.id ? 'Пост →' : x.checkKey ? 'Протокол →' : ext ? 'Канал →' : 'Разбор →'); go.href = x.url; if (ext) { go.target = '_blank'; go.rel = 'noopener'; } go.setAttribute('aria-label', (x.checkKey && !x.id ? 'Протокол: ' : 'Пост с разбором в канале: ') + (x.h ? x.h + ' — ' + x.a : x.bet));
       li.append(when, mid, k, sc, res); if (x.url) li.append(go);
       return li;
     }

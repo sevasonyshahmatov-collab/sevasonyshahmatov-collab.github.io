@@ -1,0 +1,20 @@
+[
+  {
+    "checkKey": "ska-itb2",
+    "sport": "hockey",
+    "lg": "khl",
+    "kind": "single",
+    "src": "author",
+    "d": "2026-12-17 16:30",
+    "h": "Авангард",
+    "a": "СКА",
+    "bet": "Индивидуальный тотал СКА больше 2",
+    "kef": 1.62,
+    "r": "w",
+    "sc": "3:4 ОТ",
+    "u": 0.62,
+    "he": "assets/em/avangard.webp",
+    "ae": "assets/em/ska.webp",
+    "url": "https://www.khl.ru/news/2026/12/17/575877.html"
+  }
+]
