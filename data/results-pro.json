@@ -45,16 +45,16 @@
       "date": "2026-12-18",
       "event": "Ночной двойник НХЛ",
       "kind": "double",
-      "outcome": "pending",
-      "score": "—",
+      "outcome": "loss",
+      "score": "1:4 · 4:3 ОТ",
       "sport": "hockey"
     },
     {
       "date": "2026-12-18",
       "event": "Ночной экспресс НХЛ",
       "kind": "express",
-      "outcome": "pending",
-      "score": "—",
+      "outcome": "win",
+      "score": "4:3 ОТ · 2:1 · 5:1",
       "sport": "hockey"
     }
   ]
