@@ -1,7 +1,7 @@
 {
  "day": "2026-12-20",
  "league": "nhl",
- "skipped": 1,
+ "skipped": 2,
  "matches": [
   {
    "h": "Чикаго",
@@ -9,13 +9,13 @@
    "d": "2026-12-20 16:00",
    "arena": "",
    "x1x2": [
-    4.3,
-    4.62,
-    1.645
+    4.24,
+    4.58,
+    1.658
    ],
    "p3": [
-    0.2,
-    0.21,
+    0.199,
+    0.212,
     0.59
    ],
    "form": {
@@ -80,7 +80,7 @@
      "gd": 15
     }
    },
-   "_z": "0SVNNucvT/+RxwkFfdDN9Z3mfD/u9tj2lQWsfE79rFFdrU+5o5lo8lkqAX26DnpFOA48wmGGEfMQzccHWyDBl39/v7fmE/IyJeeXZkzTmmbtfzWYyRpGnYGEJ9HSc61uCqX5SiaYPEil0+r+jDtrJS3DmnwffOLsyq/X7+StVVG8HxmlEXKHZeLluGfAUuvV3wpiT1x0DDX2WL75guE4za+2wSpBZF51esEmCkhGnA24rZ0Ibe49X7xvCvLj8PdML5k+BrWGGadbNZs4FZvjCZ+ew8OAwJ8rbL3uIPT2kWD6HmR3jHi5kw=="
+   "_z": "solUW6HC9lAOgOTU8RNBODDv/sSJIFhT9q23sUlnr3bxqAarFFrLbu9Hm2qkvcuCsIsYig7YfT6gDpoDvBV9fRpYZeuFj/EeeM2eec8/95lkoCDhsg/F1LKJofpoUxUgHpJ7YovKZ5Osdu1KwQtEVJKTk60nheoA3k3OB61ZAHCbE0JfwTIGW+rVMIK7YF7gnLL0rArymYtpNHDnOeWVC0fjADf86qkpgGwDyoorCEqWAAfRzVS+C57ZPQE3dlvv20ytZpcWihUH81lkwsOq3z4F7piagzH2AEoJ/fXzuWwWmYGdDcZslg=="
   },
   {
    "h": "Бостон",
@@ -88,13 +88,13 @@
    "d": "2026-12-20 21:00",
    "arena": "",
    "x1x2": [
-    2.44,
+    2.46,
     4.16,
-    2.46
+    2.44
    ],
    "p3": [
-    0.462,
-    0.233,
+    0.46,
+    0.235,
     0.305
    ],
    "form": {
@@ -159,18 +159,22 @@
      "gd": -17
     }
    },
-   "_z": "2LDzcuada5nns5YslCq+B2FjYTEzJZ9yhQan+DWOtXtXiF7mkjSYPpagUf5TaGoqGUUqaimlhSChtowdL7nXcV9T9t5ysMGxIpp/M1lczTbYjc3H/w76AGDg9tih0B2ZSRf/ZgnQdk45StsidnhdGzNLb3kU52YUU4V3/O0oZmUqQM4Cs77g1XUyAhDKZeRQ93mUshVGsQtMfa2oj6WPBYuUluZ7rpM21V3ypvRhUnrwNZnciRfcmrfnw33HCTeS4zqMpUvHB19BzTDcRrzIf/gYV4jpF34nBaqaC+G3hgBnxoJ0KyNGIzvGjbiFUPnZVWq/rwHfu1XHM6L48zCMddPkOJrqCJRHE3Or8LcK5n2JLc6OiGLW"
+   "_z": "hfbvQHzdpTmGxSnGYtSS6NNYtVQkWOF5kNnz80X1EzU5OYG1XbnHv5XoR+Hbvve9w9MgN1nYQnisuPsP4OXzNtvKQCdeYcts+UF8neyqg3vF7x4C+SNLlpXfIezpKr32JamiRi5x73klrqiB0q224OJysMSUqn0LwiIq6IK/nqSaKPIJak8gJu1rnhaWEsPzt29AV+sXIteygjPnHd2eqqDc0DWDvnncYYCcbd6FtHqvPoMiUTAHyyZ+Qs17CCrGRK4Ioy1quO5ujimcBUis5EiVvXzqK56YbsoC3fIYpcOtKt3LGcG9uzK/OBtQkVpgkQqJ4cZTj/zgtXrs3CdYL8J/gfBCWLTv/rM5PUqFbRilolpq1bs8"
   },
   {
    "h": "Детройт",
    "a": "Тампа-Бэй",
    "d": "2026-12-21 01:00",
    "arena": "",
-   "x1x2": null,
+   "x1x2": [
+    2.61,
+    4.15,
+    2.3
+   ],
    "p3": [
-    0.313,
+    0.299,
     0.243,
-    0.444
+    0.458
    ],
    "form": {
     "Детройт": {
@@ -234,7 +238,86 @@
      "gd": 4
     }
    },
-   "_z": "m1Bz4R5++Q5XL/C1B/WroZb7JurrrojVUdO4vGYSBp/1wysEHD3BZkH6DiB/YbGYdaUmKO80gyB+la617a0vtcpH9qPbC/cAI0cnCeAhXYHSCiPD57UFpcyvSfcjcmRwfsSzUTTTvyuHT9Uhi0PfBLA+21YIIW7Ai4sTv2brXqkUL7iLUrfip+iSGhW5RIZZOUvyTYTaHn6huU1YYg9T+Mri0mw3+CiKhQpk5qQfhPxu0iVxstMtATg2M9xT2KznqQ+IDkMmvki5E51geWYMCSu+ad/QbDi5xLXvsD5hkeYuNjsh8P/GlV/0ofW4md64wieS7gNGNoA="
+   "_z": "v59D7vYUov9RsQB3raHON0INx/+FYx6eVnMNRMl53B1snDvHL6cusKLxgTC527XqaKy6mExqRcksGP8ONUVMmEvl3U2R+qjdZcplC6+gwaNaCbMykj03bUS/fcxKF50XNqyZAsz6gCeGrmiweYEaO94wSRKm90sipWwOV7lgPjBYJvUGzClgINz4dPXWWY9DpH631t72lKVMHDIU5wjmm40Dl51+ane+ZsRFIiSGk3ijsSaQJNqYnOT8QcDQ5T7YfwYH3kpLtwIDmuUAiKr7BGj2G3sYRJ3q4f82GCQ138+7KJNwvjy9j2vVVMkXZRvbUB7NxERsEXXNajjf+sHp7R9J2DXPETeHTtWsvZHmmfYGV5iP+Q=="
+  },
+  {
+   "h": "Виннипег",
+   "a": "Даллас",
+   "d": "2026-12-21 01:00",
+   "arena": "",
+   "x1x2": [
+    2.66,
+    4.08,
+    2.29
+   ],
+   "p3": [
+    0.36,
+    0.25,
+    0.39
+   ],
+   "form": {
+    "Виннипег": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "16.12",
+       "opp": "Сент-Луис",
+       "home": false,
+       "score": "2:1 Б",
+       "res": "В"
+      },
+      {
+       "date": "12.12",
+       "opp": "Миннесота",
+       "home": false,
+       "score": "1:3",
+       "res": "П"
+      },
+      {
+       "date": "11.12",
+       "opp": "Чикаго",
+       "home": true,
+       "score": "5:2",
+       "res": "В"
+      }
+     ],
+     "points": 39,
+     "games": 36,
+     "place": "9 на Западе",
+     "gd": -3
+    },
+    "Даллас": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "18.12",
+       "opp": "Эдмонтон",
+       "home": false,
+       "score": "1:5",
+       "res": "П"
+      },
+      {
+       "date": "16.12",
+       "opp": "Вашингтон",
+       "home": true,
+       "score": "1:3",
+       "res": "П"
+      },
+      {
+       "date": "13.12",
+       "opp": "Сент-Луис",
+       "home": true,
+       "score": "8:4",
+       "res": "В"
+      }
+     ],
+     "points": 42,
+     "games": 33,
+     "place": "7 на Западе",
+     "gd": 13
+    }
+   },
+   "_z": "X1k8l1a9IRnvThh5W7MUQwCqXcV3tftyBGLkrVgFc0UJSA6TTzwDlFlzFYaKBrqcwuKh668p9eWPKaICl0sfBFTwhX2OshIJ3j5nzdpkNhkpDUj3gAXEHLAePeYFmgHgCqQJziEHj0U0sad6MHavFaggaMoGkSL6Fh6M4yRefDSKarcVYX5iVjHp5KBLRiB3i/6LsBVdcW4QlIbBQcjfKxTzzaaWKqBQkZVHlFW0flz7gBDRHENZ8EPgBShUnvbfUxjCjNilVUttH0N8cTdVLujd9mwj1u6xcRLiIQkA4yTA1okFs7OVexP+Z5AhuGaAPp2MOD6/EaeohjrjBd5uayO/zy1Qx57EbF6vkrGsRM48vtTvLPFGvNQ="
   },
   {
    "h": "Баффало",
@@ -317,14 +400,14 @@
    "d": "2026-12-21 03:00",
    "arena": "",
    "x1x2": [
-    2.05,
+    2.03,
     4.25,
-    3.0
+    3.03
    ],
    "p3": [
-    0.496,
-    0.221,
-    0.283
+    0.494,
+    0.222,
+    0.284
    ],
    "form": {
     "Нью-Джерси": {
@@ -388,7 +471,7 @@
      "gd": 9
     }
    },
-   "_z": "IxPVhxaKZkjDt7XpbVtHi7kNNg2E/MOrwLC3xLDTYYA4Z3ZXMBaxiFn+vJPOHERStOTM080TycNwCjSUL5TQkOJxos5mWcY60iWpRR7W7D/Td4oII0cwtxuCche1Mat98h6Md+jALKvlni1AoBBTT/ytIWtO83ya41SR39diRQ6rpieq3te4iAoFpfzDVQ//wj5dYSbAj0ofVeIe/2fl4ERwoCniPgIRUnpV6lamsYD8zvjRmLAcFTiK+NRPfXjjOEttMW9H66Ik7i+wKYxUNsjiZucNJ24OtCq7JLqi+mibOkmxHTd0Y3Xy5s0Lxljzfb41Ahc9cnx/atIZ9pytaVbfGhFHhg=="
+   "_z": "GfuBWb3dmO6SuBK0BESwTI7PcYVrYMVqM8av/+0UO9Vv7qdNrjA91ta+A2mMjJ1ZKMAaWZEFWQb1fxVlIVjo1srQ1tQ6g3zK3u5+qa9ELl6JL6N7qFrG90fy8u1b6lZMf10dsWJUxaJj9lCsdYFLGR4N1ndO5G448GVEYRD4n/PbOzNifbtUbKdlDDE+dwt1VJJdpaNxeybTu0WNT1LabEy6ahgw6IozkemuyrBfpMM/ifjP+vMfFFc98m3Eo9q1faWVk6tTrPrtY9u2CIspuiVa/+lGBrF8TTqBcZGoDC/QwrQT3f5IPqeHbD09Tzn1Ya+3kRvh4tzvCmZUJ3spSbp6TcQwOQ=="
   },
   {
    "h": "Айлендерс",
@@ -401,9 +484,9 @@
     2.7
    ],
    "p3": [
-    0.434,
-    0.249,
-    0.316
+    0.432,
+    0.251,
+    0.317
    ],
    "form": {
     "Айлендерс": {
@@ -467,7 +550,7 @@
      "gd": -13
     }
    },
-   "_z": "aZFfkQmMiujiWdsFsZ4s82IdZb+iyKefb61+beG0ruTiQi/DoqRqFJ2jqztzZxSmbhkCPx1U0iq4419WH9fc7UnNRGsZfVoukIG3cIUCq/cnMfxhcDqUDdPqB4ijxY5s8RBCyiWHRjv5pVv5l0lZhPtd89CoNtuHWP5/JlfE4Z3ULHZib/iGdNC6GA/qnYoCQWTchA4lxYKYHCVIaGOkcqZikxr9YOTRE52VOEWs8uchnEL8bAsAmt9Mq0I0Her59EzRqOye/N1yb+PPZQITh3DFCmnrBUUPaMCzsZwst+fgatk9sBwph//w/W93oGy33iAvdKSYh/4L2JsIpSaGevxjlrgv8KisgWywMij83hHk5XZiIL9Uu8jw7vxp"
+   "_z": "9Mprb3iBHmsVmsvYc+naULipS+92Q96hbdE82sKI50K4KPx9lO76bc/GPHnpWD9Uk5bS6Pii+xMdFBCMESrHjjJsMqAbOpTQ5OOJx/sWYhGZbRYQV5O8atDmok7bZqJLE3xs3qx9l8LUHmiqCDeNgVi2P+BqPGe0QGJn0RFbbd6sdRJwNMj11Hc9WL4EMLVwMHjFNemFUn8p/UF36FvtwGp2ka8LG+5p5N1FWZ5UWCJWgX6hO/kI43ECKudn4Lva1giiBUk6/OpYfPbFtMbCc4OiIWRt1RuJRQHP6y66Q5KgNkpGBiU7mZyqO7oRqI2qhCGypeqVAy9voEhcUeyY0SQ6vZczIEd8lc36IggPiZgU3gv7yZVQQtl4Xjsh"
   },
   {
    "h": "Эдмонтон",
@@ -550,14 +633,14 @@
    "d": "2026-12-21 04:00",
    "arena": "",
    "x1x2": [
-    1.549,
+    1.556,
     4.93,
-    4.78
+    4.71
    ],
    "p3": [
-    0.562,
-    0.202,
-    0.236
+    0.559,
+    0.204,
+    0.237
    ],
    "form": {
     "Колорадо": {
@@ -621,7 +704,7 @@
      "gd": -7
     }
    },
-   "_z": "R65yyP89elK3NescUP70XevWUnltRPDhNPSIiY9Je23vjfRILM0Et76OXHDH71XKus+Bh6GdN6QJE25d+eQfpq0Jst6LmsEp/8HG5bz5vaWJ38bY/frszo+835zYg8GHedBTiFKZkl0gNSqEpXzwc1loXSMy2w4hM9rmoMpz9mDFcSoo6mV71lbpzGXuEOamwYPF/QuYIi/hJOmdqqenDz8aHv9E1Xi56oJSLiF/xqp/2v54HbVDTrJ9yfcjWc9ZkUPMwKEdI29ml4ANolJ/LIAB4YPL0wh4jWnuhVylp7oLrcScnLtdsGOeySLEJimpF1tDIwi4zSf92XGDoDCeqsOgsncvStlonEDMJFb77B77twQ="
+   "_z": "MOY0TVWlyniay1V6WqxnWez258WU4kaELdG1xs2s0vqeNjqyJkHPNT4I/HqpI93BV+nrna1jHdHcfHpW5VvuNXafgkp6ZeZIMUbdj9V3Y4tMFXRVfn6dndP8kiV1QF+bKsw4bnhCDyYm2OeYt5zsS7H3Xs7RRRiXAo3dWuvMSXXYrmnGZybvAn0GEqIMZPmEKeJZZfH5lFsMH1ybh/jOZuqlpffru9hvsWxUvm3KVVzQC7BmDfMAGEaHYtgdUKCryzrG+zG4vdUadw/HIyNNuGxnlEe+eJ9ECrCSe0CpQpGI/XYNl68="
   }
  ],
  "all": [
