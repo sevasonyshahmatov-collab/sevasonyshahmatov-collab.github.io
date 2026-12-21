@@ -1,7 +1,7 @@
 {
  "day": "2026-12-21",
  "league": "nhl",
- "skipped": 3,
+ "skipped": 2,
  "matches": [
   {
    "h": "Флорида",
@@ -14,9 +14,9 @@
     3.51
    ],
    "p3": [
-    0.452,
-    0.231,
-    0.316
+    0.453,
+    0.232,
+    0.315
    ],
    "form": {
     "Флорида": {
@@ -80,7 +80,86 @@
      "gd": 2
     }
    },
-   "_z": "dO1slh42XK2CIv4yenKQfOlAO/Wm7POf5j+E6iiCmK9dVjP1sz5WKdTEoCfomJrlu3MUABsoweZ4D5BnuMA25CpqCmQv6b9zZId6qb3SSm3qTHSnzXsARv2xlUkj3Pw5KIwUq9mQYkXCQD6V0CuQoovNGe33SJbljQYOyv26GxprTHIlLvePFno+j8HCaEIeTMasArda0pr6q7y07z+Y1JsxMC9oLhcC6TXGcyUb1EVxOBKHm/WB0OESBqNKnk4DEUGZ10JyyrywXiyo5aCbDo09SDBXPFp+6NSbWxWvmc9NMaYlToWoNlU7uHbFPHXz14B+6Q=="
+   "_z": "gEvj7N7N9Qz8+9BaOcRtUnENcM/9msEwic0MuHcEDnjGz7/XUbWhQkfbGDR360pqlnFwWmbwD5IRTzus6SGZnumEnyaP3xuYUZ6hKq6ZjUIhuoGC9ivCt0ygPjhctZMwmJ0+HYsHu9bUddXlw2wFWxFNzv1vQnv4vpKkj2NjEp7A5vJM6MyG+PxWXB032QOwDiMxhmQ3kYFXf5uj4a6COqZF1zz7Y3jPHvbdLgD0hN7k/Fh9dqUSxGJgO9sESNcxGZTQvpxhAUoFBgPiyENz+A0cQBuD/m7an4ubTkVklfWKAS/0NKFhkx2oT+3MhNg25T98Lg=="
+  },
+  {
+   "h": "Филадельфия",
+   "a": "Коламбус",
+   "d": "2026-12-22 03:00",
+   "arena": "",
+   "x1x2": [
+    2.51,
+    4.12,
+    2.41
+   ],
+   "p3": [
+    0.443,
+    0.247,
+    0.31
+   ],
+   "form": {
+    "Филадельфия": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "20.12",
+       "opp": "Бостон",
+       "home": false,
+       "score": "4:1",
+       "res": "В"
+      },
+      {
+       "date": "19.12",
+       "opp": "Детройт",
+       "home": true,
+       "score": "5:2",
+       "res": "В"
+      },
+      {
+       "date": "17.12",
+       "opp": "Рейнджерс",
+       "home": true,
+       "score": "4:2",
+       "res": "В"
+      }
+     ],
+     "points": 36,
+     "games": 38,
+     "place": "12 на Востоке",
+     "gd": -14
+    },
+    "Коламбус": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "20.12",
+       "opp": "Лос-Анджелес",
+       "home": true,
+       "score": "6:5 Б",
+       "res": "В"
+      },
+      {
+       "date": "18.12",
+       "opp": "Сиэтл",
+       "home": true,
+       "score": "4:3 ОТ",
+       "res": "В"
+      },
+      {
+       "date": "16.12",
+       "opp": "Каролина",
+       "home": true,
+       "score": "2:8",
+       "res": "П"
+      }
+     ],
+     "points": 33,
+     "games": 34,
+     "place": "13 на Востоке",
+     "gd": -18
+    }
+   },
+   "_z": "xdHBzNLlJ8JyNSmbo6d0AS7rEObfPKYhPwFVyw6BM0L15Svmh9u/dAtVh9bgkZUTveIwnp9BteBgpv2T/0NRfUsoa9+HgY4TM4rAjZhUkJ4lQ2BDmrvZwKCwA2Q4BFMIQaZdWPs4vnSXlCo30J4tOM9lSy3By+j1jMp9VqRU08BXAWX52OL8DdB6kGpkWmSWtXV1sHVEb6IifMHeO/fpRLKytrS8eH4ojPd/a560Sq4wgs1dTHfvExxB69FTO0AW3RzcoMucrv4GnpCjGhfrPcNt0otnYmU9YVdBNEM3av9HHfHcas3fe+dZZ6brAm9+Iuv2TD3SNhpdznkuQk/V/8lWeXHPhLRs0a6CaHo92Hx+hxLXmlZM8IBNt0rDN7xcXcvd"
   },
   {
    "h": "Вегас",
@@ -95,7 +174,7 @@
    "p3": [
     0.227,
     0.22,
-    0.554
+    0.552
    ],
    "form": {
     "Вегас": {
@@ -159,7 +238,7 @@
      "gd": 69
     }
    },
-   "_z": "GG9OpTj8uA/e/aSMZ5ftfmUdabojZ9jeygSDyD26X870zV5ZbpQp/hSTDmy5Cfgnp8tmnybD0duY0fTERKZ0gUjkT+mbH6F8gjPSFf99Z5SRspW1Bzb07spSe2DycmxnXZqs19dnhbvULwuXpv7KNH+YE6CzN2NEF/Bo7R/PoLr20l2if/hlGPbDINJ7o24ZTrmfNtrq0HgK83ST+xejaCokW04+3gKCaQp4/0nF0lYz5ti3vaZc53gPHzJz5ndTGyl91j8O0Kx81EBkq4v24+kSY8HZlwUYU4TdUo8hCGUIiqdho+fQyR7o+JRWIuAtZjjL4E1lOACIzB9RKQIupw=="
+   "_z": "39PbPiIhH6dbN50bvT/pJjHCjtzayNzK/SnFXdWTIH4x9xwDKIVTVhfI5xrVgCO37SK6IOz5wVk6fcaUQcsObsedsI8k8ZUmeR0Gm99pq8Qj2M1qfasgNNXu2jpAinVUVQBKDUfZUGZhFWjbp8sVaBjFXwIQb8GPnnI9wPgiv0sEDwZbPwenez+cNJLJauc6ZTFPwm9b5Ql3ogWyNclW7DOC2iXfKF5Uk7BUSEMbrLbHxrvFC4mDUWG8jxRJE7b3gpy2FXWoR1unlRWlbhfaasIlnpyL3M1uf0Cn09CK3Nn5nclNVsR5nFiVRJxK6cDYBPC5BLxWKhRlVcuAS+bDzw=="
   }
  ],
  "all": [
