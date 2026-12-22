@@ -1,0 +1,320 @@
+{
+ "day": "2026-12-22",
+ "league": "khl",
+ "skipped": 0,
+ "matches": [
+  {
+   "h": "Торпедо",
+   "a": "СКА",
+   "d": "2026-12-22 19:30",
+   "arena": {
+    "id": 800,
+    "capacity": 12350,
+    "phone": "+7 (831) 465-16-60",
+    "website": "https://volgaarena.ru",
+    "name": "VOLGA Арена",
+    "address": "603086, Нижегородская обл., г. Нижний Новгород, Стрелка, 11",
+    "city": "Нижний Новгород",
+    "image": "https://img.khl.ru/arenas/248/1/999.jpg",
+    "geo": {
+     "lat": 56.334837,
+     "long": 43.966546
+    }
+   },
+   "x1x2": [
+    1.99,
+    3.94,
+    3.18
+   ],
+   "p3": [
+    0.501,
+    0.203,
+    0.296
+   ],
+   "form": {
+    "Торпедо": {
+     "league": "KHL",
+     "last3": [
+      {
+       "date": "19.12",
+       "opp": "Локомотив",
+       "home": true,
+       "score": "0:4",
+       "res": "П"
+      },
+      {
+       "date": "17.12",
+       "opp": "ЦСКА",
+       "home": true,
+       "score": "3:0",
+       "res": "В"
+      },
+      {
+       "date": "15.12",
+       "opp": "Лада",
+       "home": true,
+       "score": "3:1",
+       "res": "В"
+      }
+     ],
+     "points": 47,
+     "games": 36,
+     "place": "3 на Западе",
+     "gd": 18
+    },
+    "СКА": {
+     "league": "KHL",
+     "last3": [
+      {
+       "date": "20.12",
+       "opp": "Северсталь",
+       "home": false,
+       "score": "5:6 ОТ",
+       "res": "П"
+      },
+      {
+       "date": "17.12",
+       "opp": "Авангард",
+       "home": false,
+       "score": "4:3 ОТ",
+       "res": "В"
+      },
+      {
+       "date": "15.12",
+       "opp": "Сибирь",
+       "home": false,
+       "score": "3:2",
+       "res": "В"
+      }
+     ],
+     "points": 37,
+     "games": 36,
+     "place": "8 на Западе",
+     "gd": 0
+    }
+   },
+   "_z": "YgV5C/r378JzQTozc8SC6bzV5SgrSX6IsP6YPG0CqxcTExd31r6hiREuYqFXiVmYbROEt7QuELJGBOzyASHPhZCMtUN2RRKYYymHEtasGLyQQmoMk+oTAUj+PWud8PN2gLPtTET9AMnIUat8CuGckWEa2wXlFaLg5sa5LPDWGX8TAOQw+71KLlnUS08tqMLKekGyWkIhkEf0al55EIBZZnpuFBR0ARzMdXfhITBcFcwdXdaXyGm8ZYSgBMAIBWebUTh12ncYAy53afwSQETrknI1cKJAdpu0KhvZ+y53zb/NeqIFnvIu4Qpy/h8c0kYv0OmKSSA="
+  },
+  {
+   "h": "ЦСКА",
+   "a": "Автомобилист",
+   "d": "2026-12-22 19:30",
+   "arena": {
+    "id": 335,
+    "capacity": 12100,
+    "phone": "+7 (495) 796-86-80",
+    "website": "https://icearenamsk.ru/",
+    "name": "МСК «ЦСКА Арена»",
+    "address": "115280, г. Москва, Автозаводская ул., вл. 23А",
+    "city": "Москва",
+    "image": "https://img.khl.ru/arenas/52/1/999.jpg",
+    "geo": {
+     "lat": 55.701984,
+     "long": 37.645711
+    }
+   },
+   "x1x2": [
+    1.862,
+    3.74,
+    3.76
+   ],
+   "p3": [
+    0.508,
+    0.214,
+    0.277
+   ],
+   "form": {
+    "ЦСКА": {
+     "league": "KHL",
+     "last3": [
+      {
+       "date": "19.12",
+       "opp": "Динамо Минск",
+       "home": false,
+       "score": "1:2",
+       "res": "П"
+      },
+      {
+       "date": "17.12",
+       "opp": "Торпедо",
+       "home": false,
+       "score": "0:3",
+       "res": "П"
+      },
+      {
+       "date": "06.12",
+       "opp": "Лада",
+       "home": false,
+       "score": "3:2",
+       "res": "В"
+      }
+     ],
+     "points": 53,
+     "games": 36,
+     "place": "1 на Западе",
+     "gd": 43
+    },
+    "Автомобилист": {
+     "league": "KHL",
+     "last3": [
+      {
+       "date": "20.12",
+       "opp": "Металлург",
+       "home": false,
+       "score": "6:2",
+       "res": "В"
+      },
+      {
+       "date": "16.12",
+       "opp": "Нефтехимик",
+       "home": true,
+       "score": "6:3",
+       "res": "В"
+      },
+      {
+       "date": "05.12",
+       "opp": "СКА",
+       "home": true,
+       "score": "4:3",
+       "res": "В"
+      }
+     ],
+     "points": 42,
+     "games": 35,
+     "place": "5 на Востоке",
+     "gd": 17
+    }
+   },
+   "_z": "sOIuoNXxeYhf104B4oZ/5cVJTevhxSJwYwHjJVDj8L5R3I8YkKBJIOZiyjnsU71Yvv/wvLg7lxH2ryHwbqdqozUoS/+hSNsFapMsiOX+Lu9Xm1lyNxqEDHdZpoj95EKOuxXm8KY/AQ8+bwMcwkMoiE+2+YGfBIGmWGxY+p2edyV9S0huccj7jE/K0E+6nIPZrq/WIKTUzIayi2Fg7l+v7HEXwXIOci+iBRpM+a1v6P/lItTBBmLqEixzU+1J2fBlLP+ckO3sXoUxWn5TygV6WG2uQm9JOzxpbzWmVweqwFeOnp+c24kVYcYiL0j/eaFi"
+  },
+  {
+   "h": "Спартак",
+   "a": "Динамо Москва",
+   "d": "2026-12-22 19:46",
+   "arena": {
+    "id": 469,
+    "capacity": 12396,
+    "phone": "+7 (495) 643-1818",
+    "website": "http://www.hockey-palace.ru/",
+    "name": "ДС «Мегаспорт»",
+    "address": "125252, г. Москва, Ходынский б-р, д. 3",
+    "city": "Москва",
+    "image": "https://img.khl.ru/arenas/4/1/999.jpg",
+    "geo": {
+     "lat": 55.786967,
+     "long": 37.539933
+    }
+   },
+   "x1x2": [
+    2.39,
+    3.53,
+    2.7
+   ],
+   "p3": [
+    0.449,
+    0.239,
+    0.312
+   ],
+   "form": {
+    "Спартак": {
+     "league": "KHL",
+     "last3": [
+      {
+       "date": "19.12",
+       "opp": "Шанхайские Драконы",
+       "home": false,
+       "score": "3:1",
+       "res": "В"
+      },
+      {
+       "date": "17.12",
+       "opp": "Шанхайские Драконы",
+       "home": false,
+       "score": "0:3",
+       "res": "П"
+      },
+      {
+       "date": "15.12",
+       "opp": "Динамо Москва",
+       "home": false,
+       "score": "2:1",
+       "res": "В"
+      }
+     ],
+     "points": 45,
+     "games": 38,
+     "place": "6 на Западе",
+     "gd": 12
+    },
+    "Динамо Москва": {
+     "league": "KHL",
+     "last3": [
+      {
+       "date": "17.12",
+       "opp": "Металлург",
+       "home": true,
+       "score": "3:2",
+       "res": "В"
+      },
+      {
+       "date": "15.12",
+       "opp": "Спартак",
+       "home": true,
+       "score": "1:2",
+       "res": "П"
+      },
+      {
+       "date": "06.12",
+       "opp": "Ак Барс",
+       "home": false,
+       "score": "1:0",
+       "res": "В"
+      }
+     ],
+     "points": 45,
+     "games": 37,
+     "place": "5 на Западе",
+     "gd": 3
+    }
+   },
+   "_z": "ALzYdNGaSGLKm9Ucp5151J6r7O5FdP3UfF5+uCbRqwAw/4xtBmE6zKYPE0Ve4SXZoaRxG/Jgo+Eqkp8dcON3jtVqrepLd03y3+PhvvP/SruRxEknqJqWKYpoHZw0osl2iwKB5DcN7ZTRw9nw/lJHeFpWqUv8mfhKY6EUbeqpd5IzFRgEi9/rL1uJpgtSR6NfPmtEZ+CT90PsaJWbPi9t0uUOQwyEM+HFm5RNf3VRz+JfRYmsCR+eLxYrlI9+M69xTzcckuJ6gTogFP9gcwB/qk8PHcX6uYTnoOwRQfuheYz8Bn83+ANaHPKWb8Zeu93ejKF4rKhfTP77KK37KARH/O8="
+  }
+ ],
+ "all": [
+  {
+   "d": "2026-12-22 19:30",
+   "h": "Торпедо",
+   "a": "СКА"
+  },
+  {
+   "d": "2026-12-22 19:30",
+   "h": "ЦСКА",
+   "a": "Автомобилист"
+  },
+  {
+   "d": "2026-12-22 19:46",
+   "h": "Спартак",
+   "a": "Динамо Москва"
+  }
+ ],
+ "yday": [
+  {
+   "d": "2026-12-21 15:30",
+   "h": "Сибирь",
+   "a": "Адмирал",
+   "sc": "5:2"
+  },
+  {
+   "d": "2026-12-21 19:10",
+   "h": "Динамо Минск",
+   "a": "Салават Юлаев",
+   "sc": "5:1"
+  },
+  {
+   "d": "2026-12-21 19:30",
+   "h": "Шанхайские Драконы",
+   "a": "Сочи",
+   "sc": "2:4"
+  }
+ ]
+}
