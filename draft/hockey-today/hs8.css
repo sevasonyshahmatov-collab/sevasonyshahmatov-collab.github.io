@@ -1132,3 +1132,72 @@ html body section#hsday.h8-p21d #hs-h1 em{color:#111!important}
 @media (max-width:860px){.h8-s21-more{grid-template-columns:1fr;gap:12px;margin-top:16px}.h8-s21-mf{grid-column:auto}.h8-s21-mb{padding:14px}}
 .h8-s21-frg>span>span{display:grid;gap:2px;justify-items:start}
 .h8-s21-frg small{font-size:10.5px;line-height:1;color:#8f98a6}
+/* 22 · Модель крупно (VSM 12.12): расчёт модели на месте игроков, игроки — в нижней полосе вместо «Ещё о матче» */
+#hsday.h8-s22 .h8-s21{align-items:stretch}
+#hsday.h8-s22 .h8-s21-l{align-self:end}
+#hsday.h8-s22 .h8-s21-stage{grid-template-columns:1fr;align-items:stretch}
+#hsday.h8-s22 .h8-s21-r{display:grid}
+#hsday.h8-s22 .h8-s21-card{grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);grid-template-areas:"ch ch" "pg pg" "vs fx" "bar fx" "bl go";column-gap:44px;row-gap:16px;align-content:center;padding:28px 34px}
+#hsday.h8-s22 .h8-s21-ch{grid-area:ch}#hsday.h8-s22 .h8-s21-prog{grid-area:pg;margin:-4px 0 6px}
+#hsday.h8-s22 .h8-s21-vs{grid-area:vs}#hsday.h8-s22 .h8-s21-bar{grid-area:bar;height:7px}#hsday.h8-s22 .h8-s21-bl{grid-area:bl;margin-top:-4px}
+#hsday.h8-s22 .h8-s21-fx{grid-area:fx;align-self:center}#hsday.h8-s22 .h8-s21-go{grid-area:go;align-self:center}
+#hsday.h8-s22 .h8-s21-vs i{width:clamp(96px,8vw,136px);height:clamp(96px,8vw,136px)}
+#hsday.h8-s22 .h8-s21-vs>span>b{font-size:clamp(26px,2.3vw,40px)}
+#hsday.h8-s22 .h8-s21-tm time{font-size:clamp(48px,4.4vw,72px)}
+#hsday.h8-s22 .h8-s21-tm small,#hsday.h8-s22 .h8-s21-tm .h8-cd{font-size:14px}
+#hsday.h8-s22 .h8-s21-bl{font-size:15px}#hsday.h8-s22 .h8-s21-bl b{font-size:24px}
+#hsday.h8-s22 .h8-s21-fx>span{font-size:17px;line-height:1.45;padding:18px 20px}
+#hsday.h8-s22 .h8-s21-fx em{font-size:12.5px;margin-bottom:6px}
+#hsday.h8-s22 .h8-s21-go{padding:15px 18px;font-size:16px}
+.h8-s22-pl{overflow:hidden}
+#hsday.h8-s22 .h8-s22-pl .h8-s21-phs{display:grid;grid-template-columns:1fr 1fr;align-items:end;margin:0 -18px -15px}
+#hsday.h8-s22 .h8-s22-pl .h8-s21-ph{height:150px}
+#hsday.h8-s22 .h8-s22-pl .h8-s21-img{height:100%;max-width:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+#hsday.h8-s22 .h8-s22-pl .h8-s21-pl{padding:6px 6px 8px;background-color:#202024;background-image:none}
+#hsday.h8-s22 .h8-s22-pl .h8-s21-pl>small{font-size:10px}
+#hsday.h8-s22 .h8-s22-pl .h8-s21-pl>b{font-size:15px}
+#hsday.h8-s22 .h8-s22-pl .h8-s21-st{font-size:11.5px}#hsday.h8-s22 .h8-s22-pl .h8-s21-st b{font-size:13px}
+@media (max-width:860px){
+ #hsday.h8-s22 .h8-s21-card{grid-template-columns:1fr;grid-template-areas:"ch" "pg" "vs" "bar" "bl" "fx" "go";padding:18px}
+ #hsday.h8-s22 .h8-s21-vs i{width:70px;height:70px}#hsday.h8-s22 .h8-s21-vs>span>b{font-size:20px}#hsday.h8-s22 .h8-s21-tm time{font-size:40px}
+ #hsday.h8-s22 .h8-s21-fx>span{font-size:15px;padding:13px 15px}#hsday.h8-s22 .h8-s21-bl b{font-size:18px}
+}
+/* 23 · Расписание (VSM 12.12): все матчи дня столбиком, шансы и одна приписка */
+.h8-s23{display:grid;grid-template-columns:minmax(250px,.72fr) minmax(0,2.6fr);gap:clamp(20px,3vw,48px);align-items:start;padding-top:26px}
+.h8-s23 .h8-s21-l{position:sticky;top:90px}
+.h8-s23-lead{margin:0;max-width:320px;font-size:16px;line-height:1.5;color:#aab1bd}
+.h8-s23-list{display:grid;border-radius:18px;overflow:hidden;background-color:#151517;border:1px solid rgba(255,255,255,.09)}
+.h8-s23-hd,#hsday.h8 .h8-s23-r{display:grid;grid-template-columns:70px minmax(280px,1.35fr) 140px minmax(0,1.5fr) 22px;column-gap:22px;align-items:center;padding:0 24px}
+.h8-s23-hd{margin:0;padding-top:14px;padding-bottom:12px;font:600 12px/1 var(--tx);letter-spacing:.06em;text-transform:uppercase;color:#8f98a6}
+.h8-s23-g{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:9px 24px;background-color:#1c1c1f;border-top:1px solid rgba(255,255,255,.06)}
+.h8-s23-g span{font:700 13px/1 var(--hd);letter-spacing:.14em;text-transform:uppercase;color:var(--g)}.h8-s23-g small{font-size:12px;color:#8f98a6}
+#hsday.h8 .h8-s23-r{padding-top:12px;padding-bottom:12px;border-top:1px solid rgba(255,255,255,.06);border-left:3px solid transparent;padding-left:21px;color:#fff;transition:background-color .2s,border-color .2s}
+#hsday.h8 .h8-s23-r:hover{background-color:#1e1e22;border-left-color:var(--g)}
+.h8-s23-t{display:grid;gap:5px}.h8-s23-t time{font:700 24px/1 var(--hd)}.h8-s23-t small{font-size:12px;color:#8f98a6}
+.h8-s23-m{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);align-items:center;gap:8px}
+.h8-s23-m>span:not(.h8-s23-d){display:flex;align-items:center;gap:10px;min-width:0}
+.h8-s23-m i{flex:none;width:28px;height:28px}.h8-s23-m i img{width:100%;height:100%;object-fit:contain}
+.h8-s23-m b{font:600 17px/1.15 var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h8-s23-d{text-align:center;color:#6b7280}
+.h8-s23-p{display:grid;gap:6px}
+.h8-s23-pb{display:flex;gap:3px;height:4px}.h8-s23-pb i{border-radius:2px;background:#fff}.h8-s23-pb i:nth-child(2){background:#55585f}.h8-s23-pb i:nth-child(3){background:var(--g)}
+.h8-s23-pn{display:flex;justify-content:space-between;font:600 13px/1 var(--tx);color:#8f98a6}.h8-s23-pn b{font-weight:600}.h8-s23-pn b.h8-hi{color:#fff;font-weight:700}
+.h8-s23-p small{font-size:12px;color:#8f98a6}
+.h8-s23-n{font-size:14px;line-height:1.35;color:#d6dae1}
+.h8-s23-n em{display:block;margin-bottom:4px;font:700 10.5px/1 var(--hd);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--tc)}
+.h8-s23-go{font-size:18px;color:var(--g);transition:transform .2s}
+#hsday.h8 .h8-s23-r:hover .h8-s23-go{transform:translateX(3px)}
+@media (max-width:1180px){.h8-s23{grid-template-columns:1fr}.h8-s23 .h8-s21-l{position:static}}
+@media (max-width:860px){
+ .h8-s23-hd{display:none}
+ #hsday.h8 .h8-s23-r{grid-template-columns:52px minmax(0,1fr) 16px;grid-template-areas:"t m go" "t p go" "t n go";row-gap:9px;column-gap:12px;padding:12px 14px 12px 11px}
+ .h8-s23-t{grid-area:t;align-self:start}.h8-s23-t time{font-size:19px}.h8-s23-m{grid-area:m;grid-template-columns:1fr;gap:6px}.h8-s23-d{display:none}
+ .h8-s23-p{grid-area:p;max-width:220px}.h8-s23-n{grid-area:n;font-size:13px}.h8-s23-go{grid-area:go}
+ .h8-s23-m b{font-size:15.5px}.h8-s23-m i{width:22px;height:22px}
+ .h8-s23-g{padding:9px 14px}
+}
+#hsday.h8.h8-s22 .h8-s21-l .h8-h1,#hsday.h8 .h8-s23 .h8-s21-l .h8-h1{font-size:clamp(48px,4.5vw,84px)}
+#hsday.h8-s22 .h8-s22-pl .h8-s21-ph{height:172px}
+#hsday.h8 .h8-s23-r{padding-top:8px;padding-bottom:8px}
+.h8-s23-t time{font-size:22px}.h8-s23-t{gap:4px}
+.h8-s23-g{padding-top:7px;padding-bottom:7px}
