@@ -1,0 +1,495 @@
+{
+ "day": "2026-12-27",
+ "league": "nhl",
+ "skipped": 1,
+ "matches": [
+  {
+   "h": "Сент-Луис",
+   "a": "Рейнджерс",
+   "d": "2026-12-28 01:00",
+   "arena": "",
+   "x1x2": null,
+   "p3": [
+    0.448,
+    0.233,
+    0.319
+   ],
+   "form": {
+    "Сент-Луис": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "23.12",
+       "opp": "Тампа-Бэй",
+       "home": false,
+       "score": "2:1 Б",
+       "res": "В"
+      },
+      {
+       "date": "22.12",
+       "opp": "Флорида",
+       "home": false,
+       "score": "7:5",
+       "res": "В"
+      },
+      {
+       "date": "20.12",
+       "opp": "Вашингтон",
+       "home": false,
+       "score": "5:2",
+       "res": "В"
+      }
+     ],
+     "points": 46,
+     "games": 39,
+     "place": "7 на Западе",
+     "gd": 5
+    },
+    "Рейнджерс": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "23.12",
+       "opp": "Нью-Джерси",
+       "home": true,
+       "score": "3:2",
+       "res": "В"
+      },
+      {
+       "date": "21.12",
+       "opp": "Айлендерс",
+       "home": false,
+       "score": "3:4 ОТ",
+       "res": "П"
+      },
+      {
+       "date": "19.12",
+       "opp": "Нэшвилл",
+       "home": true,
+       "score": "1:5",
+       "res": "П"
+      }
+     ],
+     "points": 41,
+     "games": 38,
+     "place": "9 на Востоке",
+     "gd": -13
+    }
+   },
+   "_z": "i0VuRObZRyNJ3ivVmV44+IJG158A+SqtDV23jlfp0J/e9RtRLCtDGVOHxxL1ioto0egwXv21k6Qc5SIM+DcMw5NvNOinKQUIgR6dKvHsBUMHZ4LFxIPStc4pFxFu33UnClKDlffcdiRCvq/LnSpBePqkX1gEnHnHSOJWZ4Zmpck7ID1tiWlWPh3r+c3bkWVFR1eWoHiFYltpdYArQkIAUuhVoqnmyHEhMDjXCpnyDGyKx0Q0Y+F9xjimEGZmCN+iJ2T1XNF8832GNiYK1Ak/nsB9c+2KTy0d9Eu4rSbd9F5BveAdooJILhBP1fv7UaHw8R4V134zyEbn/wGydlJEY51JBHU="
+  },
+  {
+   "h": "Коламбус",
+   "a": "Эдмонтон",
+   "d": "2026-12-28 02:00",
+   "arena": "",
+   "x1x2": null,
+   "p3": [
+    0.217,
+    0.219,
+    0.564
+   ],
+   "form": {
+    "Коламбус": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "23.12",
+       "opp": "Монреаль",
+       "home": true,
+       "score": "4:3 ОТ",
+       "res": "В"
+      },
+      {
+       "date": "22.12",
+       "opp": "Филадельфия",
+       "home": false,
+       "score": "4:3 ОТ",
+       "res": "В"
+      },
+      {
+       "date": "20.12",
+       "opp": "Лос-Анджелес",
+       "home": true,
+       "score": "6:5 Б",
+       "res": "В"
+      }
+     ],
+     "points": 37,
+     "games": 36,
+     "place": "12 на Востоке",
+     "gd": -16
+    },
+    "Эдмонтон": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "21.12",
+       "opp": "Анахайм",
+       "home": true,
+       "score": "3:2",
+       "res": "В"
+      },
+      {
+       "date": "19.12",
+       "opp": "Юта",
+       "home": true,
+       "score": "3:2 ОТ",
+       "res": "В"
+      },
+      {
+       "date": "18.12",
+       "opp": "Даллас",
+       "home": true,
+       "score": "5:1",
+       "res": "В"
+      }
+     ],
+     "points": 58,
+     "games": 39,
+     "place": "1 на Западе",
+     "gd": 36
+    }
+   },
+   "_z": "Z5vpoAonW1XDffJzGxpgGz3rQXRzYeQqW5YC2+/Jsx6hZ2pe55twVlgWBOv753zDq1HSKAOP/p6XnwSLUhc7rjs7pkCk/BNVWTrReh7R0okhYjrqpRNJpRf48tVQd9VwUuZ62LFCibsZiylaEsBM+Ia1EdIh2rh6oVoKH3cHj6GsA7oIm87PLeLYo76SUkHMLAbXK+0wwCXowsev6YOwSPIkxjzbqmJac6oyqD88ONzy1L0pg5d+3TX8VgNxpbTVxoKyhUx3Ecwg4THU2x49O8skBApRwlp2a3aRFa8UcgeCT2pe+wI62NwadTtMVEJo2qBJJGxLxQXG4BeJyznFjZER"
+  },
+  {
+   "h": "Монреаль",
+   "a": "Даллас",
+   "d": "2026-12-28 03:00",
+   "arena": "",
+   "x1x2": null,
+   "p3": [
+    0.337,
+    0.254,
+    0.41
+   ],
+   "form": {
+    "Монреаль": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "23.12",
+       "opp": "Коламбус",
+       "home": false,
+       "score": "3:4 ОТ",
+       "res": "П"
+      },
+      {
+       "date": "20.12",
+       "opp": "Миннесота",
+       "home": false,
+       "score": "4:3 ОТ",
+       "res": "В"
+      },
+      {
+       "date": "19.12",
+       "opp": "Баффало",
+       "home": false,
+       "score": "3:4 ОТ",
+       "res": "П"
+      }
+     ],
+     "points": 44,
+     "games": 38,
+     "place": "6 на Востоке",
+     "gd": -4
+    },
+    "Даллас": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "23.12",
+       "opp": "Калгари",
+       "home": true,
+       "score": "5:2",
+       "res": "В"
+      },
+      {
+       "date": "21.12",
+       "opp": "Виннипег",
+       "home": false,
+       "score": "5:3",
+       "res": "В"
+      },
+      {
+       "date": "20.12",
+       "opp": "Виннипег",
+       "home": false,
+       "score": "2:4",
+       "res": "П"
+      }
+     ],
+     "points": 46,
+     "games": 36,
+     "place": "5 на Западе",
+     "gd": 16
+    }
+   },
+   "_z": "Pw4SEVsq56Z6AT74N8RvXGnKJRHNHai0O1By4wOwhizQ0uJ5czHnv0reheegKjju6r78HOXcA38Bv5+syjeQ1PtktCj1E2Pcv+xgn8Vc50Ic8qXxpPES3thmFRZnxylo6h1ENqmr8V5R1vcnzXO0Lcm5tgC1sTa2q2roKw1XCOytx+g75vinzMdh/FKm3hLXGH4kaBeNcZND/1mtLfYcW6Z9M3ADj6W1xgNSkzSF1A+/Kx4u/egolIkwEMJ3NWUo9uq1/4TgRkCFixHeFpRkVSoYK4JrJcf5yfX1IvIfo1I5zGotPCYQHWcMm7eJZyQPsIwICmEQPmWkiw=="
+  },
+  {
+   "h": "Нью-Джерси",
+   "a": "Бостон",
+   "d": "2026-12-28 03:00",
+   "arena": "",
+   "x1x2": null,
+   "p3": [
+    0.535,
+    0.21,
+    0.255
+   ],
+   "form": {
+    "Нью-Джерси": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "23.12",
+       "opp": "Рейнджерс",
+       "home": false,
+       "score": "2:3",
+       "res": "П"
+      },
+      {
+       "date": "21.12",
+       "opp": "Нэшвилл",
+       "home": true,
+       "score": "2:3",
+       "res": "П"
+      },
+      {
+       "date": "19.12",
+       "opp": "Бостон",
+       "home": true,
+       "score": "5:2",
+       "res": "В"
+      }
+     ],
+     "points": 54,
+     "games": 38,
+     "place": "2 на Востоке",
+     "gd": 46
+    },
+    "Бостон": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "23.12",
+       "opp": "Айлендерс",
+       "home": false,
+       "score": "2:5",
+       "res": "П"
+      },
+      {
+       "date": "20.12",
+       "opp": "Филадельфия",
+       "home": true,
+       "score": "1:4",
+       "res": "П"
+      },
+      {
+       "date": "19.12",
+       "opp": "Нью-Джерси",
+       "home": false,
+       "score": "2:5",
+       "res": "П"
+      }
+     ],
+     "points": 39,
+     "games": 37,
+     "place": "10 на Востоке",
+     "gd": 4
+    }
+   },
+   "_z": "0IkgtpglmNUCM48iXNW/osxtnDDU8fiWjOXUcWYk1yHbuPDf6tFz6QYcsTpn3Ztf0OWWMyXKqdceM1uZvlxpnhOOlZ7TkA/z/hBCit9wyDiZh8qZkSNBzyOqZRI7tR8uEBIyAnsDZ3roewThUSnnZjBZiX/F1VhSvmG8+p/lqRBfB9R5ZIKXR23dIz0AjoKcI2YRDBFJThpI0+C/J5wNHFvlRdPggImSli3Tq1S0cnwi1JhgeQIdXve2vaT1UzA0dIPtxX1ObW6VGLnFju9HiXOLCUbYeNiMWB5m1KJW8kLg8VkEZvYkXII0"
+  },
+  {
+   "h": "Айлендерс",
+   "a": "Оттава",
+   "d": "2026-12-28 03:00",
+   "arena": "",
+   "x1x2": null,
+   "p3": [
+    0.337,
+    0.253,
+    0.409
+   ],
+   "form": {
+    "Айлендерс": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "23.12",
+       "opp": "Бостон",
+       "home": true,
+       "score": "5:2",
+       "res": "В"
+      },
+      {
+       "date": "21.12",
+       "opp": "Рейнджерс",
+       "home": true,
+       "score": "4:3 ОТ",
+       "res": "В"
+      },
+      {
+       "date": "19.12",
+       "opp": "Вегас",
+       "home": false,
+       "score": "3:2 ОТ",
+       "res": "В"
+      }
+     ],
+     "points": 43,
+     "games": 37,
+     "place": "8 на Востоке",
+     "gd": 4
+    },
+    "Оттава": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "20.12",
+       "opp": "Чикаго",
+       "home": false,
+       "score": "5:2",
+       "res": "В"
+      },
+      {
+       "date": "18.12",
+       "opp": "Чикаго",
+       "home": true,
+       "score": "1:5",
+       "res": "П"
+      },
+      {
+       "date": "14.12",
+       "opp": "Баффало",
+       "home": true,
+       "score": "3:4 ОТ",
+       "res": "П"
+      }
+     ],
+     "points": 51,
+     "games": 38,
+     "place": "3 на Востоке",
+     "gd": 18
+    }
+   },
+   "_z": "ZKSCOaMUijJDHeyKh+HG1stICPHZGjkvlc8rN5FGXhhI8WMnCwhoLHTbEr1PZ7feTk108oR5kfM4IFUzb7ZOMealfe1ZE2yQDOswXGRWzCeW70Fq9dX/XRyXbaLbXwkrbBvW1k7ywXCixboXirpf8j5uiSusHT1anTrs3K4ZskAw2IuYmxUwTfKOHkpx1Mm3+TzhG3RiSBLS/9R4d6JDrHvhu1pZT/wqfJ7BcSUHlriSN3L2EOIG3q2cd0h2qbxK0nr4vP8BmOEWJL1Nxga+HsQ6fScNf3OgttqscUAczQSvQYpSLmIE7SQw3RbWE4q8Anu7Lw=="
+  },
+  {
+   "h": "Анахайм",
+   "a": "Колорадо",
+   "d": "2026-12-28 04:00",
+   "arena": "",
+   "x1x2": null,
+   "p3": [
+    0.273,
+    0.207,
+    0.519
+   ],
+   "form": {
+    "Анахайм": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "23.12",
+       "opp": "Вегас",
+       "home": true,
+       "score": "3:1",
+       "res": "В"
+      },
+      {
+       "date": "21.12",
+       "opp": "Эдмонтон",
+       "home": false,
+       "score": "2:3",
+       "res": "П"
+      },
+      {
+       "date": "19.12",
+       "opp": "Миннесота",
+       "home": false,
+       "score": "2:3",
+       "res": "П"
+      }
+     ],
+     "points": 39,
+     "games": 39,
+     "place": "11 на Западе",
+     "gd": -1
+    },
+    "Колорадо": {
+     "league": "NHL",
+     "last3": [
+      {
+       "date": "21.12",
+       "opp": "Сиэтл",
+       "home": true,
+       "score": "5:4 ОТ",
+       "res": "В"
+      },
+      {
+       "date": "19.12",
+       "opp": "Каролина",
+       "home": true,
+       "score": "3:4 ОТ",
+       "res": "П"
+      },
+      {
+       "date": "17.12",
+       "opp": "Айлендерс",
+       "home": true,
+       "score": "5:3",
+       "res": "В"
+      }
+     ],
+     "points": 49,
+     "games": 36,
+     "place": "3 на Западе",
+     "gd": 37
+    }
+   },
+   "_z": "Ilq7r2KE1uXFn1pvUiFhlo03WGFJsu4ANPLgOZhK6QMcBBOZ9JPOkvPP/zn3n83hUrI1GuiW7RULznZrvDi9Nau51sRUKX1Eg0MdPApchoqRZqOpPWVCw8nMw8O4GRmEpbjixrj1EZl+0L8Zk+bDRvrzfqeb1fdat9qmOirBRUozcD58YIH/Gh851lAM40bP0U4QTBQkqHQ6rHQvKWItd1jBzy4G1kPnQBkil25luSvJ1Z/RHuqpM5JaHpeUiu3aO9GroE67hmp1qZzzS7DnT5GKv7JkGgcHHYKaUoK17gH8NDmCJZpMtZlC7SEO"
+  }
+ ],
+ "all": [
+  {
+   "d": "2026-12-27 23:00",
+   "h": "Чикаго",
+   "a": "Филадельфия"
+  },
+  {
+   "d": "2026-12-28 01:00",
+   "h": "Сент-Луис",
+   "a": "Рейнджерс"
+  },
+  {
+   "d": "2026-12-28 02:00",
+   "h": "Коламбус",
+   "a": "Эдмонтон"
+  },
+  {
+   "d": "2026-12-28 03:00",
+   "h": "Монреаль",
+   "a": "Даллас"
+  },
+  {
+   "d": "2026-12-28 03:00",
+   "h": "Нью-Джерси",
+   "a": "Бостон"
+  },
+  {
+   "d": "2026-12-28 03:00",
+   "h": "Айлендерс",
+   "a": "Оттава"
+  },
+  {
+   "d": "2026-12-28 04:00",
+   "h": "Анахайм",
+   "a": "Колорадо"
+  }
+ ],
+ "yday": []
+}
