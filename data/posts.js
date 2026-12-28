@@ -1,1 +1,1 @@
-window.JV_POSTS={"nhl|2026-12-28|nhl_cbj|nhl_edm":{"id":2099,"url":"https://t.me/jarvibet/2099","src":null,"bet":"Итоговая победа Эдмонтон (с ОТ и Б)","kef":1.65,"r":null},"nhl|2026-12-28|nhl_stl|nhl_nyr":{"id":2098,"url":"https://t.me/jarvibet/2098","src":null,"bet":"Тотал матча больше 5,5","kef":1.67,"r":null}};
+window.JV_POSTS={};
